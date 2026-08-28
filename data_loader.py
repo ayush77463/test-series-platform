@@ -138,6 +138,16 @@ def load_test(questions_dir, test_id):
     if not os.path.isfile(manifest_path):
         return None
 
+    # Load rendering health metadata
+    health_path = os.path.join(questions_dir, 'rendering_health.json')
+    rendering_health = {}
+    if os.path.exists(health_path):
+        try:
+            with open(health_path, 'r', encoding='utf-8') as f:
+                rendering_health = json.load(f)
+        except Exception:
+            pass
+
     with open(manifest_path, 'r', encoding='utf-8') as f:
         manifest = json.load(f)
 
@@ -194,6 +204,7 @@ def load_test(questions_dir, test_id):
                     parsed['type'],
                     DEFAULT_MARKS_CONFIG.get(parsed['type'], 1)
                 ),
+                'render_status': rendering_health.get(test_id, {}).get(str(global_index + 1), 'good')
             }
 
             all_questions.append(question)
@@ -259,6 +270,7 @@ def get_questions_for_client(test):
             'section_name': q['section_name'] if len(test['sections']) > 1 else None,
             'question_number': q['local_number'],
             'section_total': sec_total if len(test['sections']) > 1 else test['total_questions'],
+            'render_status': q.get('render_status', 'good')
         }
         client_questions.append(client_q)
 
@@ -304,7 +316,7 @@ def _parse_question_html(html_path, test_folder, section_folder):
 
     # ── Question content ──
     qtext_el = soup.select_one('#playerQText')
-    question_html = qtext_el.decode_contents() if qtext_el else ''
+    question_html = _clean_mathjax_svgs(qtext_el.decode_contents()) if qtext_el else ''
     question_text = qtext_el.get_text(' ', strip=True) if qtext_el else ''
 
     # Fix asset paths in question HTML:
@@ -330,7 +342,7 @@ def _parse_question_html(html_path, test_folder, section_folder):
 
             # Extract option HTML: everything in the <span> after input
             span_el = label.find('span')
-            opt_html = span_el.decode_contents() if span_el else ''
+            opt_html = _clean_mathjax_svgs(span_el.decode_contents()) if span_el else ''
             opt_text = span_el.get_text(' ', strip=True) if span_el else ''
 
             # Fix asset paths in option HTML
@@ -408,7 +420,7 @@ def _parse_question_html(html_path, test_folder, section_folder):
     solution_box = soup.select_one('.player-solution-box')
     if solution_box:
         # Fix asset paths in solution HTML
-        solution_raw = solution_box.decode_contents()
+        solution_raw = _clean_mathjax_svgs(solution_box.decode_contents())
         solution_html = _fix_asset_paths(solution_raw, test_folder, section_folder)
 
     return {
@@ -450,6 +462,29 @@ def _extract_nat_range(container):
     return {'min': min_val, 'max': max_val}
 
 
+def _clean_mathjax_svgs(html_str):
+    """
+    The scraped question HTML contains pre-rendered MathJax <mjx-container> SVGs.
+    However, the global SVG font definitions (<defs> with id #MJX-TEX-...)
+    are missing from the files. Thus, the SVGs render as invisible text.
+    
+    Fortunately, every <mjx-container> contains the original MathML inside
+    an <mjx-assistive-mml> tag. We can strip the broken <svg> container and
+    replace it with just the <math> tag. The client-side MathJax script will
+    then freshly render these <math> tags, correctly matching the app's CSS theme!
+    """
+    if not html_str:
+        return html_str
+    
+    # Extract <math> tags and remove the broken <mjx-container> SVGs
+    return re.sub(
+        r'<mjx-container[^>]*>.*?(<math.*?</math>).*?</mjx-container>',
+        r'\1',
+        html_str,
+        flags=re.DOTALL
+    )
+
+
 def _extract_correct_label_text(soup):
     """
     Extract 'Correct Answer: D' or 'Correct Answer: 4 to 4'
@@ -487,7 +522,8 @@ def _sanitize_question_html(html):
         for el in soup.select(sel):
             el.decompose()
 
-    return str(soup)
+    # Clean the MathJax SVGs to expose MathML
+    return _clean_mathjax_svgs(str(soup))
 
 
 # ──────────────────────────────────────────────────────────────

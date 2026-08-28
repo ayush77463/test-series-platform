@@ -85,15 +85,23 @@
                 </div>
             </div>
 
-            <!-- Solution Image -->
-            {% if q.solution_image and q.solution_image.src %}
-            <div class="review-solution">
-                <button class="solution-toggle" onclick="toggleSolution(this)">
+            <!-- Solution and Snapshot Actions -->
+            <div class="review-solution-actions" style="display: flex; gap: 1rem; align-items: center; margin-top: 1.5rem;">
+                {% if q.solution_html %}
+                <button class="solution-toggle" onclick="toggleSolution(this)" style="margin: 0;">
                     📝 View Solution
                 </button>
+                {% endif %}
+                
+                <a href="/snapshot/{{ test_id }}#page={{ q.question_number }}" target="_blank" class="snapshot-btn">
+                    📄 View Original Snapshot (Q{{ q.question_number }})
+                </a>
+            </div>
+
+            {% if q.solution_html %}
+            <div class="review-solution" style="margin-top: 1rem; border: none; padding: 0;">
                 <div class="solution-content" style="display:none">
-                    <img src="{{ q.solution_image.src }}" alt="Solution" class="solution-img"
-                         onerror="this.parentElement.innerHTML='<p class=\'solution-unavailable\'>Solution image not available locally</p>'">
+                    {{ q.solution_html|safe }}
                 </div>
             </div>
             {% endif %}

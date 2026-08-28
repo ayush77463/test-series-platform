@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard — GATE Practice Platform{% endblock %}
+
+{% block head %}
+<style>
+    .admin-container { padding: 2rem; }
+    .admin-header {
+        display: flex; justify-content: space-between; align-items: center;
+        margin-bottom: 2rem;
+    }
+    .admin-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+    }
+    .admin-table {
+        width: 100%; border-collapse: collapse; margin-top: 1rem;
+    }
+    .admin-table th, .admin-table td {
+        padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--border-color);
+    }
+    .admin-table th { background: var(--bg-main); font-weight: 600; }
+    .btn-sm { padding: 0.4rem 0.8rem; font-size: 0.85rem; border-radius: 4px; cursor: pointer; border: none; }
+    .btn-danger { background: #ef4444; color: white; }
+    .btn-success { background: #22c55e; color: white; }
+    .btn-secondary { background: #64748b; color: white; }
+    
+    .form-group input { padding: 0.5rem; border: 1px solid var(--border-color); border-radius: 4px; background: var(--bg-main); color: var(--text-primary); }
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="admin-container">
+    <div class="admin-header">
+        <h2>Admin Dashboard</h2>
+        <div>
+            <a href="{{ url_for('home') }}" class="btn-sm btn-secondary" style="text-decoration:none;">Back to Home</a>
+        </div>
+    </div>
+
+    <!-- Active Sessions -->
+    <div class="admin-card">
+        <h3>Active Sessions</h3>
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>User ID</th>
+                    <th>IP Address</th>
+                    <th>Started</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in active_sessions %}
+                <tr>
+                    <td>{{ s.user_id }}</td>
+                    <td>{{ s.ip_address }}</td>
+                    <td>{{ s.started_at }}</td>
+                    <td>
+                        <form method="POST" action="{{ url_for('admin_terminate_session', session_id=s.session_id) }}" style="display:inline;">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                            <button class="btn-sm btn-danger">Terminate</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="4">No active sessions.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Users Management -->
+    <div class="admin-card">
+        <h3>Users</h3>
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Name</th>
+                    <th>Status</th>
+                    <th>Role</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for uid, u in users.items() %}
+                <tr>
+                    <td>{{ uid }}</td>
+                    <td>{{ u.name }}</td>
+                    <td>
+                        {% if u.is_active %}<span style="color:#22c55e;">Active</span>{% else %}<span style="color:#ef4444;">Inactive</span>{% endif %}
+                    </td>
+                    <td>{% if u.is_admin %}Admin{% else %}User{% endif %}</td>
+                    <td>
+                        <form method="POST" action="{{ url_for('admin_toggle_user', user_id=uid) }}" style="display:inline;">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                            <button class="btn-sm {% if u.is_active %}btn-danger{% else %}btn-success{% endif %}">
+                                {% if u.is_active %}Deactivate{% else %}Activate{% endif %}
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <h4 style="margin-top:2rem;">Add New User</h4>
+        <form method="POST" action="{{ url_for('admin_create_user') }}" style="display:flex; gap:1rem; align-items:end;">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+            <div class="form-group">
+                <label>Username</label><br>
+                <input type="text" name="username" required>
+            </div>
+            <div class="form-group">
+                <label>Name</label><br>
+                <input type="text" name="name" required>
+            </div>
+            <div class="form-group">
+                <label>Password</label><br>
+                <input type="password" name="password" required>
+            </div>
+            <button class="btn-sm btn-success" style="height:35px;">Create</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

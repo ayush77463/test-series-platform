@@ -4,8 +4,8 @@
 
 {% block head %}
 <style>
-    /* Prevent body scroll on exam page */
-    body.exam-page { overflow: hidden; height: 100vh; }
+    /* Prevent horizontal scroll on exam page, allow natural vertical scroll */
+    body.exam-page { overflow-x: hidden; min-height: 100vh; }
 </style>
 {% endblock %}
 
@@ -44,8 +44,12 @@
                 <div class="question-meta">
                     <span class="q-type-badge" id="qTypeBadge"></span>
                     <span class="q-marks-badge" id="qMarksBadge"></span>
+                    <span class="q-health-badge" id="qHealthBadge" style="display: none;"></span>
                 </div>
                 <div class="question-actions-top">
+                    <button class="btn-action btn-snapshot" id="btnSnapshot" onclick="viewSnapshot()" title="View original PDF page for this question" style="background: rgba(129, 140, 248, 0.1); color: #818cf8; border: 1px solid rgba(129, 140, 248, 0.3);">
+                        👁️ View Original
+                    </button>
                     <button class="btn-action btn-bookmark" id="btnBookmark" onclick="toggleBookmark()">
                         <span id="bookmarkIcon">☆</span> Bookmark
                     </button>
@@ -143,7 +147,7 @@
         remainingSeconds: {{ remaining_seconds }},
         startTime: {{ start_time }},
         duration: {{ duration }},
-        isFullMock: {{ is_full_mock|tojson }},
+        hasSections: {{ has_sections|tojson }},
         title: {{ test.title|tojson }},
         submitUrl: {{ url_for('submit_test', test_id=test_id)|tojson }},
         saveUrl: {{ url_for('save_answers', test_id=test_id)|tojson }},

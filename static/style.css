@@ -491,7 +491,7 @@ body {
 .exam-wrapper {
     display: flex;
     flex-direction: column;
-    height: 100vh;
+    min-height: 100vh;
     background: #090911;
 }
 
@@ -503,7 +503,9 @@ body {
     background: #0f0f1c;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     flex-shrink: 0;
-    z-index: 10;
+    z-index: 100;
+    position: sticky;
+    top: 0;
 }
 
 .exam-header-left {
@@ -546,14 +548,12 @@ body {
 .exam-body {
     display: flex;
     flex: 1;
-    overflow: hidden;
 }
 
 .exam-question-area {
     flex: 1;
     display: flex;
     flex-direction: column;
-    overflow-y: auto;
     padding: 1.5rem 2rem;
 }
 
@@ -595,6 +595,21 @@ body {
     border-radius: 999px;
 }
 
+.q-health-badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #fbbf24;
+    padding: 0.2rem 0.6rem;
+    background: rgba(251, 191, 36, 0.15);
+    border-radius: 999px;
+    border: 1px solid rgba(251, 191, 36, 0.3);
+}
+.q-health-badge.status-broken {
+    color: #f87171;
+    background: rgba(248, 113, 113, 0.15);
+    border: 1px solid rgba(248, 113, 113, 0.3);
+}
+
 .question-actions-top {
     display: flex;
     gap: 0.5rem;
@@ -631,7 +646,12 @@ body {
     line-height: 1.75;
     color: #e2e8f0;
     margin-bottom: 1.5rem;
-    overflow-y: auto;
+}
+
+/* Strip inline scraped styles that darken text or force unreadable backgrounds in dark theme */
+.question-content *, .option-content * {
+    color: inherit !important;
+    background-color: transparent !important;
 }
 
 .question-content img {
@@ -836,6 +856,11 @@ body {
     flex-shrink: 0;
     overflow-y: auto;
     transition: width 0.3s ease;
+    
+    /* Make it stick while page scrolls */
+    position: sticky;
+    top: 61px; /* Height of header */
+    height: calc(100vh - 61px);
 }
 
 .exam-palette.collapsed {
@@ -1273,6 +1298,25 @@ body {
     background: rgba(129, 140, 248, 0.15);
     border-color: rgba(129, 140, 248, 0.4);
     color: #a5b4fc;
+}
+
+.snapshot-btn {
+    display: inline-block;
+    padding: 0.65rem 1.25rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #e2e8f0;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+.snapshot-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.25);
+    color: #fff;
 }
 
 .review-container {
@@ -1718,4 +1762,249 @@ body {
     font-style: italic;
     padding: 2rem;
     text-align: center;
+}
+
+/* ----------------------------------------------------------
+   18. QUESTION CONTENT CSS (MathJax & Images)
+   ---------------------------------------------------------- */
+.question-content-wrapper {
+    /* Scoped container to prevent question styles from leaking */
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+.question-content-wrapper img,
+.review-q-content img,
+.option-content img,
+.solution-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+    margin: 8px 0;
+}
+
+/* MathJax SVG Fixes (from scraped inline.css) */
+mjx-container[jax="SVG"] {
+  direction: ltr;
+}
+mjx-container[jax="SVG"] > svg {
+  overflow: visible;
+  min-height: 1px;
+  min-width: 1px;
+}
+mjx-assistive-mml {
+  position: absolute !important;
+  top: 0px;
+  left: 0px;
+  clip: rect(1px, 1px, 1px, 1px);
+  padding: 1px 0px 0px 0px !important;
+  border: 0px !important;
+  display: block !important;
+  width: auto !important;
+  overflow: hidden !important;
+  -webkit-touch-callout: none;
+}
+/* Ensure options break lines properly */
+.option-content {
+    word-break: break-word;
+/* ----------------------------------------------------------
+   18. PHASE 5 LIGHT MODE UI (EXAM PAGE ONLY)
+   ---------------------------------------------------------- */
+body.exam-page {
+    background-color: #ffffff !important;
+    color: #1e293b !important;
+}
+
+body.exam-page .exam-wrapper {
+    background: #ffffff;
+}
+
+body.exam-page .exam-header {
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+body.exam-page .exam-title,
+body.exam-page .exam-section-label {
+    color: #0f172a;
+}
+
+body.exam-page .exam-question-label,
+body.exam-page .q-marks-badge {
+    color: #475569;
+    background: #f1f5f9;
+}
+
+body.exam-page .exam-sidebar {
+    background: #f8fafc;
+    border-left: 1px solid #e2e8f0;
+}
+
+/* Question content readability overrides */
+body.exam-page .question-content-wrapper,
+body.exam-page .question-content,
+body.exam-page .option-content {
+    color: #1e293b !important;
+}
+
+/* Palette Summary */
+body.exam-page .palette-summary {
+    background: #f1f5f9;
+    border-top: 1px solid #e2e8f0;
+}
+
+body.exam-page .summary-row {
+    color: #334155;
+}
+
+body.exam-page .palette-section-label {
+    color: #475569;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+body.exam-page .palette-toggle-btn {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    color: #475569;
+}
+
+/* Option inputs */
+body.exam-page .option-content {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+}
+
+body.exam-page .option-content:hover {
+    border-color: #94a3b8;
+    background: #f8fafc;
+}
+
+body.exam-page .option-selected {
+    background: #eff6ff;
+    border-color: #3b82f6;
+}
+
+/* Nat input */
+body.exam-page .nat-input {
+    background: #ffffff;
+    border: 2px solid #cbd5e1;
+    color: #1e293b;
+}
+
+/* ----------------------------------------------------------
+   PHASE 5 QUESTION PALETTE COLORS (Used in both Dark & Light modes, 
+   but designed to pop and be clear on both)
+   ---------------------------------------------------------- */
+
+.palette-btn.state-not-visited {
+    background: #e2e8f0;
+    border-color: #cbd5e1;
+    color: #475569;
+}
+
+.palette-btn.state-not-answered {
+    background: #fee2e2;
+    border-color: #fca5a5;
+    color: #b91c1c;
+}
+
+.palette-btn.state-answered {
+    background: #dcfce7;
+    border-color: #86efac;
+    color: #15803d;
+}
+
+.palette-btn.state-marked {
+    background: #f3e8ff;
+    border-color: #d8b4fe;
+    color: #7e22ce;
+}
+
+.palette-btn.state-answered_marked {
+    background: #f3e8ff;
+    border-color: #d8b4fe;
+    color: #7e22ce;
+    box-shadow: inset 0 -4px 0 #22c55e;
+}
+
+.palette-btn.palette-active {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+}
+
+/* Dots matching the palette */
+.dot-not-visited { background: #cbd5e1; border: 1px solid #94a3b8; }
+.dot-not-answered { background: #fca5a5; }
+.dot-answered { background: #86efac; }
+.dot-marked { background: #d8b4fe; }
+
+
+
+/* Phase 6: High Contrast Light Mode Palette Numbers */
+body.exam-page .palette-btn {
+    font-weight: 800;
+    font-size: 0.9rem;
+}
+
+body.exam-page .palette-btn.state-not-visited {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+    color: #334155;
+}
+
+body.exam-page .palette-btn.state-not-answered {
+    background: #fee2e2;
+    border-color: #ef4444;
+    color: #991b1b;
+}
+
+body.exam-page .palette-btn.state-answered {
+    background: #dcfce7;
+    border-color: #22c55e;
+    color: #166534;
+}
+
+body.exam-page .palette-btn.state-marked {
+    background: #f3e8ff;
+    border-color: #a855f7;
+    color: #6b21a8;
+}
+
+body.exam-page .palette-btn.state-answered_marked {
+    background: #f3e8ff;
+    border-color: #a855f7;
+    color: #6b21a8;
+    box-shadow: inset 0 -4px 0 #15803d;
+}
+
+/* Ensure sticky palette works nicely */
+.exam-palette {
+    max-height: calc(100vh - 61px);
+}
+
+
+body.exam-page .exam-wrapper,
+body.exam-page .exam-body,
+body.exam-page .exam-question-area,
+body.exam-page .question-nav {
+    background: #ffffff !important;
+}
+
+body.exam-page .question-content * {
+    color: #1e293b !important;
+}
+
+/* Palette numbers contrast */
+body.exam-page .palette-btn {
+    font-weight: 900;
+    font-size: 1rem;
+}
+body.exam-page .palette-btn.state-not-answered {
+    color: #7f1d1d !important;
+}
+body.exam-page .palette-btn.state-answered {
+    color: #14532d !important;
+}
+body.exam-page .palette-btn.state-marked {
+    color: #4c1d95 !important;
 }

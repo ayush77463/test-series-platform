@@ -8,8 +8,12 @@
             <div class="header-icon">📝</div>
             <h1 class="site-title">GATE Practice Tests</h1>
             <p class="site-subtitle">
-                {{ total_tests }} test{{ 's' if total_tests != 1 else '' }} available
-                &mdash; select one to begin practicing
+                {{ total_tests }} tests available &mdash; 
+                {% if total_attempted > 0 %}
+                {{ total_attempted }} attempted (Avg Accuracy: {{ overall_accuracy }}%)
+                {% else %}
+                Select one to begin practicing
+                {% endif %}
             </p>
         </div>
 
@@ -21,6 +25,66 @@
 
     <!-- Main content -->
     <main class="container">
+        
+        {% if chart_data and chart_data|length > 0 %}
+        <div class="analytics-chart-container" style="background: #0f0f1c; border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 14px; padding: 2rem; margin-bottom: 3rem;">
+            <h2 style="font-size: 1.2rem; margin-bottom: 1rem; color: #e2e8f0;">Performance History</h2>
+            <div style="position: relative; height: 250px; width: 100%;">
+                <canvas id="performanceChart"></canvas>
+            </div>
+        </div>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                const ctx = document.getElementById('performanceChart').getContext('2d');
+                new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: {{ chart_labels|tojson }},
+                        datasets: [{
+                            label: 'Score Percentage (%)',
+                            data: {{ chart_data|tojson }},
+                            borderColor: '#818cf8',
+                            backgroundColor: 'rgba(129, 140, 248, 0.1)',
+                            borderWidth: 2,
+                            tension: 0.3,
+                            fill: true,
+                            pointBackgroundColor: '#c084fc',
+                            pointBorderColor: '#fff'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                max: 100,
+                                grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                                ticks: { color: '#94a3b8' }
+                            },
+                            x: {
+                                grid: { display: false },
+                                ticks: {
+                                    color: '#94a3b8',
+                                    callback: function(value, index, values) {
+                                        let label = this.getLabelForValue(value);
+                                        if (label.length > 15) {
+                                            return label.substr(0, 15) + '...';
+                                        }
+                                        return label;
+                                    }
+                                }
+                            }
+                        },
+                        plugins: {
+                            legend: { display: false }
+                        }
+                    }
+                });
+            });
+        </script>
+        {% endif %}
         {% if total_tests == 0 %}
         <div class="empty-state">
             <p class="empty-icon">📭</p>
@@ -41,14 +105,12 @@
 
             <div class="test-grid">
                 {% for test in tests %}
-                <article class="test-card" data-title="{{ test.title|lower }}" style="--delay: {{ loop.index0 }}">
+                <article class="test-card {{ 'card-attempted' if test.attempts > 0 else '' }}" data-title="{{ test.title|lower }}" style="--delay: {{ loop.index0 }}">
                     <div class="card-top">
                         <div class="card-badges">
                             <span class="test-badge badge-category">{{ test.category }}</span>
-                            {% if test.type_counts %}
-                            {% for ttype, count in test.type_counts.items() %}
-                            <span class="test-badge badge-type badge-{{ ttype }}">{{ ttype|upper }} ×{{ count }}</span>
-                            {% endfor %}
+                            {% if test.attempts > 0 %}
+                            <span class="test-badge" style="background: rgba(34, 197, 94, 0.2); color: #4ade80;">✓ ATTEMPTED ({{ test.attempts }})</span>
                             {% endif %}
                         </div>
                         <h3 class="test-name">{{ test.title }}</h3>
@@ -67,12 +129,24 @@
                             <span class="info-icon">🏆</span>
                             <span>{{ test.total_marks }} Marks</span>
                         </div>
+                        {% if test.attempts > 0 %}
+                        <div class="info-item" style="color: #cbd5e1; font-weight: 500; margin-top: 0.25rem;">
+                            <span class="info-icon">📈</span>
+                            <span>Best: {{ "%.2f"|format(test.best_score) }} ({{ test.best_accuracy }}%)</span>
+                        </div>
+                        {% endif %}
                     </div>
 
-                    <a href="/test/{{ test.test_id }}/instructions" class="btn-start" id="start-{{ test.test_id }}">
-                        START TEST
-                        <span class="btn-arrow">→</span>
-                    </a>
+                    <div style="display: flex; gap: 0.5rem; margin-top: 1.5rem;">
+                        {% if test.attempts > 0 %}
+                            <a href="/test/{{ test.test_id }}/result" class="btn-start" style="flex: 1; background: rgba(129, 140, 248, 0.1); color: #a5b4fc; border: 1px solid rgba(129, 140, 248, 0.3); text-align: center;">VIEW RESULT</a>
+                            <a href="/test/{{ test.test_id }}/instructions" class="btn-start" style="flex: 1; text-align: center;">REATTEMPT</a>
+                        {% else %}
+                            <a href="/test/{{ test.test_id }}/instructions" class="btn-start" style="flex: 1; text-align: center;" id="start-{{ test.test_id }}">
+                                START TEST <span class="btn-arrow">→</span>
+                            </a>
+                        {% endif %}
+                    </div>
                 </article>
                 {% endfor %}
             </div>

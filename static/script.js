@@ -26,6 +26,11 @@ let timerInterval = null;
 let remainingSeconds = 0;
 let autoSaveInterval = null;
 
+function getCsrfToken() {
+    const meta = document.querySelector('meta[name="csrf-token"]');
+    return meta ? meta.getAttribute('content') : '';
+}
+
 // ──────────────────────────────────────────────────────────
 // INITIALIZATION
 // ──────────────────────────────────────────────────────────
@@ -99,6 +104,16 @@ function loadQuestion(index) {
     // Negative marks display
     if (q.type === 'mcq' && q.negative_marks > 0) {
         document.getElementById('qMarksBadge').textContent += ' (−' + formatFraction(q.negative_marks) + ')';
+    }
+
+    // Health badge
+    const healthBadge = document.getElementById('qHealthBadge');
+    if (q.render_status === 'warning' || q.render_status === 'broken') {
+        healthBadge.style.display = 'inline-block';
+        healthBadge.textContent = '⚠ Rendering issue';
+        healthBadge.className = 'q-health-badge status-' + q.render_status;
+    } else {
+        healthBadge.style.display = 'none';
     }
 
     // Render answer area
@@ -424,6 +439,12 @@ function updateMarkReviewButton(index) {
     }
 }
 
+function viewSnapshot() {
+    const q = EXAM_DATA.questions[currentIndex];
+    const url = `/snapshot/${EXAM_DATA.testId}#page=${q.question_number}`;
+    window.open(url, '_blank');
+}
+
 
 // ──────────────────────────────────────────────────────────
 // QUESTION PALETTE
@@ -588,16 +609,10 @@ function confirmSubmit() {
         if (state === 'not_visited' || state === 'not_answered' || state === 'marked') unanswered++;
     }
 
-    const summary = document.getElementById('modalSummary');
-    summary.innerHTML = `
-        <div class="modal-stat"><span>Total Questions:</span><span>${questions.length}</span></div>
-        <div class="modal-stat"><span>Answered:</span><span class="text-correct">${answered}</span></div>
-        <div class="modal-stat"><span>Unanswered:</span><span class="text-incorrect">${unanswered}</span></div>
-        <div class="modal-stat"><span>Marked for Review:</span><span>${marked}</span></div>
-        <p class="modal-warning">⚠️ Once submitted, you cannot change your answers.</p>
-    `;
-
-    document.getElementById('submitModal').style.display = 'flex';
+    const msg = `Submit Test?\n\nAnswered: ${answered}\nUnanswered: ${unanswered}\nMarked for Review: ${marked}\n\nAre you sure you want to submit?`;
+    if (confirm(msg)) {
+        autoSubmit();
+    }
 }
 
 
@@ -620,7 +635,10 @@ function autoSubmit() {
 }
 
 
+let isSubmitting = false;
 function submitAnswers() {
+    if (isSubmitting) return;
+    isSubmitting = true;
     // Prepare answers for server
     const payload = {};
     for (const [idx, val] of Object.entries(answers)) {
@@ -638,7 +656,10 @@ function submitAnswers() {
 
     fetch(EXAM_DATA.submitUrl, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': getCsrfToken()
+        },
         body: JSON.stringify(payload)
     })
     .then(r => r.json())
@@ -670,7 +691,10 @@ function autoSave() {
 
     fetch(EXAM_DATA.saveUrl, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': getCsrfToken()
+        },
         body: JSON.stringify(payload)
     }).catch(() => {}); // Fail silently
 }

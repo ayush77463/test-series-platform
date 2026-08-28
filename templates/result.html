@@ -50,7 +50,7 @@
             {% endif %}
         </div>
 
-        {% if result.is_full_mock and result.sections %}
+        {% if result.has_sections and result.sections %}
         <!-- Section-wise Performance -->
         <div class="result-card section-card">
             <h2 class="section-heading">Section-wise Performance</h2>
@@ -58,7 +58,7 @@
                 {% for sec_key, sec in result.sections.items() %}
                 <div class="section-box">
                     <h3 class="section-title">
-                        {% if sec_key == 'GA' %}General Aptitude{% elif sec_key == 'CS' %}Computer Science{% else %}{{ sec.name }}{% endif %}
+                        {{ sec.name }}
                     </h3>
                     <div class="section-score">
                         <span class="section-score-value">{{ "%.2f"|format(sec.score) }}</span>
@@ -93,6 +93,14 @@
             <a href="/test/{{ test_id }}/review" class="btn-start btn-review-answers" id="reviewBtn">
                 📖 Review Answers
             </a>
+            
+            <form action="/test/{{ test_id }}/reattempt" method="POST" style="margin:0;">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                <button type="submit" class="btn-start btn-reattempt" style="background: linear-gradient(135deg, #f59e0b, #d97706); border:none; cursor:pointer;" id="reattemptBtn" onclick="return confirm('Are you sure you want to start a fresh attempt? Your current result will be backed up.');">
+                    🔄 Reattempt Test
+                </button>
+            </form>
+
             <a href="/" class="btn-start btn-back-home" id="backBtn">
                 ← Back to Tests
             </a>
@@ -103,3 +111,4 @@
         <p>GATE Practice Test Platform &bull; Running Locally</p>
     </footer>
 {% endblock %}
+

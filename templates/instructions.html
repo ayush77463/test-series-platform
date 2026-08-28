@@ -37,8 +37,8 @@
                 </div>
             </div>
 
-            {% if is_full_mock %}
-            <!-- GATE-style sections -->
+            {% if test.sections|length > 1 %}
+            <!-- Dynamic sections -->
             <div class="instructions-sections">
                 <h3>Sections</h3>
                 <table class="sections-table">
@@ -46,28 +46,18 @@
                         <tr>
                             <th>Section</th>
                             <th>Questions</th>
-                            <th>Marks</th>
-                            <th>Breakdown</th>
                         </tr>
                     </thead>
                     <tbody>
+                        {% for sec in test.sections %}
                         <tr>
-                            <td><strong>General Aptitude (GA)</strong></td>
-                            <td>10</td>
-                            <td>15</td>
-                            <td>5 × 1 mark + 5 × 2 marks</td>
+                            <td><strong>{{ sec.name }}</strong></td>
+                            <td>{{ sec.question_count }}</td>
                         </tr>
-                        <tr>
-                            <td><strong>Computer Science (CS)</strong></td>
-                            <td>55</td>
-                            <td>85</td>
-                            <td>25 × 1 mark + 30 × 2 marks</td>
-                        </tr>
+                        {% endfor %}
                         <tr class="total-row">
                             <td><strong>Total</strong></td>
-                            <td><strong>65</strong></td>
-                            <td><strong>100</strong></td>
-                            <td></td>
+                            <td><strong>{{ test.total_questions }}</strong></td>
                         </tr>
                     </tbody>
                 </table>
@@ -124,6 +114,7 @@
 
             <!-- Start Button -->
             <form method="POST" action="/test/{{ test_id }}/start" class="start-form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
                 <button type="submit" class="btn-start btn-start-large" id="startTestBtn">
                     🚀 START TEST
                 </button>
@@ -135,3 +126,4 @@
         <p>GATE Practice Test Platform &bull; Running Locally</p>
     </footer>
 {% endblock %}
+

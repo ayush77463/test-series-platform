@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+{% block title %}Attempt History{% endblock %}
+
+{% block head %}
+<style>
+    .history-container {
+        max-width: 1000px;
+        margin: 40px auto;
+        padding: 20px;
+        background: #0f0f1c;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    
+    .history-header {
+        margin-bottom: 30px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    
+    .history-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    
+    .history-table th, .history-table td {
+        padding: 16px;
+        text-align: left;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    
+    .history-table th {
+        color: #94a3b8;
+        font-weight: 500;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        letter-spacing: 0.05em;
+    }
+    
+    .history-table tr:hover {
+        background: rgba(255, 255, 255, 0.02);
+    }
+    
+    .btn-view {
+        background: #3b82f6;
+        color: white;
+        padding: 6px 12px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 0.9rem;
+    }
+    
+    .btn-view:hover {
+        background: #2563eb;
+    }
+    
+    .text-success { color: #22c55e; }
+    .text-warning { color: #f59e0b; }
+    .text-danger { color: #ef4444; }
+</style>
+{% endblock %}
+
+{% block body %}
+<main class="history-container">
+    <div class="history-header">
+        <h1>Attempt History</h1>
+        <p style="color: #94a3b8; margin-top: 8px;">Review your past examination performances.</p>
+    </div>
+    
+    <table class="history-table">
+        <thead>
+            <tr>
+                <th>Test</th>
+                <th>Attempt #</th>
+                <th>Score</th>
+                <th>Accuracy</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in history %}
+            <tr>
+                <td><strong>{{ item.title }}</strong></td>
+                <td>#{{ item.attempt_num }}</td>
+                <td>
+                    {% if item.completed %}
+                        {{ "%.2f"|format(item.score) }} / {{ item.max_score }}
+                    {% else %}
+                        <span class="text-warning">Incomplete</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if item.completed %}
+                        {% if item.accuracy >= 80 %}
+                            <span class="text-success">{{ "%.1f"|format(item.accuracy) }}%</span>
+                        {% elif item.accuracy >= 50 %}
+                            <span class="text-warning">{{ "%.1f"|format(item.accuracy) }}%</span>
+                        {% else %}
+                            <span class="text-danger">{{ "%.1f"|format(item.accuracy) }}%</span>
+                        {% endif %}
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+                <td>{{ item.date }}</td>
+                <td>
+                    {% if item.completed %}
+                    <a href="{{ url_for('view_result', attempt_id=item.attempt_id) }}" class="btn-view">View Analysis</a>
+                    {% else %}
+                    <a href="{{ url_for('view_test', test_id=item.test_id) }}" class="btn-view" style="background: #eab308;">Resume</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6" style="text-align: center; padding: 40px; color: #64748b;">
+                    No attempts found. Take a test to see your history here!
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</main>
+{% endblock %}
