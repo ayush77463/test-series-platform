@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% block title %}{{ test.title }} — Exam{% endblock %}
+{% block body_class %}exam-page{% endblock %}
+
+{% block head %}
+<style>
+    /* Prevent body scroll on exam page */
+    body.exam-page { overflow: hidden; height: 100vh; }
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="exam-wrapper" id="examWrapper">
+
+    <!-- ═══════════════════════════════════════════════════════
+         HEADER BAR
+         ═══════════════════════════════════════════════════════ -->
+    <header class="exam-header">
+        <div class="exam-header-left">
+            <h1 class="exam-title">{{ test.title }}</h1>
+        </div>
+        <div class="exam-header-center">
+            <div class="exam-section-label" id="sectionLabel"></div>
+            <div class="exam-question-label" id="questionLabel"></div>
+        </div>
+        <div class="exam-header-right">
+            <div class="exam-timer" id="examTimer">
+                <span class="timer-icon">⏱️</span>
+                <span class="timer-display" id="timerDisplay">00:00:00</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ═══════════════════════════════════════════════════════
+         MAIN CONTENT AREA
+         ═══════════════════════════════════════════════════════ -->
+    <div class="exam-body">
+
+        <!-- Question Area -->
+        <div class="exam-question-area" id="questionArea">
+
+            <!-- Question Info Bar -->
+            <div class="question-info-bar">
+                <div class="question-meta">
+                    <span class="q-type-badge" id="qTypeBadge"></span>
+                    <span class="q-marks-badge" id="qMarksBadge"></span>
+                </div>
+                <div class="question-actions-top">
+                    <button class="btn-action btn-bookmark" id="btnBookmark" onclick="toggleBookmark()">
+                        <span id="bookmarkIcon">☆</span> Bookmark
+                    </button>
+                    <button class="btn-action btn-review" id="btnMarkReview" onclick="toggleMarkForReview()">
+                        🔖 Mark for Review
+                    </button>
+                </div>
+            </div>
+
+            <!-- Question Content -->
+            <div class="question-content" id="questionContent">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Answer Area -->
+            <div class="answer-area" id="answerArea">
+                <!-- Populated by JS: radio/checkbox/input -->
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="question-nav">
+                <div class="nav-left">
+                    <button class="btn-nav btn-prev" id="btnPrev" onclick="prevQuestion()">
+                        ← Previous
+                    </button>
+                    <button class="btn-nav btn-clear" id="btnClear" onclick="clearResponse()">
+                        ✕ Clear Response
+                    </button>
+                </div>
+                <div class="nav-right">
+                    <button class="btn-nav btn-save-next" id="btnSaveNext" onclick="saveAndNext()">
+                        Save & Next →
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════════
+             QUESTION PALETTE (Sidebar)
+             ═══════════════════════════════════════════════════ -->
+        <aside class="exam-palette" id="examPalette">
+            <div class="palette-header">
+                <h3>Question Palette</h3>
+                <button class="palette-toggle" id="paletteToggle" onclick="togglePalette()">◀</button>
+            </div>
+
+            <!-- Legend -->
+            <div class="palette-legend">
+                <div class="legend-item"><span class="legend-dot dot-not-visited"></span> Not Visited</div>
+                <div class="legend-item"><span class="legend-dot dot-not-answered"></span> Not Answered</div>
+                <div class="legend-item"><span class="legend-dot dot-answered"></span> Answered</div>
+                <div class="legend-item"><span class="legend-dot dot-marked"></span> Marked for Review</div>
+                <div class="legend-item"><span class="legend-dot dot-answered-marked"></span> Answered + Marked</div>
+            </div>
+
+            <!-- Palette Grid -->
+            <div class="palette-grid" id="paletteGrid">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Section Summary -->
+            <div class="palette-summary" id="paletteSummary">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Submit Button -->
+            <div class="palette-submit">
+                <button class="btn-submit" id="btnSubmit" onclick="confirmSubmit()">
+                    📤 Submit Test
+                </button>
+            </div>
+        </aside>
+    </div>
+</div>
+
+<!-- Submit Confirmation Modal -->
+<div class="modal-overlay" id="submitModal" style="display:none">
+    <div class="modal-box">
+        <h3>Submit Test?</h3>
+        <div class="modal-summary" id="modalSummary">
+            <!-- Populated by JS -->
+        </div>
+        <div class="modal-actions">
+            <button class="btn-modal btn-cancel" onclick="closeModal()">Cancel</button>
+            <button class="btn-modal btn-confirm" onclick="doSubmit()">Submit</button>
+        </div>
+    </div>
+</div>
+
+<!-- Pass data to JS -->
+<script>
+    const EXAM_DATA = {
+        testId: {{ test_id|tojson }},
+        questions: {{ questions_json|safe }},
+        remainingSeconds: {{ remaining_seconds }},
+        startTime: {{ start_time }},
+        duration: {{ duration }},
+        isFullMock: {{ is_full_mock|tojson }},
+        title: {{ test.title|tojson }},
+        submitUrl: {{ url_for('submit_test', test_id=test_id)|tojson }},
+        saveUrl: {{ url_for('save_answers', test_id=test_id)|tojson }},
+        timeUrl: {{ url_for('time_remaining', test_id=test_id)|tojson }},
+        resultUrl: {{ url_for('result', test_id=test_id)|tojson }}
+    };
+</script>
+{% endblock %}

@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block title %}{{ result.title }} — Review{% endblock %}
+
+{% block body %}
+    <header class="site-header">
+        <div class="header-content">
+            <div class="review-header-top">
+                <a href="/test/{{ test_id }}/result" class="back-link">← Back to Result</a>
+                <span class="review-score">Score: {{ "%.2f"|format(result.score) }} / {{ result.max_score }}</span>
+            </div>
+            <h1 class="site-title">Question Review</h1>
+            <p class="site-subtitle">{{ result.title }}</p>
+        </div>
+    </header>
+
+    <!-- Filter bar -->
+    <div class="review-filter-bar">
+        <button class="filter-btn active" onclick="filterReview('all', this)" id="filterAll">All ({{ result.total_questions }})</button>
+        <button class="filter-btn" onclick="filterReview('correct', this)" id="filterCorrect">✓ Correct ({{ result.correct }})</button>
+        <button class="filter-btn" onclick="filterReview('incorrect', this)" id="filterIncorrect">✗ Incorrect ({{ result.incorrect }})</button>
+        <button class="filter-btn" onclick="filterReview('unattempted', this)" id="filterUnattempted">— Unattempted ({{ result.unattempted }})</button>
+    </div>
+
+    <main class="container review-container">
+        {% for q in result.questions %}
+        <div class="review-question review-{{ q.status }}" data-status="{{ q.status }}" id="review-q-{{ q.index }}">
+
+            <!-- Question Header -->
+            <div class="review-q-header">
+                <div class="review-q-info">
+                    <span class="review-q-number">
+                        {% if q.section %}{{ q.section }} — {% endif %}Q{{ q.question_number }}
+                    </span>
+                    <span class="review-q-type badge-{{ q.type }}">{{ q.type|upper }}</span>
+                    <span class="review-q-marks">{{ q.marks }} mark{{ 's' if q.marks > 1 else '' }}</span>
+                </div>
+                <div class="review-q-status">
+                    {% if q.status == 'correct' %}
+                    <span class="status-correct">✓ Correct <span class="awarded">+{{ q.awarded_marks }}</span></span>
+                    {% elif q.status == 'incorrect' %}
+                    <span class="status-incorrect">✗ Incorrect <span class="awarded">{{ q.awarded_marks }}</span></span>
+                    {% else %}
+                    <span class="status-unattempted">— Unattempted</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Question Content -->
+            <div class="review-q-content">
+                {{ q.question_html|safe }}
+            </div>
+
+            <!-- Answer Comparison -->
+            <div class="review-answers">
+                {% if q.type == 'mcq' or q.type == 'msq' %}
+                    <!-- Show options with correct/incorrect highlighting -->
+                    <div class="review-options">
+                        {% for opt in q.options %}
+                        {% set opt_idx = loop.index0 %}
+                        <div class="review-option
+                            {% if q.type == 'mcq' %}
+                                {% if q.answer_data.correct_option is not none and opt_idx == q.answer_data.correct_option %}option-correct{% endif %}
+                                {% if q.student_answer_raw is not none and q.student_answer_raw|string == opt_idx|string and opt_idx != q.answer_data.correct_option %}option-wrong{% endif %}
+                            {% elif q.type == 'msq' %}
+                                {% if opt_idx in q.answer_data.correct_options %}option-correct{% endif %}
+                                {% if q.student_answer_raw and opt_idx|string in q.student_answer_raw|map('string')|list and opt_idx not in q.answer_data.correct_options %}option-wrong{% endif %}
+                            {% endif %}
+                        ">
+                            <span class="option-label">{{ opt.label }}.</span>
+                            <span class="option-text">{{ opt.html|safe }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <div class="review-answer-row">
+                    <div class="answer-box answer-student">
+                        <span class="answer-label">Your Answer:</span>
+                        <span class="answer-value">{{ q.student_answer if q.student_answer else '—' }}</span>
+                    </div>
+                    <div class="answer-box answer-correct">
+                        <span class="answer-label">Correct Answer:</span>
+                        <span class="answer-value">{{ q.correct_answer }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Solution Image -->
+            {% if q.solution_image and q.solution_image.src %}
+            <div class="review-solution">
+                <button class="solution-toggle" onclick="toggleSolution(this)">
+                    📝 View Solution
+                </button>
+                <div class="solution-content" style="display:none">
+                    <img src="{{ q.solution_image.src }}" alt="Solution" class="solution-img"
+                         onerror="this.parentElement.innerHTML='<p class=\'solution-unavailable\'>Solution image not available locally</p>'">
+                </div>
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </main>
+
+    <footer class="site-footer">
+        <p>GATE Practice Test Platform &bull; Running Locally</p>
+    </footer>
+
+    <script>
+        function filterReview(status, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.review-question').forEach(el => {
+                if (status === 'all' || el.dataset.status === status) {
+                    el.style.display = '';
+                } else {
+                    el.style.display = 'none';
+                }
+            });
+        }
+        function toggleSolution(btn) {
+            const content = btn.nextElementSibling;
+            if (content.style.display === 'none') {
+                content.style.display = 'block';
+                btn.textContent = '📝 Hide Solution';
+            } else {
+                content.style.display = 'none';
+                btn.textContent = '📝 View Solution';
+            }
+        }
+    </script>
+{% endblock %}

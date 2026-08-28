@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}{{ result.title }} — Result{% endblock %}
+
+{% block body %}
+    <header class="site-header">
+        <div class="header-content">
+            <h1 class="site-title">Test Completed</h1>
+            <p class="site-subtitle">{{ result.title }}</p>
+        </div>
+    </header>
+
+    <main class="container result-container">
+
+        <!-- Score Card -->
+        <div class="result-card score-card">
+            <div class="score-circle">
+                <div class="score-value">{{ "%.2f"|format(result.score) }}</div>
+                <div class="score-max">/ {{ result.max_score }}</div>
+            </div>
+            <div class="score-label">Total Score</div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="result-stats">
+            <div class="stat-card stat-correct">
+                <div class="stat-value">{{ result.correct }}</div>
+                <div class="stat-label">✓ Correct</div>
+            </div>
+            <div class="stat-card stat-incorrect">
+                <div class="stat-value">{{ result.incorrect }}</div>
+                <div class="stat-label">✗ Incorrect</div>
+            </div>
+            <div class="stat-card stat-unattempted">
+                <div class="stat-value">{{ result.unattempted }}</div>
+                <div class="stat-label">— Unattempted</div>
+            </div>
+            <div class="stat-card stat-accuracy">
+                <div class="stat-value">{{ "%.2f"|format(result.accuracy) }}%</div>
+                <div class="stat-label">Accuracy</div>
+            </div>
+            {% if result.time_taken_seconds %}
+            <div class="stat-card stat-time">
+                <div class="stat-value">
+                    {% set mins = (result.time_taken_seconds // 60) %}
+                    {% set secs = (result.time_taken_seconds % 60) %}
+                    {{ mins }}m {{ secs }}s
+                </div>
+                <div class="stat-label">Time Taken</div>
+            </div>
+            {% endif %}
+        </div>
+
+        {% if result.is_full_mock and result.sections %}
+        <!-- Section-wise Performance -->
+        <div class="result-card section-card">
+            <h2 class="section-heading">Section-wise Performance</h2>
+            <div class="section-grid">
+                {% for sec_key, sec in result.sections.items() %}
+                <div class="section-box">
+                    <h3 class="section-title">
+                        {% if sec_key == 'GA' %}General Aptitude{% elif sec_key == 'CS' %}Computer Science{% else %}{{ sec.name }}{% endif %}
+                    </h3>
+                    <div class="section-score">
+                        <span class="section-score-value">{{ "%.2f"|format(sec.score) }}</span>
+                        <span class="section-score-max">/ {{ sec.max_score }}</span>
+                    </div>
+                    <div class="section-details">
+                        <div class="section-detail">
+                            <span>Attempted</span>
+                            <span>{{ sec.attempted }} / {{ sec.total_questions }}</span>
+                        </div>
+                        <div class="section-detail">
+                            <span>Correct</span>
+                            <span class="text-correct">{{ sec.correct }}</span>
+                        </div>
+                        <div class="section-detail">
+                            <span>Incorrect</span>
+                            <span class="text-incorrect">{{ sec.incorrect }}</span>
+                        </div>
+                        <div class="section-detail">
+                            <span>Unattempted</span>
+                            <span>{{ sec.unattempted }}</span>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Action Buttons -->
+        <div class="result-actions">
+            <a href="/test/{{ test_id }}/review" class="btn-start btn-review-answers" id="reviewBtn">
+                📖 Review Answers
+            </a>
+            <a href="/" class="btn-start btn-back-home" id="backBtn">
+                ← Back to Tests
+            </a>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>GATE Practice Test Platform &bull; Running Locally</p>
+    </footer>
+{% endblock %}

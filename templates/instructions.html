@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% block title %}{{ test.title }} — Instructions{% endblock %}
+
+{% block body %}
+    <header class="site-header">
+        <div class="header-content">
+            <a href="/" class="back-link">← Back to Tests</a>
+            <h1 class="site-title">{{ test.title }}</h1>
+        </div>
+    </header>
+
+    <main class="container instructions-container">
+        <div class="instructions-card">
+            <h2 class="instructions-heading">📋 Test Instructions</h2>
+
+            <!-- Test Overview -->
+            <div class="instructions-overview">
+                <div class="overview-item">
+                    <span class="overview-label">Total Questions</span>
+                    <span class="overview-value">{{ test.total_questions }}</span>
+                </div>
+                <div class="overview-item">
+                    <span class="overview-label">Duration</span>
+                    <span class="overview-value">{{ test.duration_minutes }} minutes</span>
+                </div>
+                <div class="overview-item">
+                    <span class="overview-label">Total Marks</span>
+                    <span class="overview-value">{{ total_marks }}</span>
+                </div>
+                <div class="overview-item">
+                    <span class="overview-label">Question Types</span>
+                    <span class="overview-value">
+                        {% for t, c in type_counts.items() %}
+                        {{ t|upper }}: {{ c }}{% if not loop.last %}, {% endif %}
+                        {% endfor %}
+                    </span>
+                </div>
+            </div>
+
+            {% if is_full_mock %}
+            <!-- GATE-style sections -->
+            <div class="instructions-sections">
+                <h3>Sections</h3>
+                <table class="sections-table">
+                    <thead>
+                        <tr>
+                            <th>Section</th>
+                            <th>Questions</th>
+                            <th>Marks</th>
+                            <th>Breakdown</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>General Aptitude (GA)</strong></td>
+                            <td>10</td>
+                            <td>15</td>
+                            <td>5 × 1 mark + 5 × 2 marks</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Computer Science (CS)</strong></td>
+                            <td>55</td>
+                            <td>85</td>
+                            <td>25 × 1 mark + 30 × 2 marks</td>
+                        </tr>
+                        <tr class="total-row">
+                            <td><strong>Total</strong></td>
+                            <td><strong>65</strong></td>
+                            <td><strong>100</strong></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            {% endif %}
+
+            <!-- Marking Scheme -->
+            <div class="instructions-marking">
+                <h3>Marking Scheme</h3>
+                <div class="marking-grid">
+                    <div class="marking-card">
+                        <h4>MCQ <span class="marking-subtitle">(Multiple Choice)</span></h4>
+                        <ul>
+                            <li><span class="mark-pos">+1</span> for correct (1-mark question)</li>
+                            <li><span class="mark-neg">−⅓</span> for wrong (1-mark question)</li>
+                            <li><span class="mark-pos">+2</span> for correct (2-mark question)</li>
+                            <li><span class="mark-neg">−⅔</span> for wrong (2-mark question)</li>
+                        </ul>
+                    </div>
+                    <div class="marking-card">
+                        <h4>MSQ <span class="marking-subtitle">(Multiple Select)</span></h4>
+                        <ul>
+                            <li><span class="mark-pos">+marks</span> for exact correct combination</li>
+                            <li><span class="mark-zero">0</span> for partial or incorrect selection</li>
+                            <li>No negative marking</li>
+                            <li>No partial credit</li>
+                        </ul>
+                    </div>
+                    <div class="marking-card">
+                        <h4>NAT <span class="marking-subtitle">(Numerical Answer)</span></h4>
+                        <ul>
+                            <li><span class="mark-pos">+marks</span> for correct answer</li>
+                            <li><span class="mark-zero">0</span> for wrong answer</li>
+                            <li>No negative marking</li>
+                            <li>Answer must be numeric</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- General Rules -->
+            <div class="instructions-rules">
+                <h3>General Rules</h3>
+                <ul>
+                    <li>The timer starts when you click <strong>"Start Test"</strong>.</li>
+                    <li>You can navigate between questions freely.</li>
+                    <li>Use <strong>"Mark for Review"</strong> to flag questions you want to revisit.</li>
+                    <li>Use <strong>"Clear Response"</strong> to remove your answer.</li>
+                    <li>The test auto-submits when time runs out.</li>
+                    <li>Once submitted, you cannot change your answers.</li>
+                    <li>Your score is calculated server-side. Do not close the browser during submission.</li>
+                </ul>
+            </div>
+
+            <!-- Start Button -->
+            <form method="POST" action="/test/{{ test_id }}/start" class="start-form">
+                <button type="submit" class="btn-start btn-start-large" id="startTestBtn">
+                    🚀 START TEST
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>GATE Practice Test Platform &bull; Running Locally</p>
+    </footer>
+{% endblock %}

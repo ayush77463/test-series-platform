@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}GATE Practice Tests{% endblock %}
+
+{% block body %}
+    <!-- Header -->
+    <header class="site-header">
+        <div class="header-content">
+            <div class="header-icon">📝</div>
+            <h1 class="site-title">GATE Practice Tests</h1>
+            <p class="site-subtitle">
+                {{ total_tests }} test{{ 's' if total_tests != 1 else '' }} available
+                &mdash; select one to begin practicing
+            </p>
+        </div>
+
+        <!-- Search bar -->
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search tests..." autocomplete="off">
+        </div>
+    </header>
+
+    <!-- Main content -->
+    <main class="container">
+        {% if total_tests == 0 %}
+        <div class="empty-state">
+            <p class="empty-icon">📭</p>
+            <p>No tests found.</p>
+            <p class="empty-hint">Make sure <code>data/</code> contains test JSON files.</p>
+        </div>
+        {% else %}
+
+        {% for category_name, tests in categories %}
+        <section class="test-category" data-category="{{ category_name }}">
+            <div class="category-header">
+                <h2 class="category-title">
+                    {% if category_name == 'Full Test' %}🎯{% elif category_name == 'Subjectwise' %}📚{% elif category_name == 'Topicwise' %}📖{% elif category_name == 'Weekly Quiz' %}📅{% elif category_name == 'Demo' %}🔍{% else %}📋{% endif %}
+                    {{ category_name }}
+                </h2>
+                <span class="category-count">{{ tests|length }} test{{ 's' if tests|length != 1 else '' }}</span>
+            </div>
+
+            <div class="test-grid">
+                {% for test in tests %}
+                <article class="test-card" data-title="{{ test.title|lower }}" style="--delay: {{ loop.index0 }}">
+                    <div class="card-top">
+                        <div class="card-badges">
+                            <span class="test-badge badge-category">{{ test.category }}</span>
+                            {% if test.type_counts %}
+                            {% for ttype, count in test.type_counts.items() %}
+                            <span class="test-badge badge-type badge-{{ ttype }}">{{ ttype|upper }} ×{{ count }}</span>
+                            {% endfor %}
+                            {% endif %}
+                        </div>
+                        <h3 class="test-name">{{ test.title }}</h3>
+                    </div>
+
+                    <div class="card-info">
+                        <div class="info-item">
+                            <span class="info-icon">📋</span>
+                            <span>{{ test.total_questions }} Questions</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">⏱️</span>
+                            <span>{{ test.duration_minutes }} Minutes</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">🏆</span>
+                            <span>{{ test.total_marks }} Marks</span>
+                        </div>
+                    </div>
+
+                    <a href="/test/{{ test.test_id }}/instructions" class="btn-start" id="start-{{ test.test_id }}">
+                        START TEST
+                        <span class="btn-arrow">→</span>
+                    </a>
+                </article>
+                {% endfor %}
+            </div>
+        </section>
+        {% endfor %}
+
+        {% endif %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <p>GATE Practice Test Platform &bull; Running Locally</p>
+    </footer>
+{% endblock %}
