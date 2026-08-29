@@ -98,9 +98,22 @@
                         <form method="POST" action="{{ url_for('admin_toggle_user', user_id=uid) }}" style="display:inline;">
                             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
                             <button class="btn-sm {% if u.is_active %}btn-danger{% else %}btn-success{% endif %}">
-                                {% if u.is_active %}Deactivate{% else %}Activate{% endif %}
+                                {% if u.is_active %}Disable{% else %}Enable{% endif %}
                             </button>
                         </form>
+                        <button class="btn-sm btn-secondary" onclick="openEditModal('{{ uid }}', '{{ u.name }}')">Edit</button>
+                        <form method="POST" action="{{ url_for('master_set_all_access', user_id=uid) }}" style="display:inline;">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <input type="hidden" name="grant" value="true">
+                            <button type="submit" class="btn-sm" style="background: #2563eb; color: white;" onclick="return confirm('Are you sure you want to GRANT all tests for {{ uid }}?');">Grant All</button>
+                        </form>
+                        <form method="POST" action="{{ url_for('master_set_all_access', user_id=uid) }}" style="display:inline;">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <input type="hidden" name="grant" value="false">
+                            <button type="submit" class="btn-sm" style="background: #ea580c; color: white;" onclick="return confirm('Are you sure you want to REVOKE all tests for {{ uid }}?');">Revoke All</button>
+                        </form>
+                        <button class="btn-sm btn-secondary" onclick="confirmClearData('{{ uid }}')" style="background: #eab308; color: black;">Clear Data</button>
+                        <button class="btn-sm btn-danger" onclick="confirmDeleteUser('{{ uid }}')">Delete</button>
                     </td>
                 </tr>
                 {% endfor %}
@@ -125,5 +138,135 @@
             <button class="btn-sm btn-success" style="height:35px;">Create</button>
         </form>
     </div>
+
+    <!-- Audit Logs -->
+    <div class="admin-card">
+        <h3>Audit Logs</h3>
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Timestamp</th>
+                    <th>Admin</th>
+                    <th>Action</th>
+                    <th>Target User</th>
+                    <th>Details</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for log in audit_logs %}
+                <tr>
+                    <td>{{ log.timestamp }}</td>
+                    <td>{{ log.admin_id }}</td>
+                    <td>{{ log.action }}</td>
+                    <td>{{ log.target_user }}</td>
+                    <td>{{ log.details }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal-overlay" id="adminModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000;">
+        <div class="modal-box" style="background:#1e1e2d; padding:2rem; border-radius:8px; max-width:400px; margin:10% auto; color:white;">
+            <h3 id="modalTitle">Edit User</h3>
+            <div id="modalBody"></div>
+            <div style="margin-top:1rem; display:flex; justify-content:flex-end; gap:0.5rem;">
+                <button class="btn-sm btn-secondary" onclick="closeAdminModal()">Cancel</button>
+                <button class="btn-sm btn-success" id="modalConfirmBtn">Confirm</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+    function openEditModal(uid, currentName) {
+        document.getElementById('modalTitle').innerText = 'Edit User: ' + uid;
+        document.getElementById('modalBody').innerHTML = `
+            <div class="form-group" style="margin-bottom:1rem;">
+                <label>Name</label><br>
+                <input type="text" id="editName" value="${currentName}" style="width:100%;">
+            </div>
+            <div class="form-group">
+                <label>New Password (leave blank to keep current)</label><br>
+                <input type="password" id="editPassword" style="width:100%;">
+            </div>
+        `;
+        document.getElementById('adminModal').style.display = 'block';
+        document.getElementById('modalConfirmBtn').onclick = () => {
+            const newName = document.getElementById('editName').value;
+            const newPassword = document.getElementById('editPassword').value;
+            fetch('/master-controls/user/' + uid + '/edit', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json', 'X-CSRFToken': '{{ csrf_token() }}'},
+                body: JSON.stringify({name: newName, password: newPassword})
+            }).then(r => location.reload());
+        };
+    }
+    
+    function confirmClearData(uid) {
+        document.getElementById('modalTitle').innerText = 'Clear Data for ' + uid;
+        document.getElementById('modalBody').innerHTML = `
+            <p style="color:#ef4444; font-weight:bold;">⚠ WARNING</p>
+            <p>This permanently deletes all test-related data for this user. The account itself will remain. This action cannot be undone.</p>
+            <p>Type the username to confirm:</p>
+            <input type="text" id="confirmUsername" style="width:100%; padding:0.5rem; background:#0f0f1c; color:white; border:1px solid #ef4444;">
+        `;
+        document.getElementById('adminModal').style.display = 'block';
+        document.getElementById('modalConfirmBtn').onclick = () => {
+            if (document.getElementById('confirmUsername').value === uid) {
+                fetch('/master-controls/user/' + uid + '/clear_data', {
+                    method: 'POST',
+                    headers: {'X-CSRFToken': '{{ csrf_token() }}'}
+                }).then(r => location.reload());
+            } else {
+                alert("Username does not match.");
+            }
+        };
+    }
+    
+    function confirmDeleteUser(uid) {
+        document.getElementById('modalTitle').innerText = 'Delete User ' + uid;
+        document.getElementById('modalBody').innerHTML = `
+            <p style="color:#ef4444; font-weight:bold;">⚠ WARNING</p>
+            <p>This permanently deletes the account and all associated test data. This action cannot be undone.</p>
+            <p>Type the username to confirm:</p>
+            <input type="text" id="confirmUsernameDelete" style="width:100%; padding:0.5rem; background:#0f0f1c; color:white; border:1px solid #ef4444;">
+        `;
+        document.getElementById('adminModal').style.display = 'block';
+        document.getElementById('modalConfirmBtn').onclick = () => {
+            if (document.getElementById('confirmUsernameDelete').value === uid) {
+                fetch('/master-controls/user/' + uid + '/delete', {
+                    method: 'POST',
+                    headers: {'X-CSRFToken': '{{ csrf_token() }}'}
+                }).then(r => location.reload());
+            } else {
+                alert("Username does not match.");
+            }
+        };
+    }
+    
+    function setAllTestsAccess(uid, grant) {
+        if (confirm("Are you sure you want to " + (grant ? "GRANT" : "REVOKE") + " all tests for " + uid + "?")) {
+            fetch('/master-controls/user/' + uid + '/set_all_access', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json', 'X-CSRFToken': '{{ csrf_token() }}'},
+                body: JSON.stringify({grant: grant})
+            }).then(r => location.reload());
+        }
+    }
+
+    function toggleTest(testId, enabled) {
+        fetch('/master-controls/test/' + testId + '/toggle', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json', 'X-CSRFToken': '{{ csrf_token() }}'},
+            body: JSON.stringify({enabled: enabled})
+        }).then(r => location.reload());
+    }
+    
+    function closeAdminModal() {
+        document.getElementById('adminModal').style.display = 'none';
+    }
+    </script>
+
 </div>
 {% endblock %}

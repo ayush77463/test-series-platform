@@ -17,6 +17,12 @@
             </p>
         </div>
 
+        {% if user and user.get('is_admin') %}
+        <div style="margin-top: 1rem;">
+            <a href="{{ url_for('master_controls_dashboard') }}" class="btn-action" style="padding: 0.5rem 1rem; border-radius: 8px; background: rgba(129, 140, 248, 0.2); color: #a5b4fc; text-decoration: none; font-weight: bold; border: 1px solid rgba(129, 140, 248, 0.4);">⚙ Master Controls</a>
+        </div>
+        {% endif %}
+
         <!-- Search bar -->
         <div class="search-bar">
             <input type="text" id="searchInput" placeholder="Search tests..." autocomplete="off">

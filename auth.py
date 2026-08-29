@@ -79,6 +79,25 @@ def is_test_enabled(test_id):
     except:
         return True
 
+def set_test_enabled(test_id, enabled):
+    import json
+    import os
+    tests_json = os.path.join(os.path.dirname(__file__), 'data', 'tests.json')
+    data = {}
+    if os.path.exists(tests_json):
+        try:
+            with open(tests_json, 'r', encoding='utf-8') as f:
+                data = json.load(f)
+        except:
+            pass
+            
+    if test_id not in data:
+        data[test_id] = {}
+    data[test_id]['enabled'] = enabled
+    
+    with open(tests_json, 'w', encoding='utf-8') as f:
+        json.dump(data, f, indent=4)
+
 def can_access_test(user, test_id):
     if not is_test_enabled(test_id):
         return False

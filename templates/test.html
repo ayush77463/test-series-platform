@@ -5,7 +5,87 @@
 {% block head %}
 <style>
     /* Prevent horizontal scroll on exam page, allow natural vertical scroll */
-    body.exam-page { overflow-x: hidden; min-height: 100vh; }
+    body.exam-page { overflow-x: hidden; min-height: 100vh; background-color: #f8fafc !important; color: #0f172a !important; }
+    
+    /* Phase 7 Force Light Mode */
+    body.exam-page .exam-wrapper,
+    body.exam-page .exam-body,
+    body.exam-page .exam-question-area,
+    body.exam-page .question-nav {
+        background: #ffffff !important;
+    }
+    body.exam-page .exam-header {
+        background: #ffffff !important;
+        border-bottom: 1px solid #e2e8f0 !important;
+    }
+    body.exam-page .exam-title,
+    body.exam-page .exam-section-label,
+    body.exam-page .exam-question-label,
+    body.exam-page .timer-display {
+        color: #0f172a !important;
+        -webkit-text-fill-color: #0f172a !important;
+    }
+    body.exam-page .exam-palette {
+        background: #ffffff !important;
+        border: 1px solid #e2e8f0 !important;
+    }
+    body.exam-page .palette-header {
+        background: #f8fafc !important;
+        border-bottom: 1px solid #e2e8f0 !important;
+    }
+    body.exam-page .palette-header h3,
+    body.exam-page .legend-item {
+        color: #0f172a !important;
+    }
+    body.exam-page .question-content * {
+        color: #1e293b !important;
+    }
+    body.exam-page .option-item {
+        background: #f1f5f9 !important;
+        border: 1px solid #cbd5e1 !important;
+        color: #1e293b !important;
+        border-radius: 8px !important;
+    }
+    body.exam-page .option-item:hover {
+        background: #e2e8f0 !important;
+    }
+    body.exam-page .option-item.option-selected {
+        background: #eff6ff !important;
+        border-color: #3b82f6 !important;
+        color: #1e3a8a !important;
+    }
+    body.exam-page .option-content,
+    body.exam-page .option-content * {
+        color: #1e293b !important;
+    }
+    
+    /* Palette Buttons correctly matching JS states */
+    body.exam-page .palette-btn.state-not-visited {
+        background: #f1f5f9 !important;
+        color: #64748b !important;
+        border-color: #e2e8f0 !important;
+    }
+    body.exam-page .palette-btn.state-not-answered {
+        background: #fee2e2 !important;
+        color: #b91c1c !important;
+        border-color: #fca5a5 !important;
+    }
+    body.exam-page .palette-btn.state-answered {
+        background: #dcfce7 !important;
+        color: #15803d !important;
+        border-color: #86efac !important;
+    }
+    body.exam-page .palette-btn.state-marked {
+        background: #f3e8ff !important;
+        color: #7e22ce !important;
+        border-color: #d8b4fe !important;
+    }
+    body.exam-page .palette-btn.state-answered_marked {
+        background: #f3e8ff !important;
+        color: #7e22ce !important;
+        border-color: #d8b4fe !important;
+        box-shadow: inset 0 -4px 0 #15803d !important;
+    }
 </style>
 {% endblock %}
 

@@ -2008,3 +2008,170 @@ body.exam-page .palette-btn.state-answered {
 body.exam-page .palette-btn.state-marked {
     color: #4c1d95 !important;
 }
+
+
+
+/* ==========================================================
+   PHASE 7: ACTIVE TEST LIGHT MODE
+   ========================================================== */
+body.exam-page {
+    background-color: #f8fafc;
+    color: #0f172a;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+body.exam-page .exam-header {
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    color: #1e293b;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+body.exam-page .exam-title, 
+body.exam-page .exam-section-label, 
+body.exam-page .exam-question-label,
+body.exam-page .timer-display,
+body.exam-page .timer-icon {
+    color: #0f172a;
+}
+
+body.exam-page .exam-title {
+    background: none;
+    -webkit-text-fill-color: #0f172a;
+}
+
+/* Question Area styling */
+body.exam-page .exam-question-area {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    height: auto;
+    overflow-y: visible;
+}
+
+/* Remove old internal scrolls */
+body.exam-page .exam-body {
+    height: auto;
+    overflow: visible;
+    align-items: flex-start;
+}
+
+/* Options / Answers */
+body.exam-page .option-label {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #1e293b;
+}
+
+body.exam-page .option-label:hover {
+    background: #e2e8f0;
+    border-color: #94a3b8;
+}
+
+body.exam-page .option-radio:checked + .option-label,
+body.exam-page .option-checkbox:checked + .option-label {
+    background: #eff6ff;
+    border-color: #3b82f6;
+    color: #1e3a8a;
+    box-shadow: 0 0 0 1px #3b82f6 inset;
+}
+
+body.exam-page .nat-input {
+    background: #ffffff;
+    border: 2px solid #cbd5e1;
+    color: #0f172a;
+}
+body.exam-page .nat-input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+/* Info Bar */
+body.exam-page .question-info-bar {
+    border-bottom: 1px solid #e2e8f0;
+    background: #f8fafc;
+}
+
+body.exam-page .btn-action {
+    background: #f1f5f9;
+    color: #475569;
+    border-color: #cbd5e1;
+}
+body.exam-page .btn-action:hover {
+    background: #e2e8f0;
+    color: #1e293b;
+}
+
+/* Palette - High Contrast */
+body.exam-page .exam-palette {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 1rem;
+    height: calc(100vh - 100px);
+}
+
+body.exam-page .palette-header {
+    border-bottom: 1px solid #e2e8f0;
+    background: #f8fafc;
+}
+
+body.exam-page .palette-header h3 {
+    color: #0f172a;
+}
+
+body.exam-page .legend-item {
+    color: #475569;
+}
+
+/* Palette Grid Buttons - Enhanced Visibility */
+body.exam-page .palette-btn {
+    border: 1px solid #cbd5e1;
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+body.exam-page .palette-btn.not-visited {
+    background: #f1f5f9;
+    color: #64748b;
+    border-color: #e2e8f0;
+}
+
+body.exam-page .palette-btn.not-answered {
+    background: #fee2e2;
+    color: #b91c1c;
+    border-color: #fca5a5;
+}
+
+body.exam-page .palette-btn.answered {
+    background: #dcfce7;
+    color: #15803d;
+    border-color: #86efac;
+}
+
+body.exam-page .palette-btn.marked {
+    background: #f3e8ff;
+    color: #7e22ce;
+    border-color: #d8b4fe;
+}
+
+body.exam-page .palette-btn.answered-marked {
+    background: linear-gradient(135deg, #dcfce7 50%, #f3e8ff 50%);
+    color: #0f172a;
+    border-color: #94a3b8;
+}
+
+body.exam-page .palette-btn.active {
+    box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #2563eb;
+    border-color: #2563eb;
+}
+
+/* Nav Buttons */
+body.exam-page .question-nav {
+    border-top: 1px solid #e2e8f0;
+    background: #f8fafc;
+}

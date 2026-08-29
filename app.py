@@ -352,13 +352,15 @@ def home():
     chart_labels = [h.get('title', 'Test') for h in global_history]
     chart_data = [round((h.get('score', 0) / h.get('max_score', 1)) * 100, 1) for h in global_history]
 
+    user = auth.get_current_user()
     return render_template('index.html', 
                            categories=ordered_cats, 
                            total_tests=len(tests),
                            total_attempted=total_tests_attempted,
                            overall_accuracy=overall_accuracy,
                            chart_labels=chart_labels,
-                           chart_data=chart_data)
+                           chart_data=chart_data,
+                           user=user)
 
 
 @app.route('/test/<test_id>/instructions')
@@ -690,7 +692,7 @@ def admin_revoke_all(user_id):
         
         conn = db.get_db()
         conn.execute("INSERT INTO audit_log (admin_user, action, target_user, details) VALUES (?, ?, ?, ?)",
-                     (auth.get_current_user()['username'], 'Revoke All Tests', user_id, 'Revoked all test access'))
+                     (auth.get_current_user()['id'], 'Revoke All Tests', user_id, 'Revoked all test access'))
         conn.commit()
         conn.close()
     return redirect(url_for('master_controls_dashboard'))
@@ -741,7 +743,7 @@ def admin_toggle_test(test_id):
         
     conn = db.get_db()
     conn.execute("INSERT INTO audit_log (admin_user, action, target_test, details) VALUES (?, ?, ?, ?)",
-                 (auth.get_current_user()['username'], 'Toggle Test Enabled', test_id, f"Set enabled to {data[test_id]['enabled']}"))
+                 (auth.get_current_user()['id'], 'Toggle Test Enabled', test_id, f"Set enabled to {data[test_id]['enabled']}"))
     conn.commit()
     conn.close()
     return redirect(url_for('master_controls_dashboard'))
@@ -808,66 +810,7 @@ def admin_toggle_user(user_id):
             
     return redirect(url_for('master_controls_dashboard'))
 
-@app.route('/master-controls/user/<user_id>/clear_data', methods=['POST'])
-@auth.admin_required
-def admin_clear_user_data(user_id):
-    users = auth.load_users()
-    if user_id in users and user_id != 'admin':
-        conn = db.get_db()
-        # Delete from active_sessions
-        conn.execute('DELETE FROM active_sessions WHERE user_id = ?', (user_id,))
-        # Delete from attempts
-        conn.execute('DELETE FROM attempts WHERE user_id = ?', (user_id,))
-        # Log action
-        conn.execute("INSERT INTO audit_log (admin_user, action, target_user, details) VALUES (?, ?, ?, ?)",
-                     (auth.get_current_user()['username'], 'Clear User Data', user_id, 'Cleared all user attempts and sessions'))
-        conn.commit()
-        conn.close()
-    return redirect(url_for('master_controls_dashboard'))
 
-@app.route('/master-controls/user/<user_id>/delete', methods=['POST'])
-@auth.admin_required
-def admin_delete_user(user_id):
-    users = auth.load_users()
-    if user_id in users and user_id != 'admin':
-        del users[user_id]
-        auth.save_users(users)
-        
-        conn = db.get_db()
-        conn.execute('DELETE FROM active_sessions WHERE user_id = ?', (user_id,))
-        conn.execute('DELETE FROM attempts WHERE user_id = ?', (user_id,))
-        conn.execute("INSERT INTO audit_log (admin_user, action, target_user, details) VALUES (?, ?, ?, ?)",
-                     (auth.get_current_user()['username'], 'Delete User', user_id, 'Deleted user account and all data'))
-        conn.commit()
-        conn.close()
-    return redirect(url_for('master_controls_dashboard'))
-
-@app.route('/master-controls/user/<user_id>/password', methods=['POST'])
-@auth.admin_required
-def admin_change_password(user_id):
-    users = auth.load_users()
-    if user_id in users:
-        new_password = request.form.get('new_password')
-        if new_password:
-            users[user_id]['password_hash'] = generate_password_hash(new_password, method='scrypt')
-            auth.save_users(users)
-            
-            conn = db.get_db()
-            conn.execute('DELETE FROM active_sessions WHERE user_id = ?', (user_id,))
-            conn.execute("INSERT INTO audit_log (admin_user, action, target_user, details) VALUES (?, ?, ?, ?)",
-                         (auth.get_current_user()['username'], 'Change Password', user_id, 'Admin changed user password and invalidated sessions'))
-            conn.commit()
-            conn.close()
-    return redirect(url_for('master_controls_dashboard'))
-
-@app.route('/master-controls/session/<session_id>/terminate', methods=['POST'])
-@auth.admin_required
-def admin_terminate_session(session_id):
-    conn = db.get_db()
-    conn.execute('DELETE FROM active_sessions WHERE session_id = ?', (session_id,))
-    conn.commit()
-    conn.close()
-    return redirect(url_for('master_controls_dashboard'))
 
 
 
@@ -917,6 +860,136 @@ def attempt_history():
     
     return render_template('history.html', history=history_data)
 
+@app.route('/master-controls/user/<user_id>/clear_data', methods=['POST'])
+@auth.admin_required
+def master_clear_user_data(user_id):
+    users = auth.load_users()
+    if user_id not in users:
+        abort(404, description="User not found")
+        
+    conn = db.get_db()
+    # Delete attempts and sessions
+    conn.execute('DELETE FROM attempts WHERE user_id = ?', (user_id,))
+    conn.execute('DELETE FROM active_sessions WHERE user_id = ?', (user_id,))
+    
+    # Audit log
+    admin_id = auth.get_current_user()['id']
+    conn.execute('INSERT INTO audit_log (admin_id, action, target_user, details, timestamp) VALUES (?, ?, ?, ?, ?)',
+                 (admin_id, 'USER_DATA_CLEARED', user_id, f'Cleared all test data for {user_id}', int(time.time())))
+    conn.commit()
+    conn.close()
+    
+    return jsonify({"status": "success"})
+
+@app.route('/master-controls/user/<user_id>/delete', methods=['POST'])
+@auth.admin_required
+def master_delete_user(user_id):
+    users = auth.load_users()
+    if user_id not in users:
+        abort(404, description="User not found")
+        
+    # Prevent deleting the last admin
+    admin_count = sum(1 for u in users.values() if u.get('is_admin', False))
+    if users[user_id].get('is_admin', False) and admin_count <= 1:
+        return jsonify({"status": "error", "message": "Cannot delete the last admin"}), 400
+        
+    del users[user_id]
+    auth.save_users(users)
+    
+    conn = db.get_db()
+    conn.execute('DELETE FROM attempts WHERE user_id = ?', (user_id,))
+    conn.execute('DELETE FROM active_sessions WHERE user_id = ?', (user_id,))
+    
+    admin_id = auth.get_current_user()['id']
+    conn.execute('INSERT INTO audit_log (admin_id, action, target_user, details, timestamp) VALUES (?, ?, ?, ?, ?)',
+                 (admin_id, 'USER_DELETED', user_id, f'Deleted user {user_id}', int(time.time())))
+    conn.commit()
+    conn.close()
+    
+    return jsonify({"status": "success"})
+
+@app.route('/master-controls/user/<user_id>/edit', methods=['POST'])
+@auth.admin_required
+def master_edit_user(user_id):
+    data = request.get_json()
+    users = auth.load_users()
+    if user_id not in users:
+        abort(404)
+        
+    user = users[user_id]
+    
+    admin_id = auth.get_current_user()['id']
+    conn = db.get_db()
+    
+    if 'name' in data:
+        user['name'] = data['name']
+    
+    if 'password' in data and data['password']:
+        user['password_hash'] = auth.hash_password(data['password'])
+        # Kill active sessions for this user since password changed
+        conn.execute('DELETE FROM active_sessions WHERE user_id = ?', (user_id,))
+        conn.execute('INSERT INTO audit_log (admin_id, action, target_user, details, timestamp) VALUES (?, ?, ?, ?, ?)',
+                     (admin_id, 'PASSWORD_CHANGED', user_id, f'Password changed by admin', int(time.time())))
+                     
+    auth.save_users(users)
+    
+    conn.execute('INSERT INTO audit_log (admin_id, action, target_user, details, timestamp) VALUES (?, ?, ?, ?, ?)',
+                 (admin_id, 'USER_UPDATED', user_id, f'Updated details for {user_id}', int(time.time())))
+    conn.commit()
+    conn.close()
+    
+    return jsonify({"status": "success"})
+
+@app.route('/master-controls/user/<user_id>/set_all_access', methods=['POST'])
+@auth.admin_required
+def master_set_all_access(user_id):
+    grant = request.form.get('grant') == 'true'
+    
+    users = auth.load_users()
+    if user_id not in users:
+        abort(404, description="User not found")
+        
+    users[user_id]['allowed_all_tests'] = grant
+    auth.save_users(users)
+    
+    action = 'GRANTED_ALL_TESTS' if grant else 'REVOKED_ALL_TESTS'
+    admin_id = auth.get_current_user()['id']
+    
+    conn = db.get_db()
+    conn.execute('INSERT INTO audit_log (admin_id, action, target_user, details, timestamp) VALUES (?, ?, ?, ?, ?)',
+                 (admin_id, action, user_id, f'{"Granted" if grant else "Revoked"} access to all tests', int(time.time())))
+    conn.commit()
+    conn.close()
+    return redirect(url_for('master_controls_dashboard'))
+
+@app.route('/master-controls/test/<test_id>/toggle', methods=['POST'])
+@auth.admin_required
+def master_toggle_test(test_id):
+    data = request.get_json()
+    enabled = data.get('enabled', False)
+    
+    auth.set_test_enabled(test_id, enabled)
+    
+    action = 'TEST_ENABLED' if enabled else 'TEST_DISABLED'
+    admin_id = auth.get_current_user()['id']
+    
+    conn = db.get_db()
+    conn.execute('INSERT INTO audit_log (admin_id, action, target_user, details, timestamp) VALUES (?, ?, ?, ?, ?)',
+                 (admin_id, action, test_id, f'Test {test_id} set to enabled={enabled}', int(time.time())))
+    conn.commit()
+    conn.close()
+    
+    return jsonify({"status": "success"})
+
+@app.route('/master-controls/session/<session_id>/terminate', methods=['POST'])
+@auth.admin_required
+def admin_terminate_session(session_id):
+    conn = db.get_db()
+    conn.execute('DELETE FROM active_sessions WHERE session_id = ?', (session_id,))
+    conn.commit()
+    conn.close()
+    return redirect(url_for('master_controls_dashboard'))
+
 if __name__ == '__main__':
 
     print()
@@ -928,3 +1001,4 @@ if __name__ == '__main__':
     print("  +-----------------------------------------------+")
     print()
     app.run(debug=True, port=5000)
+

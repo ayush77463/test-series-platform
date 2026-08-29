@@ -5,7 +5,7 @@ import json
 DB_PATH = os.path.join(os.path.dirname(__file__), 'data', 'app.db')
 
 def get_db():
-    conn = sqlite3.connect(DB_PATH)
+    conn = sqlite3.connect(DB_PATH, timeout=10)
     conn.row_factory = sqlite3.Row
     return conn
 
@@ -48,8 +48,9 @@ def init_db():
         CREATE TABLE IF NOT EXISTS audit_log (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             timestamp INTEGER NOT NULL,
-            event_type TEXT NOT NULL,
-            user_id TEXT,
+            admin_id TEXT NOT NULL,
+            action TEXT NOT NULL,
+            target_user TEXT,
             details TEXT
         )
     ''')
