@@ -96,6 +96,20 @@ def init_db():
     # In SQLite we use INTEGER PRIMARY KEY AUTOINCREMENT
     autoincrement_sql = "SERIAL PRIMARY KEY" if is_postgres else "INTEGER PRIMARY KEY AUTOINCREMENT"
     
+    # Users
+    conn.execute(f'''
+        CREATE TABLE IF NOT EXISTS users (
+            username TEXT PRIMARY KEY,
+            name TEXT,
+            email TEXT,
+            password_hash TEXT NOT NULL,
+            is_active {"INTEGER" if is_postgres else "INTEGER"} DEFAULT 1,
+            is_admin {"INTEGER" if is_postgres else "INTEGER"} DEFAULT 0,
+            allowed_tests TEXT DEFAULT '[]',
+            allowed_all_tests {"INTEGER" if is_postgres else "INTEGER"} DEFAULT 0
+        )
+    ''')
+
     # Active Sessions
     conn.execute(f'''
         CREATE TABLE IF NOT EXISTS active_sessions (

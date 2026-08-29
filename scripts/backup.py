@@ -26,7 +26,7 @@ def create_backup():
     conn = db.get_db()
     
     # 1. Export tables
-    tables = ['active_sessions', 'attempts', 'audit_log']
+    tables = ['active_sessions', 'attempts', 'audit_log', 'users']
     db_data = {}
     for t in tables:
         db_data[t] = dump_table(conn, t)

@@ -7,15 +7,29 @@ from werkzeug.security import check_password_hash
 USERS_FILE = os.path.join(os.path.dirname(__file__), 'data', 'users.json')
 
 def load_users():
-    if not os.path.exists(USERS_FILE):
-        return {}
-    with open(USERS_FILE, 'r', encoding='utf-8') as f:
-        data = json.load(f)
-        return data.get('users', {})
+    import db
+    import json
+    conn = db.get_db()
+    rows = conn.execute('SELECT * FROM users').fetchall()
+    conn.close()
+    
+    users = {}
+    for r in rows:
+        users[r['username']] = {
+            'name': r['name'],
+            'email': r['email'],
+            'password_hash': r['password_hash'],
+            'is_active': bool(r['is_active']),
+            'is_admin': bool(r['is_admin']),
+            'allowed_tests': json.loads(r['allowed_tests']) if r['allowed_tests'] else [],
+            'allowed_all_tests': bool(r['allowed_all_tests'])
+        }
+    return users
 
 def save_users(users_data):
-    with open(USERS_FILE, 'w', encoding='utf-8') as f:
-        json.dump({'users': users_data}, f, indent=4)
+    # Deprecated/No-op. Users are now updated directly via SQL in app.py
+    print("WARNING: auth.save_users() called, but user storage is now in PostgreSQL.")
+    pass
 
 def get_current_user():
     user_id = session.get('user_id')
