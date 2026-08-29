@@ -3,9 +3,9 @@ import os
 import argparse
 import zipfile
 import json
-import db
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import db
 
 def restore_backup(backup_file, force=False):
     if not os.path.exists(backup_file):
