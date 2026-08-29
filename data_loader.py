@@ -49,6 +49,7 @@ DEFAULT_DURATION_MINUTES = 180
 # Test Discovery
 # ──────────────────────────────────────────────────────────────
 
+@lru_cache(maxsize=2)
 def discover_tests(questions_dir):
     """
     Scan questions/ for all test folders that contain a test.json.
@@ -119,6 +120,7 @@ def _load_test_metadata(manifest_path, folder_name):
 # Full Test Loading (with HTML parsing)
 # ──────────────────────────────────────────────────────────────
 
+@lru_cache(maxsize=128)
 def load_test(questions_dir, test_id):
     """
     Load a full test by test_id: reads test.json and parses ALL
@@ -657,3 +659,5 @@ def clear_caches():
     """Clear all internal caches. Call if questions/ folder changes."""
     global _folder_id_cache
     _folder_id_cache = {}
+    discover_tests.cache_clear()
+    load_test.cache_clear()

@@ -106,7 +106,7 @@
                 <td>{{ item.date }}</td>
                 <td>
                     {% if item.completed %}
-                    <a href="{{ url_for('view_result', attempt_id=item.attempt_id) }}" class="btn-view">View Analysis</a>
+                    <a href="{{ url_for('result', test_id=item.test_id, attempt_id=item.attempt_id) }}" class="btn-view">View Analysis</a>
                     {% else %}
                     <a href="{{ url_for('take_test', test_id=item.test_id) }}" class="btn-view" style="background: #eab308;">Resume</a>
                     {% endif %}

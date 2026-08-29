@@ -59,13 +59,26 @@ class PostgresWrapper:
         self.conn.rollback()
 
     def close(self):
-        self.conn.close()
+        global _pg_pool
+        if '_pg_pool' in globals() and _pg_pool:
+            try:
+                self.conn.rollback()
+            except Exception:
+                pass
+            _pg_pool.putconn(self.conn)
+        else:
+            self.conn.close()
+
+_pg_pool = None
 
 def get_db():
     if DATABASE_URL.startswith("postgresql://") or DATABASE_URL.startswith("postgres://"):
-        import psycopg2
+        import psycopg2.pool
         import psycopg2.extras
-        conn = psycopg2.connect(DATABASE_URL)
+        global _pg_pool
+        if _pg_pool is None:
+            _pg_pool = psycopg2.pool.ThreadedConnectionPool(1, 20, DATABASE_URL)
+        conn = _pg_pool.getconn()
         return PostgresWrapper(conn)
     else:
         # SQLite
