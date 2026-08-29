@@ -37,20 +37,33 @@ def get_current_user():
     if not user_id or not session_id:
         return None
         
-    # Verify session against active_sessions table
     import db
+    import json
     conn = db.get_db()
+    
+    # 1. Verify active session
     active = conn.execute('SELECT 1 FROM active_sessions WHERE session_id = ? AND user_id = ?', (session_id, user_id)).fetchone()
-    conn.close()
     
     if not active:
-        session.clear() # Invalid session!
+        conn.close()
+        session.clear()
         return None
 
-    users = load_users()
-    user = users.get(user_id)
-    if user and user.get('is_active'):
-        user['id'] = user_id
+    # 2. Fetch ONLY the current user
+    r = conn.execute('SELECT * FROM users WHERE username = ?', (user_id,)).fetchone()
+    conn.close()
+    
+    if r and r['is_active']:
+        user = {
+            'id': r['username'],
+            'name': r['name'],
+            'email': r['email'],
+            'password_hash': r['password_hash'],
+            'is_active': bool(r['is_active']),
+            'is_admin': bool(r['is_admin']),
+            'allowed_tests': json.loads(r['allowed_tests']) if r['allowed_tests'] else [],
+            'allowed_all_tests': bool(r['allowed_all_tests'])
+        }
         return user
         
     session.clear()

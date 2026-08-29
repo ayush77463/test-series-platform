@@ -294,10 +294,27 @@ def login():
             session_id = str(uuid.uuid4())
             session['session_id'] = session_id
             conn = db.get_db()
+            
+            if db.DATABASE_URL.startswith("postgres"):
+                conn.execute('SELECT 1 FROM users WHERE username = ? FOR UPDATE', (username,))
+                
             conn.execute(
                 'INSERT INTO active_sessions (session_id, user_id, started_at, last_activity, ip_address, user_agent) VALUES (?, ?, ?, ?, ?, ?)',
                 (session_id, username, int(time.time()), int(time.time()), request.remote_addr, request.user_agent.string)
             )
+            
+            conn.execute(
+                '''DELETE FROM active_sessions 
+                   WHERE user_id = ? 
+                     AND session_id NOT IN (
+                         SELECT session_id FROM active_sessions 
+                         WHERE user_id = ? 
+                         ORDER BY started_at DESC 
+                         LIMIT 2
+                     )''',
+                (username, username)
+            )
+            
             conn.commit()
             conn.close()
             
@@ -381,23 +398,24 @@ def home():
         
     conn.close()
 
+    import re
+    def natural_sort_key(t):
+        return [int(text) if text.isdigit() else text.lower() for text in re.split(r'(\d+)', t['title'])]
+        
+    for cat in categories:
+        categories[cat].sort(key=natural_sort_key)
+        
     ordered_cats = sorted(categories.items(), key=lambda x: x[1][0]['category_order'])
     
     overall_accuracy = round((total_score / total_max_score * 100), 2) if total_max_score > 0 else 0
+    total_minutes_spent = sum(h.get('time_taken_seconds', 0) for h in global_history) // 60
     
     global_history.sort(key=lambda x: x.get('timestamp', 0))
     chart_labels = [h.get('title', 'Test') for h in global_history]
     chart_data = [round((h.get('score', 0) / h.get('max_score', 1)) * 100, 1) for h in global_history]
 
     user = auth.get_current_user()
-    return render_template('index.html', 
-                           categories=ordered_cats, 
-                           total_tests=len(tests),
-                           total_attempted=total_tests_attempted,
-                           overall_accuracy=overall_accuracy,
-                           chart_labels=chart_labels,
-                           chart_data=chart_data,
-                           user=user)
+    return render_template('index.html', categories=ordered_cats, total_tests=len(tests), total_attempted=total_tests_attempted, overall_accuracy=overall_accuracy, total_minutes_spent=total_minutes_spent, chart_labels=chart_labels, chart_data=chart_data, user=user)
 
 
 @app.route('/test/<test_id>/instructions')

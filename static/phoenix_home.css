@@ -1,0 +1,485 @@
+/* Phoenix Homepage Scoped CSS */
+.phoenix-home {
+    /* Variables specific to homepage */
+    --bg-dark: #0B0E14;
+    --bg-card: #131722;
+    --bg-card-hover: #1A1F2E;
+    --text-primary: #F1F5F9;
+    --text-secondary: #94A3B8;
+    --accent-cyan: #00E5FF;
+    --accent-green: #10B981;
+    --accent-purple: #6D28D9;
+    --gradient-btn: linear-gradient(90deg, #3B82F6, #7C3AED);
+    --border-color: rgba(255, 255, 255, 0.08);
+
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    min-height: 100vh;
+    padding-bottom: 4rem;
+}
+
+/* Ensure no bleeding onto global body from here */
+.phoenix-home * {
+    box-sizing: border-box;
+}
+
+/* Header Override (Only within .phoenix-home) */
+.phoenix-home .site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background: var(--bg-dark);
+    border-bottom: 1px solid var(--border-color);
+}
+.phoenix-home .brand {
+    color: var(--text-primary);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.phoenix-home .header-actions {
+    display: flex;
+    gap: 1rem;
+}
+.phoenix-home .btn-outline {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.9rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    transition: all 0.2s;
+}
+.phoenix-home .btn-outline:hover {
+    color: white;
+    background: rgba(255,255,255,0.05);
+}
+
+.phoenix-home .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* Hero Section */
+.phoenix-home .hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 1.5rem;
+    margin-bottom: 2rem;
+    position: relative;
+}
+.phoenix-home .hero-content {
+    flex: 1;
+    z-index: 2;
+}
+.phoenix-home .hero-greeting {
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 0.15rem;
+    letter-spacing: -0.5px;
+}
+.phoenix-home .highlight-cyan {
+    color: var(--accent-cyan);
+}
+.phoenix-home .hero-subtitle {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    margin-bottom: 0.25rem;
+}
+.phoenix-home .hero-text {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Stats Grid - STRICTLY ONE ROW ON DESKTOP */
+.phoenix-home .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+}
+.phoenix-home .stat-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 1.25rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    text-align: left;
+    transition: background 0.2s;
+}
+.phoenix-home .stat-card:hover {
+    background: rgba(255, 255, 255, 0.04);
+}
+.phoenix-home .stat-icon-wrapper {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.75rem;
+}
+.phoenix-home .stat-icon {
+    font-size: 1.1rem;
+}
+.phoenix-home .stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: white;
+    line-height: 1.1;
+    margin-bottom: 0.25rem;
+}
+.phoenix-home .stat-label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.phoenix-home .hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+/* Image blending for a natural composition */
+.phoenix-home .blended-hero-img {
+    max-width: 100%;
+    height: auto;
+    max-height: 280px;
+    object-fit: contain;
+    mix-blend-mode: screen; /* Blends dark backgrounds naturally into the navy */
+    -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 100%);
+    mask-image: radial-gradient(circle, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 100%);
+    position: relative;
+    z-index: 1;
+}
+
+/* Motivation Banner - Subtle */
+.phoenix-home .motivation-banner {
+    background: rgba(255, 255, 255, 0.02);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    padding: 0.5rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+.phoenix-home .motivation-text {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+.phoenix-home .motivation-action {
+    color: var(--accent-cyan);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+.phoenix-home .motivation-action:hover {
+    color: white;
+}
+
+/* Tabs */
+.phoenix-home .tabs-container {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+}
+.phoenix-home .tab-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 20px;
+    padding: 0.5rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+.phoenix-home .tab-btn:hover {
+    color: white;
+}
+.phoenix-home .tab-btn.active {
+    background: rgba(0, 229, 255, 0.1);
+    border-color: rgba(0, 229, 255, 0.3);
+    color: var(--accent-cyan);
+}
+.phoenix-home .tab-icon {
+    font-size: 1.1rem;
+}
+.phoenix-home .tab-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+/* Filters & Search */
+.phoenix-home .filters-search-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+.phoenix-home .filters {
+    display: flex;
+    gap: 0.5rem;
+    background: rgba(255,255,255,0.03);
+    padding: 0.35rem;
+    border-radius: 24px;
+    border: 1px solid var(--border-color);
+}
+.phoenix-home .filter-btn {
+    background: transparent;
+    color: var(--text-secondary);
+    border: none;
+    padding: 0.6rem 1.25rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.phoenix-home .filter-btn:hover {
+    color: white;
+}
+.phoenix-home .filter-btn.active {
+    background: var(--accent-cyan);
+    color: #0B0E14;
+    font-weight: 600;
+}
+
+.phoenix-home .search-box {
+    display: flex;
+    align-items: center;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 0.75rem 1.25rem;
+    width: 320px;
+    transition: all 0.2s;
+}
+.phoenix-home .search-box:focus-within {
+    border-color: rgba(0, 229, 255, 0.4);
+    box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.1);
+}
+.phoenix-home .search-box input {
+    background: transparent;
+    border: none;
+    color: white;
+    outline: none;
+    width: 100%;
+    font-size: 0.95rem;
+}
+.phoenix-home .search-icon {
+    color: var(--text-secondary);
+    margin-left: 0.75rem;
+    font-size: 1rem;
+}
+
+/* Test Grid */
+.phoenix-home .test-section { display: none; }
+.phoenix-home .test-section.active { display: block; }
+.phoenix-home .test-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+/* Test Card */
+.phoenix-home .test-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.phoenix-home .test-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255,255,255,0.15);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+.phoenix-home .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+.phoenix-home .card-badge-category {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    background: rgba(255,255,255,0.05);
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+}
+.phoenix-home .card-badge.attempted {
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--accent-green);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+.phoenix-home .card-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: white;
+    margin-top: 0.5rem;
+}
+.phoenix-home .card-subtitle {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+}
+
+.phoenix-home .card-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+    flex: 1;
+}
+.phoenix-home .detail-item {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.phoenix-home .card-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: auto;
+}
+.phoenix-home .btn-primary {
+    background: var(--gradient-btn);
+    color: white;
+    border: none;
+    padding: 0.85rem;
+    border-radius: 10px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    flex: 1;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+    font-size: 0.95rem;
+}
+.phoenix-home .btn-primary:hover {
+    opacity: 0.9;
+}
+.phoenix-home .btn-primary:active {
+    transform: scale(0.98);
+}
+.phoenix-home .btn-secondary {
+    background: rgba(255,255,255,0.05);
+    color: white;
+    border: 1px solid var(--border-color);
+    padding: 0.85rem;
+    border-radius: 10px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    flex: 1;
+    transition: background 0.2s;
+    font-size: 0.95rem;
+}
+.phoenix-home .btn-secondary:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+/* Load More */
+.phoenix-home .load-more-container {
+    text-align: center;
+    margin-top: 2.5rem;
+}
+.phoenix-home .btn-load-more {
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    padding: 0.75rem 2rem;
+    border-radius: 24px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+.phoenix-home .btn-load-more:hover {
+    color: white;
+    background: rgba(255,255,255,0.05);
+}
+
+/* Performance Graph */
+.phoenix-home .performance-section {
+    margin-top: 4rem;
+}
+.phoenix-home .analytics-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 2rem;
+}
+.phoenix-home .empty-state {
+    text-align: center;
+    padding: 3rem 0;
+    color: var(--text-secondary);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .phoenix-home .hero {
+        flex-direction: column-reverse;
+        gap: 1.5rem;
+        text-align: center;
+    }
+    .phoenix-home .hero-image {
+        justify-content: center;
+        width: 100%;
+    }
+    .phoenix-home .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .phoenix-home .tabs-container {
+        flex-wrap: wrap;
+    }
+    .phoenix-home .filters-search-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+    }
+    .phoenix-home .search-box {
+        width: 100%;
+    }
+    .phoenix-home .motivation-banner {
+        flex-direction: column;
+        gap: 0.5rem;
+        text-align: center;
+    }
+}

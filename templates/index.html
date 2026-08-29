@@ -1,169 +1,348 @@
 {% extends "base.html" %}
-{% block title %}GATE Practice Tests{% endblock %}
+{% block title %}Phoenix Test Series{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='phoenix_home.css') }}?v=1">
+{% endblock %}
+
+{% block body_class %}page-home{% endblock %}
 
 {% block body %}
+<div class="phoenix-home">
     <!-- Header -->
     <header class="site-header">
-        <div class="header-content">
-            <div class="header-icon">📝</div>
-            <h1 class="site-title">GATE Practice Tests</h1>
-            <p class="site-subtitle">
-                {{ total_tests }} tests available &mdash; 
-                {% if total_attempted > 0 %}
-                {{ total_attempted }} attempted (Avg Accuracy: {{ overall_accuracy }}%)
-                {% else %}
-                Select one to begin practicing
-                {% endif %}
-            </p>
-        </div>
-
-        {% if user and user.get('is_admin') %}
-        <div style="margin-top: 1rem;">
-            <a href="{{ url_for('master_controls_dashboard') }}" class="btn-action" style="padding: 0.5rem 1rem; border-radius: 8px; background: rgba(129, 140, 248, 0.2); color: #a5b4fc; text-decoration: none; font-weight: bold; border: 1px solid rgba(129, 140, 248, 0.4);">⚙ Master Controls</a>
-        </div>
-        {% endif %}
-
-        <!-- Search bar -->
-        <div class="search-bar">
-            <input type="text" id="searchInput" placeholder="Search tests..." autocomplete="off">
+        <a href="/" class="brand" style="line-height: 1;">
+            <span><strong style="font-size: 1.4rem;">PHOENIX</strong><br><span style="font-size: 0.7rem; letter-spacing: 1px; color: var(--accent-cyan);">GATE TEST SERIES</span></span>
+        </a>
+        <div class="header-actions">
+            {% if user and user.get('is_admin') %}
+            <a href="{{ url_for('master_controls_dashboard') }}" class="btn-outline">⚙ Master Control</a>
+            {% endif %}
+            <form action="{{ url_for('logout') }}" method="POST" style="margin: 0; padding: 0;">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                <button type="submit" class="btn-outline" style="cursor:pointer; display:inline-flex; align-items:center;">Logout</button>
+            </form>
         </div>
     </header>
 
-    <!-- Main content -->
-    <main class="container">
-        
-        {% if chart_data and chart_data|length > 0 %}
-        <div class="analytics-chart-container" style="background: #0f0f1c; border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 14px; padding: 2rem; margin-bottom: 3rem;">
-            <h2 style="font-size: 1.2rem; margin-bottom: 1rem; color: #e2e8f0;">Performance History</h2>
-            <div style="position: relative; height: 250px; width: 100%;">
-                <canvas id="performanceChart"></canvas>
-            </div>
+    <div class="container">
+        {% if user and user.get('id') == 'khadoos' %}
+        <div style="background: rgba(236, 72, 153, 0.1); border: 1px solid rgba(236, 72, 153, 0.3); color: #fbcfe8; text-align: center; padding: 0.75rem; border-radius: 8px; margin-top: 1rem; font-weight: 600; font-size: 1.1rem; letter-spacing: 0.5px;">
+            Gadhi kahi ki 🙄
         </div>
-        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-        <script>
-            document.addEventListener('DOMContentLoaded', function() {
-                const ctx = document.getElementById('performanceChart').getContext('2d');
-                new Chart(ctx, {
-                    type: 'line',
-                    data: {
-                        labels: {{ chart_labels|tojson }},
-                        datasets: [{
-                            label: 'Score Percentage (%)',
-                            data: {{ chart_data|tojson }},
-                            borderColor: '#818cf8',
-                            backgroundColor: 'rgba(129, 140, 248, 0.1)',
-                            borderWidth: 2,
-                            tension: 0.3,
-                            fill: true,
-                            pointBackgroundColor: '#c084fc',
-                            pointBorderColor: '#fff'
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        scales: {
-                            y: {
-                                beginAtZero: true,
-                                max: 100,
-                                grid: { color: 'rgba(255, 255, 255, 0.05)' },
-                                ticks: { color: '#94a3b8' }
-                            },
-                            x: {
-                                grid: { display: false },
-                                ticks: {
-                                    color: '#94a3b8',
-                                    callback: function(value, index, values) {
-                                        let label = this.getLabelForValue(value);
-                                        if (label.length > 15) {
-                                            return label.substr(0, 15) + '...';
-                                        }
-                                        return label;
-                                    }
-                                }
-                            }
-                        },
-                        plugins: {
-                            legend: { display: false }
-                        }
-                    }
-                });
-            });
-        </script>
         {% endif %}
-        {% if total_tests == 0 %}
-        <div class="empty-state">
-            <p class="empty-icon">📭</p>
-            <p>No tests found.</p>
-            <p class="empty-hint">Make sure <code>data/</code> contains test JSON files.</p>
-        </div>
-        {% else %}
-
-        {% for category_name, tests in categories %}
-        <section class="test-category" data-category="{{ category_name }}">
-            <div class="category-header">
-                <h2 class="category-title">
-                    {% if category_name == 'Full Test' %}🎯{% elif category_name == 'Subjectwise' %}📚{% elif category_name == 'Topicwise' %}📖{% elif category_name == 'Weekly Quiz' %}📅{% elif category_name == 'Demo' %}🔍{% else %}📋{% endif %}
-                    {{ category_name }}
-                </h2>
-                <span class="category-count">{{ tests|length }} test{{ 's' if tests|length != 1 else '' }}</span>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="hero-greeting">Hii, <span class="highlight-cyan">{{ user.get('name', user.get('id', 'User')).split(' ')[0] }}!</span> 👋</h1>
+                <p class="hero-subtitle">Ready to crack it today?</p>
+                <p class="hero-text" style="margin-bottom: 2rem; font-size: 1rem; color: var(--text-secondary);"><span style="color:var(--accent-cyan);">Phoenix Test Series</span> — Your Journey, Your Success</p>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper" style="background: rgba(139, 92, 246, 0.15);">
+                            <div class="stat-icon" style="color:var(--accent-purple)">📋</div>
+                        </div>
+                        <div class="stat-value">{{ total_tests }}</div>
+                        <div class="stat-label">Tests Available</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper" style="background: rgba(16, 185, 129, 0.15);">
+                            <div class="stat-icon" style="color:var(--accent-green)">☑️</div>
+                        </div>
+                        <div class="stat-value">{{ total_attempted }}</div>
+                        <div class="stat-label">Tests Attempted</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper" style="background: rgba(245, 158, 11, 0.15);">
+                            <div class="stat-icon" style="color:#f59e0b">🏆</div>
+                        </div>
+                        <div class="stat-value">{{ overall_accuracy }}%</div>
+                        <div class="stat-label">Avg Accuracy</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper" style="background: rgba(14, 165, 233, 0.15);">
+                            <div class="stat-icon" style="color:var(--accent-cyan)">⏱️</div>
+                        </div>
+                        <div class="stat-value">{{ total_minutes_spent }}</div>
+                        <div class="stat-label">Minutes Spent</div>
+                    </div>
+                </div>
             </div>
-
-            <div class="test-grid">
-                {% for test in tests %}
-                <article class="test-card {{ 'card-attempted' if test.attempts > 0 else '' }}" data-title="{{ test.title|lower }}" style="--delay: {{ loop.index0 }}">
-                    <div class="card-top">
-                        <div class="card-badges">
-                            <span class="test-badge badge-category">{{ test.category }}</span>
-                            {% if test.attempts > 0 %}
-                            <span class="test-badge" style="background: rgba(34, 197, 94, 0.2); color: #4ade80;">✓ ATTEMPTED ({{ test.attempts }})</span>
-                            {% endif %}
-                        </div>
-                        <h3 class="test-name">{{ test.title }}</h3>
-                    </div>
-
-                    <div class="card-info">
-                        <div class="info-item">
-                            <span class="info-icon">📋</span>
-                            <span>{{ test.total_questions }} Questions</span>
-                        </div>
-                        <div class="info-item">
-                            <span class="info-icon">⏱️</span>
-                            <span>{{ test.duration_minutes }} Minutes</span>
-                        </div>
-                        <div class="info-item">
-                            <span class="info-icon">🏆</span>
-                            <span>{{ test.total_marks }} Marks</span>
-                        </div>
-                        {% if test.attempts > 0 %}
-                        <div class="info-item" style="color: #cbd5e1; font-weight: 500; margin-top: 0.25rem;">
-                            <span class="info-icon">📈</span>
-                            <span>Best: {{ "%.2f"|format(test.best_score) }} ({{ test.best_accuracy }}%)</span>
-                        </div>
-                        {% endif %}
-                    </div>
-
-                    <div style="display: flex; gap: 0.5rem; margin-top: 1.5rem;">
-                        {% if test.attempts > 0 %}
-                            <a href="/test/{{ test.test_id }}/result" class="btn-start" style="flex: 1; background: rgba(129, 140, 248, 0.1); color: #a5b4fc; border: 1px solid rgba(129, 140, 248, 0.3); text-align: center;">VIEW RESULT</a>
-                            <a href="/test/{{ test.test_id }}/instructions" class="btn-start" style="flex: 1; text-align: center;">REATTEMPT</a>
-                        {% else %}
-                            <a href="/test/{{ test.test_id }}/instructions" class="btn-start" style="flex: 1; text-align: center;" id="start-{{ test.test_id }}">
-                                START TEST <span class="btn-arrow">→</span>
-                            </a>
-                        {% endif %}
-                    </div>
-                </article>
-                {% endfor %}
+            <div class="hero-image">
+                <img src="{{ url_for('static', filename='pic2.jpg') if user and user.get('id') == 'khadoos' else url_for('static', filename='pic1.jpg') }}" alt="Phoenix Illustration" class="blended-hero-img">
             </div>
         </section>
-        {% endfor %}
 
-        {% endif %}
-    </main>
+        <!-- Motivation Banner -->
+        <div class="motivation-banner">
+            <div class="motivation-text">
+                🚀 Every test brings you one step closer. Stay consistent.
+            </div>
+            <a href="#test-section-wrapper" class="motivation-action">
+                Continue Your Journey →
+            </a>
+        </div>
 
-    <!-- Footer -->
-    <footer class="site-footer">
-        <p>GATE Practice Test Platform &bull; Running Locally</p>
-    </footer>
+        <!-- Dashboard Controls (Tabs) -->
+        <div class="tabs-container" id="categoryTabs">
+            {% for category_name, _ in categories %}
+                <div class="tab-btn {% if loop.first %}active{% endif %}" data-target="cat-{{ loop.index }}">
+                    <span class="tab-icon">
+                        {% if 'Full' in category_name %}🎯{% elif 'Subject' in category_name %}📚{% elif 'Topic' in category_name %}💡{% else %}📋{% endif %}
+                    </span>
+                    <span class="tab-title">{{ category_name }}</span>
+                </div>
+            {% endfor %}
+        </div>
+        
+        <!-- Filters & Search -->
+        <div class="filters-search-row" id="test-section-wrapper">
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" placeholder="Search tests..." autocomplete="off">
+            </div>
+            
+            <div class="filters" id="statusFilters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="unattempted">Not Attempted</button>
+                <button class="filter-btn" data-filter="attempted">Attempted</button>
+            </div>
+        </div>
+
+        <!-- Test Grid Sections -->
+        <main>
+            {% if total_tests == 0 %}
+            <div class="empty-state">
+                <p style="font-size: 3rem;">📭</p>
+                <p>No tests found.</p>
+            </div>
+            {% else %}
+            
+            {% for category_name, tests in categories %}
+            <section class="test-section {% if loop.first %}active{% endif %}" id="cat-{{ loop.index }}">
+                <div class="test-grid">
+                    {% for test in tests %}
+                    <article class="test-card {% if test.attempts > 0 %}is-attempted{% else %}is-unattempted{% endif %}" data-title="{{ test.title|lower }}">
+                        <div class="card-header">
+                            <span class="card-badge-category">{{ test.category|upper }}</span>
+                            {% if test.attempts > 0 %}
+                            <span class="card-badge attempted">✓ ATTEMPTED</span>
+                            {% endif %}
+                        </div>
+                        
+                        {% set title_parts = test.title.split(' (') %}
+                        <h3 class="card-title">{{ title_parts[0] }}</h3>
+                        {% if title_parts|length > 1 %}
+                        <p class="card-subtitle">({{ title_parts[1] }}</p>
+                        {% else %}
+                        <p class="card-subtitle">&nbsp;</p>
+                        {% endif %}
+                        
+                        <div class="card-details">
+                            <div class="detail-item">📄 {{ test.total_questions }} Questions</div>
+                            <div class="detail-item">⏱ {{ test.duration_minutes }} Minutes</div>
+                            <div class="detail-item">🏆 Marks</div>
+                            {% if test.attempts > 0 %}
+                            <div class="detail-item" style="color: var(--accent-cyan); font-weight: 500;">📈 Best: {{ "%.2f"|format(test.best_score) }} ({{ "%.0f"|format(test.best_accuracy) }}%)</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="card-actions">
+                            {% if test.attempts > 0 %}
+                                <a href="/test/{{ test.test_id }}/result" class="btn-secondary">View Result</a>
+                                <a href="/test/{{ test.test_id }}/instructions" class="btn-primary" style="background: var(--bg-card); border: 1px solid var(--accent-cyan); color: var(--accent-cyan);">Reattempt</a>
+                            {% else %}
+                                <a href="/test/{{ test.test_id }}/instructions" class="btn-primary">Start Test →</a>
+                            {% endif %}
+                        </div>
+                    </article>
+                    {% endfor %}
+                </div>
+                <div class="load-more-container" style="display: none;">
+                    <button class="btn-load-more">Load More →</button>
+                </div>
+            </section>
+            {% endfor %}
+            
+            {% endif %}
+        </main>
+
+        <!-- Analytics -->
+        <section class="performance-section">
+            <div class="analytics-card">
+                <h2 style="font-size: 1.3rem; margin-bottom: 2rem; font-weight: 600;">Performance History</h2>
+                {% if chart_data and chart_data|length > 0 %}
+                <div style="position: relative; height: 300px; width: 100%;">
+                    <canvas id="performanceChart"></canvas>
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <p style="font-size: 2.5rem; margin-bottom: 1rem;">📈</p>
+                    <p style="font-size: 1.1rem; color: white; margin-bottom: 0.5rem;">No attempts yet.</p>
+                    <p>Complete your first test to start tracking your progress.</p>
+                </div>
+                {% endif %}
+            </div>
+        </section>
+    </div>
+</div>
+
+<!-- Client-side Logic -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const tabs = document.querySelectorAll('.tab-btn');
+        const sections = document.querySelectorAll('.test-section');
+        const filters = document.querySelectorAll('.filter-btn');
+        const searchInput = document.getElementById('searchInput');
+        
+        let currentTabId = document.querySelector('.tab-btn.active')?.getAttribute('data-target');
+        let currentFilter = 'all';
+        let currentSearch = '';
+        
+        const PAGE_SIZE = 24;
+        
+        function renderCurrentSection() {
+            if (!currentTabId) return;
+            
+            const section = document.getElementById(currentTabId);
+            const allCards = Array.from(section.querySelectorAll('.test-card'));
+            const loadMoreBtn = section.querySelector('.btn-load-more');
+            const loadMoreContainer = section.querySelector('.load-more-container');
+            
+            // 1. Filter cards
+            const visibleCards = allCards.filter(card => {
+                const title = card.getAttribute('data-title');
+                const matchesSearch = title.includes(currentSearch);
+                
+                let matchesFilter = true;
+                if (currentFilter === 'attempted') matchesFilter = card.classList.contains('is-attempted');
+                if (currentFilter === 'unattempted') matchesFilter = card.classList.contains('is-unattempted');
+                
+                if (matchesSearch && matchesFilter) {
+                    card.style.display = 'flex'; // Reset display to compute visibility
+                    return true;
+                } else {
+                    card.style.display = 'none';
+                    return false;
+                }
+            });
+            
+            // 2. Paginate visible cards
+            let currentlyShowing = parseInt(section.getAttribute('data-showing') || PAGE_SIZE);
+            
+            visibleCards.forEach((card, index) => {
+                if (index < currentlyShowing) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            
+            // 3. Handle Load More button
+            if (currentlyShowing < visibleCards.length) {
+                loadMoreContainer.style.display = 'block';
+                loadMoreBtn.onclick = () => {
+                    section.setAttribute('data-showing', currentlyShowing + PAGE_SIZE);
+                    renderCurrentSection();
+                };
+            } else {
+                loadMoreContainer.style.display = 'none';
+            }
+        }
+        
+        // Initial render
+        sections.forEach(sec => sec.setAttribute('data-showing', PAGE_SIZE));
+        renderCurrentSection();
+        
+        // Tab logic
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                sections.forEach(s => s.classList.remove('active'));
+                currentTabId = tab.getAttribute('data-target');
+                document.getElementById(currentTabId).classList.add('active');
+                
+                // Reset pagination for the new tab
+                document.getElementById(currentTabId).setAttribute('data-showing', PAGE_SIZE);
+                searchInput.value = '';
+                currentSearch = '';
+                
+                renderCurrentSection();
+            });
+        });
+        
+        // Filter logic
+        filters.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filters.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.getAttribute('data-filter');
+                
+                // Reset pagination on filter change
+                document.getElementById(currentTabId).setAttribute('data-showing', PAGE_SIZE);
+                renderCurrentSection();
+            });
+        });
+        
+        // Search logic
+        searchInput.addEventListener('input', (e) => {
+            currentSearch = e.target.value.toLowerCase().trim();
+            // Reset pagination on search change
+            document.getElementById(currentTabId).setAttribute('data-showing', PAGE_SIZE);
+            renderCurrentSection();
+        });
+        
+        // Render Chart if data exists
+        if (typeof Chart !== 'undefined' && document.getElementById('performanceChart')) {
+            const ctx = document.getElementById('performanceChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: {{ chart_labels|tojson|safe }},
+                    datasets: [{
+                        label: 'Score Percentage (%)',
+                        data: {{ chart_data|tojson|safe }},
+                        borderColor: '#00E5FF',
+                        backgroundColor: 'rgba(0, 229, 255, 0.1)',
+                        borderWidth: 2,
+                        tension: 0.3,
+                        fill: true,
+                        pointBackgroundColor: '#00E5FF',
+                        pointBorderColor: '#fff',
+                        pointRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                            ticks: { color: '#94A3B8' }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: {
+                                color: '#94A3B8',
+                                callback: function(value, index, values) {
+                                    let label = this.getLabelForValue(value);
+                                    return label.length > 15 ? label.substr(0, 15) + '...' : label;
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        }
+    });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 {% endblock %}
