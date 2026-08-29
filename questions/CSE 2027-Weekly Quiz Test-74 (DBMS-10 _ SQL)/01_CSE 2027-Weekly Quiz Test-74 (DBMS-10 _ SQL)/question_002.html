@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE 2027-Weekly Quiz Test-74 (DBMS-10 | SQL) - Question 2</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="player-qbody">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <div class="player-qnum" id="playerQNum" style="margin-bottom: 0;">Question No. 2</div>
+            <div style="display: flex; gap: 10px;">
+
+              <button id="playerBookmarkBtn" onclick="togglePlayerBookmark()" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid rgb(203, 213, 225); border-radius: 4px; background: transparent; cursor: pointer; color: rgb(71, 85, 105); font-weight: 500; transition: 0.2s; box-shadow: none;">
+                <svg viewBox="0 0 24 24" style="width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2;" id="playerBookmarkSvg"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+                <span id="playerBookmarkText" style="color: rgb(100, 116, 139);">Bookmark</span>
+              </button>
+            </div>
+          </div>
+          <div class="player-qtext" id="playerQText"><p></p> <p>A relational database contains two tables student and department in which student table has columns roll_no, name and dept_id and department table has columns dept_id and dept_name. The following insert statements were executed successfully to populate the empty tables:</p> <pre data-pbcklang="sql" data-pbcktabsize="4" class="prettyprint linenums lang-sql prettyprinted" style=""><ol class="linenums"><li class="L0"><span class="typ">Insert</span><span class="pln"> </span><span class="kwd">into</span><span class="pln"> department values </span><span class="pun">(</span><span class="lit">1</span><span class="pun">,</span><span class="pln"> </span><span class="str">'Mathematics'</span><span class="pun">)</span></li><li class="L1"><span class="typ">Insert</span><span class="pln"> </span><span class="kwd">into</span><span class="pln"> department values </span><span class="pun">(</span><span class="lit">2</span><span class="pun">,</span><span class="pln"> </span><span class="str">'Physics'</span><span class="pun">)</span></li><li class="L2"><span class="typ">Insert</span><span class="pln"> </span><span class="kwd">into</span><span class="pln"> student values </span><span class="pun">(</span><span class="pln">l</span><span class="pun">,</span><span class="pln"> </span><span class="str">'Navin'</span><span class="pun">,</span><span class="pln"> </span><span class="lit">1</span><span class="pun">)</span></li><li class="L3"><span class="typ">Insert</span><span class="pln"> </span><span class="kwd">into</span><span class="pln"> student values </span><span class="pun">(</span><span class="lit">2</span><span class="pun">,</span><span class="pln"> </span><span class="str">'Mukesh'</span><span class="pun">,</span><span class="pln"> </span><span class="lit">2</span><span class="pun">)</span></li><li class="L4"><span class="typ">Insert</span><span class="pln"> </span><span class="kwd">into</span><span class="pln"> student values </span><span class="pun">(</span><span class="lit">3</span><span class="pun">,</span><span class="pln"> </span><span class="str">'Gita'</span><span class="pun">,</span><span class="pln"> </span><span class="lit">1</span><span class="pun">)</span></li></ol></pre> <p>How many rows and columns will be retrieved by the following SQL statement?</p> <pre data-pbcklang="sql" data-pbcktabsize="4" class="prettyprint linenums lang-sql prettyprinted" style=""><ol class="linenums"><li class="L0"><span class="typ">Select</span><span class="pln"> </span><span class="pun">*</span><span class="pln"> </span><span class="kwd">from</span><span class="pln"> student</span><span class="pun">,</span><span class="pln"> department</span></li></ol></pre> <p></p></div>
+          <div id="playerQImageSlot"></div>
+          <div class="player-options" id="playerOptions">
+          <label class="player-opt ">
+            <input type="radio" name="playerOpt" value="0" disabled="" onchange="playerSelectOption(0)">
+            <span>0 row and 4 columns</span>
+            
+          </label>
+          <label class="player-opt ">
+            <input type="radio" name="playerOpt" value="1" disabled="" onchange="playerSelectOption(1)">
+            <span>3 rows and 4 columns</span>
+            
+          </label>
+          <label class="player-opt ">
+            <input type="radio" name="playerOpt" value="2" disabled="" onchange="playerSelectOption(2)">
+            <span>3 rows and 5 columns</span>
+            
+          </label>
+          <label class="player-opt correct-bg">
+            <input type="radio" name="playerOpt" value="3" disabled="" onchange="playerSelectOption(3)">
+            <span>6 rows and 5 columns</span>
+            <div class="solution-tag correct">Correct Answer</div>
+          </label></div>
+          <div class="player-solution-box" id="playerSolutionBox" style="display: block;">
+            <div class="psb-stats">
+              <div class="psb-stat-line">
+                <b>Most Popular Choice <span class="psb-icon">i</span> :</b> <span id="psbPopular">Data not available</span>
+              </div>
+              <div class="psb-stat-line">
+                <b>Avg Attempt Rate:</b> <span id="psbAttemptRate">0%</span>
+                <b style="margin-left: 20px;">Avg Time Taken:</b> <span id="psbAvgTime">0s</span> <span class="psb-icon">i</span>
+              </div>
+            </div>
+
+            <div class="psb-content">
+              <h3 class="psb-heading">Solution</h3>
+              <div class="psb-correct-label" id="psbCorrectLabel">Correct Answer: D</div>
+              <div class="psb-details" id="psbDetails"><img src="assets/67541660e8f3.png" style="max-width: 75%;"></div>
+            </div>
+          </div>
+        </div>
+</body>
+</html>

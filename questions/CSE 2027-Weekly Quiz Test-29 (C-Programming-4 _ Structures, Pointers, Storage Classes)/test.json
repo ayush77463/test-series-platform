@@ -1,0 +1,1641 @@
+{
+  "test_name": "CSE 2027-Weekly Quiz Test-29 (C-Programming-4 | Structures, Pointers, Storage Classes)",
+  "source_url": "https://test.mohitwithglasses.art/",
+  "rendering": {
+    "external_stylesheets": [
+      "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css",
+      "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.css",
+      "https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap",
+      "https://test.mohitwithglasses.art/css/style.css?v=5",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/skins/moono-lisa/editor.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/scayt/skins/moono-lisa/scayt.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/scayt/dialogs/dialog.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/tableselection/styles/tableselection.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/dialog/styles/dialog.css?t=N5UC"
+    ],
+    "downloaded_stylesheets": [
+      "@import url(\"styles/source_001.css\");",
+      "@import url(\"styles/source_002.css\");",
+      "@import url(\"styles/source_003.css\");",
+      "@import url(\"styles/source_004.css\");",
+      "@import url(\"styles/source_005.css\");",
+      "@import url(\"styles/source_006.css\");",
+      "@import url(\"styles/source_007.css\");",
+      "@import url(\"styles/source_008.css\");",
+      "@import url(\"styles/source_009.css\");",
+      "@import url(\"styles/inline.css\");"
+    ],
+    "inline_style_blocks": 7
+  },
+  "sections": [
+    {
+      "name": "CSE 2027-Weekly Quiz Test-29 (C-Programming-4 | Structures, Pointers, Storage Classes)",
+      "question_count": 20,
+      "questions": [
+        {
+          "number": 1,
+          "section": "CSE 2027-Weekly Quiz Test-29 (C-Programming-4 | Structures, Pointers, Storage Classes)",
+          "question_type": null,
+          "text": "Question No. 1\nBookmark\n\nWhich of the following(s) function declarations can be used to pass the following array?\n\nchar myArray[3][4];\n\nvoid fun(char a[3][]);\nvoid fun(char a[][4]);\nCORRECT ANSWER\nvoid fun(char (*a)[4]);\nCORRECT ANSWER\nvoid fun(char **a);\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B, C",
+          "html_file": "question_001.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cprog4/1.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/quiz/wqt-cprog4/1.png": "bb644bdecd7a.png",
+            "/images/quiz/wqt-cprog4/1.png": "bb644bdecd7a.png"
+          }
+        },
+        {
+          "number": 2,
+          "section": "CSE 2027-Weekly Quiz Test-29 (C-Programming-4 | Structures, Pointers, Storage Classes)",
+          "question_type": null,
+          "text": "Question No. 2\nBookmark\n\nWhat will be printed by the following program?\n\n#include<stdio.h> \nstruct card\n{\n    int face ;\n};\ntypedef struct card Card ;\nCard c ;\nvoid pass(Card c);\nint main()\n{\n    c.face = 1;\n    printf(\"%d \", c.face);\n    pass(c);\n    printf(\"%d\",c.face);\n}\n \nvoid pass(Card c)\n{\n    c.face = 5;\n    printf(\"%d \",c.face);\n}\n\n1\n1\n1\n1\n5\n1\nCORRECT ANSWER\n1\n5\n5\nNone of these\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B",
+          "html_file": "question_002.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cprog4/2.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cprog4/2.png": "2ba78ef39da3.png"
+          }
+        },
+        {
+          "number": 3,
+          "section": "CSE 2027-Weekly Quiz Test-29 (C-Programming-4 | Structures, Pointers, Storage Classes)",
+          "question_type": null,
+          "text": "Question No. 3\nBookmark\n\nWhat will be the output if we compile and execute the following C code?\n\n#include<stdio.h>\nvoid main(){\nint i=10;\nstatic int x=i;\nif(x==i)\n    printf(\"Equal\");\nelse if(x>i)\n    printf(\"Greater than\");\nelse\n    printf(\"Less than\");\n}\n\nEqual\nGreater than\nLess than\nCompiler error\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: D",
+          "html_file": "question_003.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cprog4/3.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cprog4/3.png": "18b2977eb702.png"
+          }
+        },
+        {
+          "number": 4,
+          "section": "CSE 2027-Weekly Quiz Test-29 (C-Programming-4 | Structures, Pointers, Storage Classes)",
+          "question_type": null,
+          "text": "Question No. 4\nBookmark\n\nWhat will be the output if you compile and execute the following C code?\n\nextern int x;\nvoid main()\n{\n    printf(\"%d\",x);\n    x=2;\n}\nint x=23;\n\n0\n2\n23\nCORRECT ANSWER\nCompiler error\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C",
+          "html_file": "question_004.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cprog4/4.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cprog4/4.png": "50228a7fa955.png"
+          }
+        },
+        {
+          "number": 5,
+          "section": "CSE 2027-Weekly Quiz Test-29 (C-Programming-4 | Structures, Pointers, Storage Classes)",
+          "question_type": null,
+          "text": "Question No. 5\nBookmark\n\nConsider below two files p \n1\n.c and p \n2\n.c\n\n\nWe compile both files independently and link them in case the compilation is successful.\n\nWhich of the following(s) is/are TRUE?\n\np \n1\n.c can not be compiled as there is no main function in the file.\nLine \n3\n in p \n1\n.c will produce a compilation error because of the redefinition of variable \n𝑎\n.\nLine \n6\n in p \n2\n.c will produce a compilation error since the extern does not allocate memory to variables.\nLine \n7\n in p \n2\n.c will produce a compilation error.\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: D",
+          "html_file": "question_005.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cprog4/q5_img1.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            },
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cprog4/5.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/quiz/wqt-cprog4/5.png": "a40fc5bc70a8.png",
+            "/images/quiz/wqt-cprog4/5.png": "a40fc5bc70a8.png"
+          }
+        },
+        {
+          "number": 6,
+          "section": "CSE 2027-Weekly Quiz Test-29 (C-Programming-4 | Structures, Pointers, Storage Classes)",
+          "question_type": null,
+          "text": "Question No. 6\nBookmark\n\nAssume that an int variable takes \n4\n bytes and a char variable takes \n1\n byte. What is the output of the code below?\n\nint main()\n{\n    int arr[]={10,20,30,40,50,60};\n    int *ptr1=arr;\n    int *ptr2=arr+5;\n    printf(\"Number of elements between two pointer are: %d.\", \n    (ptr2 - ptr1));\n    printf(\"Number of bytes between two pointer are: %d.\", \n    (char*)ptr2 - (char*)ptr1);\n}\n\nNumber of elements between two pointer are: \n5\n. Number of bytes between two pointers are: \n20\nCORRECT ANSWER\nNumber of elements between two pointer are: \n20.\n Number of bytes between two pointers are: \n20\nNumber of elements between two pointer are: \n5.\n Number of bytes between two pointers are: \n5\nCompile time error\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A",
+          "html_file": "question_006.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cprog4/6.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cprog4/6.png": "6033e93229a4.png"
+          }
+        },
+        {
+          "number": 7,
+          "section": "CSE 2027-Weekly Quiz Test-29 (C-Programming-4 | Structures, Pointers, Storage Classes)",
+          "question_type": null,
+          "text": "Question No. 7\nBookmark\n\nWhat is the output of the following code?\n\n#include<stdio.h>\nint main() {\n    unsigned int x = 1;\n    int y = -2;\n    (x + y > 0) ? printf(\"WRONG ANSWER\") : printf(\"CORRECT ANSWER\");\n}\n\nWRONG ANSWER\nCORRECT ANSWER\nCORRECT ANSWER\nPrints nothing\nNone of these\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A",
+          "html_file": "question_007.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cprog4/7.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cprog4/7.png": "d89f881b865e.png"
+          }
+        },
+        {
+          "number": 8,
+          "section": "CSE 2027-Weekly Quiz Test-29 (C-Programming-4 | Structures, Pointers, Storage Classes)",
+          "question_type": null,
+          "text": "Question No. 8\nBookmark\n\nWhat will be the output of the following C program?\n\n#include<stdio.h>\nvoid main()\n{\n    int i=6;\n    for(--i; --i; i--)\n    {\n      printf(\"%d\",i);\n    }\n}\n\n42\nCORRECT ANSWER\n31\nInfinite loop\nNone of these\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A",
+          "html_file": "question_008.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cprog4/8.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cprog4/8.png": "830fedfb22f1.png"
+          }
+        },
+        {
+          "number": 9,
+          "section": "CSE 2027-Weekly Quiz Test-29 (C-Programming-4 | Structures, Pointers, Storage Classes)",
+          "question_type": null,
+          "text": "Question No. 9\nBookmark\n\nvoid mystery(int n) {\n  if (n <= 1) {\n    printf(\"%d\", n);\n  }\n  else {\n    printf(\"%d, \", n);\n \n    mystery(n/2);\n    printf(\", %d\", n);\n  }\n}\n\nWhat will be the output printed by \nmystery(12)\n?\n\n12\n,\n6\n,\n3\n,\n1\n,\n3\n,\n6\n,\n12\nCORRECT ANSWER\n12\n,\n6\n,\n3\n,\n1\n,\n3\n,\n6\n,\n12\n,\n6\n,\n3\n,\n1\n,\n3\n,\n6\n,\n12\n,\nNone of these\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A",
+          "html_file": "question_009.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cprog4/9.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cprog4/9.png": "8d57ae9b40e6.png"
+          }
+        },
+        {
+          "number": 10,
+          "section": "CSE 2027-Weekly Quiz Test-29 (C-Programming-4 | Structures, Pointers, Storage Classes)",
+          "question_type": null,
+          "text": "Question No. 10\nBookmark\n\nWhat will be the output of the following program?\n\nmain()\n{\n    int a[2][2] = { {1,2},{3,4} };\n    int(*p)[2][2];\n    p = &a;\n    printf(\"%d\", (*p)[0][0]);\n}\n\n1\nCORRECT ANSWER\n3\n4\nNone of these\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A",
+          "html_file": "question_010.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cprog4/10.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cprog4/10.png": "01253ab3038d.png"
+          }
+        },
+        {
+          "number": 11,
+          "section": "CSE 2027-Weekly Quiz Test-29 (C-Programming-4 | Structures, Pointers, Storage Classes)",
+          "question_type": null,
+          "text": "Question No. 11\nBookmark\n\nWhat will be the output of the following C code?\n\n#include<stdio.h>\nvoid fun (char *p){\n    p++[1]= 'E';\n    ++*p++;\n    printf(\"%c\",*p);\n}\nint main(){\n    char c[]= \"IISc\";\n    fun(c);\n}\n\nI\nS\nCORRECT ANSWER\nE\nc\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B",
+          "html_file": "question_011.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cprog4/11.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cprog4/11.png": "c31a5bec921f.png"
+          }
+        },
+        {
+          "number": 12,
+          "section": "CSE 2027-Weekly Quiz Test-29 (C-Programming-4 | Structures, Pointers, Storage Classes)",
+          "question_type": null,
+          "text": "Question No. 12\nBookmark\n\nConsider the following declaration of \n𝑎\n.\n\nint a[100][200][30];\n\nWhat will be the integer value of \n𝑎\n[\n50\n]\n[\n300\n]\n−\n𝑎\n[\n10\n]\n[\n500\n]\n?\n\nYour Answer: Not Attempted\nCorrect Answer Range: 234000 to 234000\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 234000 to 234000",
+          "html_file": "question_012.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cprog4/12.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cprog4/12.png": "a0c10d7a76a3.png"
+          }
+        },
+        {
+          "number": 13,
+          "section": "CSE 2027-Weekly Quiz Test-29 (C-Programming-4 | Structures, Pointers, Storage Classes)",
+          "question_type": null,
+          "text": "Question No. 13\nBookmark\n\nWhat will be the output of the following program?\n\n#include<stdio.h>\nstruct _myst{\n    char b[20];\n    char *a;\n    struct _myst *c;\n}x[2] = {\"GATE\", \"Overflow\", x+1, \"GO\", \"Classes\", x}, *p = x;\ntypedef struct _myst myst;\n \nmyst* mystry(myst *p, int n){\n    if (n<=0) return p++;\n    if(n%2) return mystry(p->c, n-2);\n    else return mystry(p->c, n-1);\n}\nint main()\n{\n    printf(\"%s\",mystry(p,2023)->a);\n}\n\nGATE\nOverflow\nCORRECT ANSWER\nRun time error\nCompile-time error\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B",
+          "html_file": "question_013.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cprog4/13.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cprog4/13.png": "49215ebd4fe5.png"
+          }
+        },
+        {
+          "number": 14,
+          "section": "CSE 2027-Weekly Quiz Test-29 (C-Programming-4 | Structures, Pointers, Storage Classes)",
+          "question_type": null,
+          "text": "Question No. 14\nBookmark\n\nWhat will be the output of the following program?\n\nstruct s{\n    int i;\n    struct s *p;\n};\n \nstruct s arr[4] = { 7, arr+3,\n    8, arr+2,\n    9, arr,\n    10, arr+1,\n};\n \nstruct s *ap[] = {arr+3, arr+2, arr+1, arr};\nstruct s **pp =ap;\nint main()\n{\n    printf(\"%d\", ap[pp[0]->p->i%2]->i++);\n}\n\n7\n10\nCORRECT ANSWER\n9\n8\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B",
+          "html_file": "question_014.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cprog4/14.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cprog4/14.png": "e6bcafda0e94.png"
+          }
+        },
+        {
+          "number": 15,
+          "section": "CSE 2027-Weekly Quiz Test-29 (C-Programming-4 | Structures, Pointers, Storage Classes)",
+          "question_type": null,
+          "text": "Question No. 15\nBookmark\n\nWhat will be the output of the following C program?\n\n#include<stdio.h>\nvoid main()\n{\n    int b=20, c=30;\n    printf(\"%d%d\n\", b<<2>>4, c<<2>>4);\n}\n\nYour Answer: Not Attempted\nCorrect Answer Range: 57 to 57\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 57 to 57",
+          "html_file": "question_015.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cprog4/15.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cprog4/15.png": "744de44ec90e.png"
+          }
+        },
+        {
+          "number": 16,
+          "section": "CSE 2027-Weekly Quiz Test-29 (C-Programming-4 | Structures, Pointers, Storage Classes)",
+          "question_type": null,
+          "text": "Question No. 16\nBookmark\n\nConsider the following declaration of pointer variable p.\n\nint (*p)[10];\n\nIf the initial value of \n𝑝\n is \n1100\n,\n then what will be the value of \np+1\n?\n\nIt is given that, system has \n8\n bytes of address size and \n4\n bytes of integer size.\n\n1140\nCORRECT ANSWER\n1180\n1104\n1108\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A",
+          "html_file": "question_016.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cprog4/16.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/quiz/wqt-cprog4/16.png": "eddd237011ad.png",
+            "/images/quiz/wqt-cprog4/16.png": "eddd237011ad.png"
+          }
+        },
+        {
+          "number": 17,
+          "section": "CSE 2027-Weekly Quiz Test-29 (C-Programming-4 | Structures, Pointers, Storage Classes)",
+          "question_type": null,
+          "text": "Question No. 17\nBookmark\n\nAfter executing following lines of C code, \n&\narr\n[\n1\n]\n[\n2\n]\n is same as:  \n\nint (*a)[3];\nint arr[2][3];\na = arr+1;\n\n&a[0][2]\nCORRECT ANSWER\n(*a+2)\nCORRECT ANSWER\n(int *)(&arr+1)-1\nCORRECT ANSWER\n*(a+2)\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, B, C",
+          "html_file": "question_017.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cprog4/17.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cprog4/17.png": "47e0f56bca17.png"
+          }
+        },
+        {
+          "number": 18,
+          "section": "CSE 2027-Weekly Quiz Test-29 (C-Programming-4 | Structures, Pointers, Storage Classes)",
+          "question_type": null,
+          "text": "Question No. 18\nBookmark\n\nWhat will be the output of the following program?\n\nint main()\n{\n    int arr[3][3] = {{1,2,3}, {4,5,6}, {7,8,9}};\n    int *p;\n    p = (int *)(arr+2);\n    printf(\"%d\", *(p-2));\n}\n\nYour Answer: Not Attempted\nCorrect Answer Range: 5 to 5\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 5 to 5",
+          "html_file": "question_018.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cprog4/18.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cprog4/18.png": "3cb88f1c15ce.png"
+          }
+        },
+        {
+          "number": 19,
+          "section": "CSE 2027-Weekly Quiz Test-29 (C-Programming-4 | Structures, Pointers, Storage Classes)",
+          "question_type": null,
+          "text": "Question No. 19\nBookmark\n\nAssume starting addresses of array arrop and twoD are \n1000\n and \n2000\n respectively. Also, assume that addresses are of \n8\n bytes and integers are of \n4\n bytes.\n\nWhat will be the value of \n*pp[1]\n after the last line \n(pp++)\n of the following program?\n\nint main()\n{\n    int **pp;\n    int *arrop[3];\n    int twoD[3][3] = {{1,2,3}, {7,8,9}, {4,5,6}};\n    pp = arrop;\n    arrop[0] = (int *)(twoD+2);\n    arrop[1] = (int *)(twoD+1);\n    arrop[2] = (int *)(twoD);\n    pp++;\n}\n\nYour Answer: Not Attempted\nCorrect Answer Range: 1 to 1\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 1 to 1",
+          "html_file": "question_019.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cprog4/19.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cprog4/19.png": "c2bf27f6d441.png"
+          }
+        },
+        {
+          "number": 20,
+          "section": "CSE 2027-Weekly Quiz Test-29 (C-Programming-4 | Structures, Pointers, Storage Classes)",
+          "question_type": null,
+          "text": "Question No. 20\nBookmark\n\nWhat will be the output of the following program ?\n\n#include<stdio.h>\nvoid fun(int c[2][2]){\n    c = c+1;\n    *c[1] = 5;\n    (*c)[1] = 6;\n}\nint main()\n{\n    int a[3][2] = {{1,2}, {10,20}, {40, 50}};\n    fun(a);\n    printf(\"%d %d\", a[2][0], a[1][0]);\n}\n\n5\n10\nCORRECT ANSWER\n10\n5\n10\n40\nError since \n𝑐\n is a two-dimensional array, and we can not update the value of \n𝑐\n using \n𝑐\n=\n𝑐\n+\n1.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A",
+          "html_file": "question_020.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cprog4/20.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/quiz/wqt-cprog4/20.png": "5375f9538cf5.png",
+            "/images/quiz/wqt-cprog4/20.png": "5375f9538cf5.png"
+          }
+        }
+      ]
+    }
+  ]
+}

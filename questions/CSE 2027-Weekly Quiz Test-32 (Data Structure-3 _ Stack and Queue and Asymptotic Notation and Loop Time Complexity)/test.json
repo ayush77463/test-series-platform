@@ -1,0 +1,1695 @@
+{
+  "test_name": "CSE 2027-Weekly Quiz Test-32 (Data Structure-3 | Stack and Queue and Asymptotic Notation and Loop Time Complexity)",
+  "source_url": "https://test.mohitwithglasses.art/",
+  "rendering": {
+    "external_stylesheets": [
+      "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css",
+      "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.css",
+      "https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap",
+      "https://test.mohitwithglasses.art/css/style.css?v=5",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/skins/moono-lisa/editor.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/scayt/skins/moono-lisa/scayt.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/scayt/dialogs/dialog.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/tableselection/styles/tableselection.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/dialog/styles/dialog.css?t=N5UC"
+    ],
+    "downloaded_stylesheets": [
+      "@import url(\"styles/source_001.css\");",
+      "@import url(\"styles/source_002.css\");",
+      "@import url(\"styles/source_003.css\");",
+      "@import url(\"styles/source_004.css\");",
+      "@import url(\"styles/source_005.css\");",
+      "@import url(\"styles/source_006.css\");",
+      "@import url(\"styles/source_007.css\");",
+      "@import url(\"styles/source_008.css\");",
+      "@import url(\"styles/source_009.css\");",
+      "@import url(\"styles/inline.css\");"
+    ],
+    "inline_style_blocks": 7
+  },
+  "sections": [
+    {
+      "name": "CSE 2027-Weekly Quiz Test-32 (Data Structure-3 | Stack and Queue and Asymptotic Notation and Loop Time Complexity)",
+      "question_count": 10,
+      "questions": [
+        {
+          "number": 1,
+          "section": "CSE 2027-Weekly Quiz Test-32 (Data Structure-3 | Stack and Queue and Asymptotic Notation and Loop Time Complexity)",
+          "question_type": null,
+          "text": "Question No. 1\nBookmark\n\nConsider the implementation of a stack of which is based on dynamic array allocation using malloc in C programming. This implementation allows us to push more elements than the current array capacity. It works as follows.\n\nSuppose the array is full, then to push the next element we first allocate a new array of larger size using malloc, copy all elements to the new array, and free up the old array memory.\n\nWhen a dynamic array-based stack becomes full, you increase the array size by the following sequence \n𝑘\n,\n2\n𝑘\n,\n3\n𝑘\n,\n4\n𝑘\n,\n…\n for some positive constant \n𝑘\n. Which means the first time we increase the size by \n𝑘\n, next time by \n2\n𝑘\n, and so on.\n\nIf you have an empty stack that uses an array whose initial size is \n𝑘\n, and you perform \n𝑛\n pushes (assume that \n𝑛\n>\n𝑘\n)\n. What is the total cost complexity of executing n push operations?\nLet cost of expanding from \n𝑘\n to \n2\n𝑘\n has \n2\n𝑘\n cost, similarly cost of expanding from \n2\n𝑘\n to \n3\n𝑘\n has \n3\n𝑘\n cost.\n\n𝑂\n(\n𝑛\n2\n/\n𝑘\n)\n\n \nCORRECT ANSWER\n𝑂\n(\n𝑛\n/\n𝑘\n)\n\n \n𝑂\n(\n𝑛\n2\n𝑘\n)\n\n \n𝑂\n(\n𝑛\n𝑘\n)\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A",
+          "html_file": "question_001.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-ds3/1.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/quiz/wqt-ds3/1.png": "bca96bae7e48.png",
+            "/images/quiz/wqt-ds3/1.png": "bca96bae7e48.png"
+          }
+        },
+        {
+          "number": 2,
+          "section": "CSE 2027-Weekly Quiz Test-32 (Data Structure-3 | Stack and Queue and Asymptotic Notation and Loop Time Complexity)",
+          "question_type": null,
+          "text": "Question No. 2\nBookmark\n\nGiven a circular array-based queue capable of holding \n100\n objects. Suppose the queue is initially empty, and then objects are put into the queue at the rate of \n10\n per minute while meantime they are processed and removed from the queue at the rate of \n5\n per minute. After \n120\n elements have been added to the queue, which of the following is true?\n\nYou can't add \n120\n elements to an array holding \n100\n entries.\n \nThere will be \n60\n elements in the queue, \n20\n of them at the front of the array where the queue started, and \n40\n at the other end.\n \nCORRECT ANSWER\nThere will be \n60\n elements in the queue, \n30\n of them at the front of the array where the queue started, and \n30\n at the other end.\n \nThere will be \n60\n elements in the queue, \n40\n of them at the front of the array where the queue started, and \n20\n at the other end.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B",
+          "html_file": "question_002.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-ds3/2.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-ds3/2.png": "db01836c5f8f.png"
+          }
+        },
+        {
+          "number": 3,
+          "section": "CSE 2027-Weekly Quiz Test-32 (Data Structure-3 | Stack and Queue and Asymptotic Notation and Loop Time Complexity)",
+          "question_type": null,
+          "text": "Question No. 3\nBookmark\n\nConsider the memory allocation of \nM\n blocks.\n\nStack \n1\n growing from block \n0\n up toward block \nM\n−\n1\n and Stack \n2\n growing from block \nM\n−\n1\n down to block \n0.\n\nLet Top \n1\n (initialized to \n−\n1\n)\n and Top \n2\n(\n initialized to \nM\n)\n be the tops of the stacks. For example, after \n2\n calls to PushStack \n1\n (data) that allocates elements in Stack \n1\n followed by \n1\n call to PushStack \n2\n (data) that allocates elements in Stack \n2\n,\n the memory that was initially all free blocks now has \n3\n allocated blocks as per the figure:\n\nIf Stack \n1\n was replaced by a circular queue with Front and Rear pointers, then which of the following is true regarding memory utilization?\n\nyou may not be able to add/push into the stack even when there are some free blocks in the memory.\n \nCORRECT ANSWER\nyou may not be able to add/enqueue into the queue even when there are some free blocks in the memory.\n \nStack and queue both can be implemented with efficient memory utilization.\n \nThis implementation is not possible.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A",
+          "html_file": "question_003.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-ds3/q3_img1.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            },
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-ds3/3.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-ds3/q3_img1.png": "c6cb7111ea4f.png",
+            "/images/quiz/wqt-ds3/3.png": "908bbd8ba5a8.png"
+          }
+        },
+        {
+          "number": 4,
+          "section": "CSE 2027-Weekly Quiz Test-32 (Data Structure-3 | Stack and Queue and Asymptotic Notation and Loop Time Complexity)",
+          "question_type": null,
+          "text": "Question No. 4\nBookmark\n\nSuppose that we want to design a data structure called Mx-Queue that supports ONLY three operations as follows:\n\nEnqueue(x) – It is a standard queue operation that equeue element x into the queue.\n\nDequeue() – It is a standard queue operation that dequeue from front of the queue.\n\nFIND-MAX() – It is one extra operation that Mx-Queue supports which finds the maximum element from MX-Queue without removing it in  \nO\n(\n1\n)\n time.\n\nTo fulfill the purpose we use one more auxiliary data structure along with a standard queue.\n\nThere are two choices of auxiliary data structures are available to us.  (See figure for visual representation)\n\nQueueStack\nQueue\n\nQueueStack is a data structure that has the special privilege of removing elements from the rear of the queue.\n\n \n\nwe call the following functions Insert() and Delete() to add or remove elements into or from Mx-Queue.\n\nInsert(Mx-Queue,x): \n   Enqueue(Mx-Queue, X)\n   //Do something with auxiliary data structure\nEnd\n \n \nDelete(Mx-Queue): \n    x = Dequeue(Mx-Queue)\n    //Do something with auxiliary data structure\n    Return x \nEnd\n\nOne of the Insert or Delete works in linear time and the other one works in constant time.\n\nChoose the correct option.\n\nS1\n:\n We can implement Mx-Queue by using one Queue and QueueStack data Structure.\nS2\n:\n We can implement Mx-Queue by using two Queue data Structures.\n\nS1\n is correct but \nS2\n is incorrect\nCORRECT ANSWER\nS1\n is incorrect but \nS2\n is correct\nBoth are correct\nBoth are incorrect\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A",
+          "html_file": "question_004.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-ds3/q4_img2.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            },
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-ds3/4.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-ds3/q4_img2.png": "f2b5633e91dd.png",
+            "/images/quiz/wqt-ds3/4.png": "ffc38ca7e464.png"
+          }
+        },
+        {
+          "number": 5,
+          "section": "CSE 2027-Weekly Quiz Test-32 (Data Structure-3 | Stack and Queue and Asymptotic Notation and Loop Time Complexity)",
+          "question_type": null,
+          "text": "Question No. 5\nBookmark\n\nImagine four railroad cars positioned on the input side of the track in the figure below, numbered \n1\n,\n2\n,\n3\n,\n and \n4\n,\n from left to right. Suppose we perform the following sequence of operations (which is compatible with the direction of the arrows in the diagram and does not require cars to ”jump over” other cars):\n\nmove car \n1\n into the stack;\nmove car \n2\n into the stack;\nmove car \n2\n into the output;\nmove car \n3\n into the stack;\nmove car \n4\n into the stack;\nmove car \n4\n into the output;\nmove car \n3\n into the output;\nmove car \n1\n into the output.\n\n\nAs a result of these operations the original order of the cars, \n1234\n,\n has been changed into \n2431.\n\nIf there are six railroad cars numbered \n123456\n,\n Which of the following statements is/are correct?\n\nThey can’t be permuted into the order \n154623\n\n \nCORRECT ANSWER\nThey can be permuted into the order \n254613\n\n \nThey can’t be permuted into the order \n654123\n\n \nCORRECT ANSWER\nThey can be permuted into the order \n325641\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, C, D",
+          "html_file": "question_005.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-ds3/q5_img3.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            },
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-ds3/5.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-ds3/q5_img3.png": "e51327c765eb.png",
+            "https://test.mohitwithglasses.art/images/quiz/wqt-ds3/5.png": "e3d85e858682.png",
+            "/images/quiz/wqt-ds3/5.png": "e3d85e858682.png"
+          }
+        },
+        {
+          "number": 6,
+          "section": "CSE 2027-Weekly Quiz Test-32 (Data Structure-3 | Stack and Queue and Asymptotic Notation and Loop Time Complexity)",
+          "question_type": null,
+          "text": "Question No. 6\nBookmark\n\nA deque (”double-ended queue”) is a linear list for which all the insertions and deletions (and usually all accesses) are made at the ends of the list.\n\nThe difference between Queue and Deque is that it does not follow the FIFO (First In, First Out) approach. The second feature of Deque is that we can insert and remove elements from either front or rear ends.\n\nAn output-restricted deque is a linear list in which deletions are allowed to take place at only one end but insertion is allowed at both ends.\n\nAn input-restricted deque is a linear list in which items may be inserted at one end but removed from either end; clearly, an input-restricted deque can operate either as a stack or as a queue if we consistently remove all items from one of the two ends.\n\nThe figure shows types of queues pictorially.\n\n\nAn output-restricted deque can be operated as\n\nOnly Stack\nOnly Queue\nEither as a stack or as a queue\nCORRECT ANSWER\nNeither as a stack nor as a queue\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C",
+          "html_file": "question_006.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-ds3/q6_img4.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            },
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-ds3/6.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-ds3/q6_img4.png": "ee261283bf92.png",
+            "/images/quiz/wqt-ds3/6.png": "1a152d2531eb.png"
+          }
+        },
+        {
+          "number": 7,
+          "section": "CSE 2027-Weekly Quiz Test-32 (Data Structure-3 | Stack and Queue and Asymptotic Notation and Loop Time Complexity)",
+          "question_type": null,
+          "text": "Question No. 7\nBookmark\n\nSuppose, you have proposed an optimal algorithm which uses extra stack(s) to design a stack such that \nGetMinimum()\n should be \n𝑂\n(\n1\n)\n for n number of elements.\n\nConsider the following statements:\n\nS1\n:\n Minimum number of extra stack(s) \n:\n1\nS2\n:\n Time Complexity \n:\n𝑂\n(\n1\n)\nS3\n:\n Space Complexity \n:\n𝑂\n(\n𝑛\n)\n\nWhich of the following is/are correct?\n\nBoth \nS1\n and \nS2\n are correct but not \nS3\nBoth \nS1\n and \nS3\n are correct but not \nS2\nBoth \nS2\n and \nS3\n are correct but not \nS1\nS1, S2\n and \nS3\n are correct\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: D",
+          "html_file": "question_007.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-ds3/7.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-ds3/7.png": "57770afa1349.png"
+          }
+        },
+        {
+          "number": 8,
+          "section": "CSE 2027-Weekly Quiz Test-32 (Data Structure-3 | Stack and Queue and Asymptotic Notation and Loop Time Complexity)",
+          "question_type": null,
+          "text": "Question No. 8\nBookmark\n\nWe have an implementation that supports the following operations on a stack (in the instructions below, \n𝑠\n is the name of the stack).\n\nisempty(s) :\n returns True if \n𝑠\n is empty, and False otherwise.\ntop(s) :\n returns the top element of the stack, but does not pop the stack; returns null if the stack is empty.\npush(s, x) :\n places \n𝑥\n on top of the stack.\npop(s) :\n pops the stack; does nothing if \n𝑠\n is empty.\n\nConsider the following code:\n\npush_pop (x) :\n    s=empty\n    for i=1 to length ( x ) :\n        if ( x [i] == ’(’ ) :\n            push ( s , x [ i ] )\n        else :\n            while ( top (s)== ’ ( ’ ) :\n                pop ( s )\n            end while\n            push ( s , ’ ) ’ )\n            push ( s , ’ ( ’ )\n        end if\n    end for\n    while not isempty ( s ) :\n        print top(s)\n        pop (s)\n    end while\n\n\nWhat is the output of this program when \npush pop(”(((()((())((((”)\n is executed?\n\n)\n(\n)\n)\n(\n(\n(\n(\n(\n(\n(\n(\n(\n)\n)\n(\n(\n(\n(\n(\n(\n)\n)\n)\nCORRECT ANSWER\n)\n(\n)\n)\n(\n(\n)\n)\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C",
+          "html_file": "question_008.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-ds3/8.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-ds3/8.png": "13c17836cdc5.png"
+          }
+        },
+        {
+          "number": 9,
+          "section": "CSE 2027-Weekly Quiz Test-32 (Data Structure-3 | Stack and Queue and Asymptotic Notation and Loop Time Complexity)",
+          "question_type": null,
+          "text": "Question No. 9\nBookmark\n\nConsider the following queue of characters, where QUEUE is a circular array which is allocated \n6\n memory cells with indexing starting from \n1.\n\nConsider the below status of Queue where Front and Rear stores \n2\n and \n4\n respectively.\n\nFive sequences of operations have been performed on the current status of queue as described below.\n\n‘F’\n is added to the queue\nTwo items are removed\n‘K’, ‘L’\n and \n‘M’\n are added\nTwo items are deleted\n‘R’\n is added to the queue\n\nWhat will be the final value of Front and Rear respectively?\n\nFront \n=\n2\n,\n Rear \n=\n5\nFront \n=\n4\n,\n Rear \n=\n5\nFront \n=\n6\n,\n Rear \n=\n2\nFront \n=\n6\n,\n Rear \n=\n3\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: D",
+          "html_file": "question_009.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-ds3/q9_img5.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            },
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-ds3/9.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/quiz/wqt-ds3/q9_img5.png": "4448bb8bd5d3.png",
+            "/images/quiz/wqt-ds3/q9_img5.png": "4448bb8bd5d3.png",
+            "/images/quiz/wqt-ds3/9.png": "42b211478a02.png"
+          }
+        },
+        {
+          "number": 10,
+          "section": "CSE 2027-Weekly Quiz Test-32 (Data Structure-3 | Stack and Queue and Asymptotic Notation and Loop Time Complexity)",
+          "question_type": null,
+          "text": "Question No. 10\nBookmark\n\nA stack of int is implemented using an array as the following data type:\n\n#define SIZE 20\ntypedef struct {\n    int data[SIZE];\n    int top;\n} Stack;\n\nFill up the missing codes in the \nPUSH, POP\n,\n and \nTOP\n operations of the Stack.\n\nIgnore underflow or overflow of stack in case of pop and push respectively. You can assume that underflow or overflow are handled before calling pop or push.\n\nvoid Push(Stack *s, int d) {\n    // line X\n}\nvoid Pop(Stack *s) {\n    // line Y\n}\nint Top(Stack *s) {\n    // line Z\n}\n\nline X should be s->data[++s->top] = d;\nCORRECT ANSWER\nline Y should be --s->top;\nCORRECT ANSWER\nline Z should be return s->data[s->top]\nCORRECT ANSWER\nNone of these\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, B, C",
+          "html_file": "question_010.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-ds3/10.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-ds3/10.png": "490f1e2bd6ff.png"
+          }
+        }
+      ]
+    }
+  ]
+}

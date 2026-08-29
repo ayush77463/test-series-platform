@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technical - Question 1</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="player-qbody">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <div class="player-qnum" id="playerQNum" style="margin-bottom: 0;">Question No. 1</div>
+            <div style="display: flex; gap: 10px;">
+
+              <button id="playerBookmarkBtn" onclick="togglePlayerBookmark()" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid rgb(203, 213, 225); border-radius: 4px; background: transparent; cursor: pointer; color: rgb(71, 85, 105); font-weight: 500; transition: 0.2s; box-shadow: none;">
+                <svg viewBox="0 0 24 24" style="width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2;" id="playerBookmarkSvg"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+                <span id="playerBookmarkText" style="color: rgb(100, 116, 139);">Bookmark</span>
+              </button>
+            </div>
+          </div>
+          <div class="player-qtext" id="playerQText"><p></p> <p>Consider the following C declarations:</p> <pre class="prettyprint linenums lang-c_cpp prettyprinted" data-pbcklang="c_cpp" data-pbcktabsize="4" style=""><ol class="linenums"><li class="L0"><span class="kwd">struct</span><span class="pln"> s </span><span class="pun">{</span></li><li class="L1"><span class="pln">    </span><span class="kwd">int</span><span class="pln"> x</span><span class="pun">,</span><span class="pln"> y</span><span class="pun">;</span></li><li class="L2"><span class="pun">};</span></li><li class="L3"><span class="kwd">struct</span><span class="pln"> s sarr</span><span class="pun">[</span><span class="lit">20</span><span class="pun">];</span></li></ol></pre> <p>Which of the following expressions is semantically equivalent to <mjx-container class="MathJax CtxtMenu_Attached_0" jax="SVG" tabindex="0" ctxtmenu_counter="1408" style="position: relative;"><svg xmlns="http://www.w3.org/2000/svg" width="12.075ex" height="2.262ex" role="img" focusable="false" viewBox="0 -750 5337 1000" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.566ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mtext"><use data-c="201C" xlink:href="#MJX-TEX-SS-201C"></use><use data-c="1D5CC" xlink:href="#MJX-TEX-SS-1D5CC" transform="translate(500,0)"></use><use data-c="1D5BA" xlink:href="#MJX-TEX-SS-1D5BA" transform="translate(883,0)"></use><use data-c="1D5CB" xlink:href="#MJX-TEX-SS-1D5CB" transform="translate(1364,0)"></use><use data-c="1D5CB" xlink:href="#MJX-TEX-SS-1D5CB" transform="translate(1706,0)"></use><use data-c="5B" xlink:href="#MJX-TEX-SS-5B" transform="translate(2048,0)"></use><use data-c="1D7E3" xlink:href="#MJX-TEX-SS-1D7E3" transform="translate(2337,0)"></use><use data-c="1D7E2" xlink:href="#MJX-TEX-SS-1D7E2" transform="translate(2837,0)"></use><use data-c="5D" xlink:href="#MJX-TEX-SS-5D" transform="translate(3337,0)"></use><use data-c="2E" xlink:href="#MJX-TEX-SS-2E" transform="translate(3626,0)"></use><use data-c="1D5D1" xlink:href="#MJX-TEX-SS-1D5D1" transform="translate(3904,0)"></use><use data-c="201D" xlink:href="#MJX-TEX-SS-201D" transform="translate(4365,0)"></use></g><g data-mml-node="mo" transform="translate(4865,0)"><use data-c="3F" xlink:href="#MJX-TEX-N-3F"></use></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mtext mathvariant="sans-serif">“sarr[10].x”</mtext><mo>?</mo></math></mjx-assistive-mml></mjx-container> </p> <p></p></div>
+          <div id="playerQImageSlot"></div>
+          <div class="player-options" id="playerOptions">
+          <label class="player-opt correct-bg">
+            <input type="checkbox" name="playerOptMsq" value="0" disabled="" onchange="playerToggleMsqOption(0)">
+            <span><pre class="prettyprint linenums lang-c_cpp prettyprinted" data-pbcklang="c_cpp" data-pbcktabsize="4" style=""><ol class="linenums"><li class="L0"><span class="pun">(</span><span class="pln">sarr </span><span class="pun">+</span><span class="pln"> </span><span class="lit">10</span><span class="pun">)→</span><span class="pln">x</span></li></ol></pre></span>
+            <div class="solution-tag correct">Correct Answer</div>
+          </label>
+          <label class="player-opt ">
+            <input type="checkbox" name="playerOptMsq" value="1" disabled="" onchange="playerToggleMsqOption(1)">
+            <span><pre class="prettyprint linenums lang-c_cpp prettyprinted" data-pbcklang="c_cpp" data-pbcktabsize="4" style=""><ol class="linenums"><li class="L0"><span class="pun">(&amp;</span><span class="pln">sarr </span><span class="pun">+</span><span class="pln"> </span><span class="lit">10</span><span class="pun">).</span><span class="pln">x</span></li></ol></pre></span>
+            
+          </label>
+          <label class="player-opt ">
+            <input type="checkbox" name="playerOptMsq" value="2" disabled="" onchange="playerToggleMsqOption(2)">
+            <span><pre class="prettyprint linenums lang-c_cpp prettyprinted" data-pbcklang="c_cpp" data-pbcktabsize="4" style=""><ol class="linenums"><li class="L0"><span class="pun">*(</span><span class="pln">sarr </span><span class="pun">+</span><span class="pln"> </span><span class="lit">10</span><span class="pln"> </span><span class="pun">*</span><span class="pln"> </span><span class="kwd">sizeof</span><span class="pun">(</span><span class="kwd">struct</span><span class="pln"> s</span><span class="pun">)).</span><span class="pln">x</span></li></ol></pre></span>
+            
+          </label>
+          <label class="player-opt ">
+            <input type="checkbox" name="playerOptMsq" value="3" disabled="" onchange="playerToggleMsqOption(3)">
+            <span><pre class="prettyprint linenums lang-c_cpp prettyprinted" data-pbcklang="c_cpp" data-pbcktabsize="4" style=""><ol class="linenums"><li class="L0"><span class="pun">((</span><span class="kwd">char</span><span class="pln"> </span><span class="pun">*)</span><span class="pln">sarr </span><span class="pun">+</span><span class="pln"> </span><span class="lit">10</span><span class="pln"> </span><span class="pun">*</span><span class="pln"> </span><span class="kwd">sizeof</span><span class="pun">(</span><span class="kwd">struct</span><span class="pln"> s</span><span class="pun">))→</span><span class="pln">x</span></li></ol></pre> <p> </p></span>
+            
+          </label></div>
+          <div class="player-solution-box" id="playerSolutionBox" style="display: block;">
+            <div class="psb-stats">
+              <div class="psb-stat-line">
+                <b>Most Popular Choice <span class="psb-icon">i</span> :</b> <span id="psbPopular">Data not available</span>
+              </div>
+              <div class="psb-stat-line">
+                <b>Avg Attempt Rate:</b> <span id="psbAttemptRate">0%</span>
+                <b style="margin-left: 20px;">Avg Time Taken:</b> <span id="psbAvgTime">0s</span> <span class="psb-icon">i</span>
+              </div>
+            </div>
+
+            <div class="psb-content">
+              <h3 class="psb-heading">Solution</h3>
+              <div class="psb-correct-label" id="psbCorrectLabel">Correct Answer: A</div>
+              <div class="psb-details" id="psbDetails"><img src="assets/632729411698.png" alt="solution" style="max-width:100%; border-radius: 8px;"></div>
+            </div>
+          </div>
+        </div>
+</body>
+</html>

@@ -1,0 +1,2151 @@
+{
+  "test_name": "CSE 2027-Topicwise Test-33 (Computer Networks-2)",
+  "source_url": "https://test.mohitwithglasses.art/",
+  "rendering": {
+    "external_stylesheets": [
+      "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css",
+      "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.css",
+      "https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap",
+      "https://test.mohitwithglasses.art/css/style.css?v=5",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/skins/moono-lisa/editor.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/scayt/skins/moono-lisa/scayt.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/scayt/dialogs/dialog.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/tableselection/styles/tableselection.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/dialog/styles/dialog.css?t=N5UC"
+    ],
+    "downloaded_stylesheets": [
+      "@import url(\"styles/source_001.css\");",
+      "@import url(\"styles/source_002.css\");",
+      "@import url(\"styles/source_003.css\");",
+      "@import url(\"styles/source_004.css\");",
+      "@import url(\"styles/source_005.css\");",
+      "@import url(\"styles/source_006.css\");",
+      "@import url(\"styles/source_007.css\");",
+      "@import url(\"styles/source_008.css\");",
+      "@import url(\"styles/source_009.css\");",
+      "@import url(\"styles/inline.css\");"
+    ],
+    "inline_style_blocks": 7
+  },
+  "sections": [
+    {
+      "name": "CSE 2027-Topicwise Test-33 (Computer Networks-2)",
+      "question_count": 15,
+      "questions": [
+        {
+          "number": 1,
+          "section": "CSE 2027-Topicwise Test-33 (Computer Networks-2)",
+          "question_type": null,
+          "text": "Question No. 1\nBookmark\n\nWhich of the following statements about datagrams sent by a node in a network using \nIPv4\n protocol is (are) true?\n\nDatagrams at the source must be the size of the smallest maximum transmission unit (MTU) of all the links on a path to the destination.\nDatagrams may be fragmented during routing.\nDatagrams are reassembled only at the destination.\nI only\nII only\nIII only\nII and III\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: D",
+          "html_file": "question_001.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/twt_cn2/1.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/twt_cn2/1.png": "cc03636012a8.png",
+            "images/twt_cn2/1.png": "cc03636012a8.png"
+          }
+        },
+        {
+          "number": 2,
+          "section": "CSE 2027-Topicwise Test-33 (Computer Networks-2)",
+          "question_type": null,
+          "text": "Question No. 2\nBookmark\n\nThe figure below shows a network with a NAT router.\n\nIn step \n1\n,\n host \n10.0\n.0\n.1\n sends a datagram from its port \n3345\n to host \n128.119\n.40\n.186\n’s port \n80.\n The router will use the NAT translation table to determine the source and destination IP addresses and port numbers of the datagram it will forward.\nIn step \n2\n,\n the destination IP address and port number of the outgoing datagram are provided for you.\n\nDetermine the source IP address and port number of this datagram.\n\n\n128.119\n.40\n.186\n,\n3345\n138.76\n.29\n.7\n,\n5001\nCORRECT ANSWER\n138.76\n.29\n.7\n,\n80\n10.0\n.0\n.1\n,\n3345\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B",
+          "html_file": "question_002.html",
+          "images": [
+            {
+              "src": "https://gateoverflow.in/?qa=blob&qa_blobid=1154827922012556388",
+              "alt": "",
+              "width": "485",
+              "height": "260"
+            },
+            {
+              "src": "https://test.mohitwithglasses.art/images/twt_cn2/2.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://gateoverflow.in/?qa=blob&qa_blobid=1154827922012556388": "cf221b8be092.png",
+            "https://test.mohitwithglasses.art/images/twt_cn2/2.png": "9ebcfd892a06.png",
+            "images/twt_cn2/2.png": "9ebcfd892a06.png"
+          }
+        },
+        {
+          "number": 3,
+          "section": "CSE 2027-Topicwise Test-33 (Computer Networks-2)",
+          "question_type": null,
+          "text": "Question No. 3\nBookmark\n\nConsider the routing table for some router in internet.\n\nIP Address\n\t\nNetmask\n\t\nNext hop\n\t\nInterface\n\n\n0.0\n.0\n.0\n\t\n0.0\n.0\n.0\n\t\n5.10\n.1\n.1\n\t\neth0\n\n\n12.1\n.0\n.0\n\t\n255.255\n.0\n.0\n\t\n12.1\n.0\n.1\n\t\neth1\n\n\n12.1\n.1\n.0\n\t\n255.255\n.255\n.0\n\t\n12.1\n.1\n.1\n\t\neth2\n\n\n12.1\n.1\n.200\n\t\n255.255\n.255\n.255\n\t\n12.1\n.1\n.200\n\t\neth3\n\nWhich of the following is/are true for packets with different destination ip addresses coming to router ?\n\nDestination IP address \n12.1\n.1\n.200\n will get forwarded to \neth3\nCORRECT ANSWER\nDestination IP address \n12.1\n.0\n.20\n will get forwarded to \neth2\nDestination IP address \n128.12\n.92\n.53\n will get forwarded to \neth0\nCORRECT ANSWER\nDestination IP address \n12.1\n.1\n.200\n will get forwarded to \neth2\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, C",
+          "html_file": "question_003.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/twt_cn2/3.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "images/twt_cn2/3.png": "7ebea4fc4872.png"
+          }
+        },
+        {
+          "number": 4,
+          "section": "CSE 2027-Topicwise Test-33 (Computer Networks-2)",
+          "question_type": null,
+          "text": "Question No. 4\nBookmark\n\nA protocol used by a router or destination host to communicate with the source, typically to report errors in IP datagram processing.\n\nARP\nICMP\nCORRECT ANSWER\nTCP\nDNS\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B",
+          "html_file": "question_004.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/twt_cn2/4.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "images/twt_cn2/4.png": "f844b88290c2.png"
+          }
+        },
+        {
+          "number": 5,
+          "section": "CSE 2027-Topicwise Test-33 (Computer Networks-2)",
+          "question_type": null,
+          "text": "Question No. 5\nBookmark\n\nAn IP datagram has arrived with the following partial information in the header (in hexadecimal):\n\n45000054\n00030000\n2006\n…\n\nWhat is the size of the data (excluding header) ?\n\n64 Bytes\nCORRECT ANSWER\n84 Bytes\n54 Bytes\n40 Bytes\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A",
+          "html_file": "question_005.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/twt_cn2/5.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/twt_cn2/5.png": "eb34379b4ad0.png",
+            "images/twt_cn2/5.png": "eb34379b4ad0.png"
+          }
+        },
+        {
+          "number": 6,
+          "section": "CSE 2027-Topicwise Test-33 (Computer Networks-2)",
+          "question_type": null,
+          "text": "Question No. 6\nBookmark\n\nA PC has just booted up and wants to communicate with a host on a remote subnet. The PC knows the IP addresses of its default gateway and the remote host. However, in order to properly construct a frame, the PC needs an appropriate destination MAC address. What MAC address does the PC need to learn, and what protocol will the PC use to learn that MAC address?\n\nthe MAC address of the PC's default gateway, learned via ARP\nCORRECT ANSWER\nthe MAC address of the remote host, learned via DNS\nthe MAC address of the PC's default gateway, learned via DNS\nthe MAC address of the remote host, learned via ARP\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A",
+          "html_file": "question_006.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/twt_cn2/6.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "images/twt_cn2/6.png": "df4da1fb83d9.png"
+          }
+        },
+        {
+          "number": 7,
+          "section": "CSE 2027-Topicwise Test-33 (Computer Networks-2)",
+          "question_type": null,
+          "text": "Question No. 7\nBookmark\n\nAn \nIPv4\n datagram has arrived with the following information in the header (in hexadecimal notation)\n0x45 00 00 54 00 03 58 50 20 06 00 00 7C 4E 0302 B4 0E 0F 02\n\nWhich of the following is/are correct?\n\nthe packet may visit up to \n32\n more routers\nCORRECT ANSWER\nthe packet is not permitted to be fragmented\nCORRECT ANSWER\nData size is \n64\n bytes\nCORRECT ANSWER\nthe header is \n20\n bytes\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, B, C, D",
+          "html_file": "question_007.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/twt_cn2/7.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/twt_cn2/7.png": "d98dcec9fb95.png",
+            "images/twt_cn2/7.png": "d98dcec9fb95.png"
+          }
+        },
+        {
+          "number": 8,
+          "section": "CSE 2027-Topicwise Test-33 (Computer Networks-2)",
+          "question_type": null,
+          "text": "Question No. 8\nBookmark\n\nConsider a packet with a total length of \n250\n bytes (including \nIPv\n4\n header, with no options) and an id field equal to \n17\n,\n sent from a host \nA\n to a host \nB\n, passing through routers \nX\n and \nY\n. Assume that the subnet where host \nA\n is connected has an MTU of \n500\n bytes, the subnet where host \nB\n is connected has an MTU of \n80\n bytes and the subnet between \nX\n and \nY\n has an MTU of \n120\n bytes. Assuming that the \n“don't fragment\"\n flag is not set, how many fragments does router \nX\n divide the packet into?\n\nYour Answer: Not Attempted\nCorrect Answer Range: 3 to 3\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 3 to 3",
+          "html_file": "question_008.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/twt_cn2/8.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/twt_cn2/8.png": "baa6ba42085f.png",
+            "images/twt_cn2/8.png": "baa6ba42085f.png"
+          }
+        },
+        {
+          "number": 9,
+          "section": "CSE 2027-Topicwise Test-33 (Computer Networks-2)",
+          "question_type": null,
+          "text": "Question No. 9\nBookmark\n\nA network of \n4\n routers \nA\n,\nB\n,\nC\n and \nD\n is arranged as shown below. The routers use the distance vector routing, using the number of hops as the metric. The value \n“8”\n is used by all routers to indicate \"infinity\" (to conclude that a router is unreachable).\n\nIn each round, all nodes exchange their distance vectors with their respective neighbours. Then all nodes update their distance vectors. In between two rounds, any change in cost of a link will cause the two incident nodes to change only that entry in their distance vectors.\n\nThe link \nC-D\n goes down. How many exchanges would it require for each of them to conclude that \nD\n is unreachable?\n\n1\n2\n3\nCORRECT ANSWER\n4\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C",
+          "html_file": "question_009.html",
+          "images": [
+            {
+              "src": "https://gateoverflow.in/?qa=blob&qa_blobid=7139583412678314108",
+              "alt": "",
+              "width": "389",
+              "height": "92"
+            },
+            {
+              "src": "https://test.mohitwithglasses.art/images/twt_cn2/9.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://gateoverflow.in/?qa=blob&qa_blobid=7139583412678314108": "334b8b389cbd.png",
+            "images/twt_cn2/9.png": "b24f8c430986.png"
+          }
+        },
+        {
+          "number": 10,
+          "section": "CSE 2027-Topicwise Test-33 (Computer Networks-2)",
+          "question_type": null,
+          "text": "Question No. 10\nBookmark\n\nConsider the below network topology where circles represent routers and the routers are using link-state routing algorithm to determine the least cost routes to all other routers.\n\nWhich of the following is/are true about routing table entries for routers \nB\n,\nC\n,\nD\n, and \nE\n after convergence?\n\n\nDestination \n\t\nNext Hop \n\t\nCost \n\n\n A \n\t\n D \n\t\n12\n\n\n C \n\t\n C \n\t\n2\n\n\n D \n\t\n D \n\t\n1\n\n\n E \n\t\n D \n\t\n5\nRouting table for B\n\n\n Destination \n\t\n Next Hop \n\t\n Cost \n\n\n A \n\t\n C \n\t\n11\n\n\n C \n\t\n C \n\t\n2\n\n\n D \n\t\n D \n\t\n1\n\n\n E \n\t\n C \n\t\n4\nRouting table for B\n\n\nCORRECT ANSWER\n Destination \n\t\n Next Hop \n\t\n Cost \n\n\n A \n\t\n E \n\t\n9\n\n\n B \n\t\n B \n\t\n3\n\n\n D \n\t\n D \n\t\n9\n\n\n E \n\t\n E \n\t\n2\nRouting table for C \n\n\n Destination \n\t\n Next Hop \n\t\n Cost \n\n\n A \n\t\n E \n\t\n9\n\n\n B \n\t\n B \n\t\n3\n\n\n D \n\t\n B \n\t\n4\n\n\n E \n\t\n E \n\t\n2\nRouting table for C\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B, D",
+          "html_file": "question_010.html",
+          "images": [
+            {
+              "src": "https://gateoverflow.in/?qa=blob&qa_blobid=9413814054035857045",
+              "alt": "",
+              "width": "345",
+              "height": "265"
+            },
+            {
+              "src": "https://test.mohitwithglasses.art/images/twt_cn2/10.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://gateoverflow.in/?qa=blob&qa_blobid=9413814054035857045": "e0fde50e9d39.png",
+            "https://test.mohitwithglasses.art/images/twt_cn2/10.png": "81dce464a910.png",
+            "images/twt_cn2/10.png": "81dce464a910.png"
+          }
+        },
+        {
+          "number": 11,
+          "section": "CSE 2027-Topicwise Test-33 (Computer Networks-2)",
+          "question_type": null,
+          "text": "Question No. 11\nBookmark\n\nYou need to send a packet of \n4800\n bytes over a network path with \n3\n links \nA, B\n,\n and \nC\n,\n with MTUs of \n1500\n,\n576\n,\n and \n1500\n bytes.\nSuppose origin doesn't know anything about the path other than the MTU of the first link. If link \nB\n has \n0.1\n%\n chance of dropping a packet (assume the other links don't drop packets), what is the probability that the original packet will be correctly reconstructed?\n\n0.999\n10\nCORRECT ANSWER\n0.90\n0.9\n10\n0.999\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A",
+          "html_file": "question_011.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/twt_cn2/11.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/twt_cn2/11.png": "e05a406fd9e2.png",
+            "images/twt_cn2/11.png": "e05a406fd9e2.png"
+          }
+        },
+        {
+          "number": 12,
+          "section": "CSE 2027-Topicwise Test-33 (Computer Networks-2)",
+          "question_type": null,
+          "text": "Question No. 12\nBookmark\n\nSuppose that host \nA\n is connected to a router \nR\n1\n,\nR\n1\n is connected to another router, \nR\n2\n, and \nR\n2\n is connected to host \nB\n.\nSuppose that a TCP message that contains \n900\n bytes of data and \n20\n bytes of TCP header is passed to the IP code at host \nA\n for delivery to \nB\n.\n\nAssume that:\n\nlink \nA-R1\n can support a maximum frame size of \n1024\n bytes including a \n14\n-byte frame header,\nlink \nR1-R2\n can support a maximum frame size of \n512\n bytes, including an \n8\n-byte frame header\nlink \nR2-B\n can support a maximum frame size of \n512\n bytes including a \n12\n-byte frame header.\n\nLet IP header size be \n20\n bytes.\nThe length of the last fragment at each of the three links respectively are:\n\n920\n;\n440\n;\n440\n960\n;\n460\n;\n440\n960\n;\n460\n;\n460\n940\n;\n460\n;\n460\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: D",
+          "html_file": "question_012.html",
+          "images": [
+            {
+              "src": "https://gateoverflow.in/?qa=blob&qa_blobid=12077545860609943469",
+              "alt": "",
+              "width": "467",
+              "height": "170"
+            },
+            {
+              "src": "https://test.mohitwithglasses.art/images/twt_cn2/12.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://gateoverflow.in/?qa=blob&qa_blobid=12077545860609943469": "f3c3ba11bedd.png",
+            "images/twt_cn2/12.png": "b02b9aa031f3.png"
+          }
+        },
+        {
+          "number": 13,
+          "section": "CSE 2027-Topicwise Test-33 (Computer Networks-2)",
+          "question_type": null,
+          "text": "Question No. 13\nBookmark\n\nConsider the following subnet. Distance vector routing is used, and the following vectors have just come in to router \nC\n:\n from \nB\n:\n(\n5\n,\n0\n,\n8\n,\n12\n,\n6\n,\n2\n)\n; from \nD\n:\n(\n16\n,\n12\n,\n6\n,\n0\n,\n9\n,\n10\n)\n; and from \nE\n:\n(\n7\n,\n6\n,\n3\n,\n9\n,\n0\n,\n4\n)\n. The measured delays to \nB, D\n,\n and \nE\n,\n are \n6\n,\n3\n,\n and \n5\n,\n respectively. What is \nC’s\n new routing table? Give both the outgoing line to use and the expected delay.\n\n(\n3\n,\n6\n,\n0\n,\n3\n,\n5\n,\n8\n)\n and the out going lines are \n(B, B, – , D, E, B)\n(\n2\n,\n6\n,\n0\n,\n3\n,\n5\n,\n8\n)\n and the out going lines are \n(B, B,– , D, E, B)\n(\n11\n,\n6\n,\n0\n,\n3\n,\n5\n,\n8\n)\n and the out going lines are \n(A, B,– , D, E, B)\n(\n11\n,\n6\n,\n0\n,\n3\n,\n5\n,\n8\n)\n and the out going lines are \n(B, B,– , D, E, B)\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: D",
+          "html_file": "question_013.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/twt_cn2/13.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "images/twt_cn2/13.png": "3bfb64ac105f.png"
+          }
+        },
+        {
+          "number": 14,
+          "section": "CSE 2027-Topicwise Test-33 (Computer Networks-2)",
+          "question_type": null,
+          "text": "Question No. 14\nBookmark\n\nGiven is a picture of a network with \n2\n bridges \n(B1\n and \nB2)\n and \n1\n router \n(R2)\n.\n Each interface is labeled with both an IP address and an MAC address. Imagine that a host \n(SRC/H1)\n is sending a packet to another host \n(DST/H2)\n.\n\nConsider a packet originated from host \nH\n1\n and reaching to host \nH\n2\n.\nWhich of the following is/are true about fields of the packet?\n\nJust before the packet reaches bridge \nB1\n,\n its layer \n2\n destination address is \ns R2a.mac\nCORRECT ANSWER\nJust before the packet reaches bridge \nB2\n,\n its layer \n2\n source address is \ns R2c.mac\nCORRECT ANSWER\nJust after the packet leaves router \nR2\n,\n its layer \n3\n source address is \nH1.ip\nCORRECT ANSWER\nJust before the packet reaches host \nH\n2\n, its layer \n3\n source address is \ns R2c.ip\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, B, C",
+          "html_file": "question_014.html",
+          "images": [
+            {
+              "src": "https://gateoverflow.in/?qa=blob&qa_blobid=4897490481358677636",
+              "alt": "",
+              "width": "732",
+              "height": "395"
+            },
+            {
+              "src": "https://test.mohitwithglasses.art/images/twt_cn2/14.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://gateoverflow.in/?qa=blob&qa_blobid=4897490481358677636": "848490ff2f2e.png",
+            "images/twt_cn2/14.png": "931141122c69.png"
+          }
+        },
+        {
+          "number": 15,
+          "section": "CSE 2027-Topicwise Test-33 (Computer Networks-2)",
+          "question_type": null,
+          "text": "Question No. 15\nBookmark\n\nConsider the network given below with routers \nA, B, C, D\n and \nE\n.\n\nIf the network follows link state routing algorithm to determine next hop for least cost path then which constraints on \n𝑥\n and \n𝑦\n guarantee traffic from \nB\n to \nC\n will always flow through node \nA\n?\n\n𝑥\n>\n4\n𝑦\n+\n𝑥\n<\n6\n𝑦\n+\n𝑥\n<\n4\nCORRECT ANSWER\n𝑥\n<\n4\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C",
+          "html_file": "question_015.html",
+          "images": [
+            {
+              "src": "https://gateoverflow.in/?qa=blob&qa_blobid=12880459536320258",
+              "alt": "",
+              "width": "343",
+              "height": "214"
+            },
+            {
+              "src": "https://test.mohitwithglasses.art/images/twt_cn2/15.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://gateoverflow.in/?qa=blob&qa_blobid=12880459536320258": "cce2dacc6ae3.png",
+            "images/twt_cn2/15.png": "613795e80a87.png"
+          }
+        }
+      ]
+    }
+  ]
+}

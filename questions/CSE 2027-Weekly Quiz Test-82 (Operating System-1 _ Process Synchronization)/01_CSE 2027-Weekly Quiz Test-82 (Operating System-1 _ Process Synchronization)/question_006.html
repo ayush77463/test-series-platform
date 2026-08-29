@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE 2027-Weekly Quiz Test-82 (Operating System-1 | Process Synchronization) - Question 6</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="player-qbody">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <div class="player-qnum" id="playerQNum" style="margin-bottom: 0;">Question No. 6</div>
+            <div style="display: flex; gap: 10px;">
+
+              <button id="playerBookmarkBtn" onclick="togglePlayerBookmark()" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid rgb(203, 213, 225); border-radius: 4px; background: transparent; cursor: pointer; color: rgb(71, 85, 105); font-weight: 500; transition: 0.2s; box-shadow: none;">
+                <svg viewBox="0 0 24 24" style="width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2;" id="playerBookmarkSvg"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+                <span id="playerBookmarkText" style="color: rgb(100, 116, 139);">Bookmark</span>
+              </button>
+            </div>
+          </div>
+          <div class="player-qtext" id="playerQText"><p></p> <p>In the given implementation of a critical section, where  <mjx-container class="MathJax CtxtMenu_Attached_0" jax="SVG" tabindex="0" ctxtmenu_counter="9611" style="position: relative;"><svg xmlns="http://www.w3.org/2000/svg" width="7.088ex" height="1.593ex" role="img" focusable="false" viewBox="0 -694 3133 704" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.023ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mtext"><use data-c="27" xlink:href="#MJX-TEX-SS-27"></use><use data-c="1D5C6" xlink:href="#MJX-TEX-SS-1D5C6" transform="translate(278,0)"></use><use data-c="1D5CE" xlink:href="#MJX-TEX-SS-1D5CE" transform="translate(1072,0)"></use><use data-c="1D5CD" xlink:href="#MJX-TEX-SS-1D5CD" transform="translate(1589,0)"></use><use data-c="1D5BE" xlink:href="#MJX-TEX-SS-1D5BE" transform="translate(1950,0)"></use><use data-c="1D5D1" xlink:href="#MJX-TEX-SS-1D5D1" transform="translate(2394,0)"></use><use data-c="27" xlink:href="#MJX-TEX-SS-27" transform="translate(2855,0)"></use></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mtext mathvariant="sans-serif">'mutex'</mtext></math></mjx-assistive-mml></mjx-container> is a binary semaphore initialized as  <mjx-container class="MathJax CtxtMenu_Attached_0" jax="SVG" tabindex="0" ctxtmenu_counter="9612" style="position: relative;"><svg xmlns="http://www.w3.org/2000/svg" width="1.131ex" height="1.507ex" role="img" focusable="false" viewBox="0 -666 500 666" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: 0px;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mn"><use data-c="31" xlink:href="#MJX-TEX-N-31"></use></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math></mjx-assistive-mml></mjx-container> and  <mjx-container class="MathJax CtxtMenu_Attached_0" jax="SVG" tabindex="0" ctxtmenu_counter="9613" style="position: relative;"><svg xmlns="http://www.w3.org/2000/svg" width="2.301ex" height="1.57ex" role="img" focusable="false" viewBox="0 -694 1017 694" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: 0px;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mtext"><use data-c="27" xlink:href="#MJX-TEX-SS-27"></use><use data-c="1D5D1" xlink:href="#MJX-TEX-SS-1D5D1" transform="translate(278,0)"></use><use data-c="27" xlink:href="#MJX-TEX-SS-27" transform="translate(739,0)"></use></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mtext mathvariant="sans-serif">'x'</mtext></math></mjx-assistive-mml></mjx-container> is a shared integer initialized as <mjx-container class="MathJax CtxtMenu_Attached_0" jax="SVG" tabindex="0" ctxtmenu_counter="9614" style="position: relative;"><svg xmlns="http://www.w3.org/2000/svg" width="1.76ex" height="1.557ex" role="img" focusable="false" viewBox="0 -666 778 688" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.05ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mn"><use data-c="30" xlink:href="#MJX-TEX-N-30"></use><use data-c="2E" xlink:href="#MJX-TEX-N-2E" transform="translate(500,0)"></use></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0.</mn></math></mjx-assistive-mml></mjx-container> </p> <pre class="prettyprint linenums lang-c_cpp prettyprinted" data-pbcklang="c_cpp" data-pbcktabsize="4" style=""><ol class="linenums"><li class="L0"><span class="pln">down </span><span class="pun">(</span><span class="pln">mutex</span><span class="pun">);</span></li><li class="L1"><span class="kwd">if</span><span class="pln"> </span><span class="pun">(</span><span class="pln">x </span><span class="pun">==</span><span class="pln"> </span><span class="lit">0</span><span class="pun">)</span><span class="pln"> </span><span class="pun">{</span></li><li class="L2"><span class="pln">    up </span><span class="pun">(</span><span class="pln">mutex</span><span class="pun">);</span></li><li class="L3"><span class="pln">    down </span><span class="pun">(</span><span class="pln">mutex</span><span class="pun">);</span></li><li class="L4"><span class="pln">    x</span><span class="pun">++;</span></li><li class="L5"><span class="pun">}</span></li><li class="L6"><span class="pln">up </span><span class="pun">(</span><span class="pln">mutex</span><span class="pun">);</span></li></ol></pre> <p>What is the maximum possible final value of&nbsp; <mjx-container class="MathJax CtxtMenu_Attached_0" jax="SVG" tabindex="0" ctxtmenu_counter="9615" style="position: relative;"><svg xmlns="http://www.w3.org/2000/svg" width="2.301ex" height="1.57ex" role="img" focusable="false" viewBox="0 -694 1017 694" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: 0px;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mtext"><use data-c="27" xlink:href="#MJX-TEX-SS-27"></use><use data-c="1D5D1" xlink:href="#MJX-TEX-SS-1D5D1" transform="translate(278,0)"></use><use data-c="27" xlink:href="#MJX-TEX-SS-27" transform="translate(739,0)"></use></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mtext mathvariant="sans-serif">'x'</mtext></math></mjx-assistive-mml></mjx-container> when  <mjx-container class="MathJax CtxtMenu_Attached_0" jax="SVG" tabindex="0" ctxtmenu_counter="9616" style="position: relative;"><svg xmlns="http://www.w3.org/2000/svg" width="2.262ex" height="1.557ex" role="img" focusable="false" viewBox="0 -666 1000 688" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.05ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mn"><use data-c="31" xlink:href="#MJX-TEX-N-31"></use><use data-c="30" xlink:href="#MJX-TEX-N-30" transform="translate(500,0)"></use></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>10</mn></math></mjx-assistive-mml></mjx-container> threads are concurrently executing the same code? </p> <p></p></div>
+          <div id="playerQImageSlot"></div>
+          <div class="player-options" id="playerOptions">
+        <div class="player-nat-wrap">
+          <div style="font-weight:bold; margin-bottom: 10px;">Your Answer: <span style="color:var(--gray-9);">Not Attempted</span></div>
+          <div style="font-weight:bold; color:var(--success);">Correct Answer Range: 10 to 10</div>
+        </div>
+      </div>
+          <div class="player-solution-box" id="playerSolutionBox" style="display: block;">
+            <div class="psb-stats">
+              <div class="psb-stat-line">
+                <b>Most Popular Choice <span class="psb-icon">i</span> :</b> <span id="psbPopular">Data not available</span>
+              </div>
+              <div class="psb-stat-line">
+                <b>Avg Attempt Rate:</b> <span id="psbAttemptRate">0%</span>
+                <b style="margin-left: 20px;">Avg Time Taken:</b> <span id="psbAvgTime">0s</span> <span class="psb-icon">i</span>
+              </div>
+            </div>
+
+            <div class="psb-content">
+              <h3 class="psb-heading">Solution</h3>
+              <div class="psb-correct-label" id="psbCorrectLabel">Correct Answer: 10 to 10</div>
+              <div class="psb-details" id="psbDetails"><img src="assets/663e8d17cdf2.png" style="max-width: 75%;"></div>
+            </div>
+          </div>
+        </div>
+</body>
+</html>

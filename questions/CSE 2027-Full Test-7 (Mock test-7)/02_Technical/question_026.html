@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technical - Question 26</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="player-qbody">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <div class="player-qnum" id="playerQNum" style="margin-bottom: 0;">Question No. 26</div>
+            <div style="display: flex; gap: 10px;">
+
+              <button id="playerBookmarkBtn" onclick="togglePlayerBookmark()" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid rgb(203, 213, 225); border-radius: 4px; background: transparent; cursor: pointer; color: rgb(71, 85, 105); font-weight: 500; transition: 0.2s; box-shadow: none;">
+                <svg viewBox="0 0 24 24" style="width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2;" id="playerBookmarkSvg"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+                <span id="playerBookmarkText" style="color: rgb(100, 116, 139);">Bookmark</span>
+              </button>
+            </div>
+          </div>
+          <div class="player-qtext" id="playerQText"><p> <meta> </p> <p>Consider three distinct systems, A, B, and C, each equipped with its own cache, denoted A, B, and C respectively.</p> <p style="margin-left:1em;">Cache A is a <mjx-container class="MathJax CtxtMenu_Attached_0" jax="SVG" tabindex="0" ctxtmenu_counter="4515" style="position: relative;"><svg xmlns="http://www.w3.org/2000/svg" width="8.925ex" height="2.032ex" role="img" focusable="false" viewBox="0 -694 3945 898" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.462ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="TeXAtom" data-mjx-texclass="ORD"><g data-mml-node="mn"><use data-c="31" xlink:href="#MJX-TEX-N-31"></use><use data-c="36" xlink:href="#MJX-TEX-N-36" transform="translate(500,0)"></use></g><g data-mml-node="mtext" transform="translate(1000,0)"><use data-c="A0" xlink:href="#MJX-TEX-N-A0"></use></g><g data-mml-node="mi" transform="translate(1250,0)"><use data-c="4B" xlink:href="#MJX-TEX-N-4B"></use><use data-c="62" xlink:href="#MJX-TEX-N-62" transform="translate(778,0)"></use><use data-c="79" xlink:href="#MJX-TEX-N-79" transform="translate(1334,0)"></use><use data-c="74" xlink:href="#MJX-TEX-N-74" transform="translate(1862,0)"></use><use data-c="65" xlink:href="#MJX-TEX-N-65" transform="translate(2251,0)"></use></g></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow data-mjx-texclass="ORD"><mn>16</mn><mtext>&nbsp;</mtext><mi data-mjx-auto-op="false">Kbyte</mi></mrow></math></mjx-assistive-mml></mjx-container> fully-associative cache.<br><br>Cache B is an <mjx-container class="MathJax CtxtMenu_Attached_0" jax="SVG" tabindex="0" ctxtmenu_counter="4516" style="position: relative;"><svg xmlns="http://www.w3.org/2000/svg" width="7.794ex" height="2.032ex" role="img" focusable="false" viewBox="0 -694 3445 898" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.462ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="TeXAtom" data-mjx-texclass="ORD"><g data-mml-node="mn"><use data-c="38" xlink:href="#MJX-TEX-N-38"></use></g><g data-mml-node="mtext" transform="translate(500,0)"><use data-c="A0" xlink:href="#MJX-TEX-N-A0"></use></g><g data-mml-node="mi" transform="translate(750,0)"><use data-c="4B" xlink:href="#MJX-TEX-N-4B"></use><use data-c="62" xlink:href="#MJX-TEX-N-62" transform="translate(778,0)"></use><use data-c="79" xlink:href="#MJX-TEX-N-79" transform="translate(1334,0)"></use><use data-c="74" xlink:href="#MJX-TEX-N-74" transform="translate(1862,0)"></use><use data-c="65" xlink:href="#MJX-TEX-N-65" transform="translate(2251,0)"></use></g></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow data-mjx-texclass="ORD"><mn>8</mn><mtext>&nbsp;</mtext><mi data-mjx-auto-op="false">Kbyte</mi></mrow></math></mjx-assistive-mml></mjx-container> direct-mapped cache.<br><br>Cache C is a <mjx-container class="MathJax CtxtMenu_Attached_0" jax="SVG" tabindex="0" ctxtmenu_counter="4517" style="position: relative;"><svg xmlns="http://www.w3.org/2000/svg" width="8.925ex" height="2.032ex" role="img" focusable="false" viewBox="0 -694 3945 898" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.462ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="TeXAtom" data-mjx-texclass="ORD"><g data-mml-node="mn"><use data-c="31" xlink:href="#MJX-TEX-N-31"></use><use data-c="36" xlink:href="#MJX-TEX-N-36" transform="translate(500,0)"></use></g><g data-mml-node="mtext" transform="translate(1000,0)"><use data-c="A0" xlink:href="#MJX-TEX-N-A0"></use></g><g data-mml-node="mi" transform="translate(1250,0)"><use data-c="4B" xlink:href="#MJX-TEX-N-4B"></use><use data-c="62" xlink:href="#MJX-TEX-N-62" transform="translate(778,0)"></use><use data-c="79" xlink:href="#MJX-TEX-N-79" transform="translate(1334,0)"></use><use data-c="74" xlink:href="#MJX-TEX-N-74" transform="translate(1862,0)"></use><use data-c="65" xlink:href="#MJX-TEX-N-65" transform="translate(2251,0)"></use></g></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow data-mjx-texclass="ORD"><mn>16</mn><mtext>&nbsp;</mtext><mi data-mjx-auto-op="false">Kbyte</mi></mrow></math></mjx-assistive-mml></mjx-container> two-way set associative cache.<br> </p> <p>All caches have sixteen-byte lines, start in the same initial state with all lines invalid, use an LRU replacement policy, and see the same sequence of memory references.</p> <p>After this sequence of memory references, which of the following statements is/are true (mark all that apply)?</p> <p></p></div>
+          <div id="playerQImageSlot"></div>
+          <div class="player-options" id="playerOptions">
+          <label class="player-opt ">
+            <input type="checkbox" name="playerOptMsq" value="0" disabled="" onchange="playerToggleMsqOption(0)">
+            <span>Cache A will always contain every line in cache B<br></span>
+            
+          </label>
+          <label class="player-opt ">
+            <input type="checkbox" name="playerOptMsq" value="1" disabled="" onchange="playerToggleMsqOption(1)">
+            <span>Cache B will always contain every line in cache C<br></span>
+            
+          </label>
+          <label class="player-opt correct-bg">
+            <input type="checkbox" name="playerOptMsq" value="2" disabled="" onchange="playerToggleMsqOption(2)">
+            <span>Cache C will always contain every line in cache B<br></span>
+            <div class="solution-tag correct">Correct Answer</div>
+          </label>
+          <label class="player-opt ">
+            <input type="checkbox" name="playerOptMsq" value="3" disabled="" onchange="playerToggleMsqOption(3)">
+            <span>Cache C will always contain every line in cache A</span>
+            
+          </label></div>
+          <div class="player-solution-box" id="playerSolutionBox" style="display: block;">
+            <div class="psb-stats">
+              <div class="psb-stat-line">
+                <b>Most Popular Choice <span class="psb-icon">i</span> :</b> <span id="psbPopular">Data not available</span>
+              </div>
+              <div class="psb-stat-line">
+                <b>Avg Attempt Rate:</b> <span id="psbAttemptRate">0%</span>
+                <b style="margin-left: 20px;">Avg Time Taken:</b> <span id="psbAvgTime">0s</span> <span class="psb-icon">i</span>
+              </div>
+            </div>
+
+            <div class="psb-content">
+              <h3 class="psb-heading">Solution</h3>
+              <div class="psb-correct-label" id="psbCorrectLabel">Correct Answer: C</div>
+              <div class="psb-details" id="psbDetails"><i>Detailed solution not provided for this question.</i></div>
+            </div>
+          </div>
+        </div>
+</body>
+</html>

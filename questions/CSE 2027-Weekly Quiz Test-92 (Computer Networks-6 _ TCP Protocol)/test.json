@@ -1,0 +1,1720 @@
+{
+  "test_name": "CSE 2027-Weekly Quiz Test-92 (Computer Networks-6 | TCP Protocol)",
+  "source_url": "https://test.mohitwithglasses.art/",
+  "rendering": {
+    "external_stylesheets": [
+      "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css",
+      "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.css",
+      "https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap",
+      "https://test.mohitwithglasses.art/css/style.css?v=5",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/skins/moono-lisa/editor.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/scayt/skins/moono-lisa/scayt.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/scayt/dialogs/dialog.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/tableselection/styles/tableselection.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/dialog/styles/dialog.css?t=N5UC"
+    ],
+    "downloaded_stylesheets": [
+      "@import url(\"styles/source_001.css\");",
+      "@import url(\"styles/source_002.css\");",
+      "@import url(\"styles/source_003.css\");",
+      "@import url(\"styles/source_004.css\");",
+      "@import url(\"styles/source_005.css\");",
+      "@import url(\"styles/source_006.css\");",
+      "@import url(\"styles/source_007.css\");",
+      "@import url(\"styles/source_008.css\");",
+      "@import url(\"styles/source_009.css\");",
+      "@import url(\"styles/inline.css\");"
+    ],
+    "inline_style_blocks": 7
+  },
+  "sections": [
+    {
+      "name": "CSE 2027-Weekly Quiz Test-92 (Computer Networks-6 | TCP Protocol)",
+      "question_count": 15,
+      "questions": [
+        {
+          "number": 1,
+          "section": "CSE 2027-Weekly Quiz Test-92 (Computer Networks-6 | TCP Protocol)",
+          "question_type": null,
+          "text": "Question No. 1\nBookmark\n\nThe figure below illustrates the variation in the congestion window size of a TCP connection over time:\n\n(On receiving 3 duplicate ACKs, the congestion window is reduced to half.)\n\nWhich of the following statements is/are correct?\n\nTCP is in the slow start phase during the time periods \n𝑡\n0\n−\n𝑡\n1\n, \n𝑡\n5\n−\n𝑡\n6\n, and \n𝑡\n8\n−\n𝑡\n9\n.\nCORRECT ANSWER\nTCP is in the congestion avoidance phase during the time periods \n𝑡\n0\n−\n𝑡\n1\n, \n𝑡\n5\n−\n𝑡\n6\n, and \n𝑡\n8\n−\n𝑡\n10\n.\nTCP receives duplicate ACKs at time points \n𝑡\n2\n and \n𝑡\n3\n.\nCORRECT ANSWER\nTCP experiences timeouts at time points \n𝑡\n2\n, \n𝑡\n3\n, and \n𝑡\n9\n.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, C",
+          "html_file": "question_001.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cn6/q_img1.png",
+              "alt": "TCP Congestion Window Graph",
+              "width": null,
+              "height": null
+            },
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cn6/1.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/quiz/wqt-cn6/q_img1.png": "6d684e6f83d0.png",
+            "/images/quiz/wqt-cn6/q_img1.png": "6d684e6f83d0.png",
+            "https://test.mohitwithglasses.art/images/quiz/wqt-cn6/1.png": "c1a17d462ba1.png",
+            "/images/quiz/wqt-cn6/1.png": "c1a17d462ba1.png"
+          }
+        },
+        {
+          "number": 2,
+          "section": "CSE 2027-Weekly Quiz Test-92 (Computer Networks-6 | TCP Protocol)",
+          "question_type": null,
+          "text": "Question No. 2\nBookmark\n\nFor a client-server application running over TCP or UDP, which of the following is true\n\nthe server program must be executed before the client program\n \nCORRECT ANSWER\nthe client program must be executed before the server program\n \nthe server program can be executed before or after the client program\n \nnone of the above\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A",
+          "html_file": "question_002.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cn6/2.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cn6/2.png": "592b9dc44729.png"
+          }
+        },
+        {
+          "number": 3,
+          "section": "CSE 2027-Weekly Quiz Test-92 (Computer Networks-6 | TCP Protocol)",
+          "question_type": null,
+          "text": "Question No. 3\nBookmark\n\nHost \n𝐴\n sends two TCP segments to Host \n𝐵\n back-to-back. Host \n𝐵\n has already received bytes up to \n110\n. The first segment sent contains \n100\n bytes with a sequence number \n111\n, and the second contains \n10\n bytes. If the second segment arrives before the first, what will be the acknowledgment number sent by Host \n𝐵\n in response?\n\n111\n\n \nCORRECT ANSWER\n211\n\n \n121\n\n \n110\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A",
+          "html_file": "question_003.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cn6/3.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cn6/3.png": "b0605cad3eab.png"
+          }
+        },
+        {
+          "number": 4,
+          "section": "CSE 2027-Weekly Quiz Test-92 (Computer Networks-6 | TCP Protocol)",
+          "question_type": null,
+          "text": "Question No. 4\nBookmark\n\nIn TCP, define cwnd to be the congestion window size and rwnd to be the receive window size; the amount of unacknowledged data can not exceed\n\nrwnd\n \ncwnd\n \nmin{cwnd, rwnd}\n \nCORRECT ANSWER\nmax{cwnd, rwnd}\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C",
+          "html_file": "question_004.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cn6/4.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cn6/4.png": "d20454c9a414.png"
+          }
+        },
+        {
+          "number": 5,
+          "section": "CSE 2027-Weekly Quiz Test-92 (Computer Networks-6 | TCP Protocol)",
+          "question_type": null,
+          "text": "Question No. 5\nBookmark\n\nProfessor Rao is explaining TCP congestion control to his students. He presents the following scenario:\n\nA TCP sender is operating in the slow start phase.\n \nThe Maximum Segment Size (MSS) \n=\n1000\n bytes.\n \nImmediately after the \n10\n𝑡\nℎ\n ACK, the Congestion Window (CWND) is \n2000\n bytes.\n \nWith this window, the sender transmits packets \n11\n and \n12\n.\n \nNow, the ACK for packet \n11\n arrives.\n\nAccording to TCP slow start rules, which new packets will the sender transmit at this point?\n\nPacket \n13\n only\n \nPackets \n13\n and \n14\n\n \nCORRECT ANSWER\nPackets \n13\n,\n14\n,\n15\n\n \nNone (the sender must wait for more ACKs)\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B",
+          "html_file": "question_005.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cn6/5.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cn6/5.png": "e0643cf8634f.png"
+          }
+        },
+        {
+          "number": 6,
+          "section": "CSE 2027-Weekly Quiz Test-92 (Computer Networks-6 | TCP Protocol)",
+          "question_type": null,
+          "text": "Question No. 6\nBookmark\n\nIf a TCP sender has \n14\n,\n600\n bytes of data in-flight (i.e., it has sent those bytes but has not yet received acknowledgment for any of them), which of these statements is NOT NECESSARILY true?\n\nThe congestion window size of the sender is at least \n10\n MSS's (or, \n14\n,\n600\n bytes)\n \nThe congestion window size of the receiver is at least \n10\n MSS's (or, \n14\n,\n600\n bytes)\n \nCORRECT ANSWER\nThe sender is expecting acknowledgment packets from the receiver\n \nThe flow control window advertised by the receiver to the sender is at least \n14\n,\n600\n bytes\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B",
+          "html_file": "question_006.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cn6/6.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cn6/6.png": "0ceea407ba57.png"
+          }
+        },
+        {
+          "number": 7,
+          "section": "CSE 2027-Weekly Quiz Test-92 (Computer Networks-6 | TCP Protocol)",
+          "question_type": null,
+          "text": "Question No. 7\nBookmark\n\nYou are watching a GO Classes Computer Networks class in one browser tab, and you also open another tab to browse a cat-related blog. Both tabs establish TCP connections, and your laptop has only one IP address.\n\nWhen a TCP segment arrives, how does the operating system decide whether it belongs to the GO Classes lecture or to the cat blog, ensuring that packets don't get mixed up?\n\nBy checking only the IP address, since both tabs are on the same machine.\n \nBy using the port numbers in the TCP header, which let the OS map each segment to the correct socket/application.\n \nCORRECT ANSWER\nBy analyzing the application-layer data inside the payload.\n \nBy ordering packets based on their arrival timing.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B",
+          "html_file": "question_007.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cn6/7.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cn6/7.png": "ad6febf665f2.png"
+          }
+        },
+        {
+          "number": 8,
+          "section": "CSE 2027-Weekly Quiz Test-92 (Computer Networks-6 | TCP Protocol)",
+          "question_type": null,
+          "text": "Question No. 8\nBookmark\n\nBob's TCP stack has received data up to byte \n560\n from Alice, but Bob's browser has only read \n60\n bytes. Bob's buffer size is \n1024\n bytes. What will be the advertised window size in the next TCP header that Bob sends?\n\n464\n\n \n524\n\n \nCORRECT ANSWER\n1024\n\n \n500\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B",
+          "html_file": "question_008.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cn6/8.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cn6/8.png": "aafac34118ff.png"
+          }
+        },
+        {
+          "number": 9,
+          "section": "CSE 2027-Weekly Quiz Test-92 (Computer Networks-6 | TCP Protocol)",
+          "question_type": null,
+          "text": "Question No. 9\nBookmark\n\nSuppose that the advertised receiver window in TCP is \n1\n Mbyte long. If a sequence number is chosen uniformly at random from the entire TCP sequence number space ( size \n=\n2\n32\n ), what is the probability that the sequence number falls inside the advertised window?\n\n1\n2\n32\n\n \n1\n2\n12\n\n \nCORRECT ANSWER\n1\n2\n20\n\n \n1\n2\n16\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B",
+          "html_file": "question_009.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cn6/9.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/quiz/wqt-cn6/9.png": "9775592ebb1a.png",
+            "/images/quiz/wqt-cn6/9.png": "9775592ebb1a.png"
+          }
+        },
+        {
+          "number": 10,
+          "section": "CSE 2027-Weekly Quiz Test-92 (Computer Networks-6 | TCP Protocol)",
+          "question_type": null,
+          "text": "Question No. 10\nBookmark\n\nAt some point, a TCP connection has the following state:\n\nCWND = 4 MSS, SSTHRESH = \n8\n MSS\n \nAll packets up to and including \n#\n411\n have been sent and acknowledged.\n \nPackets \n#\n412\n through \n#\n415\n have been sent but not yet acknowledged.\n \nPackets \n#\n416\n and later have not been sent.\n\nNow, assume TCP is in Congestion Avoidance mode.\n\nIf an ACK for packet \n#\n412\nis received, which packet(s) will be sent as a result? (Select all that apply.)\n\n#\n416\n\n \nCORRECT ANSWER\n#\n417\n\n \n#\n418\n\n \n#\n419\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A",
+          "html_file": "question_010.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cn6/10.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cn6/10.png": "d16aeb7a03d6.png"
+          }
+        },
+        {
+          "number": 11,
+          "section": "CSE 2027-Weekly Quiz Test-92 (Computer Networks-6 | TCP Protocol)",
+          "question_type": null,
+          "text": "Question No. 11\nBookmark\n\nA TCP sender has MSS = \n100\n B and a constant window size = \n400\n B.\n\n𝑝\n𝑥\n: a packet whose first byte has the sequence number \n𝑥\n.\n \n𝑡\n𝑥\n: time at which packet \n𝑝\n𝑥\n is transmitted.\n\nAt time \n𝑡\n1600\n, packet \n𝑝\n1600\n (i.e., the packet containing bytes starting from 1600 ) has just been transmitted. What is the highest ACK received by the sender by this time?\n\n1000\n\n \n1200\n\n \n1300\n\n \nCORRECT ANSWER\n1600\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C",
+          "html_file": "question_011.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cn6/11.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cn6/11.png": "bc6193bd3cd2.png"
+          }
+        },
+        {
+          "number": 12,
+          "section": "CSE 2027-Weekly Quiz Test-92 (Computer Networks-6 | TCP Protocol)",
+          "question_type": null,
+          "text": "Question No. 12\nBookmark\n\nAlice is sending data to Bob over a TCP (Transmission Control Protocol) connection in the congestion avoidance (Additive Increase, Multiplicative Decrease) phase.\n\nMaximum Segment Size (MSS) = \n100\n bytes\n \nCurrent Congestion Window (CWND) \n=\n1000\n bytes\n \nAlice sends a packet with sequence number \n801\n, and Bob replies with Acknowledgment \n(\n𝐴\n𝐶\n𝐾\n)\n=\n901\n.\n\nWhat will be the updated Congestion Window (CWND) after this acknowledgement?\n\nYour Answer: Not Attempted\nCorrect Answer Range: 1010 to 1010\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 1010 to 1010",
+          "html_file": "question_012.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cn6/12.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/quiz/wqt-cn6/12.png": "ef1a2c363402.png",
+            "/images/quiz/wqt-cn6/12.png": "ef1a2c363402.png"
+          }
+        },
+        {
+          "number": 13,
+          "section": "CSE 2027-Weekly Quiz Test-92 (Computer Networks-6 | TCP Protocol)",
+          "question_type": null,
+          "text": "Question No. 13\nBookmark\n\nConsider a TCP (Transmission Control Protocol) connection with the following parameters:\n\nMaximum Segment Size (MSS) = \n1000\n bytes\n \nInitial Congestion Window (CWND) = \n1000\n bytes\n \nSlow-Start Threshold (SSTHRESH) = \n4000\n bytes\n \nAll data up to byte \n6000\n has been acknowledged (so the next expected byte is \n6001\n ).\n\nNow the sender continues transmitting. After receiving the ACK for the 7th MSS, TCP updates its window.\nWhat will be the new CWND ?\n\nYour Answer: Not Attempted\nCorrect Answer Range: 4250 to 4250\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 4250 to 4250",
+          "html_file": "question_013.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cn6/13.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cn6/13.png": "ddb29e5a9a66.png"
+          }
+        },
+        {
+          "number": 14,
+          "section": "CSE 2027-Weekly Quiz Test-92 (Computer Networks-6 | TCP Protocol)",
+          "question_type": null,
+          "text": "Question No. 14\nBookmark\n\nConsider a TCP connection implementing congestion control. At some instant, a timeout occurs when the congestion window (cwnd) is \n32\n KB . The maximum segment size (MSS) is \n2\n KB . The sender always has data to transmit, and ACKs are never lost.\nAfter the timeout:\n\nThe congestion threshold (ssthresh) is set to half of the current congestion window.\n \nThe congestion window is reset to \n1\n MSS.\n \nThe sender resumes with a slow start until cwnd reaches ssthresh and then continues in congestion avoidance.\n\nUnder these conditions, how many round-trip times (RTTs) are required for the congestion window to grow back to \n32\n KB ?\n\n8\n RTTs\n \n11\n RTTs\n \nCORRECT ANSWER\n14\n RTTs\n \n16\n RTTs\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B",
+          "html_file": "question_014.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cn6/14.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cn6/14.png": "8ae1c4b9895a.png"
+          }
+        },
+        {
+          "number": 15,
+          "section": "CSE 2027-Weekly Quiz Test-92 (Computer Networks-6 | TCP Protocol)",
+          "question_type": null,
+          "text": "Question No. 15\nBookmark\n\nA TCP sender is transmitting a \n402\n KB file using congestion control. The parameters are:\n\nssthresh \n=\n64\n \nKB\n\n \ncwnd \n=\n2\n \nKB\n initially (slow start)\n \nMSS\n=\n2\n \nKB\n\n \nReceiver's window size \n=\n70\n \nKB\n\n \nSender always has data, and ACKs are never lost\n\nBy the time the \n9\nth RTT is completed, how much data has the receiver acknowledged?\n\n192\n KB\n \n260\n KB\n \n330\n KB\n \nCORRECT ANSWER\n400\n KB\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C",
+          "html_file": "question_015.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cn6/15.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cn6/15.png": "d97430afa0d7.png"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1644 @@
+{
+  "test_name": "CSE 2027-Topicwise Test-24 (Data Structure-5)",
+  "source_url": "https://test.mohitwithglasses.art/",
+  "rendering": {
+    "external_stylesheets": [
+      "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css",
+      "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.css",
+      "https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap",
+      "https://test.mohitwithglasses.art/css/style.css?v=5",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/skins/moono-lisa/editor.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/scayt/skins/moono-lisa/scayt.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/scayt/dialogs/dialog.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/tableselection/styles/tableselection.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/dialog/styles/dialog.css?t=N5UC"
+    ],
+    "downloaded_stylesheets": [
+      "@import url(\"styles/source_001.css\");",
+      "@import url(\"styles/source_002.css\");",
+      "@import url(\"styles/source_003.css\");",
+      "@import url(\"styles/source_004.css\");",
+      "@import url(\"styles/source_005.css\");",
+      "@import url(\"styles/source_006.css\");",
+      "@import url(\"styles/source_007.css\");",
+      "@import url(\"styles/source_008.css\");",
+      "@import url(\"styles/source_009.css\");",
+      "@import url(\"styles/inline.css\");"
+    ],
+    "inline_style_blocks": 7
+  },
+  "sections": [
+    {
+      "name": "CSE 2027-Topicwise Test-24 (Data Structure-5)",
+      "question_count": 15,
+      "questions": [
+        {
+          "number": 1,
+          "section": "CSE 2027-Topicwise Test-24 (Data Structure-5)",
+          "question_type": null,
+          "text": "Question No. 1\nBookmark\n\nSuppose we use a hash function \nℎ\n to hash \n𝑛\n distinct keys into an array \nT\n of length \n𝑚\n. Say that two distinct keys \n𝑥\n,\n𝑦\n collide under \nℎ\n if \nℎ\n(\n𝑥\n)\n=\nℎ\n(\n𝑦\n)\n. Assuming simple uniform hashing - that is, with each key mapped independently and uniformly to a random bucket - what is the probability that a given pair \n𝑥\n,\n𝑦\n of distinct keys collide?\n\n1\n𝑚\n−\n1\n1\n𝑚\nCORRECT ANSWER\n1\n𝑛\n2\n1\n𝑚\n2\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B",
+          "html_file": "question_001.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/twt_ds5/1.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/twt_ds5/1.png": "366deac03725.png",
+            "images/twt_ds5/1.png": "366deac03725.png"
+          }
+        },
+        {
+          "number": 2,
+          "section": "CSE 2027-Topicwise Test-24 (Data Structure-5)",
+          "question_type": null,
+          "text": "Question No. 2\nBookmark\n\nLet we insert the values \n74\n,\n924\n,\n83\n,\n113\n, and \n5\n in the given order into a hash table of size \n10\n,\n using the hash function \n𝑘\n%\n10\n and resolving collisions with quadratic probing. Determine which items we would encounter in order to search for the value \n65\n?\n\n924\nCORRECT ANSWER\n5\nCORRECT ANSWER\n83\n113\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, B",
+          "html_file": "question_002.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/twt_ds5/2.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/twt_ds5/2.png": "85f9a4683b14.png",
+            "images/twt_ds5/2.png": "85f9a4683b14.png"
+          }
+        },
+        {
+          "number": 3,
+          "section": "CSE 2027-Topicwise Test-24 (Data Structure-5)",
+          "question_type": null,
+          "text": "Question No. 3\nBookmark\n\nSuppose \nM\n randomly selected keys are hashed into the range \n[\n0\n…\nN\n−\n1\n]\n using a uniformly distributed hashing function. What is the probability that all \nM\n keys yield the same hash value (so all \nM\n keys collide at the same slot \n)\n?\n\n1\nN\nM\n−\n1\nCORRECT ANSWER\n1\nN\nM\nM\nN\nM\nNone of these\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A",
+          "html_file": "question_003.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/twt_ds5/3.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "images/twt_ds5/3.png": "ad94a727bb4e.png"
+          }
+        },
+        {
+          "number": 4,
+          "section": "CSE 2027-Topicwise Test-24 (Data Structure-5)",
+          "question_type": null,
+          "text": "Question No. 4\nBookmark\n\nSuppose \n𝑘\n randomly selected keys are hashed into the range \n[\n0\n…\n𝑛\n−\n1\n]\n using a uniformly distributed hashing function. Assume that \n𝑘\n≤\n𝑛\n. What is the probability that all \n𝑘\n keys yield distinct hash values (so no collisions occur)?\n\n(\n𝑛\n−\n1\n)\n!\n(\n𝑛\n−\n𝑘\n)\n!\n𝑛\n𝑘\n−\n1\nCORRECT ANSWER\n(\n𝑛\n−\n1\n)\n!\n(\n𝑛\n−\n(\n𝑘\n−\n1\n)\n)\n!\n𝑛\n𝑘\n𝑛\n!\n(\n𝑘\n−\n1\n)\n(\n𝑛\n−\n(\n𝑘\n−\n1\n)\n)\n!\n𝑛\n𝑘\nNone of these\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A",
+          "html_file": "question_004.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/twt_ds5/4.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "images/twt_ds5/4.png": "48f74fc45abf.png"
+          }
+        },
+        {
+          "number": 5,
+          "section": "CSE 2027-Topicwise Test-24 (Data Structure-5)",
+          "question_type": null,
+          "text": "Question No. 5\nBookmark\n\nAssuming the simple uniform hashing is implemented into a hash table with \n𝑚\n=\n3\n slots. What is the probability for a key to map to slot \n1\n given that key does not map to slot \n0\n?\n\nYour Answer: Not Attempted\nCorrect Answer Range: 0.5 to 0.5\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 0.5 to 0.5",
+          "html_file": "question_005.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/twt_ds5/5.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "images/twt_ds5/5.png": "951e352d86ad.png"
+          }
+        },
+        {
+          "number": 6,
+          "section": "CSE 2027-Topicwise Test-24 (Data Structure-5)",
+          "question_type": null,
+          "text": "Question No. 6\nBookmark\n\nGiven a hashing table of \n10\n entries, the hash function \nℎ\n(\n𝑥\n)\n=\n𝑥\nmod\n(\n10\n)\n and the input sequence\n{\n71\n,\n23\n,\n73\n,\n99\n,\n44\n,\n79\n,\n89\n}\nWhat will be the load factor of the hash table when collisions are resolved with open addressing and linear probing?\n\nYour Answer: Not Attempted\nCorrect Answer Range: 0.7 to 0.7\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 0.7 to 0.7",
+          "html_file": "question_006.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/twt_ds5/6.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "images/twt_ds5/6.png": "cc00b0c72e91.png"
+          }
+        },
+        {
+          "number": 7,
+          "section": "CSE 2027-Topicwise Test-24 (Data Structure-5)",
+          "question_type": null,
+          "text": "Question No. 7\nBookmark\n\nWhich of the following is is/are true?\n\nAfter hashing \n𝑛\n keys into a hash table of size \n𝑚\n that uses chaining to handle collisions, we hash two new keys \n𝑘\n1\n and \n𝑘\n2\n. Under the simple uniform hashing assumption, the probability that \n𝑘\n1\n and \n𝑘\n2\n are hashed into the same table location is exactly \n1\n/\n𝑚\n with no dependence on the number of keys \n𝑛\n.\nCORRECT ANSWER\nUnder the uniform hashing assumption, if we use a hash table of size \n𝑚\n with open addressing to hash \n3\n keys, the probability that the third inserted key needs exactly three probes before being inserted into the table is exactly \n2\n𝑚\n(\n𝑚\n−\n1\n)\n.\nCORRECT ANSWER\nWe use a hash table of size \n𝑚\n with open addressing to hash \n𝑛\n items. Under the uniform hashing assumption, the expected cost to insert another element into the table is at most \n1\n+\n𝛼\n, where \n𝛼\n=\n𝑛\n/\n𝑚\n is the average load.\nLinear probing is equivalent to double hashing with a secondary hash function of \nℎ\n2\n(\n𝑘\n)\n=\n1\n.\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, B, D",
+          "html_file": "question_007.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/twt_ds5/7.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/twt_ds5/7.png": "48df79ff3773.png",
+            "images/twt_ds5/7.png": "48df79ff3773.png"
+          }
+        },
+        {
+          "number": 8,
+          "section": "CSE 2027-Topicwise Test-24 (Data Structure-5)",
+          "question_type": null,
+          "text": "Question No. 8\nBookmark\n\nConsider an open-address hash table with uniform hashing. What is the minimum integer upper bound on the expected number of probes in an unsuccessful search when the load factor is \n3\n/\n4\n.\n\nYour Answer: Not Attempted\nCorrect Answer Range: 4 to 4\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 4 to 4",
+          "html_file": "question_008.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/twt_ds5/8.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "images/twt_ds5/8.png": "550dc05e9186.png"
+          }
+        },
+        {
+          "number": 9,
+          "section": "CSE 2027-Topicwise Test-24 (Data Structure-5)",
+          "question_type": null,
+          "text": "Question No. 9\nBookmark\n\nIf we have a linear probe hash table of size \nM\n=\n30\n,\n and a cluster of size \nC\n=\n14\n,\n the probability that a random key will be inserted into the location immediately after the cluster is __________.\n\nYour Answer: Not Attempted\nCorrect Answer Range: 0.5 to 0.5\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 0.5 to 0.5",
+          "html_file": "question_009.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/twt_ds5/9.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "images/twt_ds5/9.png": "ff228a47a8fa.png"
+          }
+        },
+        {
+          "number": 10,
+          "section": "CSE 2027-Topicwise Test-24 (Data Structure-5)",
+          "question_type": null,
+          "text": "Question No. 10\nBookmark\n\nConsider a hash table of \n9\n slots implemented with linear probing. Suppose we insert \n2\n elements in a sequence to a hash table with a simple uniform hashing assumption. What is the probability that we end up with \n2\n consecutive slots of the hash table filled?\n\nSlot \n𝑖\n and \n(\n𝑖\n+\n1\n)\nmod m\n are defined to be consecutive slots.\n\n1\n/\n2\n1\n/\n3\nCORRECT ANSWER\n1\n/\n4\n2\n/\n3\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B",
+          "html_file": "question_010.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/twt_ds5/10.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "images/twt_ds5/10.png": "252065346508.png"
+          }
+        },
+        {
+          "number": 11,
+          "section": "CSE 2027-Topicwise Test-24 (Data Structure-5)",
+          "question_type": null,
+          "text": "Question No. 11\nBookmark\n\nAn open-addressing hash table(with \n𝑚\n slots) that resolves collisions using linear probing is initially empty. Key \n𝑘\n1\n is inserted into the table first, followed by \n𝑘\n2\n,\n and then \n𝑘\n3\n (the keys themselves are drawn randomly from a universal set of keys).\n\nWhat is the probability that searching for \n𝑘\n1\n takes exactly two probes?\n\n(\n𝑚\n−\n2\n)\n/\n𝑚\n)\n3\n3\n/\n𝑚\n2\n2\n/\n𝑚\n2\nNone of these\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: D",
+          "html_file": "question_011.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/twt_ds5/11.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "images/twt_ds5/11.png": "c900e30ad957.png"
+          }
+        },
+        {
+          "number": 12,
+          "section": "CSE 2027-Topicwise Test-24 (Data Structure-5)",
+          "question_type": null,
+          "text": "Question No. 12\nBookmark\n\nSuppose you insert three keys into a hash table with \n𝑚\n slots. Assuming the simple uniform hashing assumption, and given that collisions are resolved by chaining, what is the probability that both slots \n0\n and \n1\n are empty?\n\n(\n(\n𝑚\n−\n2\n)\n/\n𝑚\n)\n3\nCORRECT ANSWER\n(\n(\n𝑚\n−\n3\n)\n/\n𝑚\n)\n3\n(\n𝑚\n/\n𝑚\n−\n1\n)\n3\n(\n(\n𝑚\n−\n2\n)\n/\n(\n𝑚\n−\n1\n)\n)\n3\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A",
+          "html_file": "question_012.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/twt_ds5/12.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/twt_ds5/12.png": "552e06219329.png",
+            "images/twt_ds5/12.png": "552e06219329.png"
+          }
+        },
+        {
+          "number": 13,
+          "section": "CSE 2027-Topicwise Test-24 (Data Structure-5)",
+          "question_type": null,
+          "text": "Question No. 13\nBookmark\n\nConsider a hash table with \n𝑚\n slots that uses chaining for collision resolution. The table is initially empty. What is the probability that after \n4\n keys are inserted that at least a chain of size \n3\n is created?\n\n4\n𝑚\n−\n3\n𝑚\n3\nCORRECT ANSWER\n𝑚\n−\n4\n𝑚\n−\n3\n(\n𝑚\n−\n1\n)\n𝑚\n−\n2\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A",
+          "html_file": "question_013.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/twt_ds5/13.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "images/twt_ds5/13.png": "e446120f2b12.png"
+          }
+        },
+        {
+          "number": 14,
+          "section": "CSE 2027-Topicwise Test-24 (Data Structure-5)",
+          "question_type": null,
+          "text": "Question No. 14\nBookmark\n\nSuppose we implement linear probing with the hash function \nℎ\n(\n𝑥\n)\n=\n𝑥\nmod\n9.\n After inserting \n7\n keys, the table is shown as below:\n\nHow many total insertion orders of keys are possible to reach the above state of the hash table?\n\nFor example, two possible insertion orders are -\n\n12\n,\n14\n,\n3\n,\n9\n,\n4\n,\n18\n,\n21\n and\n9\n,\n12\n,\n14\n,\n3\n,\n4\n,\n21\n,\n18\n\nYour Answer: Not Attempted\nCorrect Answer Range: 63 to 63\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 63 to 63",
+          "html_file": "question_014.html",
+          "images": [
+            {
+              "src": "https://lh4.googleusercontent.com/rvuD_mCCvueoSLskOknfT5OlHrS84O0oGbNy_LSi7DuMLTlv7_1gw4bDfRj3ZoDSeIWA-ADc2CbkP8aq-3MfbLeJjAliChUceiVyhkaQ6jDIGwtKSt50jkP0EM-sDkfctRcuMhcmxx21D6FBNQ",
+              "alt": "",
+              "width": null,
+              "height": "121"
+            },
+            {
+              "src": "https://test.mohitwithglasses.art/images/twt_ds5/14.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://lh4.googleusercontent.com/rvuD_mCCvueoSLskOknfT5OlHrS84O0oGbNy_LSi7DuMLTlv7_1gw4bDfRj3ZoDSeIWA-ADc2CbkP8aq-3MfbLeJjAliChUceiVyhkaQ6jDIGwtKSt50jkP0EM-sDkfctRcuMhcmxx21D6FBNQ": "b4332b77721d.png",
+            "images/twt_ds5/14.png": "d789ac9ee72a.png"
+          }
+        },
+        {
+          "number": 15,
+          "section": "CSE 2027-Topicwise Test-24 (Data Structure-5)",
+          "question_type": null,
+          "text": "Question No. 15\nBookmark\n\nConsider a hash table with \n𝑛\n buckets, where external (overflow) Chaining is used to resolve collisions. The hash function is such that the probability that a key value is hashed to a particular bucket is \n1\n/\n𝑛\n.\n\nThe hash table is initially empty and \n𝑘\n distinct values are inserted in the table. What is the probability that the first collision occurs at the \n𝑘\nth\n insertions?\n\n(\n𝑛\n−\n1\n)\n!\n(\n𝑛\n−\n𝑘\n)\n!\n𝑛\n𝑘\n−\n1\n(\n𝑛\n−\n1\n)\n!\n(\n𝑛\n−\n(\n𝑘\n−\n1\n)\n)\n!\n𝑛\n𝑘\n𝑛\n!\n(\n𝑘\n−\n1\n)\n(\n𝑛\n−\n(\n𝑘\n−\n1\n)\n)\n!\n𝑛\n𝑘\nCORRECT ANSWER\nNone of these\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C",
+          "html_file": "question_015.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/twt_ds5/15.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/twt_ds5/15.png": "9c7559bed447.png",
+            "images/twt_ds5/15.png": "9c7559bed447.png"
+          }
+        }
+      ]
+    }
+  ]
+}

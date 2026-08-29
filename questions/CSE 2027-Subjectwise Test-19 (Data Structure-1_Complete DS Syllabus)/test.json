@@ -1,0 +1,2955 @@
+{
+  "test_name": "CSE 2027-Subjectwise Test-19 (Data Structure-1|Complete DS Syllabus)",
+  "source_url": "https://test.mohitwithglasses.art/",
+  "rendering": {
+    "external_stylesheets": [
+      "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css",
+      "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.css",
+      "https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap",
+      "https://test.mohitwithglasses.art/css/style.css?v=5",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/skins/moono-lisa/editor.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/scayt/skins/moono-lisa/scayt.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/scayt/dialogs/dialog.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/tableselection/styles/tableselection.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/dialog/styles/dialog.css?t=N5UC"
+    ],
+    "downloaded_stylesheets": [
+      "@import url(\"styles/source_001.css\");",
+      "@import url(\"styles/source_002.css\");",
+      "@import url(\"styles/source_003.css\");",
+      "@import url(\"styles/source_004.css\");",
+      "@import url(\"styles/source_005.css\");",
+      "@import url(\"styles/source_006.css\");",
+      "@import url(\"styles/source_007.css\");",
+      "@import url(\"styles/source_008.css\");",
+      "@import url(\"styles/source_009.css\");",
+      "@import url(\"styles/inline.css\");"
+    ],
+    "inline_style_blocks": 7
+  },
+  "sections": [
+    {
+      "name": "CSE 2027-Subjectwise Test-19 (Data Structure-1|Complete DS Syllabus)",
+      "question_count": 30,
+      "questions": [
+        {
+          "number": 1,
+          "section": "CSE 2027-Subjectwise Test-19 (Data Structure-1|Complete DS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 1\nBookmark\n\nSuppose that you implement a queue using a null-terminated singly-linked list, maintaining a reference to the item least recently added (the front of the list) but not maintaining a reference to the item most recently added (the end of the list). What are the worst case running times for enqueue and dequeue?\n\nconstant time for both enqueue and dequeue\nconstant time for enqueue and linear time for dequeue\nlinear time for enqueue and constant time for dequeue\nCORRECT ANSWER\nlinear time for both enqueue and dequeue\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C\nDetailed solution not provided for this question.",
+          "html_file": "question_001.html",
+          "images": [],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 2,
+          "section": "CSE 2027-Subjectwise Test-19 (Data Structure-1|Complete DS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 2\nBookmark\n\nIf the variables are suitably initialized, and if \ni\n remains within appropriate bounds, then the following code implements the stack operations Push and Pop when the stack is represented as an array \nV[1\n…\nN]\n with an index variable \ni\n.\n\nPush: begin V[i]:=x; i:=i+1; end\nPop: begin i:=i-1 ; x:=V[i]; end\n\nWhich of the following gives the correct initialization for this stack implementation?\n\ni:=0\ni:=1\nCORRECT ANSWER\ni:=N-1\ni:=N\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B\nDetailed solution not provided for this question.",
+          "html_file": "question_002.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 3,
+          "section": "CSE 2027-Subjectwise Test-19 (Data Structure-1|Complete DS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 3\nBookmark\n\nWhich of the following statements about stacks, queues, and linked lists are true?\n\nStacks and queues can be implemented using arrays.\nCORRECT ANSWER\nA queue allows a user to retrieve nodes using the LIFO principle, in \nO\n(\n1\n)\n time.\nSuppose we have a circular array holding only integers, and having a capacity (maximum size) of \n𝑛\n. If the array is a circular array, then we can store more than \n𝑛\n entries in it at any given time because we can make use of the modulus operator.\nUsing a doubly-linked list, it is not possible to keep the nodes sorted.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A\nDetailed solution not provided for this question.",
+          "html_file": "question_003.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 4,
+          "section": "CSE 2027-Subjectwise Test-19 (Data Structure-1|Complete DS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 4\nBookmark\n\nSuppose that a client performs an intermixed sequence of (queue) enqueue and dequeue operations. The enqueue operations put the integers \n0\n through \n9\n in order onto the queue; the dequeue operations print out the return value.\n\nWhich of the following sequence(s) could not occur?\n\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n4\n6\n8\n7\n5\n3\n2\n9\n0\n1\nCORRECT ANSWER\n2\n5\n6\n7\n4\n8\n9\n3\n1\n0\nCORRECT ANSWER\n4\n3\n2\n1\n0\n5\n6\n7\n8\n9\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B, C, D\nDetailed solution not provided for this question.",
+          "html_file": "question_004.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 5,
+          "section": "CSE 2027-Subjectwise Test-19 (Data Structure-1|Complete DS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 5\nBookmark\n\nConsider an array-based queue implementation. Suppose we store the following variable to implement a queue\n\nfront\nback\nSIZE of the queue (number of values currently in the queue)\nCAPACITY of array  (Maximum number of elements we can put in the queue)\n\nNow, instead of storing all the above variables, we want to store fewer variables out of four variables.\n\nWhich of the following is/are correct options which tell sufficient variables to store to implement the queue?\n\nfront, back, and SIZE\nfront, back and CAPACITY\nCORRECT ANSWER\nfront and back\nfront and CAPACITY\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B\nDetailed solution not provided for this question.",
+          "html_file": "question_005.html",
+          "images": [],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 6,
+          "section": "CSE 2027-Subjectwise Test-19 (Data Structure-1|Complete DS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 6\nBookmark\n\nConsider the following piece of code which finds the size of the queue when the queue is implemented using a circular array. Back and front are pointers pointing to the back and front of the queue respectively, and cap is the capacity of the array.\n\nFill the return statement in the else part so that code works correctly to find the size of the queue.\n\nif (back >= front)\n    return back - front;\nelse\n    return _______\n\n(back \n+\ncap) \n−\nfront\nCORRECT ANSWER\ncap \n−\n (back \n+\nfront)\nfront \n−\nback\ncap \n−\n (back \n−\nfront)\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A\nDetailed solution not provided for this question.",
+          "html_file": "question_006.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 7,
+          "section": "CSE 2027-Subjectwise Test-19 (Data Structure-1|Complete DS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 7\nBookmark\n\nHere is an INCORRECT pseudocode for the algorithm which is supposed to determine whether a sequence of parentheses is balanced:\n\nDeclare a character stack\nwhile ( more input is available)\n{\n    read a character\n    if ( the character is a '(' )\n        push it on the stack\n    else if ( the character is a ')' and the stack is not empty )\n        pop a character off the stack\n    else\n        print \"unbalanced\" and exit\n}\nprint \"balanced\"\n\nWhich of these unbalanced sequences does the above code think is balanced?\n\n(\n(\n(\n)\n)\nCORRECT ANSWER\n(\n)\n)\n(\n(\n)\n(\n(\n)\n(\n)\n)\n)\n(\n(\n)\n)\n)\n(\n)\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A\nDetailed solution not provided for this question.",
+          "html_file": "question_007.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 8,
+          "section": "CSE 2027-Subjectwise Test-19 (Data Structure-1|Complete DS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 8\nBookmark\n\nSuppose\n\nA\n=\n(\nlog\n⁡\n \n𝑛\n)\n𝑘\nB\n=\n𝑛\n𝜖\n\nAssume that \n𝑘\n≥\n1\n and \n𝜖\n>\n0\n\nWhat is the relation \nbetween\n the asymptotic time complexities of \nA\n and \nB\n?\n\nA\n=\nO\n(\nB\n)\nCORRECT ANSWER\nA\n=\no\n(\nB\n)\nCORRECT ANSWER\nA\n=\nΩ\n(\n𝐵\n)\nA\n=\n𝜔\n(\n𝐵\n)\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, B\nDetailed solution not provided for this question.",
+          "html_file": "question_008.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 9,
+          "section": "CSE 2027-Subjectwise Test-19 (Data Structure-1|Complete DS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 9\nBookmark\n\nWhat is the time complexity of the code given?\n\nfor(i=1;i<=n;i++)\n    for(j=1;j<=n;j=j+i)\n        printf(\"GO Classes\");\n\nΘ\n(\n𝑛\n2\n)\nΘ\n(\n𝑛\nlog\n⁡\n𝑛\n)\nCORRECT ANSWER\nΘ\n(\n𝑛\nlog\n⁡\nlog\n⁡\n𝑛\n)\nNone of these\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B\nDetailed solution not provided for this question.",
+          "html_file": "question_009.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 10,
+          "section": "CSE 2027-Subjectwise Test-19 (Data Structure-1|Complete DS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 10\nBookmark\n\nWhat will be the time complexity of following pseudo code?\n\ns=1\nwhile s <= (log n)*(log n)\n    s=3*s;\n\nΘ\n(\n(\nlog\n⁡\n𝑛\n)\n2\n)\nΘ\n(\nlog\n⁡\n𝑛\n)\nΘ\n(\nlog\n⁡\nlog\n⁡\n𝑛\n)\nCORRECT ANSWER\nΘ\n(\nlog\n⁡\nlog\n⁡\nlog\n⁡\n𝑛\n)\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C\nDetailed solution not provided for this question.",
+          "html_file": "question_010.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 11,
+          "section": "CSE 2027-Subjectwise Test-19 (Data Structure-1|Complete DS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 11\nBookmark\n\nConsider a sorted circular doubly-linked list where the head element points to the smallest element in the list. Which of the following(s) is/are true?\n\nAsymptotic time complexity of finding the smallest element in the list is \n𝑂\n(\n1\n)\nCORRECT ANSWER\nAsymptotic time complexity of finding the largest element in the list is \n𝑂\n(\n1\n)\nCORRECT ANSWER\nAsymptotic time complexity of determining whether a given element e appears in the list is \n𝑂\n(\nlog\n⁡\n𝑛\n)\nAsymptotic time complexity of deleting a given element e in the list (not including the cost of finding it) is \n𝑂\n(\n1\n)\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, B, D\nDetailed solution not provided for this question.",
+          "html_file": "question_011.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 12,
+          "section": "CSE 2027-Subjectwise Test-19 (Data Structure-1|Complete DS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 12\nBookmark\n\nThe concatenation of \n2\n lists can be performed \n𝑂\n(\n1\n)\n time.\n\nFollowing are the constraints -\n\nOnly Pointer to head is given\nSwap of node values is not allowed\nThe order should be preserved in concatenation. I.e. first list end node should point to the second list first node.\n\nWhich of the following implementations of the list should be used?\n\nSingly Linked List\nDoubly Linked List\nCircular Linked List\nCircular Doubly Linked List\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: D\nDetailed solution not provided for this question.",
+          "html_file": "question_012.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 13,
+          "section": "CSE 2027-Subjectwise Test-19 (Data Structure-1|Complete DS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 13\nBookmark\n\nConsider the following singly linked list where the head points to the first node of the linked list.\n\n\nIf we execute the following code on the above-linked list then what will be the final linked list?\n\nNode *p, *addNode;\np = head->next;\naddNode = createNode(6); \naddNode->next = p->next;\np->next = addNode;\n\nHere \ncreateNode()\n is a function that takes an integer value and creates a node using \nmalloc\n,\n sets the data field to an integer value, and the next field to $ extsf{NULL}, and then it returns the pointer to the node created.\n\n2\n→\n4\n→\n6\n→\n8\n→\n10\nCORRECT ANSWER\n2\n→\n4\n→\n8\n→\n6\n→\n10\n2\n→\n4\n→\n8\n→\n10\n2\n→\n6\n→\n4\n→\n8\n→\n10\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A\nDetailed solution not provided for this question.",
+          "html_file": "question_013.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/go-swt-ds-1/q_img1.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/go-swt-ds-1/q_img1.png": "e1a4dc290058.png"
+          }
+        },
+        {
+          "number": 14,
+          "section": "CSE 2027-Subjectwise Test-19 (Data Structure-1|Complete DS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 14\nBookmark\n\nWhat is the output of the following function for the head pointing to the first node of the following linked list?\n1\n→\n5\n→\n9\n→\n4\n→\n7\n→\n6\n\nvoid myFunction(struct node* head)\n{\n    if(head == NULL)\n        return;\n    printf(\"%d \", head->data);\n    if(head->next != NULL )\n        myFunction(head->next->next);\n    printf(\"%d \", head->data);\n}\n\n1\n9\n7\n7\n9\n1\nCORRECT ANSWER\n1\n9\n7\n1\n9\n7\n1\n9\n7\n1\n9\n7\n6\n4\n5\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A\nDetailed solution not provided for this question.",
+          "html_file": "question_014.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 15,
+          "section": "CSE 2027-Subjectwise Test-19 (Data Structure-1|Complete DS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 15\nBookmark\n\nConsider the function insertBeginning() below which inserts a node in the beginning of a doubly linked list.\nChoose the correct option to fill commented line in below code such that insertBeginning() works as stated.\n\nAssuming that \"struct node\" is a structure with three usual fields for a doubly linked list (prev, next, and val), where all the fields work as expected by their name i.e. prev points to the previous node and so on.\n\nstruct node * insertBeginning(struct node *head, int val){\n    struct node *newNode = malloc(sizeof( struct node ));\n    newNode->value = val;\n    // your code goes here\n    return head;\n}\n\n \nnewNode->prev = NULL;\nnewNode->next = head;\nhead->prev =newNode;\nhead =newNode;\nCORRECT ANSWER\n \nnewNode->prev = head;\nnewNode->next = NULL;\nhead->prev =newNode;\nhead =newNode;\n \nnewNode->prev = head;\nnewNode->next = NULL;\nhead->next =newNode;\nhead =newNode;\n \nnewNode->prev = NULL;\nnewNode->next = head;\nhead->prev =newNode;\nhead =newNode->next;\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A\nDetailed solution not provided for this question.",
+          "html_file": "question_015.html",
+          "images": [],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 16,
+          "section": "CSE 2027-Subjectwise Test-19 (Data Structure-1|Complete DS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 16\nBookmark\n\nSuppose we have a min-heap holding \n𝑛\n numbers. We want to visit every number in the heap that is less than a given value \n𝑥\n. Let \n𝑚\n is the number of elements that satisfy the condition. Let the height of the heap is \nℎ\n then what is the worst-case time complexity for such traversal?\n\n𝜃\n(\nℎ\n)\n𝜃\n(\n𝑚\n)\nCORRECT ANSWER\n𝜃\n(\n𝑛\n)\n𝜃\n(\nℎ\n+\n𝑚\n)\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B\nDetailed solution not provided for this question.",
+          "html_file": "question_016.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 17,
+          "section": "CSE 2027-Subjectwise Test-19 (Data Structure-1|Complete DS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 17\nBookmark\n\nLet head is a pointer to first node of following linked list -\n\n4\n→\n2\n→\n5\n→\n2\n\nint sumlinked(Node *head)\n{\n    int sum=0;\n    int i=0;\n    for (; head != NULL; head = head→ next) {\n        if (i % 2 == 0)\n            sum += head→ key;\n        else\n            sum -= head→ key;\n            i++;\n    }\n    return sum;\n}\n\nWhat will be the output if head is passed to above function?\n\n3\n5\nCORRECT ANSWER\n−\n3\n−\n5\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B\nDetailed solution not provided for this question.",
+          "html_file": "question_017.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 18,
+          "section": "CSE 2027-Subjectwise Test-19 (Data Structure-1|Complete DS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 18\nBookmark\n\nSay the following tree was obtained by inserting the element \n42\n into an AVL tree. The tree no longer satisfies the AVL invariant, but the invariant can be re-established by performing two rotate operations.\n\nWhat will be the root of tree after rotations?\n\nYour Answer: Not Attempted\nCorrect Answer Range: 10 to 10\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 10 to 10\nDetailed solution not provided for this question.",
+          "html_file": "question_018.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/go-swt-ds-1/q_img2.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/go-swt-ds-1/q_img2.png": "e0ac89584562.png"
+          }
+        },
+        {
+          "number": 19,
+          "section": "CSE 2027-Subjectwise Test-19 (Data Structure-1|Complete DS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 19\nBookmark\n\nConsider \nN\n employee records to be stored in memory for on-line retrieval. Each employee record is uniquely identified by a social security number. Consider the following ways to store the \nN\n records.\n\nFor the structures I-IV, respectively, the average time for an efficient program to find an employee record, given the social security number as key, is which of the following?\n\n\t\nI\n―\n\t\nII\n―\n\t\nIII\n―\n\t\nIV\n―\n\n\nA.\n\t\nO\n(\nlog\n⁡\nN\n)\n\t\nO(N)\n\t\nO(N)\n\t\nO\n(\nlog\n⁡\nN\n)\n\n\nB.\n\t\nO(N)\n\t\nO\n(\nlog\n⁡\nN)\n\t\nO(N)\n\t\nO(N)\n\n\nC.\n\t\nO\n(\nlog\n⁡\nN\n)\n\t\nO\n(\nlog\n⁡\nN\n)\n\t\nO(N)\n\t\nO(1)\n\n\nD.\n\t\nO(N)\n\t\nO(N)\n\t\nO(N)\n\t\nO(1)\n\nAn array sorted by social security number\nCORRECT ANSWER\nA linked list sorted by social security number\nA linked list not sorted\nA balanced binary search tree with social security number as key\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A\nDetailed solution not provided for this question.",
+          "html_file": "question_019.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 20,
+          "section": "CSE 2027-Subjectwise Test-19 (Data Structure-1|Complete DS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 20\nBookmark\n\nRank the following functions by increasing order of growth; that is, find an arrangement \n𝑔\n1\n,\n𝑔\n2\n,\n𝑔\n3\n,\n𝑔\n4\n of the functions satisfying \n𝑔\n1\n=\n𝑂\n(\n𝑔\n2\n)\n,\n𝑔\n2\n=\n𝑂\n(\n𝑔\n3\n)\n,\n𝑔\n3\n=\n𝑂\n(\n𝑔\n4\n)\n.\n(\n For example, the correct ordering of \n𝑛\n2\n,\n𝑛\n4\n,\n𝑛\n,\n𝑛\n3\n is \n𝑛\n,\n𝑛\n2\n,\n𝑛\n3\n,\n𝑛\n4\n)\n\n\n𝑓\n1\n=\n(\n𝑛\n!\n)\n1\n/\n𝑛\n𝑓\n2\n=\nlog\n⁡\n𝑛\n𝑛\n𝑓\n3\n=\n𝑛\n𝑛\n1\n/\n2\n𝑓\n4\n=\n𝑛\nlog\n⁡\n𝑛\nlog\n⁡\nlog\n⁡\n𝑛\n\n𝑓\n1\n,\n𝑓\n2\n,\n𝑓\n3\n,\n𝑓\n4\n𝑓\n3\n,\n𝑓\n2\n,\n𝑓\n4\n,\n𝑓\n1\n𝑓\n1\n,\n𝑓\n2\n,\n𝑓\n4\n,\n𝑓\n3\nCORRECT ANSWER\n𝑓\n2\n,\n𝑓\n4\n,\n𝑓\n1\n,\n𝑓\n3\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C\nDetailed solution not provided for this question.",
+          "html_file": "question_020.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 21,
+          "section": "CSE 2027-Subjectwise Test-19 (Data Structure-1|Complete DS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 21\nBookmark\n\nThe iterated logarithm of a number \n𝑛\n, denoted by \nlog\n∗\n⁡\n𝑛\n, is defined as the minimum number of successive applications of the base-2 logarithm required to reduce the value to at most 1.\n\nFormally,\nlog\n∗\n⁡\n𝑛\n=\nmin\n{\n𝑘\n|\nlog\n⁡\nlog\n⁡\n⋯\nlog\n⏟\n𝑘\n \ntimes\n𝑛\n≤\n1\n}\n.\nExamples:\nlog\n∗\n⁡\n2\n=\n1\n,\nlog\n∗\n⁡\n4\n=\n2\n,\nlog\n∗\n⁡\n16\n=\n3\n,\nlog\n∗\n⁡\n65536\n=\n4\n,\nlog\n∗\n⁡\n(\n2\n65536\n)\n=\n5.\n\n\nAssume that log() computes the base-2 logarithm.\n\nWhich of the following correctly represent or implement \nlog\n∗\n⁡\n𝑛\n?\n\nA.\nint iteratedLog(double n)\n{\n    if (n > 1.0) {\n        return 1 + iteratedLog(log(n));\n    }\n    return 0;\n}\n\n\tB.\nint iteratedLog(double n)\n{\n    int count = 0;\n    while (n > 1.0) {\n        n = log(n);\n        count++;\n    }\n    return count;\n}\n\n\nC.\n\nlog\n∗\n⁡\n𝑛\n=\n{\n0\n,\n\t\n𝑛\n≤\n1\n,\n\n\n1\n+\nlog\n∗\n⁡\n(\nlog\n⁡\n𝑛\n)\n,\n\t\n𝑛\n>\n1.\n\tD.\n\nlog\n∗\n⁡\n(\n2\n𝑚\n)\n=\n{\n1\n+\nlog\n∗\n⁡\n(\n𝑚\n)\n\t\n if \n𝑚\n>\n1\n\n\n0\n\t\n if \n𝑚\n≤\n0\n\n\n1\n\t\n if \n0\n<\n𝑚\n≤\n1\n\nA\nCORRECT ANSWER\nB\nCORRECT ANSWER\nC\nCORRECT ANSWER\nD\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, B, C, D\nDetailed solution not provided for this question.",
+          "html_file": "question_021.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 22,
+          "section": "CSE 2027-Subjectwise Test-19 (Data Structure-1|Complete DS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 22\nBookmark\n\nWhat will be the time complexity of \nfun()\n?\n\nint fun(int n) {\n    int count = 0;\n    for (int i = n; i > 0; i /= 2)\n        for (int j = 0; j < i; j++)\n            count += 1;\n    return count;\n}\n\nΘ\n(\n𝑛\n)\nCORRECT ANSWER\nΘ\n(\n𝑛\nlog\n⁡\n𝑛\n)\nΘ\n(\n𝑛\n2\n)\nΘ\n(\n(\nlog\n⁡\n𝑛\n)\n2\n)\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A\nDetailed solution not provided for this question.",
+          "html_file": "question_022.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 23,
+          "section": "CSE 2027-Subjectwise Test-19 (Data Structure-1|Complete DS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 23\nBookmark\n\nWhat is the time complexity of the code given?\n\nfor (i = n; i > 0; i--) {\n    for (j = 1; j < n; j = j * 2) {\n        for (k = 0; k < j; k++) {\n            printf(\"hi\");\n        }\n    }\n}\n\nΘ\n(\n𝑛\n)\nΘ\n(\n𝑛\n2\n)\nCORRECT ANSWER\nΘ\n(\n𝑛\n3\n)\nΘ\n(\n𝑛\n2\nlog\n⁡\n𝑛\n)\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B\nDetailed solution not provided for this question.",
+          "html_file": "question_023.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 24,
+          "section": "CSE 2027-Subjectwise Test-19 (Data Structure-1|Complete DS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 24\nBookmark\n\nSuppose we have a Node data structure declared as follows:\n\nstruct Node\n{\n    int item;\n    Node *next;\n};\n\nWhat value does this function return, assuming that its argument is a properly formed singly linked list with a null pointer in the next field of the last Node?\n\nint func(Node * arg) {\n    if (arg == NULL) {\n        return 0;\n    } \n    else {\n        if (arg -> item >0) return 1 + func(arg ->next);\n        else\n            return func(arg -> next);\n    }\n}\n\nReturns the sum of the positive numbers in the list\nReturns the number of positive numbers in the list\nCORRECT ANSWER\nReturns the number of negative numbers in the list\nDoes not execute correctly because it never reaches a base case\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B\nDetailed solution not provided for this question.",
+          "html_file": "question_024.html",
+          "images": [],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 25,
+          "section": "CSE 2027-Subjectwise Test-19 (Data Structure-1|Complete DS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 25\nBookmark\n\nConsider the following program.  \nprintlist()\n is a function that takes the head of a linked list and prints all nodes values separated by comma. Node is typedefed singly linked list type struct.\n\nvoid insert1(Node *head,int data)\n{\n    Node *NewNode= (Node *)malloc(sizeof(Node));\n    NewNode->value=data;\n    NewNode->next=head;\n    head=NewNode;\n}\nvoid insert2(Node **head_ref,int data)\n{\n    Node *NewNode= (Node *)malloc(sizeof(Node));\n    NewNode->value=data;\n    NewNode->next=*(head_ref);\n    *(head_ref)=NewNode;\n}\nint main()\n{\n    /* create a linked list 1->2->3->4->5 \nand head points to the first node.*/\n    insert1(head,9);\n    printlist(head); //Line X\n \n    //The list is restored to its initial state\n \n    insert2(&head,9);\n    printlist(head); //Line Y\n}\n\nWhich of the following is/are true about the above program?\n\nLine \nX\n prints \n9\n,\n1\n,\n2\n,\n3\n,\n4\n,\n5\nLine \nY\n prints \n9\n,\n1\n,\n2\n,\n3\n,\n4\n,\n5\nCORRECT ANSWER\nLine \nX\n prints \n1\n,\n2\n,\n3\n,\n4\n,\n5\nCORRECT ANSWER\nLine \nY\n prints \n1\n,\n2\n,\n3\n,\n4\n,\n5\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B, C\nDetailed solution not provided for this question.",
+          "html_file": "question_025.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 26,
+          "section": "CSE 2027-Subjectwise Test-19 (Data Structure-1|Complete DS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 26\nBookmark\n\nConsider the function removeElements(int marker), which intends to remove all nodes with value equal to marker from the link list, leaving the rest intact. If no node with value marker exists in the list, then the list should left unchanged.\nFor example: calling removeElements(head, \n12\n)\n on the linked list \n:\n5\n→\n12\n→\n6\n→\n3\n→\n12\n→\n12\n→\n9\n should result in \n:\n5\n→\n6\n→\n3\n→\n9.\n\nvoid removeElements(Node * head, int marker) {\n    Node * current = head;\n    while (current != NULL) {\n        if (current -> next != NULL && current -> next -> data == marker) {\n            Node * newNext = current -> next -> next;\n            while (newNext != NULL && newNext -> data == marker) {\n                newNext = newNext -> next;\n            }\n            current -> next = newNext;\n        }\n        current = current -> next;\n    }\n}\n\nNode is singly linked list type typedef structure and head always points to the first node of linked list.\nWhich of the option(s) is/are correct about removeElements() if we call this function from the main() function of some C program.\n\nremoveElements(head, \n12\n)\n on linked list \n:\n5\n→\n12\n→\n6\n→\n3\n→\n12\n→\n12\n→\n9\n would result in \n:\n5\n→\n6\n→\n3\n→\n9.\nCORRECT ANSWER\nremoveElements(head, \n12\n)\n on linked list \n:\n12\n→\n6\n→\n3\n→\n12\n→\n12\n→\n9\n would result in \n:\n6\n→\n3\n→\n9.\nremoveElements(head, \n12\n)\n on linked list \n:\n6\n→\n3\n→\n12\n→\n12\n would result in \n:\n6\n→\n3.\nCORRECT ANSWER\nremoveElements(head, \n12\n)\n on linked list \n:\n12\n→\n6\n→\n3\n→\n12\n→\n12\n would result in \n:\n6\n→\n3.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, C\nDetailed solution not provided for this question.",
+          "html_file": "question_026.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 27,
+          "section": "CSE 2027-Subjectwise Test-19 (Data Structure-1|Complete DS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 27\nBookmark\n\nConsider the following function recursive_remove().\n\nNode* recursive_remove(Node* head, int x)\n{\n    if (head == NULL)\n        return NULL;\n    if (head->value == x)\n    {\n        Node* tmp = head->next;\n        free(head);\n        return recursive_remove(tmp, x);\n    }\n    else\n    {\n        head->next = recursive_remove(head->next, x);\n        return head;\n    }\n}\n\nIf we call the function recursive_remove(head, \n2\n)\n on the following linked list then \n1\n→\n2\n→\n2\n→\n8\n→\n6\n→\n2\n→\n2\n\nFinal LinkedList will be \n1\n,\n2\n,\n8\n,\n6\n,\n2\n,\n2\nFinal LinkedList will be \n1\n,\n8\n,\n6\nCORRECT ANSWER\nFinal LinkedList will be \n1\n,\n8\n,\n6\n,\n2\n,\n2\nNone of the above\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B\nDetailed solution not provided for this question.",
+          "html_file": "question_027.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 28,
+          "section": "CSE 2027-Subjectwise Test-19 (Data Structure-1|Complete DS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 28\nBookmark\n\nConsider the following function \nfun()\n that takes the head of a linked list.\n\nstruct node {\n    int value;\n    struct node *next;\n};\ntypedef struct node Node;\n \nint fun(Node *head){\n    if(head== NULL) return 1;\n    Node *p,*q;\n    p = head;\n    q = p->next;\n    while(q!=NULL && q!=p){\n        q = q->next;\n    if(q==NULL) return 1;\n    q = q->next;\n    p = p->next;\n    }\nreturn (q==NULL);\n}\n\nWe say, a linked list has a loop if the last node of linked list points to some node of linked list and does not point to NULL.\n\nWhat does the above function do?\n\nReturns \n0\n is there is loop in linked list\nCORRECT ANSWER\nReturns \n1\n is there is loop in linked list\nReturns \n0\n is length of the linked list is even\nFunction may go to infinite loop if there is a loop in linked list\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A\nDetailed solution not provided for this question.",
+          "html_file": "question_028.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 29,
+          "section": "CSE 2027-Subjectwise Test-19 (Data Structure-1|Complete DS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 29\nBookmark\n\nConsider an unsorted singly linked list.\n\nSuppose it has as its representation with a head and tail pointer (i.e., pointers to the first and last nodes in the list). Given that representation, which of the following operations could be implemented in \n𝑂\n(\n1\n)\n time?\n\nInsert item at the front of the list\nInsert item at the rear of the list\nDelete the front item from the list\nDelete rear item from the list\n\n \n\nI and II\nI and III\nI, II, and III\nCORRECT ANSWER\nI, II, and IV\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C\nDetailed solution not provided for this question.",
+          "html_file": "question_029.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 30,
+          "section": "CSE 2027-Subjectwise Test-19 (Data Structure-1|Complete DS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 30\nBookmark\n\nSuppose there are two singly linked lists both of which intersect at some point and become a single linked list. See figure for visual understanding.\n\nThe head or start pointers of both the lists are known, but the intersecting node is not known. Also, the number of nodes in each of the list before they intersect are unknown and both list may have it different i.e. List \n1\n may have m nodes before it reaches intersection point and List \n2\n might have n nodes before it reaches intersection point where \n𝑚\n(\n≥\n2\n)\n and \n𝑛\n(\n≥\n2\n)\n may be\n\n𝑚\n=\n𝑛\n,\n𝑚\n<\n𝑛\n or\n𝑚\n>\n𝑛\n\nConsider the below algorithm which tries to find out the intersecting point of both linked lists -\nHere \nM\n and \nN\n are total lengths of linked list \n1\n and \n2\n respectively. That is, \nM\n=\n𝑚\n+\n𝑡\n and \nN\n=\n𝑛\n+\n𝑡\n.\n\nTraverse the two linked lists to find \nM\n and \nN\n.\nGet back to the heads, then traverse \n|\nM - N\n|\n nodes on the long list.\nNow start walking in the first linked list too and compare the nodes until you find the common ones. I.e. if \nM\n=\n4\n and \nN\n=\n6\n then we will compare 1st node address in linked list \n1\n with \n3\nrd node address in linked list \n2\n,\n then \n2\nnd node address in linked list \n1\n and \n4\nth node address in linked list \n2\n,\n and so on.\n\nWhich of the following is/are correct about this algorithm?\n\nAlgorithm will fail to detect the intersection point for \n𝑚\n=\n𝑛\n.\nAlgorithm will fail to detect the intersection point for \n𝑚\n<\n𝑛\n.\nAlgorithm will correctly detect the intersection point for every input and the time complexity of the algorithm is \n𝑂\n(\nM+N\n)\n.\nCORRECT ANSWER\nAlgorithm will correctly detect the intersection point for every input and the time complexity of the algorithm is \n𝑂\n(\nMN\n)\n.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C\nDetailed solution not provided for this question.",
+          "html_file": "question_030.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/go-swt-ds-1/q_img3.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/go-swt-ds-1/q_img3.png": "3898b3a5731b.png"
+          }
+        }
+      ]
+    }
+  ]
+}

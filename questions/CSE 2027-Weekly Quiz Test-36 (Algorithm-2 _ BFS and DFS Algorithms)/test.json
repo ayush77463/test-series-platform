@@ -1,0 +1,2023 @@
+{
+  "test_name": "CSE 2027-Weekly Quiz Test-36 (Algorithm-2 | BFS and DFS Algorithms)",
+  "source_url": "https://test.mohitwithglasses.art/",
+  "rendering": {
+    "external_stylesheets": [
+      "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css",
+      "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.css",
+      "https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap",
+      "https://test.mohitwithglasses.art/css/style.css?v=5",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/skins/moono-lisa/editor.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/scayt/skins/moono-lisa/scayt.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/scayt/dialogs/dialog.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/tableselection/styles/tableselection.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/dialog/styles/dialog.css?t=N5UC"
+    ],
+    "downloaded_stylesheets": [
+      "@import url(\"styles/source_001.css\");",
+      "@import url(\"styles/source_002.css\");",
+      "@import url(\"styles/source_003.css\");",
+      "@import url(\"styles/source_004.css\");",
+      "@import url(\"styles/source_005.css\");",
+      "@import url(\"styles/source_006.css\");",
+      "@import url(\"styles/source_007.css\");",
+      "@import url(\"styles/source_008.css\");",
+      "@import url(\"styles/source_009.css\");",
+      "@import url(\"styles/inline.css\");"
+    ],
+    "inline_style_blocks": 7
+  },
+  "sections": [
+    {
+      "name": "CSE 2027-Weekly Quiz Test-36 (Algorithm-2 | BFS and DFS Algorithms)",
+      "question_count": 15,
+      "questions": [
+        {
+          "number": 1,
+          "section": "CSE 2027-Weekly Quiz Test-36 (Algorithm-2 | BFS and DFS Algorithms)",
+          "question_type": null,
+          "text": "Question No. 1\nBookmark\n\nConsider a graph \n𝐺\n. Let \n𝑇\n be a BFS tree with root \n𝑟\n.\nLet \n𝑑\n(\n𝑢\n,\n𝑣\n)\n denote the length of the shortest path between nodes \n𝑢\n and \n𝑣\n.\nIf a vertex \n𝑣\n is visited before a vertex \n𝑢\n in the BFS traversal, which of the following statements is true?\n\n𝑑\n(\n𝑟\n,\n𝑣\n)\n>\n𝑑\n(\n𝑟\n,\n𝑢\n)\n𝑑\n(\n𝑟\n,\n𝑣\n)\n=\n𝑑\n(\n𝑟\n,\n𝑢\n)\n𝑑\n(\n𝑟\n,\n𝑣\n)\n<\n𝑑\n(\n𝑟\n,\n𝑢\n)\n𝑑\n(\n𝑟\n,\n𝑣\n)\n≤\n𝑑\n(\n𝑟\n,\n𝑢\n)\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: D",
+          "html_file": "question_001.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-algo2/1.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/quiz/wqt-algo2/1.png": "2766e172b914.png",
+            "/images/quiz/wqt-algo2/1.png": "2766e172b914.png"
+          }
+        },
+        {
+          "number": 2,
+          "section": "CSE 2027-Weekly Quiz Test-36 (Algorithm-2 | BFS and DFS Algorithms)",
+          "question_type": null,
+          "text": "Question No. 2\nBookmark\n\nConsider the tree below. The search starts from the green node at the top. The yellow node is highlighted. Whenever there is a choice among multiple children, both BFS and DFS choose the leftmost child first.\n\n\n\nWhich algorithm will visit the least number of nodes before reaching the yellow node?\n\nBFS\nCORRECT ANSWER\nDFS\nNeither BFS nor DFS will ever reach to the Yellow node\nBFS and DFS visit the same number of nodes before reaching the yellow node\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A",
+          "html_file": "question_002.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-algo2/q2_img1.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            },
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-algo2/2.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-algo2/q2_img1.png": "d100b7159b90.png",
+            "/images/quiz/wqt-algo2/2.png": "e807f890b6b9.png"
+          }
+        },
+        {
+          "number": 3,
+          "section": "CSE 2027-Weekly Quiz Test-36 (Algorithm-2 | BFS and DFS Algorithms)",
+          "question_type": null,
+          "text": "Question No. 3\nBookmark\n\nLet \n𝐺\n be a connected undirected graph. Suppose we perform both BFS and DFS starting from the same root vertex \n𝑟\n. Which of the following is true regarding the depth of the BFS tree and the DFS tree (both rooted at \n𝑟\n )?\n\nThe depth of the BFS tree is always greater than or equal to the depth of the DFS tree.\nThe depth of the BFS tree is always strictly smaller than the depth of the DFS tree.\nThe depth of the DFS tree is always greater than or equal to the depth of the BFS tree.\nCORRECT ANSWER\nThe depths of BFS and DFS trees are always equal.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C",
+          "html_file": "question_003.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-algo2/3.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-algo2/3.png": "cb34d79039aa.png"
+          }
+        },
+        {
+          "number": 4,
+          "section": "CSE 2027-Weekly Quiz Test-36 (Algorithm-2 | BFS and DFS Algorithms)",
+          "question_type": null,
+          "text": "Question No. 4\nBookmark\n\nLet \n𝐺\n be a simple undirected graph and let \n𝑇\n𝐵\n be a breadth first search (BFS) tree of \n𝐺\n. For every edge \n(\n𝑢\n,\n𝑣\n)\n of \n𝐺\n, let \n𝑑\n(\n𝑢\n)\n and \n𝑑\n(\n𝑣\n)\n denote the depths of \n𝑢\n and \n𝑣\n in \n𝑇\n𝐵\n.\n\nWhich of the following must necessarily hold?\n\n|\n𝑑\n(\n𝑢\n)\n−\n𝑑\n(\n𝑣\n)\n|\n≤\n1\nCORRECT ANSWER\n|\n𝑑\n(\n𝑢\n)\n−\n𝑑\n(\n𝑣\n)\n|\n=\n1\n|\n𝑑\n(\n𝑢\n)\n−\n𝑑\n(\n𝑣\n)\n|\n≥\n1\n|\n𝑑\n(\n𝑢\n)\n−\n𝑑\n(\n𝑣\n)\n|\n=\n0\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A",
+          "html_file": "question_004.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-algo2/4.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-algo2/4.png": "e3448b2338a8.png"
+          }
+        },
+        {
+          "number": 5,
+          "section": "CSE 2027-Weekly Quiz Test-36 (Algorithm-2 | BFS and DFS Algorithms)",
+          "question_type": null,
+          "text": "Question No. 5\nBookmark\n\nConsider the given graph shown below:\n\n\n\n\nStart a depth-first search (DFS) from node \n1\n, always visiting the smallestnumbered neighbor first.\n\nLet \n𝑑\n(\n𝑣\n)\n denote the discovery time of vertex \n𝑣\n, and let \n𝑓\n(\n𝑣\n)\n denote its finish time.\n\nWhich of the following relations is always true? (select all that apply)\n\n​​​A. \n𝑑\n(\n3\n)\n<\n𝑑\n(\n7\n)\n<\n𝑓\n(\n7\n)\n<\n𝑓\n(\n3\n)\n\nB. \n𝑑\n(\n4\n)\n<\n𝑑\n(\n2\n)\n<\n𝑓\n(\n2\n)\n<\n𝑓\n(\n4\n)\n\nC. \n𝑑\n(\n5\n)\n<\n𝑑\n(\n6\n)\n<\n𝑓\n(\n6\n)\n<\n𝑓\n(\n5\n)\n\nD. \n𝑑\n(\n7\n)\n<\n𝑑\n(\n6\n)\n<\n𝑓\n(\n7\n)\n<\n𝑓\n(\n6\n)\n\nA\nCORRECT ANSWER\nB\nCORRECT ANSWER\nC\nCORRECT ANSWER\nD\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, B, C",
+          "html_file": "question_005.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-algo2/q5_img2.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            },
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-algo2/5.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-algo2/q5_img2.png": "66846d894bfc.png",
+            "/images/quiz/wqt-algo2/5.png": "5b4f88a89540.png"
+          }
+        },
+        {
+          "number": 6,
+          "section": "CSE 2027-Weekly Quiz Test-36 (Algorithm-2 | BFS and DFS Algorithms)",
+          "question_type": null,
+          "text": "Question No. 6\nBookmark\n\nConsider a directed graph with \n𝑛\n vertices arranged in a path:\n\nFor each \n1\n≤\n𝑖\n<\n𝑛\n there is the forward edge \n(\n𝑖\n,\n𝑖\n+\n1\n)\n.\nIn addition, for every pair \n𝑖\n>\n𝑗\n there is an edge \n(\n𝑖\n,\n𝑗\n)\n.\n\n\nA depth-first search (DFS) is performed on this graph.\nWhat are the minimum and maximum possible numbers of back edges, depending only on the order in which DFS explores vertices?\n \n\n \n\nMinimum \n=\n0\n,\n Maximum \n=\n𝑛\n−\n1\nMinimum \n=\n𝑛\n−\n1\n,\n Maximum \n=\n𝑛\n(\n𝑛\n−\n1\n)\n2\nCORRECT ANSWER\nMinimum \n=\n𝑛\n(\n𝑛\n−\n1\n)\n2\n,\n Maximum \n=\n𝑛\n(\n𝑛\n−\n1\n)\n/\n2\nMinimum \n=\n𝑛\n−\n1\n,\n Maximum \n=\n𝑛\n−\n1\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B",
+          "html_file": "question_006.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-algo2/6.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-algo2/6.png": "557fca4a2c5b.png"
+          }
+        },
+        {
+          "number": 7,
+          "section": "CSE 2027-Weekly Quiz Test-36 (Algorithm-2 | BFS and DFS Algorithms)",
+          "question_type": null,
+          "text": "Question No. 7\nBookmark\n\nThe discovery and finishing times of vertices in a DFS traversal are:\n\n(\n𝑞\n,\n1\n,\n16\n)\n,\n(\n𝑟\n,\n17\n,\n20\n)\n,\n(\n𝑠\n,\n2\n,\n7\n)\n,\n(\n𝑡\n,\n8\n,\n15\n)\n,\n(\n𝑢\n,\n18\n,\n19\n)\n,\n(\n𝑣\n,\n3\n,\n6\n)\n,\n(\n𝑤\n,\n4\n,\n5\n)\n,\n(\n𝑥\n,\n9\n,\n12\n)\n,\n(\n𝑦\n,\n13\n,\n14\n)\n,\n(\n𝑧\n,\n10\n,\n11\n)\n\nIf the directed edges given in the options are present in the graph, then which of these would be classified in DFS as a back edge?\n\n(\n𝑦\n,\n𝑥\n)\n(\n𝑧\n,\n𝑦\n)\n(\n𝑤\n,\n𝑠\n)\nCORRECT ANSWER\n(\n𝑢\n,\n𝑞\n)\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C",
+          "html_file": "question_007.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-algo2/7.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-algo2/7.png": "3ccaccf094e9.png"
+          }
+        },
+        {
+          "number": 8,
+          "section": "CSE 2027-Weekly Quiz Test-36 (Algorithm-2 | BFS and DFS Algorithms)",
+          "question_type": null,
+          "text": "Question No. 8\nBookmark\n\nThe discovery and finishing times of vertices in a DFS traversal are: \n(\n𝑞\n,\n1\n,\n16\n)\n,\n(\n𝑟\n,\n17\n,\n20\n)\n,\n(\n𝑠\n,\n2\n,\n7\n)\n,\n(\n𝑡\n,\n8\n,\n15\n)\n,\n(\n𝑢\n,\n18\n,\n19\n)\n,\n(\n𝑣\n,\n3\n,\n6\n)\n,\n(\n𝑤\n,\n4\n,\n5\n)\n,\n(\n𝑥\n,\n9\n,\n12\n)\n,\n(\n𝑦\n,\n13\n,\n14\n)\n,\n(\n𝑧\n,\n10\n,\n11\n)\n If all possible directed edges between these vertices are considered, what is the maximum number of cross edges that can exist while remaining consistent with the given discovery and finishing times?\n\nYour Answer: Not Attempted\nCorrect Answer Range: 30 to 30\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 30 to 30",
+          "html_file": "question_008.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-algo2/8.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/quiz/wqt-algo2/8.png": "cc89878229fe.png",
+            "/images/quiz/wqt-algo2/8.png": "cc89878229fe.png"
+          }
+        },
+        {
+          "number": 9,
+          "section": "CSE 2027-Weekly Quiz Test-36 (Algorithm-2 | BFS and DFS Algorithms)",
+          "question_type": null,
+          "text": "Question No. 9\nBookmark\n\nWe perform a DFS on a connected undirected graph \n𝐺\n.\n\nThe global time starts at 0 and is incremented by 1 whenever a vertex is discovered or finished.\nFor each vertex \n𝑣\n, let \n𝑑\n(\n𝑣\n)\n denote its discovery time and \n𝑓\n(\n𝑣\n)\n its finish time.\nLet \n𝑇\n be the DFS tree obtained.\n\n\nNow consider a vertex \n𝑢\n that is a leaf in \n𝑇\n.\nWhich of the following statements are always correct?\n\n𝑓\n(\n𝑢\n)\n=\n𝑑\n(\n𝑢\n)\n+\n1\nCORRECT ANSWER\n𝑓\n(\n𝑢\n)\n<\n𝑓\n(\nparent\n(\n𝑢\n)\n)\nCORRECT ANSWER\n𝑑\n(\n𝑢\n)\n>\n𝑑\n(\nparent\n(\n𝑢\n)\n)\nCORRECT ANSWER\nFor any two leaves \n𝑢\n and \n𝑣\n, if \n𝑑\n(\n𝑢\n)\n<\n𝑑\n(\n𝑣\n)\n, then \n𝑓\n(\n𝑢\n)\n<\n𝑓\n(\n𝑣\n)\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, B, C, D",
+          "html_file": "question_009.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-algo2/9.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-algo2/9.png": "3bce335df7b6.png"
+          }
+        },
+        {
+          "number": 10,
+          "section": "CSE 2027-Weekly Quiz Test-36 (Algorithm-2 | BFS and DFS Algorithms)",
+          "question_type": null,
+          "text": "Question No. 10\nBookmark\n\nLet \n𝐺\n be a connected undirected graph, and let \n𝑇\n be a DFS tree obtained from \n𝐺\n.\nFor each vertex \n𝑥\n, let \n𝑑\n(\n𝑥\n)\n be its discovery time and \n𝑓\n(\n𝑥\n)\n its finish time.\nSuppose \n𝑢\n is a vertex in \n𝐺\n, and \n𝑣\n is the first vertex discovered after the DFS has completely finished \nexploring\n𝑢\n (i.e., the next new vertex in traversal order after backtracking from \n𝑢\n ).\n\nWhich of the following statements is always true?\n\n𝑣\n cannot be a leaf of the DFS tree \n𝑇\n.\n𝑢\n and \n𝑣\n belong to different DFS subtrees rooted at some common ancestor.\nCORRECT ANSWER\nIt is possible that \n{\n𝑢\n,\n𝑣\n}\n is an edge in \n𝐺\n, but such an edge can only be a back edge (never a tree edge).\n𝑢\n cannot be the root of the DFS tree.\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B, D",
+          "html_file": "question_010.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-algo2/10.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-algo2/10.png": "efbdb78b88b4.png"
+          }
+        },
+        {
+          "number": 11,
+          "section": "CSE 2027-Weekly Quiz Test-36 (Algorithm-2 | BFS and DFS Algorithms)",
+          "question_type": null,
+          "text": "Question No. 11\nBookmark\n\nConsider an undirected graph \n𝐺\n=\n(\n𝑉\n,\n𝐸\n)\n with a BFS tree \n𝑇\n rooted at vertex 0 .\nThe BFS partitions the vertices into layers \n𝐿\n0\n,\n𝐿\n1\n,\n𝐿\n2\n,\n…\n, where \n𝐿\n𝑘\n contains all vertices at distance \n𝑘\n from the root.\n\nWhich of the following statements are true?\n\nIf two vertices in the same layer are connected by an edge, then the graph contains an odd cycle.\nCORRECT ANSWER\nIf two vertices in consecutive layers are connected by an edge, then the graph contains an even cycle.\nCORRECT ANSWER\nSkip-level edges (edges between vertices whose layers differ by at least 2) can never exist in BFS layering.\nCORRECT ANSWER\nIf two vertices are at distance \n𝑘\n from the root, then they cannot be connected by any edge.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, B, C",
+          "html_file": "question_011.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-algo2/11.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-algo2/11.png": "657f3a455e9e.png"
+          }
+        },
+        {
+          "number": 12,
+          "section": "CSE 2027-Weekly Quiz Test-36 (Algorithm-2 | BFS and DFS Algorithms)",
+          "question_type": null,
+          "text": "Question No. 12\nBookmark\n\nSuppose \n𝐺\n is a connected undirected graph. An edge whose removal disconnects the graph is called a bridge. Consider a Depth-First Search (DFS) tree of \n𝐺\n. Which of the following statements is true regarding bridges in \n𝐺\n ?\n\nA bridge can only be a back edge in some DFS tree.\nA bridge can be either a tree edge or a back edge in DFS.\nEvery bridge must necessarily be a tree edge in every DFS tree of \n𝐺\n.\nCORRECT ANSWER\nA bridge can never appear as a tree edge in a DFS tree.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C",
+          "html_file": "question_012.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-algo2/12.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-algo2/12.png": "87803c312b0b.png"
+          }
+        },
+        {
+          "number": 13,
+          "section": "CSE 2027-Weekly Quiz Test-36 (Algorithm-2 | BFS and DFS Algorithms)",
+          "question_type": null,
+          "text": "Question No. 13\nBookmark\n\nIdentify which of the following statements are correct.\n\nWhen visiting a node \nv\n  during DFS on an undirected graph, if an adjacent node \nw\n  is colored gray, then this indicates a cycle only if \nw\n  is not the parent  of \nv\n .\n(Gray means “discovered but not finished”.)\n \nCORRECT ANSWER\nFor an undirected graph \n𝐺\n, it is not possible for the BFS tree to have greater height than \n𝐺\n′\n s DFS tree.\n \nCORRECT ANSWER\nThe time-complexity for using DFS to count connected components in an undirected graph is \nΘ\n(\n𝑉\n(\n𝑉\n+\n𝐸\n)\n)\n.\n \nBFS can be used to tell if an undirected graph \n𝐺\n is bipartite by checking if a non-tree edge connects nodes on the same level.\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, B, D",
+          "html_file": "question_013.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-algo2/13.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-algo2/13.png": "f100c66160cf.png"
+          }
+        },
+        {
+          "number": 14,
+          "section": "CSE 2027-Weekly Quiz Test-36 (Algorithm-2 | BFS and DFS Algorithms)",
+          "question_type": null,
+          "text": "Question No. 14\nBookmark\n\nConsider an \n𝑛\n-vertex graph \n𝐺\n where both DFS (using recursion) and BFS (using a queue) are started from the same vertex \n𝑣\n1\n. Match each type of graph in Column A with the correct behavior of DFS recursion depth and BFS maximum queue size in Column B.\n\nColumn A (Graph type)\n\t\nColumn B (Property)\n\n\n\n𝑎\n.\n\t\n \nPath graph on \n𝑛\n vertices\n\n\n𝑏\n.\n\t\n \nStar graph on \n𝑛\n vertices (center \n=\n𝑣\n1\n)\n\n\n𝑐\n.\n\t\n \nComplete graph on \n𝑛\n vertices\n\t\n1.\n\t\n \nDFS recursion depth\n≤\n1\n\n\n2.\n\t\n \nDFS recursion depth\n=\n2\n\n\n3.\n\t\n \nDFS recursion depth\n=\n𝑛\n−\n1\n\n\n4.\n\t\n \nBFS queue size\n≤\n1\n\n\n5.\n\t\n \nBFS queue size\n=\n𝑛\n−\n1\n\nThe correct matching between the elements in Column A with those of Column B is:\n\n𝑎\n→\n(\n3\n,\n4\n)\n,\n𝑏\n→\n(\n1\n,\n5\n)\n,\n𝑐\n→\n(\n3\n,\n5\n)\nCORRECT ANSWER\n𝑎\n→\n(\n2\n,\n5\n)\n,\n𝑏\n→\n(\n3\n,\n4\n)\n,\n𝑐\n→\n(\n1\n,\n5\n)\n𝑎\n→\n(\n1\n,\n5\n)\n,\n𝑏\n→\n(\n2\n,\n4\n)\n,\n𝑐\n→\n(\n3\n,\n5\n)\n𝑎\n→\n(\n3\n,\n5\n)\n,\n𝑏\n→\n(\n2\n,\n4\n)\n,\n𝑐\n→\n(\n1\n,\n5\n)\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A",
+          "html_file": "question_014.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-algo2/14.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-algo2/14.png": "d4afd56dce3c.png"
+          }
+        },
+        {
+          "number": 15,
+          "section": "CSE 2027-Weekly Quiz Test-36 (Algorithm-2 | BFS and DFS Algorithms)",
+          "question_type": null,
+          "text": "Question No. 15\nBookmark\n\nIn a directed graph \n𝐺\n=\n(\n𝑉\n,\n𝐸\n)\n, a mother vertex is a vertex \n𝑣\n such that all other vertices in \n𝐺\n are reachable from \n𝑣\n.\nSuppose we are given a vertex \n𝑣\n. Which of the following procedures correctly tests whether \n𝑣\n is a mother vertex in \n𝑂\n(\n𝑛\n+\n𝑚\n)\n time, where \n𝑛\n=\n|\n𝑉\n|\n and \n𝑚\n=\n|\n𝐸\n|\n ?\n\nStart DFS from \n𝑣\n. If the DFS tree has exactly \n𝑛\n−\n1\n tree edges, then \n𝑣\n is a mother vertex.\nCORRECT ANSWER\nStart BFS from \n𝑣\n. If BFS reaches all other \n𝑛\n−\n1\n vertices, then \n𝑣\n is a mother vertex.\nCORRECT ANSWER\nStart DFS from \n𝑣\n. If DFS reaches all other \n𝑛\n−\n1\n vertices, then \n𝑣\n is a mother vertex.\nCORRECT ANSWER\nStart DFS from \n𝑣\n. If the number of cross edges is zero, then \n𝑣\n is a mother vertex.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, B, C",
+          "html_file": "question_015.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-algo2/15.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-algo2/15.png": "2d77da8c22c1.png"
+          }
+        }
+      ]
+    }
+  ]
+}

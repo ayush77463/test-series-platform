@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE 2027-Topicwise Test-2 (Digital Logic-2) - Question 15</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="player-qbody">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <div class="player-qnum" id="playerQNum" style="margin-bottom: 0;">Question No. 15</div>
+            <div style="display: flex; gap: 10px;">
+
+              <button id="playerBookmarkBtn" onclick="togglePlayerBookmark()" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid rgb(203, 213, 225); border-radius: 4px; background: transparent; cursor: pointer; color: rgb(71, 85, 105); font-weight: 500; transition: 0.2s; box-shadow: none;">
+                <svg viewBox="0 0 24 24" style="width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2;" id="playerBookmarkSvg"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+                <span id="playerBookmarkText" style="color: rgb(100, 116, 139);">Bookmark</span>
+              </button>
+            </div>
+          </div>
+          <div class="player-qtext" id="playerQText"><strong><img alt="" height="237" src="assets/44edc8a958a0.png" width="262"></strong><br> The figure above shows part of a CPU with parallel data paths A, B, F, G and H. The information on these paths is interpreted as integers in two's complement number notation. The four control signals x, y, z, and (the low-order carry-in) c<sub>0</sub>, come from a control unit and cause the boxes in the figure to implement the following functions:<br> <br><br> F = x̅A ∨ xB ; G = yB  ⊕  z ; H = F + G + c<sub>0</sub> <br><br><br> Where ∨ is bitwise OR,  ⊕  is bitwise exclusive OR, the bitwise AND is denoted by juxtaposition, and + is arithmetic plus.<br> Which of the following values of H CANNOT be realized by some combination of the control signals and c<sub>0</sub>? </div>
+          <div id="playerQImageSlot"></div>
+          <div class="player-options" id="playerOptions">
+          <label class="player-opt ">
+            <input type="radio" name="playerOpt" value="0" disabled="" onchange="playerSelectOption(0)">
+            <span>A</span>
+            
+          </label>
+          <label class="player-opt ">
+            <input type="radio" name="playerOpt" value="1" disabled="" onchange="playerSelectOption(1)">
+            <span>A + B + 1</span>
+            
+          </label>
+          <label class="player-opt ">
+            <input type="radio" name="playerOpt" value="2" disabled="" onchange="playerSelectOption(2)">
+            <span>A - B</span>
+            
+          </label>
+          <label class="player-opt correct-bg">
+            <input type="radio" name="playerOpt" value="3" disabled="" onchange="playerSelectOption(3)">
+            <span>A - B + 1</span>
+            <div class="solution-tag correct">Correct Answer</div>
+          </label></div>
+          <div class="player-solution-box" id="playerSolutionBox" style="display: block;">
+            <div class="psb-stats">
+              <div class="psb-stat-line">
+                <b>Most Popular Choice <span class="psb-icon">i</span> :</b> <span id="psbPopular">Data not available</span>
+              </div>
+              <div class="psb-stat-line">
+                <b>Avg Attempt Rate:</b> <span id="psbAttemptRate">0%</span>
+                <b style="margin-left: 20px;">Avg Time Taken:</b> <span id="psbAvgTime">0s</span> <span class="psb-icon">i</span>
+              </div>
+            </div>
+
+            <div class="psb-content">
+              <h3 class="psb-heading">Solution</h3>
+              <div class="psb-correct-label" id="psbCorrectLabel">Correct Answer: D</div>
+              <div class="psb-details" id="psbDetails"><img src="assets/654a9c10fae0.png" alt="solution" style="max-width:100%; border-radius: 8px;"></div>
+            </div>
+          </div>
+        </div>
+</body>
+</html>

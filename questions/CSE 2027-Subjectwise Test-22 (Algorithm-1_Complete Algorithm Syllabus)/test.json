@@ -1,0 +1,3351 @@
+{
+  "test_name": "CSE 2027-Subjectwise Test-22 (Algorithm-1|Complete Algorithm Syllabus)",
+  "source_url": "https://test.mohitwithglasses.art/",
+  "rendering": {
+    "external_stylesheets": [
+      "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css",
+      "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.css",
+      "https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap",
+      "https://test.mohitwithglasses.art/css/style.css?v=5",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/skins/moono-lisa/editor.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/scayt/skins/moono-lisa/scayt.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/scayt/dialogs/dialog.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/tableselection/styles/tableselection.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/dialog/styles/dialog.css?t=N5UC"
+    ],
+    "downloaded_stylesheets": [
+      "@import url(\"styles/source_001.css\");",
+      "@import url(\"styles/source_002.css\");",
+      "@import url(\"styles/source_003.css\");",
+      "@import url(\"styles/source_004.css\");",
+      "@import url(\"styles/source_005.css\");",
+      "@import url(\"styles/source_006.css\");",
+      "@import url(\"styles/source_007.css\");",
+      "@import url(\"styles/source_008.css\");",
+      "@import url(\"styles/source_009.css\");",
+      "@import url(\"styles/inline.css\");"
+    ],
+    "inline_style_blocks": 7
+  },
+  "sections": [
+    {
+      "name": "CSE 2027-Subjectwise Test-22 (Algorithm-1|Complete Algorithm Syllabus)",
+      "question_count": 30,
+      "questions": [
+        {
+          "number": 1,
+          "section": "CSE 2027-Subjectwise Test-22 (Algorithm-1|Complete Algorithm Syllabus)",
+          "question_type": null,
+          "text": "Question No. 1\nBookmark\n\nConsider an array A containing n distinct integers, where a local minimum is defined as an element that is smaller than its neighbors (for boundary elements, there is only one neighbor). For instance, in \n𝐴\n=\n[\n10\n,\n6\n,\n4\n,\n3\n,\n12\n,\n19\n,\n18\n]\n, the local minima are 3 and 18. Given that finding the absolute minimum requires \nΩ\n(\n𝑛\n)\n time, what is the tightest bound on the time complexity for an efficient algorithm to find a local minimum?\n\n\nO\n(\nn\n)\n𝑂\n(\nlog\n⁡\n𝑛\n)\nCORRECT ANSWER\n𝑂\n(\n𝑛\nlog\n⁡\n𝑛\n)\n𝑂\n(\n𝑛\n)\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B\nDetailed solution not provided for this question.",
+          "html_file": "question_001.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 2,
+          "section": "CSE 2027-Subjectwise Test-22 (Algorithm-1|Complete Algorithm Syllabus)",
+          "question_type": null,
+          "text": "Question No. 2\nBookmark\n\nConsider the following graph.\n\nWhich of the following edges is/are NEVER the part of any minimum spanning tree?\n\n(B, C)\n(D, E)\n(E, F)\nCORRECT ANSWER\n(B, G)\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C, D\nDetailed solution not provided for this question.",
+          "html_file": "question_002.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/go-swt-algo-1/q_img1.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/go-swt-algo-1/q_img1.png": "df898a8edfb6.png"
+          }
+        },
+        {
+          "number": 3,
+          "section": "CSE 2027-Subjectwise Test-22 (Algorithm-1|Complete Algorithm Syllabus)",
+          "question_type": null,
+          "text": "Question No. 3\nBookmark\n\nYou are working on an embedded device (an ATM) that only has 4KB (4,096 bytes) of free memory, and you wish to sort the 2,000,000 transactions withdrawal history by the amount of money withdrawn (discarding the original order of transactions).\n \n\nInsertion Sort\nMerge Sort\nCounting Sort\nHeap Sort\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: D\nDetailed solution not provided for this question.",
+          "html_file": "question_003.html",
+          "images": [],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 4,
+          "section": "CSE 2027-Subjectwise Test-22 (Algorithm-1|Complete Algorithm Syllabus)",
+          "question_type": null,
+          "text": "Question No. 4\nBookmark\n\nDetermine which of the following statements is/are TRUE regarding asymptotic notation:\n\nIf \n𝑓\n(\n𝑛\n)\n=\n(\n𝑛\n+\n1\n)\n⋅\n𝑛\n2\n, then \n𝑓\n(\n𝑛\n)\n∈\n𝑂\n(\n𝑛\n2\n)\n.\nCORRECT ANSWER\nIf \n𝑓\n(\n𝑛\n)\n=\n(\n𝑛\n+\n1\n)\n⋅\n𝑛\n2\n, then \n𝑓\n(\n𝑛\n)\n∈\nΘ\n(\n𝑛\n2\n)\n.\nCORRECT ANSWER\nIf \n𝑓\n(\n𝑛\n)\n=\n(\n𝑛\n+\n1\n)\n⋅\n𝑛\n2\n, then \n𝑓\n(\n𝑛\n)\n∈\nΘ\n(\n𝑛\n3\n)\n.\n𝑛\n1.1\n∈\n𝑂\n(\n𝑛\n(\nlog\n⁡\n𝑛\n)\n2\n)\n.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, B\nDetailed solution not provided for this question.",
+          "html_file": "question_004.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 5,
+          "section": "CSE 2027-Subjectwise Test-22 (Algorithm-1|Complete Algorithm Syllabus)",
+          "question_type": null,
+          "text": "Question No. 5\nBookmark\n\nWe are given a set of \n𝑛\n lists with sizes \n𝑛\n1\n,\n𝑛\n2\n,\n…\n,\n𝑛\n𝑛\n. A merge operation takes two lists as input and requires \nℓ\n+\n𝑟\n operations if the lists are of sizes \nℓ\n and \n𝑟\n. What strategy should we use to merge all lists into a single list using pairwise merges while minimizing the total number of operations?\n\n\n\nMerge the two smallest lists at each step, similar to building a Huffman tree based on list sizes as frequencies.\nCORRECT ANSWER\nMerge the largest two lists at each step to reduce the number of operations needed.\nMerge lists in any arbitrary order, as the total number of operations will remain constant regardless of order.\nStart with the largest list and merge it with each other list consecutively.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A\nDetailed solution not provided for this question.",
+          "html_file": "question_005.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 6,
+          "section": "CSE 2027-Subjectwise Test-22 (Algorithm-1|Complete Algorithm Syllabus)",
+          "question_type": null,
+          "text": "Question No. 6\nBookmark\n\nWhich of the following sorting algorithms never compare the same pair of elements more than once? Select all that apply.\n\nInsertion Sort\nCORRECT ANSWER\nIn-place Heap Sort\nMerge Sort\nCORRECT ANSWER\nIn-place Quick Sort\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, C, D\nDetailed solution not provided for this question.",
+          "html_file": "question_006.html",
+          "images": [],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 7,
+          "section": "CSE 2027-Subjectwise Test-22 (Algorithm-1|Complete Algorithm Syllabus)",
+          "question_type": null,
+          "text": "Question No. 7\nBookmark\n\nConsider the recurrence relation:\n\n𝑇\n(\n𝑛\n)\n=\n𝑇\n(\n𝑛\n/\n3\n)\n+\n𝑇\n(\n𝑛\n/\n6\n)\n+\n𝑛\nlog\n⁡\n𝑛\n\nAssuming \n𝑇\n(\n𝑛\n)\n=\n1\n for \n𝑛\n smaller than some constant \n𝑐\n, what is the solution to this recurrence?\n\n𝑇\n(\n𝑛\n)\n=\nΘ\n(\n𝑛\nlog\n⁡\n𝑛\n)\nCORRECT ANSWER\n𝑇\n(\n𝑛\n)\n=\nΘ\n(\n𝑛\nlog\n⁡\n𝑛\n)\n𝑇\n(\n𝑛\n)\n=\n𝑂\n(\n𝑛\nlog\n⁡\n𝑛\n)\n  \n𝑇\n(\n𝑛\n)\n=\nΘ\n(\n𝑛\nlog\n⁡\n𝑛\n)\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A\nDetailed solution not provided for this question.",
+          "html_file": "question_007.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 8,
+          "section": "CSE 2027-Subjectwise Test-22 (Algorithm-1|Complete Algorithm Syllabus)",
+          "question_type": null,
+          "text": "Question No. 8\nBookmark\n\nGiven the following alphabet and set of frequencies:\n\n{\n(\n𝑎\n,\n0.12\n)\n,\n(\n𝑏\n,\n0.38\n)\n,\n(\n𝑐\n,\n0.1\n)\n,\n(\n𝑒\n,\n0.25\n)\n,\n(\n𝑓\n,\n0.06\n)\n,\n(\n𝑑\n,\n0.05\n)\n,\n(\n𝑔\n,\n0.01\n)\n,\n(\nℎ\n,\n0.03\n)\n}\n , find the Huffman codes for the symbols g and h after constructing the Huffman tree.\n\nWhen building your Huffman tree, place the branch of lower weight on the left. A left branch corresponds to a 0 in the codeword, while a right branch corresponds to a 1.\n\ng: 110100, h: 110101\nCORRECT ANSWER\ng: 110000, h: 110001\ng: 111000, h: 111001\ng: 110010, h: 110011\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A\nDetailed solution not provided for this question.",
+          "html_file": "question_008.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 9,
+          "section": "CSE 2027-Subjectwise Test-22 (Algorithm-1|Complete Algorithm Syllabus)",
+          "question_type": null,
+          "text": "Question No. 9\nBookmark\n\nConsider the matrix-chain multiply problem for a subchain of matrices \n:\n𝐴\n𝑖\n𝐴\n𝑖\n+\n1\n…\n𝐴\n𝑗\n. \n We want to parenthesize the chain to get the minimum number of scalar multiplications possible (call this operation Scal). We decide to split the subchain at location \n𝑘\n, and parenthesize it there. \nScal\n(\n𝑖\n,\n𝑗\n)\n is the therefore the number of scalar multiplications to compute the subproducts \n𝐴\n𝑖\n…\n𝑘\n and \n𝐴\n𝑘\n+\n1\n…\n𝑗\n,\n plus the cost to multiply these together.\n\nThe dimensions of every \n𝐴\n𝑖\n are \n𝑑\n𝑖\n−\n1\n×\n𝑑\n𝑖\n,\n so the cost of multiplying these 2 matrices is \n𝑑\n𝑖\n−\n1\n×\n𝑑\n𝑘\n×\n𝑑\n𝑗\n. What is the recurrence relation for the \nScal\n(\n)\n operation?\n\nScal\n(\n𝑖\n,\n𝑗\n)\n=\n{\n0\n\t\n𝑖\n=\n0\n\n\nmin\n(\nScal\n(\n𝑖\n,\n𝑘\n)\n+\nScal\n(\n𝑘\n+\n1\n,\n𝑗\n)\n+\n𝑑\n𝑖\n−\n1\n𝑑\n𝑘\n𝑑\n𝑗\n\t\n𝑖\n<\n𝑗\n\n \nScal\n(\n𝑖\n,\n𝑗\n)\n=\nScal\n(\n𝑖\n,\n𝑘\n+\nScal\n(\n𝑘\n+\n1\n,\n𝑗\n)\n+\n𝑑\n𝑖\n−\n1\n𝑑\n𝑘\n𝑑\n𝑗\n\n \nScal\n(\n𝑖\n,\n𝑗\n)\n=\n{\n0\n\t\n𝑖\n=\n𝑗\n\n\nmin\n𝑖\n≤\n𝑘\n<\n𝑗\n(\nScal\n(\n𝑖\n,\n𝑘\n)\n+\nScal\n(\n𝑘\n+\n1\n,\n𝑗\n)\n+\n𝑑\n𝑖\n−\n1\n𝑑\n𝑘\n𝑑\n𝑗\n\t\n𝑖\n<\n𝑗\n\n1\n2\n3\nCORRECT ANSWER\nNone\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C\nDetailed solution not provided for this question.",
+          "html_file": "question_009.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 10,
+          "section": "CSE 2027-Subjectwise Test-22 (Algorithm-1|Complete Algorithm Syllabus)",
+          "question_type": null,
+          "text": "Question No. 10\nBookmark\n\nSuppose we have an undirected, connected, weighted graph with \n𝑛\n vertices such that:\n\nEvery weight is an integer greater than zero.\nNo two edges have the same weight.\n\nWhat is the lowest cost a minimum spanning tree (MST) could have for a graph with \n20\n nodes that meets the description above?\n\nYour Answer: Not Attempted\nCorrect Answer Range: 190 to 190\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 190 to 190\nDetailed solution not provided for this question.",
+          "html_file": "question_010.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 11,
+          "section": "CSE 2027-Subjectwise Test-22 (Algorithm-1|Complete Algorithm Syllabus)",
+          "question_type": null,
+          "text": "Question No. 11\nBookmark\n\nSuppose we have a set of \n𝑛\n values. There are always at least one negative value and at least one positive value in the set.\nWhat is the worst case time complexity to find FIRST (i.e. first value from left) negative value of set?\n\nIf values are stored in an array and arranged in ascending order then it takes \n𝜃\n(\n𝑛\n)\n in worst case.\nIf values are stored in an array and arranged in descending order then it takes \n𝜃\n(\n𝑛\n)\n in worst case.\nIf values are stored in a linked list (only head is known)and arranged in ascending order then it takes \n𝜃\n(\n𝑛\n)\n in worst case.\nIf values are stored in a linked list (only head is known) and arranged in descending order then it takes \n𝜃\n(\n𝑛\n)\n in worst case.\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: D\nDetailed solution not provided for this question.",
+          "html_file": "question_011.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 12,
+          "section": "CSE 2027-Subjectwise Test-22 (Algorithm-1|Complete Algorithm Syllabus)",
+          "question_type": null,
+          "text": "Question No. 12\nBookmark\n\nLet \nG = (V, E)\n be a simple undirected graph, and \n𝑠\n be a particular vertex in it called the source. For \n𝑥\n∈\nV\n,\n let \n𝑑\n(\n𝑥\n)\n denote the shortest distance in \nG\n from \n𝑠\n to \n𝑥\n. A breadth-first search (BFS) is performed starting at \n𝑠\n.\n\nWhich of the following is/are ALWAYS true?\n\nThere are no back edges\nCORRECT ANSWER\nThere are no forward edges\nCORRECT ANSWER\nFor each tree edge \n(\n𝑢\n,\n𝑣\n)\n, we have \n𝑑\n[\n𝑣\n]\n=\n𝑑\n[\n𝑢\n]\n+\n1\nCORRECT ANSWER\nFor each cross edge \n(\n𝑢\n,\n𝑣\n)\n, we have \n𝑑\n[\n𝑣\n]\n=\n𝑑\n[\n𝑢\n]\n+\n1\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, B, C\nDetailed solution not provided for this question.",
+          "html_file": "question_012.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 13,
+          "section": "CSE 2027-Subjectwise Test-22 (Algorithm-1|Complete Algorithm Syllabus)",
+          "question_type": null,
+          "text": "Question No. 13\nBookmark\n\n \n\nGiven two strings \nA\n[\n1\n,\n…\n,\n𝑚\n]\n and \nB\n[\n1\n,\n…\n,\n𝑛\n]\n, a common supersequence \nC\n is a string that has both \nA\n and \nB\n as subsequences. For example, two possible common supersequences of\n\nA\n=\n “apple\" and \n𝐵\n=\n “pear\" \n\nare\n\nC\n1\n=\n “pearapple\" and \nC\n2\n=\n “applear\". \n\nThe following is a backtracking algorithm for finding the length of the shortest common supersequence of \nA\n and \nB\n :\n\n\nWhat should be replaced by \nX\n and \nY\n such that the algorithm works correctly?\n\nX\n is \nSCS\n(\n𝑖\n−\n1\n,\n𝑗\n−\n1\n)\n+\n1\nCORRECT ANSWER\nX\n is \nSCS\n(\n𝑖\n−\n1\n,\n𝑗\n−\n1\n)\n+\n2\nY\n is \nmin\n(\nSCS\n(\n𝑖\n,\n𝑗\n−\n1\n)\n,\nSCS\n(\n𝑖\n−\n1\n,\n𝑗\n)\n)\nY\n is \nmin\n(\nSCS\n(\n𝑖\n,\n𝑗\n−\n1\n)\n,\nSCS\n(\n𝑖\n−\n1\n,\n𝑗\n)\n)\n+\n2\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A\nDetailed solution not provided for this question.",
+          "html_file": "question_013.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/go-swt-algo-1/q_img2.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/go-swt-algo-1/q_img2.png": "88ac75adfb4d.png"
+          }
+        },
+        {
+          "number": 14,
+          "section": "CSE 2027-Subjectwise Test-22 (Algorithm-1|Complete Algorithm Syllabus)",
+          "question_type": null,
+          "text": "Question No. 14\nBookmark\n\nConsider an array of 2n elements in the form \n1\n,\n2\n𝑛\n−\n1\n,\n2\n,\n2\n𝑛\n−\n2\n,\n3\n,\n2\n𝑛\n−\n3\n,\n4\n,\n2\n𝑛\n−\n4\n,\n…\n,\n𝑛\n,\n𝑛\n.\n\nFor example, here is the array when \nn\n=\n8\n :\n\n1\n,\n15\n,\n2\n,\n14\n,\n3\n,\n13\n,\n4\n,\n12\n,\n5\n,\n11\n,\n6\n,\n10\n,\n7\n,\n9\n,\n8\n,\n8\n\nHow many comparisons does the Insertion sort algorithm make as a function of n in the worst case?\n \n\n∼\n1\n4\n𝑛\n2\n∼\n1\n2\n𝑛\n2\n∼\n𝑛\n2\nCORRECT ANSWER\n∼\n2\n𝑛\n2\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C\nDetailed solution not provided for this question.",
+          "html_file": "question_014.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 15,
+          "section": "CSE 2027-Subjectwise Test-22 (Algorithm-1|Complete Algorithm Syllabus)",
+          "question_type": null,
+          "text": "Question No. 15\nBookmark\n\nLet \n𝑛\n be a power of 2 . Consider an array structured as shown below.\n\n2\n𝑛\n,\n2\n𝑛\n,\n.\n.\n.\n.\n.\n2\n𝑛\n,\n0\n,\n1\n,\n2\n,\n2\n,\n4\n,\n4\n,\n4\n,\n4\n,\n8\n,\n8\n,\n8\n,\n8\n,\n8\n,\n8\n,\n8\n,\n8\n,\n.\n.\n.\n.\n.\n𝑛\n,\n𝑛\n,\n.\n.\n.\n.\n.\n𝑛\n\nThe first half of the array contains \n2\n𝑛\n repetitions of the value \n2\n𝑛\n. The second half contains \n2\n𝑛\n numbers: one number 0 , one number 1 , two repetitions of the number 2 , four repetitions of the number 4 , eight repetitions of the number 8 , sixteen repetitions of the number 16 , and so on, until the number \n𝑛\n appears \n𝑛\n times.\nFor example, here is the array when \n𝑛\n=\n4\n :\n\n8\n,\n8\n,\n8\n,\n8\n,\n8\n,\n8\n,\n8\n,\n8\n,\n0\n,\n1\n,\n2\n,\n2\n,\n4\n,\n4\n,\n4\n,\n4\n\nHow many comparisons does the merge sort algorithm make as a function of \n𝑛\n in the worst case?\n\n∼\n𝑛\nlog\n⁡\n𝑛\n∼\n2\n𝑛\nlog\n⁡\n𝑛\nCORRECT ANSWER\n∼\n4\n𝑛\nlog\n⁡\n𝑛\n∼\n9\n2\n𝑛\nlog\n⁡\n𝑛\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B\nDetailed solution not provided for this question.",
+          "html_file": "question_015.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 16,
+          "section": "CSE 2027-Subjectwise Test-22 (Algorithm-1|Complete Algorithm Syllabus)",
+          "question_type": null,
+          "text": "Question No. 16\nBookmark\n\nThe following shows a series of steps in order at certain points in a sorting algorithm, although there may be addi-\ntional steps omitted in between. Which sorting algorithm(s) could be being run here? Select all that apply.\n\n \n\nInsertion Sort\nIn-place Heap Sort\nCORRECT ANSWER\nMerge Sort\nIn-place Quick Sort\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B\nDetailed solution not provided for this question.",
+          "html_file": "question_016.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/go-swt-algo-1/q_img3.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/go-swt-algo-1/q_img3.png": "b753569e52c8.png"
+          }
+        },
+        {
+          "number": 17,
+          "section": "CSE 2027-Subjectwise Test-22 (Algorithm-1|Complete Algorithm Syllabus)",
+          "question_type": null,
+          "text": "Question No. 17\nBookmark\n\nSuppose we choose the median of five items as the pivot in quicksort. If we have an \n𝑁\n element array, then we find the median of the elements located at the following positions: left (=0), right ( \n=\n𝑁\n−\n1\n ), center (the average of left and right, rounded down), leftOfCenter (the average of left and center, rounded down), and rightOfCenter (the average of right and center, rounded down). The median of these elements is the pivot.\nWhat is the worst case running time of this version of quicksort?\n\nO\n(\nn\nlog\n⁡\n𝑛\n)\nO\n(\nn\n2\n)\nCORRECT ANSWER\nO\n(\nn\n2\nlog\n⁡\n𝑛\n)\nO\n(\nn\n)\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B\nDetailed solution not provided for this question.",
+          "html_file": "question_017.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 18,
+          "section": "CSE 2027-Subjectwise Test-22 (Algorithm-1|Complete Algorithm Syllabus)",
+          "question_type": null,
+          "text": "Question No. 18\nBookmark\n\nThe preorder and postorder traversal of a full binary tree is given as:\nPreorder: C,T,U,W,X,S,A,Z,O\nPostorder: W,X,U,S,T,Z,O,A,C\nWhat is the inorder traversal of this tree?\n\n𝑊\n,\n𝑈\n,\n𝑋\n,\n𝑇\n,\n𝑆\n,\n𝐶\n,\n𝑍\n,\n𝐴\n,\n𝑂\nCORRECT ANSWER\n𝑊\n,\n𝑈\n,\n𝑋\n,\n𝑇\n,\n𝑆\n,\n𝐶\n,\n𝑍\n,\n𝑂\n,\n𝐴\n𝑊\n,\n𝑈\n,\n𝑋\n,\n𝑇\n,\n𝑆\n,\n𝑍\n,\n𝐶\n,\n𝐴\n,\n𝑂\nCannot Determine\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A\nDetailed solution not provided for this question.",
+          "html_file": "question_018.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 19,
+          "section": "CSE 2027-Subjectwise Test-22 (Algorithm-1|Complete Algorithm Syllabus)",
+          "question_type": null,
+          "text": "Question No. 19\nBookmark\n\nWhich of the following statements is/are FALSE regarding 0/1 Knapsack to maximize the value of the items in a Knapsack of weight w?\n\n\n The optimal solution cannot always be obtained using a greedy algorithm.\nA smaller capacity Knapsack is an optimal sub-structure to solve this problem if using DP.\nCORRECT ANSWER\nThere is a DP solution for this algorithm that can be easily modified to return the contents of the knapsack along with the value of the knapsack.\nBottom-up algorithms are usually recursive whereas top-down algorithms are usually iterative.\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B, D\nDetailed solution not provided for this question.",
+          "html_file": "question_019.html",
+          "images": [],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 20,
+          "section": "CSE 2027-Subjectwise Test-22 (Algorithm-1|Complete Algorithm Syllabus)",
+          "question_type": null,
+          "text": "Question No. 20\nBookmark\n\nSuppose we're given an array of n distinct elements, which was sorted initially but then was rotated by some unknown number of positions. For example, the given array was rotated 3 positions to the left (or we can 4 say positions to the right). But the number of times these rotations have been done is not known to us.\n\n40\t50\t60\t70\t10\t20\t30\n\n\nNow, what is the time complexity of the most efficient algorithm that returns the largest element of the array?\n\nO\n(\nn\n)\nO\n(\nn\nlog\n⁡\n𝑛\n)\nO\n(\nlogn\n)\nCORRECT ANSWER\nO\n(\n(\nlog\n⁡\n𝑛\n)\n2\n)\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C\nDetailed solution not provided for this question.",
+          "html_file": "question_020.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 21,
+          "section": "CSE 2027-Subjectwise Test-22 (Algorithm-1|Complete Algorithm Syllabus)",
+          "question_type": null,
+          "text": "Question No. 21\nBookmark\n\nThe following algorithm takes an array \n𝐴\n[\n𝑖\n.\n.\n𝑗\n]\n of numbers (where \n𝑖\n≤\n𝑗\n ) and returns a pair of numbers ( \nmin\n,\nmax\n ) where min is the smallest value in \n𝐴\n[\n𝑖\n.\n.\n𝑗\n]\n and max is the largest value in \n𝐴\n[\n𝑖\n.\n.\n𝑗\n]\n. Each comparison in the algorithm is in a box.\n\n\n𝑇\n(\n𝑛\n)\n=\n the total number of comparisons done in running minMax on array of size \n𝑛\n, where \n𝑛\n≥\n1\n.\nWhich of the following is a recurrence for \n𝑇\n(\n𝑛\n¯\n)\n ?\n\n𝑡\n(\n1\n)\n=\n𝑡\n(\n2\n)\n=\n1\n and \n𝑡\n(\n𝑛\n)\n=\n2\n𝑡\n(\n𝑛\n/\n2\n)\n+\n2\n when \n𝑛\n>\n2\n.\nCORRECT ANSWER\n𝑡\n(\n1\n)\n=\n𝑡\n(\n2\n)\n=\n3\n and \n𝑡\n(\n𝑛\n)\n=\n2\n𝑡\n(\n𝑛\n/\n2\n)\n+\n3\n when \n𝑛\n>\n2\n.\n𝑡\n(\n1\n)\n=\n𝑡\n(\n2\n)\n=\n1\n and \n𝑡\n(\n𝑛\n)\n=\n2\n𝑡\n(\n𝑛\n/\n3\n)\n+\n3\n when \n𝑛\n>\n2\n.\n𝑡\n(\n1\n)\n=\n𝑡\n(\n2\n)\n=\n1\n and \n𝑡\n(\n𝑛\n)\n=\n2\n𝑡\n(\n𝑛\n/\n2\n)\n+\n3\n when \n𝑛\n>\n2\n.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A\nDetailed solution not provided for this question.",
+          "html_file": "question_021.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/go-swt-algo-1/q_img4.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/go-swt-algo-1/q_img4.png": "25052fa570b2.png"
+          }
+        },
+        {
+          "number": 22,
+          "section": "CSE 2027-Subjectwise Test-22 (Algorithm-1|Complete Algorithm Syllabus)",
+          "question_type": null,
+          "text": "Question No. 22\nBookmark\n\nWhich of the following statements is/are TRUE?\n\nEvery directed acyclic graph (DAG) has exactly one topological ordering.\nIf a DFS in an undirected graph \n𝐺\n contains exactly one back edge, then \n𝐺\n can be made acyclic by removing one edge.\nCORRECT ANSWER\nIf G is a directed graph that can be made acyclic by removing exactly one edge, then any DFS in \n𝐺\n will contain exactly one back edge.\nGiven a valid start-time numbering of a directed graph, there is only one corresponding finish-time numbering.\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B, D\nDetailed solution not provided for this question.",
+          "html_file": "question_022.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 23,
+          "section": "CSE 2027-Subjectwise Test-22 (Algorithm-1|Complete Algorithm Syllabus)",
+          "question_type": null,
+          "text": "Question No. 23\nBookmark\n\nSuppose you are given an array \n𝐴\n[\n1\n…\n𝑛\n]\n of sorted integers that has been circularly shifted \n𝑘\n positions to the right. For example, \n[\n35\n,\n42\n,\n−\n5\n,\n15\n,\n27\n,\n29\n]\n is a sorted array shifted \n𝑘\n=\n2\n positions.\nAssuming all integers are distinct, which of the following \n𝑂\n(\nlog\n⁡\n𝑛\n)\n algorithms correctly finds the largest element in \n𝐴\n ?\n\nUse binary search, comparing \n𝐴\n[\n0\n]\n with \n𝐴\n[\nmid\n]\n. If \n𝐴\n[\n0\n]\n<\n𝐴\n[\nmid\n]\n, the max is in the right half; \n𝐴\n[\n0\n]\n>\n𝐴\n[\nmid\n]\n, the max is in the left half.  \nCORRECT ANSWER\nCompare \n𝐴\n[\nlast\n]\n with \n𝐴\n[\nmid\n]\n. If \n𝐴\n[\nlast\n]\n<\n𝐴\n[\nmid\n]\n, search the right half; \n𝐴\n[\nlast\n]\n>\n𝐴\n[\nmid\n]\n, search the left half.\nCompare \n𝐴\n[\n⌈\n𝑛\n/\n4\n⌉\n]\n with \n𝐴\n[\n⌈\n3\n𝑛\n/\n4\n⌉\n]\n. If the left is greater, search between them; otherwise, search the outer quarters of the array.\nCompare adjacent elements to find the larger one, then search in the direction of this larger element.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A\nDetailed solution not provided for this question.",
+          "html_file": "question_023.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 24,
+          "section": "CSE 2027-Subjectwise Test-22 (Algorithm-1|Complete Algorithm Syllabus)",
+          "question_type": null,
+          "text": "Question No. 24\nBookmark\n\n \n\nConsider a variant of Longest common subsequence \n(LCS)\n named \n‘LCS with wild character “?”\n\nIt is the same as \nLCS\n except for one additional feature that a character \n“?”\n can match any other character but not with \n“?”\n.\n\nThe diagram above depicts that \n“?”\n can match with any character that we want but not with \n“?”\n.\n\nWhich of the following is/are the correct recurrence relation for such \n“LCS ?”\n Where \nlcs\n(\n𝑖\n,\n𝑗\n)\n represents \nLCS\n with wild character in \nX\n[\n1\n…\n𝑖\n]\n and \nY\n[\n1\n…\n𝑗\n]\n.\n\nlcs\n(\n𝑖\n,\n𝑗\n)\n=\n{\nlcs\n(\n𝑖\n−\n1\n,\n𝑗\n−\n1\n)\n+\n1\n\t\n{\n if \n𝑥\n𝑖\n=\n𝑦\n𝑗\n≠\n“?\" \n\n\n or either \n𝑥\n𝑖\n or \n𝑦\n𝑗\n (but not both) equals “?\" \n\n\nmax\n(\nlcs\n(\n𝑖\n−\n1\n,\n𝑗\n)\n,\nlcs\n(\n𝑖\n,\n𝑗\n−\n1\n)\n)\n\t\n otherwise. \nCORRECT ANSWER\nlcs\n(\n𝑖\n,\n𝑗\n)\n=\n{\nlcs\n(\n𝑖\n−\n1\n,\n𝑗\n−\n1\n)\n+\n1\n\t\n if \n𝑥\n𝑖\n=\n𝑦\n𝑗\n≠\n“?\" \n\n\nmax\n(\nlcs\n(\n𝑖\n−\n1\n,\n𝑗\n)\n,\nlcs\n(\n𝑖\n,\n𝑗\n−\n1\n)\n)\n\t\n if \n𝑥\n𝑖\n≠\n𝑦\n𝑗\nlcs\n(\n𝑖\n,\n𝑗\n)\n=\n{\nlcs\n(\n𝑖\n−\n1\n,\n𝑗\n−\n1\n)\n+\n1\n\t\n if \n𝑥\n𝑖\n=\n𝑦\n𝑗\n≠\n“?\" \n\n\nmax\n(\nlcs\n(\n𝑖\n−\n1\n,\n𝑗\n)\n,\nlcs\n(\n𝑖\n,\n𝑗\n−\n1\n)\n)\n\t\n if \n𝑥\n𝑖\n=\n𝑦\n𝑗\n=\n“?\"\nlcs\n(\n𝑖\n,\n𝑗\n)\n=\n{\nlcs\n(\n𝑖\n−\n1\n,\n𝑗\n−\n1\n)\n+\n1\n\t\n𝑥\n𝑖\n=\n𝑦\n𝑗\n≠\n“?\" \n\n\nmax\n(\nlcs\n(\n𝑖\n−\n1\n,\n𝑗\n)\n,\nlcs\n(\n𝑖\n,\n𝑗\n−\n1\n)\n)\n\t\n{\n𝑥\n𝑖\n=\n𝑦\n𝑗\n=\n“?\" \n\n\n or \n\n\n𝑥\n𝑖\n≠\n𝑦\n𝑗\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A\nDetailed solution not provided for this question.",
+          "html_file": "question_024.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/go-swt-algo-1/q_img5.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/quiz/go-swt-algo-1/q_img5.png": "721f9adaa413.png",
+            "/images/quiz/go-swt-algo-1/q_img5.png": "721f9adaa413.png"
+          }
+        },
+        {
+          "number": 25,
+          "section": "CSE 2027-Subjectwise Test-22 (Algorithm-1|Complete Algorithm Syllabus)",
+          "question_type": null,
+          "text": "Question No. 25\nBookmark\n\n \n\nA hiker faces the \n0\n/\n1\n \nKnapsack\n problem. There are \n7\n items to be packed into the knapsack, each with value \n𝑣\n𝑖\n and weight \n𝑤\n𝑖\n as shown in the following table.\n\nThe knapsack, which is initially empty, can hold a maximum weight of \n24\n,\n so some item(s) must be left behind, and fractions of items cannot be packed. The optimality criterion is to maximize the total value of the items that are placed in the knapsack. The hiker fills the knapsack one item at a time, using a heuristic algorithm that is greedy on value density, where the value density of an item is its value/weight ratio. When this heuristic algorithm is used, what is the total value of the items that are packed, and is this total optimal?\n\n\t\nTotal Value\n―\n\t\nOptimal/Not Optimal\n―\n\n\nA.\n\t\n29\n\t\nOptimal\n\n\nB.\n\t\n29\n\t\nNot Optimal\n\n\nC.\n\t\n30\n\t\nOptimal\n\n\nD.\n\t\n30\n\t\nNot Optimal\n\nA\nB\nCORRECT ANSWER\nC\nD\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B\nDetailed solution not provided for this question.",
+          "html_file": "question_025.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/go-swt-algo-1/q_img6.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/go-swt-algo-1/q_img6.png": "56435e5a38e1.png"
+          }
+        },
+        {
+          "number": 26,
+          "section": "CSE 2027-Subjectwise Test-22 (Algorithm-1|Complete Algorithm Syllabus)",
+          "question_type": null,
+          "text": "Question No. 26\nBookmark\n\nLet \n𝑓\n(\n𝑛\n)\n and \n𝑔\n(\n𝑛\n)\n be two positive increasing functions.\nWhich of the following option is/are TRUE?\n\n𝑓\n(\n𝑛\n)\n+\n𝑔\n(\n𝑛\n)\n=\nΘ\n(\nmax\n(\n𝑓\n(\n𝑛\n)\n,\n𝑔\n(\n𝑛\n)\n)\n)\nCORRECT ANSWER\n𝑓\n(\n𝑛\n)\n+\n𝑜\n(\n𝑓\n(\n𝑛\n)\n)\n=\nΘ\n(\n𝑓\n(\n𝑛\n)\n)\n.\n𝑜\n is small-oh\nCORRECT ANSWER\n𝑓\n(\n𝑛\n)\n+\n𝑔\n(\n𝑛\n)\n=\nΘ\n(\nmin\n(\n𝑓\n(\n𝑛\n)\n,\n𝑔\n(\n𝑛\n)\n)\n)\n𝑓\n(\n𝑛\n)\n=\nΘ\n(\n𝑓\n(\n𝑛\n/\n2\n)\n)\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, B\nDetailed solution not provided for this question.",
+          "html_file": "question_026.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 27,
+          "section": "CSE 2027-Subjectwise Test-22 (Algorithm-1|Complete Algorithm Syllabus)",
+          "question_type": null,
+          "text": "Question No. 27\nBookmark\n\nWhich of the following is/are TRUE?\n\nDijkstra's algorithm may not terminate if the graph contains negative-weight edges.\nGiven a graph \nG = (V, E)\n with positive edge weights, the Bellman-Ford algorithm and Dijkstra's algorithm can produce different shortest-path trees despite always producing the same shortest-path weights.\nCORRECT ANSWER\nThe Bellman-Ford algorithm applies to instances of the single-source shortest path problem which do not have a negative-weight directed cycle, but it does not detect the existence of a negative-weight directed cycle if there is one.\nOn a connected, directed graph with only positive edge weights, Bellman-Ford runs asymptotically as fast as Dijkstra.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B\nDetailed solution not provided for this question.",
+          "html_file": "question_027.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 28,
+          "section": "CSE 2027-Subjectwise Test-22 (Algorithm-1|Complete Algorithm Syllabus)",
+          "question_type": null,
+          "text": "Question No. 28\nBookmark\n\nWhat will be the tightest bound on the worst-case time complexity of the following function \nsun()\n?\n\nvoid sun(int n) {\n    int k = 0;\n    for(int i = 1; i < n; i *= 2) {\n        k++;\n    }\n    for(int i = 0; i < n; i++) {\n        if(k % 5 == 0) {\n            k--;\n        }\n        else {\n            for(int j = 0; j < k; j++) {\n                printf(\"let's go to the beach\");\n            }\n        }\n    }\n}\n\nO\n(\n𝑛\nlog\n⁡\n𝑛\n)\nCORRECT ANSWER\nO\n(\nlog\n⁡\n𝑛\n)\nO\n(\n𝑛\n2\n)\nO\n(\n𝑛\n3\n)\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A\nDetailed solution not provided for this question.",
+          "html_file": "question_028.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 29,
+          "section": "CSE 2027-Subjectwise Test-22 (Algorithm-1|Complete Algorithm Syllabus)",
+          "question_type": null,
+          "text": "Question No. 29\nBookmark\n\nLet d[] represent the discovery time (first visit) and f[] represent the finish time (last visit) for each vertex in a depth-first search (DFS) of a directed graph G. Therefore, each vertex \n𝑢\n has an interval (d[u], f[u]).\nSuppose \n𝑟\n is root of some DFS tree, and its incident edges are removed from G to form a new graph \nG\n′\n. Without access to \nG\n′\n, you only have the original d[] and \n𝑓\n[\n]\n arrays.\nHow would you adjust d[] and f[] to make them valid for G' based on the new DFS order?\n \n\nSubtract one from the d[ \n] and \nf\n[\n \n]\n values for any vertex whose intervals are in [ \nd[r], \nf\n[\nr\n]\n \n], and subtract 2 from \n𝑑\n[\n \n]\n and \n𝑓\n[\n \n]\n for any vertex \n𝑣\n where \n𝑑\n[\n𝑣\n]\n>\n𝑓\n[\n𝑟\n]\n. Leave the others unchanged.\nCORRECT ANSWER\nSet \nd\n[\nr\n]\n and \nf\n[\nr\n]\n to zero, then add 1 to d[] and f[] for vertices with intervals in [d[r], \nf\n[\nr\n]\n].\nAdjust d[ ] and f[ ] by adding 1 to all values.\nSubtract one from the d[ \n] and \nf\n[ \n] values for all vertices.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A\nDetailed solution not provided for this question.",
+          "html_file": "question_029.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 30,
+          "section": "CSE 2027-Subjectwise Test-22 (Algorithm-1|Complete Algorithm Syllabus)",
+          "question_type": null,
+          "text": "Question No. 30\nBookmark\n\nConsider the following weighted undirected graph:\nSuppose we run Kruskal's Algorithm on the above graph and the algorithm has reached completion, but now we want to add another edge to the graph of integer weight \n𝑤\n. Match the weights in Column A to options in Column B such that adding an edge of that weight to the graph will, might, or will not change the edges in a MST.\n\n\nColumn A\tColumn B\n   A. w < 4\t  I. Will Change\n   B. 5 < w < 7\t II. Might Change\n   C. 20 < w\tIII. Will not change\n   D. 90 < w\t \n\n\n \n\nA-I , B-II, C-II, D-III\nCORRECT ANSWER\nA-III , B-II, C-II, D-I\nA-III, B-I, C-II, D-II\nA-I, B-II, C-III, D-III\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A\nDetailed solution not provided for this question.",
+          "html_file": "question_030.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/go-swt-algo-1/q_img7.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/go-swt-algo-1/q_img7.png": "06b9b59ea8b1.png"
+          }
+        }
+      ]
+    }
+  ]
+}

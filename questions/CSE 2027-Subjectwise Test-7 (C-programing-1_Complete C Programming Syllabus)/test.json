@@ -1,0 +1,2270 @@
+{
+  "test_name": "CSE 2027-Subjectwise Test-7 (C-programing-1|Complete C Programming Syllabus)",
+  "source_url": "https://test.mohitwithglasses.art/",
+  "rendering": {
+    "external_stylesheets": [
+      "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css",
+      "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.css",
+      "https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap",
+      "https://test.mohitwithglasses.art/css/style.css?v=5",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/skins/moono-lisa/editor.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/scayt/skins/moono-lisa/scayt.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/scayt/dialogs/dialog.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/tableselection/styles/tableselection.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/dialog/styles/dialog.css?t=N5UC"
+    ],
+    "downloaded_stylesheets": [
+      "@import url(\"styles/source_001.css\");",
+      "@import url(\"styles/source_002.css\");",
+      "@import url(\"styles/source_003.css\");",
+      "@import url(\"styles/source_004.css\");",
+      "@import url(\"styles/source_005.css\");",
+      "@import url(\"styles/source_006.css\");",
+      "@import url(\"styles/source_007.css\");",
+      "@import url(\"styles/source_008.css\");",
+      "@import url(\"styles/source_009.css\");",
+      "@import url(\"styles/inline.css\");"
+    ],
+    "inline_style_blocks": 7
+  },
+  "sections": [
+    {
+      "name": "CSE 2027-Subjectwise Test-7 (C-programing-1|Complete C Programming Syllabus)",
+      "question_count": 30,
+      "questions": [
+        {
+          "number": 1,
+          "section": "CSE 2027-Subjectwise Test-7 (C-programing-1|Complete C Programming Syllabus)",
+          "question_type": null,
+          "text": "Question No. 1\nBookmark\n\nConsider the following recursive function -\n\n1mystery(a,b){\n2    if (a < 0 or b < 0) return 0;\n3    else if (a == 0) return b+1;\n4    else if (b == 0) return mystery(a-1,1);\n5    else return mystery(a-1, mystery(a,b-1));\n6}\n\n\nWhat will be the value of \nmystery(3,3)\n?\n\nYour Answer: Not Attempted\nCorrect Answer Range: 61 to 61\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 61 to 61",
+          "html_file": "question_001.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/swt-c-prog-1/1.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/swt-c-prog-1/1.png": "bb610e9e13ea.png",
+            "/images/swt-c-prog-1/1.png": "bb610e9e13ea.png"
+          }
+        },
+        {
+          "number": 2,
+          "section": "CSE 2027-Subjectwise Test-7 (C-programing-1|Complete C Programming Syllabus)",
+          "question_type": null,
+          "text": "Question No. 2\nBookmark\n\nWhat is the content of array A after executing the following code snippet?\n\n1int A[3] = {1, 2, 3};\n2int *p;\n3int **q;\n4p = A;\n5p++;\n6q = &p;\n7p++;\n8(*p) = (**q)*2;\n9 \n1\n2\n3\n1\n2\n4\n1\n2\n6\nCORRECT ANSWER\n1\n4\n3\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C",
+          "html_file": "question_002.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/swt-c-prog-1/2.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/swt-c-prog-1/2.png": "a0e2f6a782b4.png"
+          }
+        },
+        {
+          "number": 3,
+          "section": "CSE 2027-Subjectwise Test-7 (C-programing-1|Complete C Programming Syllabus)",
+          "question_type": null,
+          "text": "Question No. 3\nBookmark\n\nWhat will be printed by following the \nC\n program?\n\n1#include<stdio.h>\n2struct Point\n3{\n4    int x ;\n5    int y ;\n6};\n7 \n8struct Point foo ( struct Point p1 , struct Point * p2 )\n9{\n10    p1.x += p2→ x ;\n11    p2→ y += p1.y;\n12    return p1 ;\n13}\n14 \n15int main (){\n16    struct Point a = {1 , 3};\n17    struct Point b = {5 , 4};\n18    struct Point c = foo (a , &b );\n19    printf ( \"%d %d\" , c.x , c.y );\n20 \n21}\n1\n3\n5\n7\n6\n3\nCORRECT ANSWER\n6\n6\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C",
+          "html_file": "question_003.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/swt-c-prog-1/3.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/swt-c-prog-1/3.png": "e83037f596e8.png",
+            "/images/swt-c-prog-1/3.png": "e83037f596e8.png"
+          }
+        },
+        {
+          "number": 4,
+          "section": "CSE 2027-Subjectwise Test-7 (C-programing-1|Complete C Programming Syllabus)",
+          "question_type": null,
+          "text": "Question No. 4\nBookmark\n\nConsider the following lines of \nC\n code\n\n1int a[10]={9,8,7,6,5,4,3,2,1,0};\n2int i=*(a+4);\n3int j=&a[3]-&a[1];\n4int k=*(a+*(a+6));\n5int m=(&a[5]-a);\n\nWhich of the following is/are true on the execution of the above lines?\n\nValue of \ni\n is \n5.\nCORRECT ANSWER\nValue of \nj\n is \n2.\nCORRECT ANSWER\nValue of \nk\n is \n6.\nCORRECT ANSWER\nValue of \nm\n is \n5.\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, B, C, D",
+          "html_file": "question_004.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/swt-c-prog-1/4.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/swt-c-prog-1/4.png": "6ba787b8da29.png"
+          }
+        },
+        {
+          "number": 5,
+          "section": "CSE 2027-Subjectwise Test-7 (C-programing-1|Complete C Programming Syllabus)",
+          "question_type": null,
+          "text": "Question No. 5\nBookmark\n\nLet \n𝑆\n be the statement:\n\n1for i:=1 to N do V[i]:=V[i]+1 \n\nWhich of the following perform(s) the same changes to \nV\n as \nS\n?\n\n1i:=0;\n2while i<=N do\n3begin i:=i+1 ; V[i]:=V[i]+1 end\n1i:=1;\n2while i<N do\n3begin V[i]:=V[i]+1 ; i:=i+1 end\n1 i:=0;\n2while i<N do\n3begin V[i+1]:=V[i+1]+1 ; i:=i+1 end\n\nI only\nII only\nIII only\nCORRECT ANSWER\nII and III only\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C",
+          "html_file": "question_005.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/swt-c-prog-1/5.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/swt-c-prog-1/5.png": "2c561cd37481.png"
+          }
+        },
+        {
+          "number": 6,
+          "section": "CSE 2027-Subjectwise Test-7 (C-programing-1|Complete C Programming Syllabus)",
+          "question_type": null,
+          "text": "Question No. 6\nBookmark\n\nConsider the following \nC-program:\n\n1void Demo(int n)\n2{ \n3    if (n<=1)\n4    { \n5        printf(“%d”, n); \n6    } \n7    else \n8    {\n9        Demo(n/2); \n10        printf(“%d”, n%2); \n11    } \n12} \n\nNumber of \n1’s\n in the output if the function is invoked as \nDemo(220)\n is _______\n\nYour Answer: Not Attempted\nCorrect Answer Range: 5 to 5\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 5 to 5",
+          "html_file": "question_006.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/swt-c-prog-1/6.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/swt-c-prog-1/6.png": "e358ef942992.png"
+          }
+        },
+        {
+          "number": 7,
+          "section": "CSE 2027-Subjectwise Test-7 (C-programing-1|Complete C Programming Syllabus)",
+          "question_type": null,
+          "text": "Question No. 7\nBookmark\n\nConsider the following function.\n\n1int f()\n2{\n3    int k, result;\n4    result = 0;\n5    for ( k = 0; k < 5; k++ )\n6    {\n7        if ( ( k % 3 ) == 1 )\n8            result = result + k;\n9        else\n10            result = result + 1;\n11    }\n12    return result;\n13}\n\nWhat value is returned as a result of the call \nf()?\n\n5\n6\n7\n8\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: D",
+          "html_file": "question_007.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/swt-c-prog-1/7.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/swt-c-prog-1/7.png": "45ee81153c12.png",
+            "/images/swt-c-prog-1/7.png": "45ee81153c12.png"
+          }
+        },
+        {
+          "number": 8,
+          "section": "CSE 2027-Subjectwise Test-7 (C-programing-1|Complete C Programming Syllabus)",
+          "question_type": null,
+          "text": "Question No. 8\nBookmark\n\nWhat will be the output of running file main.c?\n\n1write.c\n2***********************\n3extern int count;\n4 \n5void write_extern()\n6{\n7    count +=2;\n8}\n1main.c\n2***********************\n3#include \"write.c\"\n4#include<stdio.h>\n5int count = 5;\n6 \n7main()\n8{\n9    write_extern();\n10    write_extern();\n11    printf(\"%d\", count);\n12}\n0\n5\n9\nCORRECT ANSWER\nNone of these\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C",
+          "html_file": "question_008.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/swt-c-prog-1/8.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/swt-c-prog-1/8.png": "c0c49ae0e20e.png",
+            "/images/swt-c-prog-1/8.png": "c0c49ae0e20e.png"
+          }
+        },
+        {
+          "number": 9,
+          "section": "CSE 2027-Subjectwise Test-7 (C-programing-1|Complete C Programming Syllabus)",
+          "question_type": null,
+          "text": "Question No. 9\nBookmark\n\nWhat will be output printed by \nmystery\n2\n(\n6\n)\n?\n\n1void mystery2(int n) {\n2    if (n > 0) {\n3        printf(\"%d\", n);\n4        mystery2(n-2);\n5        mystery2(n-3);\n6        printf(\"%d\", n);\n7    }\n8}\nYour Answer: Not Attempted\nCorrect Answer Range: 642211431136 to 642211431136\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 642211431136 to 642211431136",
+          "html_file": "question_009.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/swt-c-prog-1/9.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/swt-c-prog-1/9.png": "596027b4ac1f.png",
+            "/images/swt-c-prog-1/9.png": "596027b4ac1f.png"
+          }
+        },
+        {
+          "number": 10,
+          "section": "CSE 2027-Subjectwise Test-7 (C-programing-1|Complete C Programming Syllabus)",
+          "question_type": null,
+          "text": "Question No. 10\nBookmark\n\nWhat will be the output printed by \nmystery\n3\n(\n6\n)\n?\n\n1void mystery3(int n) {\n2    if (n == 0 || n == 1) return;\n3    mystery3(n-2);\n4    printf(\"%d\", n);\n5    mystery3(n-1);\n6}\n\nYour Answer: Not Attempted\nCorrect Answer Range: 243263252432 to 243263252432\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 243263252432 to 243263252432",
+          "html_file": "question_010.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/swt-c-prog-1/10.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/swt-c-prog-1/10.png": "7a9e167605c2.png"
+          }
+        },
+        {
+          "number": 11,
+          "section": "CSE 2027-Subjectwise Test-7 (C-programing-1|Complete C Programming Syllabus)",
+          "question_type": null,
+          "text": "Question No. 11\nBookmark\n\nWe declare the following variables of different types:\n\n1int *A1[3][5]\n2int (*A2)[3][5]\n3int *(A3[3][5])\n4int (*A4[3])[5]\n\nLet the integer size be \n4\n bytes and the pointer size is \n8\n bytes.\n\nWhich of the following option(s) is/are CORRECT?\n\nsizeof(*A1) = 40\n\nCORRECT ANSWER\n\nsizeof(*A2) = 60\n\nCORRECT ANSWER\n\nsizeof(*A3) = 40\n\nCORRECT ANSWER\n\nsizeof(*A4) = 8\n\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, B, C, D",
+          "html_file": "question_011.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/swt-c-prog-1/11.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/swt-c-prog-1/11.png": "5e399ebc849d.png",
+            "/images/swt-c-prog-1/11.png": "5e399ebc849d.png"
+          }
+        },
+        {
+          "number": 12,
+          "section": "CSE 2027-Subjectwise Test-7 (C-programing-1|Complete C Programming Syllabus)",
+          "question_type": null,
+          "text": "Question No. 12\nBookmark\n\nConsider the mutually recursive \nC\n functions.\n\n1int f(int x){\n2    if (x==0) return 1 ;\n3        return f(x-1)+g(x-1);\n4}\n5int g(int x){\n6    if (x==0) return 2;\n7        return g(x-1)+f(x-1);\n8}\n\nWhat does \nf(g(2))\n evaluate to?\n\nYour Answer: Not Attempted\nCorrect Answer Range: 96 to 96\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 96 to 96",
+          "html_file": "question_012.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/swt-c-prog-1/12.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/swt-c-prog-1/12.png": "b8dcca7e0e7b.png",
+            "/images/swt-c-prog-1/12.png": "b8dcca7e0e7b.png"
+          }
+        },
+        {
+          "number": 13,
+          "section": "CSE 2027-Subjectwise Test-7 (C-programing-1|Complete C Programming Syllabus)",
+          "question_type": null,
+          "text": "Question No. 13\nBookmark\n\nWhat will be output if the following function is executed with \nx\n equal to \n3\n?\n\n1void mystery (x)\n2{\n3    if (x !=0)\n4    {\n5        mystery (x-1);\n6        mystery (x-1);\n7        printf(\"%d\", x);\n8    }\n9}\n112211223\n3211211\n1121123\nCORRECT ANSWER\n1121132\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C",
+          "html_file": "question_013.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/swt-c-prog-1/13.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/swt-c-prog-1/13.png": "a8c5fb1487f0.png"
+          }
+        },
+        {
+          "number": 14,
+          "section": "CSE 2027-Subjectwise Test-7 (C-programing-1|Complete C Programming Syllabus)",
+          "question_type": null,
+          "text": "Question No. 14\nBookmark\n\nConsider the following C program.\n\n1#include<stdio.h>  \n2int g(int i){ \n3    static int Y = 0; \n4    Y = Y + i; \n5    return Y; \n6}\n7int f(int i){ \n8    static int X = 0; \n9    X = X + i;\n10    X = g(X); \n11    return X; \n12} \n13int main(){ \n14    int i, j; \n15    for (i = 0; i <= 6; i++) \n16        j = f(i); \n17    printf(\"%d\\n\", j); \n18    return 0; \n19}\n\nThe value printed by the above program is ______\n\nYour Answer: Not Attempted\nCorrect Answer Range: 120 to 120\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 120 to 120",
+          "html_file": "question_014.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/swt-c-prog-1/14.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/swt-c-prog-1/14.png": "590b60c57d52.png"
+          }
+        },
+        {
+          "number": 15,
+          "section": "CSE 2027-Subjectwise Test-7 (C-programing-1|Complete C Programming Syllabus)",
+          "question_type": null,
+          "text": "Question No. 15\nBookmark\n\nConsider the following C-program.\n\n1#include<stdio.h>\n2int Count(int x, int y)\n3{\n4    if(x < y) return 0;\n5    else if(x==y) return x + Count(x-1,y);\n6    else return y + Count(x-2,y-1);\n7}\n8int main()\n9{\n10    printf(\"%d\" , Count(9,6));\n11    return 0;\n12}\n\nThe output of the program is _______\n\nYour Answer: Not Attempted\nCorrect Answer Range: 18 to 18\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 18 to 18",
+          "html_file": "question_015.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/swt-c-prog-1/15.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/swt-c-prog-1/15.png": "89fa5c5d7c5d.png"
+          }
+        },
+        {
+          "number": 16,
+          "section": "CSE 2027-Subjectwise Test-7 (C-programing-1|Complete C Programming Syllabus)",
+          "question_type": null,
+          "text": "Question No. 16\nBookmark\n\nWhat will be printed by the following program?\n\n1#include<stdio.h>\n2int func(int n, int * fg) {\n3    int t, f;\n4    if (n <= 1) {\n5        *fg = 1;\n6        return 1;\n7    }\n8    t = func(n - 1, fg);\n9    f = t + *fg;\n10    *fg = t;\n11    return f;\n12}\n13int main() {\n14    int x = 15;\n15    printf(\"%d\\n\", func(5, &x));\n16}\nYour Answer: Not Attempted\nCorrect Answer Range: 8 to 8\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 8 to 8",
+          "html_file": "question_016.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/swt-c-prog-1/16.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/swt-c-prog-1/16.png": "ca0ed6334246.png"
+          }
+        },
+        {
+          "number": 17,
+          "section": "CSE 2027-Subjectwise Test-7 (C-programing-1|Complete C Programming Syllabus)",
+          "question_type": null,
+          "text": "Question No. 17\nBookmark\n\nConsider the following C code where main shows the intended use of the functions relating to struct foo.\n\n1struct foo {\n2    int x;\n3    int y;\n4    int * p;\n5};\n6 \n7struct foo* make_foo() {\n8    struct foo *foo = malloc(sizeof(struct foo ));\n9    foo->y = 2;\n10    foo->x = foo->y*2;\n11    foo->p = malloc(sizeof(int));\n12    *(foo->p) = 42;\n13    return foo;\n14}\n15 \n16void update_foo(struct foo *foo) {\n17    int num = *(foo->p);\n18    foo->p = malloc(sizeof(int));\n19    *(foo->p) = num + 1;\n20}\n21 \n22void free_foo(struct foo *foo) {\n23    free(foo);\n24    free(foo->p);\n25}\n26 \n27int main() {\n28    struct foo *f = make_foo();\n29    update_foo(f);\n30    free_foo(f);\n31}\n\n\nWhich of the following is true about the given program?\n\nGiven program has a memory leak\nCORRECT ANSWER\nGiven program has a dangling pointer\nCORRECT ANSWER\nGiven program may result in run time error\nCORRECT ANSWER\nGiven program will result in a compile-time error\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, B, C",
+          "html_file": "question_017.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/swt-c-prog-1/17.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/swt-c-prog-1/17.png": "fcf413381b6d.png"
+          }
+        },
+        {
+          "number": 18,
+          "section": "CSE 2027-Subjectwise Test-7 (C-programing-1|Complete C Programming Syllabus)",
+          "question_type": null,
+          "text": "Question No. 18\nBookmark\n\nWhat does the following program print?\n\n1#include<stdio.h>\n2#include<string.h>\n3struct MdbRec {\n4    char name[16];\n5    char msg[24];\n6};\n7int main()\n8{\n9    struct MdbRec m[1];\n10    strcpy(m[0].name, \"dude\");\n11    strcpy(m[0].msg, \"0\");\n12 \n13    if(m == m->name)\n14        printf(\"%d\", m->msg - (char *)m );\n15}\nPrints nothing\nPrints \n17\nPrints \n24\nPrints \n16\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: D",
+          "html_file": "question_018.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/swt-c-prog-1/18.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/swt-c-prog-1/18.png": "9117fe5cd094.png",
+            "/images/swt-c-prog-1/18.png": "9117fe5cd094.png"
+          }
+        },
+        {
+          "number": 19,
+          "section": "CSE 2027-Subjectwise Test-7 (C-programing-1|Complete C Programming Syllabus)",
+          "question_type": null,
+          "text": "Question No. 19\nBookmark\n\nMark all options which are likely to create problems with memory, i.e., run time error or have a memory leak. Assume malloc is always successful, and sizes are as follows -\n\n1sizeof(int *) = 8 bytes\n2sizeof(double) = 8 bytes\n3sizeof(char) = 1 byte\n4sizeof(int) = 4 byte\n1Program 1\n2int **p;\n3p = (int **)malloc( 4 * sizeof(int) );\n4for (int i = 0; i < 4; i++) {\n5    p[i] = (int *)malloc( sizeof(int) );\n6}\n1Program 2\n2int *p = malloc(sizeof(double));\n3*p = 0;\n4free(p);\n1Program 3\n2struct p { double x; double y; };\n3struct p *array = malloc(n * sizeof(struct p *));\n4for (int i=0; i<n; i+=1) array[i].x=2.3\n1Program 4\n2int *p = malloc(sizeof(char));\n3*p = 0;\nProgram \n1\nCORRECT ANSWER\nProgram \n2\nProgram \n3\nCORRECT ANSWER\nProgram \n4\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, C, D",
+          "html_file": "question_019.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/swt-c-prog-1/19.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/swt-c-prog-1/19.png": "3341980d53f7.png"
+          }
+        },
+        {
+          "number": 20,
+          "section": "CSE 2027-Subjectwise Test-7 (C-programing-1|Complete C Programming Syllabus)",
+          "question_type": null,
+          "text": "Question No. 20\nBookmark\n\nConsider two files given below.\n\n1 \n2//file1.c\n3#include<stdio.h>\n4main ()\n5{\n6  extern int i;\n7  printf(\"file1\");\n8}\n\n1 \n2//file2.c\n3#include<stdio.h>\n4main ()\n5{\n6  int i =1;\n7  printf(\"file2\");\n8}\n\nWe compile both files independently. And link them in case compilation is successful.\n\nWhich of the following is/are TRUE ?\n\nfile \n1\n.c and file \n2\n.c can be compiled independently and linked together\nfile \n1\n.c has a compilation error since extern is a local variable\nfile \n1\n.c and file \n2\n.c can be compiled independently but can not be linked together\nCORRECT ANSWER\nfile \n1\n.c can be compiled and linked independently of file \n2\n.c.\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C, D",
+          "html_file": "question_020.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/swt-c-prog-1/20.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/swt-c-prog-1/20.png": "d0564abe99a3.png"
+          }
+        },
+        {
+          "number": 21,
+          "section": "CSE 2027-Subjectwise Test-7 (C-programing-1|Complete C Programming Syllabus)",
+          "question_type": null,
+          "text": "Question No. 21\nBookmark\n\nWhat will be the output of the following program?\n\n1#include<stdio.h> \n2int rec(int x, int y) {\n3static int count = 0;\n4if (x == 0)\n5  return count;\n6count++;\n7if (x > y)\n8  rec(x - y, y);\n9else\n10  rec(x, y - x);\n11return count;\n12}\n13main() {\n14    int i = 10, j = 2, n;\n15    n = rec(i, j);\n16    printf(\"%d\", n);\n17}\n18 \n4\n5\n6\nInfinite loop\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: D",
+          "html_file": "question_021.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/swt-c-prog-1/21.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/swt-c-prog-1/21.png": "4d53821b8215.png"
+          }
+        },
+        {
+          "number": 22,
+          "section": "CSE 2027-Subjectwise Test-7 (C-programing-1|Complete C Programming Syllabus)",
+          "question_type": null,
+          "text": "Question No. 22\nBookmark\n\nWhat will be the output of the program below-\n\n1int i = 1;\n2void my_extern1(void);\n3void my_extern2(void);\n4 \n5int main() {\n6    int count = 0;\n7    \n8    while (i++<5) {\n9        static int i = 3;\n10        i++;\n11        count +=i;\n12        my_extern1();\n13    }\n14    printf(\"%d\", count);\n15}\n16 \n17void my_extern1(){\n18    extern int i;\n19    if(i++ > 0) my_extern2();\n20}\n21 \n22void my_extern2(){\n23    extern int i;\n24    if (i++ < 3) my_extern1();\n25}\nInfinite recursion\n9\nCORRECT ANSWER\n4\n5\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B",
+          "html_file": "question_022.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/swt-c-prog-1/22.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/swt-c-prog-1/22.png": "dbfb9835735c.png"
+          }
+        },
+        {
+          "number": 23,
+          "section": "CSE 2027-Subjectwise Test-7 (C-programing-1|Complete C Programming Syllabus)",
+          "question_type": null,
+          "text": "Question No. 23\nBookmark\n\nConsider the \n𝑘\n bit binary pattern on \n2\n′\n𝑠\n complement system.\n\nT\nmax\n and \nT\nmin\n are maximum and minimum signed numbers we can represent using \n𝑘\n bits.\nU\nmax\n and \nU\nmin\n are maximum and minimum unsigned numbers we can represent using \n𝑘\n bits.\n\nWhich of the following(s) is/are true for \n𝑘\n=\n32\n ?\n\nT\nmin\n=\n1\n<<\n31\nCORRECT ANSWER\nT\nmax\n=\n∼\n(\n1\n>>\n31\n)\nU\nmin\n=\n!\n(\n1\n>>\n31\n)\nU\nmax\n=\n∼\n(\n1\n>>\n31\n)\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, D",
+          "html_file": "question_023.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/swt-c-prog-1/23.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/swt-c-prog-1/23.png": "920d99636a1a.png"
+          }
+        },
+        {
+          "number": 24,
+          "section": "CSE 2027-Subjectwise Test-7 (C-programing-1|Complete C Programming Syllabus)",
+          "question_type": null,
+          "text": "Question No. 24\nBookmark\n\nWhat is the output of the following code? Assume that int is \n32\n bits, short is \n16\n bits, and the representation is two’s complement.\n\n1unsigned int x = 0xDEADBEEF;\n2unsigned short y = 0xFFFF;\n3signed int z = -1;\n4if (x > (signed short) y)\n5    printf(\"Hello\");\n6if (x > z)\n7    printf(\"World\");\nPrints nothing\nCORRECT ANSWER\nPrints ”Hello”\nPrints ”World”\nPrints ”HelloWorld”\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A",
+          "html_file": "question_024.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/swt-c-prog-1/24.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/swt-c-prog-1/24.png": "206e727bfff1.png"
+          }
+        },
+        {
+          "number": 25,
+          "section": "CSE 2027-Subjectwise Test-7 (C-programing-1|Complete C Programming Syllabus)",
+          "question_type": null,
+          "text": "Question No. 25\nBookmark\n\nWhat will be the output of the following C program?\n\nAssume that negative numbers are represented using \n2\n′\n𝑠\n complement.\n\n1#include<stdio.h>\n2void main()\n3{\n4    int a = 2;\n5    a = ~a+2 << 1;\n6    printf(\"%d\",a);\n7}\nYour Answer: Not Attempted\nCorrect Answer Range: -2 to -2\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: -2 to -2",
+          "html_file": "question_025.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/swt-c-prog-1/25.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/swt-c-prog-1/25.png": "bb69edf75ae9.png"
+          }
+        },
+        {
+          "number": 26,
+          "section": "CSE 2027-Subjectwise Test-7 (C-programing-1|Complete C Programming Syllabus)",
+          "question_type": null,
+          "text": "Question No. 26\nBookmark\n\nWhat will be the output of the following program?\n\n1#include<stdio.h>\n2main()\n3{\n4    int a[2][3][4];\n5    printf(\"%d\", a[1][0]-a[0][2]);\n6}\nYour Answer: Not Attempted\nCorrect Answer Range: 4 to 4\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 4 to 4",
+          "html_file": "question_026.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/swt-c-prog-1/26.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/swt-c-prog-1/26.png": "1fd32ea78ac5.png"
+          }
+        },
+        {
+          "number": 27,
+          "section": "CSE 2027-Subjectwise Test-7 (C-programing-1|Complete C Programming Syllabus)",
+          "question_type": null,
+          "text": "Question No. 27\nBookmark\n1#include<stdio.h>\n2int bar(int data[], int i, int a, int x) {\n3    if (x<0) return 0;\n4    x--;\n5    int b = a + data[i];\n6    if(data[i] >0) return bar(data, i+1, b, x);\n7    if(data[i] == 0 || i ==x-1) return a;\n8    return -a;\n9}\n10int main()\n11{\n12    int data[5] = {1,2,3, -1};\n13    int x = (int *)(&data+1)-data;\n14    printf(\"%d\", bar(data, 0, 0, x) );\n15}\n\nWhat will be the output of a given program?\n\n6\n−\n6\nCORRECT ANSWER\n0\n5\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B",
+          "html_file": "question_027.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/swt-c-prog-1/27.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/swt-c-prog-1/27.png": "09850f9bd3d9.png"
+          }
+        },
+        {
+          "number": 28,
+          "section": "CSE 2027-Subjectwise Test-7 (C-programing-1|Complete C Programming Syllabus)",
+          "question_type": null,
+          "text": "Question No. 28\nBookmark\n\nWhich of the following expressions will evaluate to true?\nINT_MIN is the minimum signed integer in the system which is using \n2\n′\n𝑠\n complement representation for signed integers and variables are defined as follows:\n\n1int x = 5, i = -7;\n((x >> 2) << 2) <= x\nCORRECT ANSWER\n~ 1&& 1\nCORRECT ANSWER\nINT_MIN == -INT_MIN\nCORRECT ANSWER\n-10 < i <-1\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, B, C",
+          "html_file": "question_028.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/swt-c-prog-1/28.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/swt-c-prog-1/28.png": "aaff3929d1e7.png",
+            "/images/swt-c-prog-1/28.png": "aaff3929d1e7.png"
+          }
+        },
+        {
+          "number": 29,
+          "section": "CSE 2027-Subjectwise Test-7 (C-programing-1|Complete C Programming Syllabus)",
+          "question_type": null,
+          "text": "Question No. 29\nBookmark\n\nHow many times is foo activated (called), including the first \" \nfoo\n(\n3\n,\n12\n)\n\"\n\nmax()\n and \nmin()\n are functions that return maximum and minimum respectively.\n\n\n1int foo(int a, int b) {\n2    if (a==b) {\n3        return b;\n4    }\n5    int mn =min(a,b), mx =max(a,b);\n6        return foo(mn,mn) + foo( mx - mn , mn);\n7}\nYour Answer: Not Attempted\nCorrect Answer Range: 7 to 7\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 7 to 7",
+          "html_file": "question_029.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/swt-c-prog-1/29.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/swt-c-prog-1/29.png": "deabfde2a059.png"
+          }
+        },
+        {
+          "number": 30,
+          "section": "CSE 2027-Subjectwise Test-7 (C-programing-1|Complete C Programming Syllabus)",
+          "question_type": null,
+          "text": "Question No. 30\nBookmark\n\nConsider the following recursive function. What is \n𝑓\n(\n0\n)\n?\n\n1int f(int x) {\n2    if (x > 1000) return x - 4;\n3    else return f(f(x+5));\n4}\nYour Answer: Not Attempted\nCorrect Answer Range: 997 to 997\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 997 to 997",
+          "html_file": "question_030.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/swt-c-prog-1/30.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/swt-c-prog-1/30.png": "c9f1f1815d8d.png"
+          }
+        }
+      ]
+    }
+  ]
+}

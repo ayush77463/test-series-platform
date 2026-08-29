@@ -1,0 +1,2451 @@
+{
+  "test_name": "CSE 2027-Subjectwise Test-26 (DBMS-2|Complete Database Syllabus)",
+  "source_url": "https://test.mohitwithglasses.art/",
+  "rendering": {
+    "external_stylesheets": [
+      "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css",
+      "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.css",
+      "https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap",
+      "https://test.mohitwithglasses.art/css/style.css?v=5",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/skins/moono-lisa/editor.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/scayt/skins/moono-lisa/scayt.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/scayt/dialogs/dialog.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/tableselection/styles/tableselection.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/dialog/styles/dialog.css?t=N5UC"
+    ],
+    "downloaded_stylesheets": [
+      "@import url(\"styles/source_001.css\");",
+      "@import url(\"styles/source_002.css\");",
+      "@import url(\"styles/source_003.css\");",
+      "@import url(\"styles/source_004.css\");",
+      "@import url(\"styles/source_005.css\");",
+      "@import url(\"styles/source_006.css\");",
+      "@import url(\"styles/source_007.css\");",
+      "@import url(\"styles/source_008.css\");",
+      "@import url(\"styles/source_009.css\");",
+      "@import url(\"styles/inline.css\");"
+    ],
+    "inline_style_blocks": 7
+  },
+  "sections": [
+    {
+      "name": "CSE 2027-Subjectwise Test-26 (DBMS-2|Complete Database Syllabus)",
+      "question_count": 25,
+      "questions": [
+        {
+          "number": 1,
+          "section": "CSE 2027-Subjectwise Test-26 (DBMS-2|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 1\nBookmark\n\nNormalization is a foundational process in relational database design, aiming to systematically minimize redundancy and anomalies through decomposition based on dependency preservation and lossless joins.\n\nAmong the following statements, identify the INCORRECT one concerning the principles and implications of normalization and normal forms.\n\nEvery decomposition that achieves Boyce-Codd Normal Form (BCNF) is both lossless and dependency-preserving by definition.\n \nCORRECT ANSWER\nA relation in First Normal Form ( \n1\n NF ) ensures atomicity of attributes but may still exhibit insertion, update, and deletion anomalies due to partial or transitive dependencies.\n \nNormalization beyond a certain normal form (such as \n4\nNF or \n5\nNF) can potentially lead to performance degradation, despite achieving higher theoretical soundness in design.\n \nThe process of normalization can be viewed as systematically minimizing redundancy under the constraints of functional, multivalued, and join dependencies, while balancing the trade-off between dependency preservation and lossless join properties.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A\nDetailed solution not provided for this question.",
+          "html_file": "question_001.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 2,
+          "section": "CSE 2027-Subjectwise Test-26 (DBMS-2|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 2\nBookmark\n\nConsider the following relational schemas:\n\nPROJ (PNO, Budget)  Primary key: PNO\n \nEMP (ENO, EName, Position) - Primary key: ENO\n \nDSG (ENO, PNO, Dur, Resp) - Primary key: {ENO, PNO}\n \nDSG.PNO is a foreign key referencing PROJ.PNO\n \nDSG.ENO is a foreign key referencing EMP.ENO\n\nConsider the following SQL query:\n\nSELECT EName\nFROM EMP, PROJ, DSG\nWHERE EMP.ENO = DSG.ENO\n    AND PROJ.PNO = DSG.PNO\n    AND DSG.Dur > 36;\n\nWhich of the following relational algebra expressions is equivalent to the given SQL query?\n\n𝜋\nEName\n(\nPROJ\n⋈\nPNO\n(\nEMP\n⋈\nENO\n𝜎\nDur\n>\n36\n(\nDSG\n)\n)\n)\n\n \nCORRECT ANSWER\n𝜋\nEName\n(\nPROJ\n⋈\nPNO\n(\n𝜋\n{\nEName\n}\n(\nEMP\n)\n⋈\nENO\n𝜎\nDur\n>\n36\n(\nDSG\n)\n)\n)\n\n \n𝜋\nEName\n(\nPROJ\n⋈\nPNO\n(\n𝜎\nDur\n>\n36\n(\nEMP\n)\n⋈\nENO\nDSG\n)\n)\n\n \n𝜋\nEName\n(\nPROJ\n⋈\nPNO\n(\nEMP\n⋈\nENO\n𝜎\nDur\n>\n36\n(\n𝜋\n{\nDur\n}\n(\nDSG\n)\n)\n)\n)\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A\nDetailed solution not provided for this question.",
+          "html_file": "question_002.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 3,
+          "section": "CSE 2027-Subjectwise Test-26 (DBMS-2|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 3\nBookmark\n\nIn a transaction processing system, two-phase locking ( \n2\nPL) is used to ensure serializability among concurrent transactions.\nAccording to the \n2\n PL protocol, which one of the following statements is TRUE?\n\nAll read and write operations must be completed before the first lock release.\n \nA transaction cannot obtain any new lock once it has released any lock.\n \nCORRECT ANSWER\nExclusive locks can be upgraded to shared locks only after all other transactions release their locks.\n \nUnlocking actions must strictly follow the order of corresponding locking actions.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B\nDetailed solution not provided for this question.",
+          "html_file": "question_003.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 4,
+          "section": "CSE 2027-Subjectwise Test-26 (DBMS-2|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 4\nBookmark\n\nConsider the following tables in a relational database:\n\nDepartment(DeptCode, DeptName)\n\nEmployee(EmpCode, EmpName, DeptCode)\n\nWe want to obtain a table in which each row is the concatenation of a row from the Department table with a row from the Employee table.\n\nIf a department has no employees, its row in the result must contain empty (NULL) fields for the employee attributes.\nThe relational algebra operation that must be applied to combine these two tables is:\n\nDivision\n \nInner join\n \nOuter join\n \nCORRECT ANSWER\nUnion\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C\nDetailed solution not provided for this question.",
+          "html_file": "question_004.html",
+          "images": [],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 5,
+          "section": "CSE 2027-Subjectwise Test-26 (DBMS-2|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 5\nBookmark\n\nConsider the following relations:\n\nDepartment(DeptCode, DeptName)\n\nEmployee(EmployeeID, EmployeeName, DeptCode, Salary)\n\nExamine the SQL query:\n \n\nSELECT D.DeptCode, D.DeptName, SUM(E.Salary)\nFROM Department D, Employee E\nWHERE D.DeptCode = E.DeptCode\nGROUP BY D.DeptCode, D.DeptName\nHAVING COUNT(*) > 2 AND AVG(E.Salary) > 40;\n\n\nWhich of the following best describes the result of this query?\n\nFor each employee who works in more than two departments with an average salary greater than \n40\n , the query lists the department details and total salary.\n \nFor each department having more than two employees and whose average salary exceeds 40, the query lists the department code, department name, and the total of all salaries in that department.\n \nCORRECT ANSWER\nFor each department, the query lists every employee whose salary exceeds \n40\n and whose department has more than two employees.\n \nThe query is invalid because \nAVG\n(\n E.Salary \n)\n cannot be used with COUNT(*) in the same HAVING clause.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B\nDetailed solution not provided for this question.",
+          "html_file": "question_005.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 6,
+          "section": "CSE 2027-Subjectwise Test-26 (DBMS-2|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 6\nBookmark\n\nConsider a relation \nR\n(\nA\n,\nB\n,\nC\n,\nD\n)\n with a set of functional and multivalued dependencies defined on it.\nLet \n3\nNF, BCNF, and \n4\nNF denote the Third Normal Form, Boyce-Codd Normal Form, and Fourth Normal Form, respectively.\n\nWhich one of the following statements is/are TRUE?\n\nEvery relation in BCNF is also in 3NF, but the reverse need not hold.\n \nCORRECT ANSWER\nIf a relation \n𝑅\n has only one candidate key, then it is always in BCNF, irrespective of its dependencies.\n \nA relation R in \n3\nNF, where all candidate keys are simple (i.e., single-attribute), is not guaranteed to be in BCNF.\n \nA multivalued dependency \n𝑋\n→→\n𝑌\n in a relation \n𝑅\n is trivial only if either \n𝑌\n⊆\n𝑋\n or \n𝑋\n𝑌\n=\n𝑅\n.\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, D\nDetailed solution not provided for this question.",
+          "html_file": "question_006.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 7,
+          "section": "CSE 2027-Subjectwise Test-26 (DBMS-2|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 7\nBookmark\n\nConsider a relation schema \nR\n(\nA\n,\nB\n,\nC\n,\nD\n,\nE\n,\nF\n)\n with the following set of non-trivial functional dependencies:\n\nF\n=\n{\nE\n→\nC\n,\nC\n→\nB\n,\nA\n→\nD\n,\nCDE\n→\nA\n}\n\nThree attribute sets are given:\n\nS\n1\n=\n{\nC\n,\nD\n,\nE\n}\n\n \nS\n2\n=\n{\nD\n,\nE\n,\nF\n}\n\n \nS\n3\n=\n{\nA\n,\nE\n,\nF\n}\n\nWhich of the following statements is TRUE regarding candidate keys of R?\n\n𝑆\n1\n and \n𝑆\n2\n are candidate keys of \n𝑅\n.\n \n𝑆\n2\n and \n𝑆\n3\n are candidate keys of \n𝑅\n.\n \nCORRECT ANSWER\n𝑆\n1\n is the only candidate key for \n𝑅\n.\n \n𝑆\n3\n is the only candidate key for \n𝑅\n.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B\nDetailed solution not provided for this question.",
+          "html_file": "question_007.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 8,
+          "section": "CSE 2027-Subjectwise Test-26 (DBMS-2|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 8\nBookmark\n\nIndexes are auxiliary access structures used to speed up record retrieval based on search conditions.\nConsider the following statements about index structures:\n\nA sparse index contains an entry for each search key value in the data file, whereas a dense index contains entries only for some key values.\n \nAn index file is itself a sequential file, with key-pointer pairs stored as records sorted by the search key.\n \nA file can have only one primary index (on the field that defines the physical ordering of records) but may have multiple secondary indexes on non-ordering fields.\n \nInsertion or deletion of records in the data file causes corresponding insertions or deletions in the index file, if the index is dense.\n\n\nWhich of the above statements is/are correct?\n\nOnly I and II\n \nOnly II and IV\n \nOnly III and IV\n \nOnly II, III, and IV\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: D\nDetailed solution not provided for this question.",
+          "html_file": "question_008.html",
+          "images": [],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 9,
+          "section": "CSE 2027-Subjectwise Test-26 (DBMS-2|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 9\nBookmark\n\nIn an \n𝑚\n-order B-tree,\n\neach internal node (except the root) contains at least \n𝑚\n keys (and hence \n𝑚\n+\n1\n children) and at most \n2\n𝑚\n keys (and \n2\n𝑚\n+\n1\n children);\n \nAll leaves appear at the same level;\n \nThe root may contain between \n1\n and \n2\n𝑚\n keys.\n\nWhich one of the following statements regarding B-tree insertion behaviour is TRUE?\n\nNode partitioning (split) occurs when a record must be inserted into a node that already contains \n2\n𝑚\n keys.\n \nCORRECT ANSWER\nNode partitioning occurs when a record must be inserted into a node that contains fewer than \n2\n𝑚\n keys.\n \nNode partitioning occurs when the inserted key's value is intermediate between existing keys in the same node.\n \nNode partitioning occurs when it is necessary to reduce the height of the B-tree after insertion.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A\nDetailed solution not provided for this question.",
+          "html_file": "question_009.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 10,
+          "section": "CSE 2027-Subjectwise Test-26 (DBMS-2|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 10\nBookmark\n\nAnalyse the following Entity-Relationship diagram.\n\n\n\nThe above ER diagram has two entity sets, EntA and EntB, with the following cardinality:\nEach entity of EntA can be related to several entities of EntB, and each entity of EntB is related to exactly one entity of EntA.\nAssume all attributes are simple and single-valued.\nIf this ER diagram is mapped to the relational model such that the resulting schema is in Third Normal Form ( \n3\nNF), which one of the following sets of relations is most appropriate?\n\nEntA(idA, attrib1, attrib2), EntB(idB, attrib3)\n \nEntAB(idA, idB, attrib1, attrib2, attrib3)\n \nEntA(idA, attrib1, attrib2), EntB(idB, attrib3, idA)\n \nCORRECT ANSWER\nEntA(idA, attrib1, attrib2), AB(idA, idB), EntB(idB, attrib3)\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C\nDetailed solution not provided for this question.",
+          "html_file": "question_010.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/go-swt-dbms-2/q_img1.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/go-swt-dbms-2/q_img1.png": "b3d0696e3d2c.png"
+          }
+        },
+        {
+          "number": 11,
+          "section": "CSE 2027-Subjectwise Test-26 (DBMS-2|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 11\nBookmark\n\nConsider the following two schedules \n𝑆\n1\n and \n𝑆\n2\n:\n\n\n\nS1\n\n\nT1\n\t\nT2\n\n\nRead (A)\n\t\n\nWrite (A)\n\t\n\t\nRead (A)\n\n\t\nWrite (A)\n\n\nRead (B)\n\t\n\nWrite (B)\n\t\n\t\nRead (B)\n\n\t\nWrite (B)\n\n\n\nS2\n\n\nT1\n\t\nT2\n\t\nT3\n\n\nRead (A)\n\t\t\n\t\nWrite (A)\n\t\n\nWrite (A)\n\t\t\n\t\t\nWrite (A)\n\n\nNow, consider the following statements:\n\n𝑆\n2\n is serializable in the conflict.\n \n𝑆\n1\n is serializable in conflict.\n \n𝑆\n1\n is serializable in the view.\n \n𝑆\n2\n is serializable in the view.\n\nSelect the correct option:\n\nOnly statements I and II are correct.\n \nOnly statements III and IV are correct.\n \nOnly statements I, II, and IV are correct.\n \nOnly statements II, III, and IV are correct.\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: D\nDetailed solution not provided for this question.",
+          "html_file": "question_011.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 12,
+          "section": "CSE 2027-Subjectwise Test-26 (DBMS-2|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 12\nBookmark\n\nConsider the following precedence graph defined for six different transactions that access the same data item.\n\nWhich of the following option is true?\n\nIt is serializable.\n \nCORRECT ANSWER\nIt is not serializable.\n \nIt has no conflicts.\n \nIt does not have an equivalent serial schedule.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A\nDetailed solution not provided for this question.",
+          "html_file": "question_012.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/go-swt-dbms-2/q_img2.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/go-swt-dbms-2/q_img2.png": "97f6d689f2aa.png"
+          }
+        },
+        {
+          "number": 13,
+          "section": "CSE 2027-Subjectwise Test-26 (DBMS-2|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 13\nBookmark\n\nConsider the following ER diagram representing doctors, their specialities, and their various phone numbers.\n\n\nWhen converting this ER diagram into the relational model in Third Normal Form ( \n3\nNF), consider the following statements:\n\nThe primary key of the Phone table will consist of (CRM, number).\nSeparate tables will be created for Doctor and Phone, with a foreign key in Phone referencing Doctor (CRM).\nA separate table will be created for Doctor and Phone, without any foreign keys.\nA separate table will be created for the Speciality attribute, with a foreign key to the Doctor table.\nA separate table will be created for the relationship between Doctor and Phone, containing the respective foreign keys.\n\nWhich of the following sequences (True/False) is correct for statements \n𝐼\n−\n𝑉\n?\n\nT\n,\nT\n,\nF\n,\nT\n,\nF\n\n \nCORRECT ANSWER\nT\n,\nT\n,\nF\n,\nF\n,\nF\n\n \nT\n,\nF\n,\nF\n,\nF\n,\nT\n\n \nF\n,\nT\n,\nF\n,\nF\n,\nT\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A\nDetailed solution not provided for this question.",
+          "html_file": "question_013.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/go-swt-dbms-2/q_img3.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/go-swt-dbms-2/q_img3.png": "384a98f3127f.png"
+          }
+        },
+        {
+          "number": 14,
+          "section": "CSE 2027-Subjectwise Test-26 (DBMS-2|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 14\nBookmark\n\nRegarding the basic relational algebra operations, identify the statement that is/are INCORRECT:\n\nSELECT ( \n𝜎\n ) extracts specific tuples from a relation, according to a specified condition.\n \nUNION ( \n∪\n ) builds a relation consisting of all tuples that appear in either of two relations that are union-compatible.\n \nJOIN \n(\n⋈\n)\n constructs a relation from two relations, consisting of all possible pairs of tuples, one from each relation.\n \nCORRECT ANSWER\nDIFFERENCE ( \n−\n ) constructs a relation from two union-compatible relations, consisting of all tuples that appear in the first but not in the second.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C\nDetailed solution not provided for this question.",
+          "html_file": "question_014.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 15,
+          "section": "CSE 2027-Subjectwise Test-26 (DBMS-2|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 15\nBookmark\n\nA database file contains \n1\n,\n000\n,\n000\n records, each of fixed size.\n\nThe file is stored on disk using unclustered indexing on the primary key.\n\nEach disk block can store \n10\n records or \n100\n index entries.\n \nEach block access (read) takes \n10\n ms.\n \nThe index is organized as a \nB\n+\n-tree of order \n100\n (each node can hold up to \n100\n pointers).\n \nThe root of the \nB\n+\n-tree always resides in main memory.\n\nIf a query requests a record by its primary key, estimate the average time (in milliseconds) to retrieve that record from disk.\nAssume that every non-root node and the data block must be read from disk, and ignore CPU time.\n\n(Give your answer up to two decimal places.)\n\nYour Answer: Not Attempted\nCorrect Answer Range: 30 to 30\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 30 to 30\nDetailed solution not provided for this question.",
+          "html_file": "question_015.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 16,
+          "section": "CSE 2027-Subjectwise Test-26 (DBMS-2|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 16\nBookmark\n\nA database file consists of \n𝑟\n variable-length records, each having an average size of \n𝑅\n bytes.\nThe disk block size is \n𝐵\n bytes, of which \n𝐾\n bytes are reserved for the block header (metadata).\nAssume spanned organization, i.e., a record may cross block boundaries if it doesn't fit completely in the remaining space of a block.\nThere is no unused space in any block other than the header area.\n\nWhich one of the following gives the minimum number of blocks ( \n𝑛\n ) required to store the entire file?\n\n𝑛\n=\n⌊\n(\n𝑟\n×\n𝑅\n)\n𝐵\n⌋\n\n \n𝑛\n=\n⌈\n(\n𝑟\n×\n𝑅\n)\n𝐵\n⌉\n\n \n𝑛\n=\n⌈\n(\n𝑟\n×\n𝑅\n)\n(\n𝐵\n−\n𝐾\n)\n⌉\n\n \nCORRECT ANSWER\n𝑛\n=\n⌈\n(\n𝑟\n×\n(\n𝑅\n+\n𝐾\n)\n)\n𝐵\n⌉\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C\nDetailed solution not provided for this question.",
+          "html_file": "question_016.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 17,
+          "section": "CSE 2027-Subjectwise Test-26 (DBMS-2|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 17\nBookmark\n\nA record in a database system consists of the following fields in the given order:\n\nField\n\t\nType\n\t\nSize (bytes)\n\n\nName\n\t\nCharacter string\n\t\n15\n\n\nAge\n\t\nInteger\n\t\n2\n\n\nDateOfJoining\n\t\nSQL DATE\n\t\n10\n\n\nLoginTime\n\t\nSQL TIME (no fractional seconds)\n\t\n8\n\nAssume:\n\nFields are stored in the same order as listed.\n \nEach record begins at a block address that is a multiple of \n8\n bytes.\n \nEach field must start at an address that is a multiple of \n8\n bytes (alignment rule).\n \nNo compression or variable-length storage is used.\n \nNo extra padding is allowed at the end of the record beyond alignment requirements.\n\nFind the total size (in bytes) required to store one record, including any padding required for alignment?\n\nYour Answer: Not Attempted\nCorrect Answer Range: 48 to 48\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 48 to 48\nDetailed solution not provided for this question.",
+          "html_file": "question_017.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 18,
+          "section": "CSE 2027-Subjectwise Test-26 (DBMS-2|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 18\nBookmark\n\nA student database contains \n20\n,\n000\n records, each of fixed length.\n\nEach record stores the following fields, in order: Name ( \n30\n bytes), SSN ( \n9\n bytes), Address ( \n40\n bytes), Phone ( \n9\n bytes), Birthdate ( \n8\n bytes), Gender ( \n1\n byte), MajorDeptCode ( \n4\n bytes), MinorDeptCode ( \n4\n bytes), ClassCode ( \n4\n bytes), and DegreeProgram ( \n3\n bytes).\n\nAdditionally, each record includes \n1\n extra byte used as a deletion marker.\n \nThe file is stored on a disk with a block size of \n512\n bytes.\n \nThere is no header or control information in the blocks.\n \nThe organization is unspanned, meaning no record is allowed to cross block boundaries.\n\n\nAssume all values are stored as raw bytes (no compression, no alignment padding).\nFind the minimum number of blocks required to store the entire file?\n\nYour Answer: Not Attempted\nCorrect Answer Range: 5000 to 5000\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 5000 to 5000\nDetailed solution not provided for this question.",
+          "html_file": "question_018.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 19,
+          "section": "CSE 2027-Subjectwise Test-26 (DBMS-2|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 19\nBookmark\n\nA university stores \n20\n,\n000\n student records in a variable-length file on disk. Each record consists of the following fields, in order: Name ( \n30\n bytes), SSN ( \n9\n bytes), Address ( \n40\n bytes), Phone ( \n9\n bytes, present in only \n80\n%\n of the records), Birthdate ( \n8\n bytes), Sex ( \n1\n byte), MajorDeptCode ( \n4\n bytes, present in \n85\n%\n of the records), MinorDeptCode ( \n4\n bytes, present in \n15\n%\n of the records), ClassCode ( \n4\n bytes), and DegreeProgram ( \n3\n bytes, present in \n90\n%\n of the records). Each record also contains \n1\n byte for a deletion marker, \n1\n byte for an end-of-record marker, and \n1\n additional byte per field to store the field-type identifier. The file uses a spanned record organization, meaning a record may span across multiple blocks if it does not completely fit in the remaining space of the current block. Each disk block reserves \n5\n bytes for a pointer to the next block, which cannot be used for data storage. The block size is \n512\n bytes, and the file header is negligible. Estimate the total number of blocks required to store all \n20\n,\n000\n records.\n\nYour Answer: Not Attempted\nCorrect Answer Range: 4600 to 4600\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 4600 to 4600\nDetailed solution not provided for this question.",
+          "html_file": "question_019.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 20,
+          "section": "CSE 2027-Subjectwise Test-26 (DBMS-2|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 20\nBookmark\n\nConsider a disk with \nB\n data blocks, each identified by a unique address requiring \nD\n bits. To track free space, the file system uses either:\n\nA bitmap, which uses \n1\n bit per block, or\n \nA free list, which stores the D-bit address of each free block in a linked list.\n\nAssume the following:\n\nEach disk block is \n4\n KB in size.\n \nThe disk uses a single free list; only free block addresses are stored.\n \nThere is no compression or extra overhead besides what is described.\n\nLet \nF\n blocks be free, and Assume unique address requiring bits \nD\n=\n16\n \n\nFind the minimum percentage of disk blocks that must be free so that the bitmap uses less space than the free list.\n(Answer as a percent, rounded to two decimal places.)\n\nYour Answer: Not Attempted\nCorrect Answer Range: 6.25 to 6.25\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 6.25 to 6.25\nDetailed solution not provided for this question.",
+          "html_file": "question_020.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 21,
+          "section": "CSE 2027-Subjectwise Test-26 (DBMS-2|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 21\nBookmark\n\nFor a disk with 4 KB blocks and \n16\n-bit addresses, which of the following statements is/are TRUE?\n\nA free list uses less space than a bitmap if fewer than \n6.25\n%\n of blocks are free.\n \nA bitmap always uses less space than a free list regardless of free blocks.\n \nA bitmap uses less space than a free list only when more than \n6.25\n%\n of blocks are free.\n \nBoth (A) and (C) are logically equivalent and true under different interpretations.\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: D\nDetailed solution not provided for this question.",
+          "html_file": "question_021.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 22,
+          "section": "CSE 2027-Subjectwise Test-26 (DBMS-2|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 22\nBookmark\n\nConsider a relation schema \nR\n(\nA\n,\nB\n,\nC\n,\nD\n,\nE\n,\nF\n)\n with the following set of functional dependencies (FDs):\n\nF\n=\n{\nA\n→\nBC\n,\nCD\n→\nE\n,\nE\n→\nF\n,\nF\n→\nD\n}\n\nWhich of the following sets is/are  candidate key(s) for the relation \n𝑅\n ?\n\nA\n\n \nAC\n\n \nAD\n\n \nCORRECT ANSWER\nAE\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C, D\nDetailed solution not provided for this question.",
+          "html_file": "question_022.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 23,
+          "section": "CSE 2027-Subjectwise Test-26 (DBMS-2|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 23\nBookmark\n\nA file containing \n300\n,\n000\n fixed-length records is stored on disk. The record size is \n100\n bytes, and the block size is \n4096\n bytes. The file is organized in order of an ordering key field K, making it an ordered (sequential) file on K . The ordering key field K is \n9\n bytes long, and each block pointer occupies \n6\n bytes. The file uses unspanned organization, and the blocks are assumed to be fully packed. To speed up searches on K, a primary index is constructed on the data file. Each index entry consists of a key value and a block pointer to the corresponding data block containing that key as its first record. The index itself is stored in blocks of the same size as the data file ( \n4096\n bytes). If the primary index does not fit in a single block, additional index levels are recursively built, each index level being a primary index on the previous level until the topmost index fits in exactly one block. Assume that there are no header blocks and that all index levels are completely filled (no partial blocks or wasted space). Under these conditions, how many blocks in total (across all levels of the index) are required to store the complete multi-level primary index? (Round off your answer to the nearest integer.)\n\nYour Answer: Not Attempted\nCorrect Answer Range: 29 to 29\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 29 to 29\nDetailed solution not provided for this question.",
+          "html_file": "question_023.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 24,
+          "section": "CSE 2027-Subjectwise Test-26 (DBMS-2|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 24\nBookmark\n\nA database index is implemented using a B+ tree structure, where both the internal nodes and leaf nodes are stored on disk blocks. Each disk block is of size \n4096\n bytes. Every key value is a \n4\n-byte integer, and every pointer (to a child block or to a record) occupies 8 bytes. There is no header information or other metadata stored in the block. In this B+ tree, each internal node stores a collection of key-pointer pairs in the format:\nP\n1\n,\n \nK\n1\n,\nP\n2\n,\n \nK\n2\n,\n…\n,\n \nK\n𝑛\n−\n1\n,\nP\nn\nwhere each \n𝐾\n𝑖\n is a key and each \n𝑃\n𝑖\n is a pointer to a child node. The order ( \n𝑚\n ) of the \n𝐵\n+\n tree is defined as the maximum number of pointers that can fit in a single node. Assume that the leaf nodes follow the same structure but also include an extra pointer to the next leaf node for sequential access. Find the order ( \n𝑚\n ) of the B+ tree, i.e., the maximum number of pointers that can fit in one node under these conditions. (Round down to the nearest integer if required.)\n\nYour Answer: Not Attempted\nCorrect Answer Range: 341 to 341\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 341 to 341\nDetailed solution not provided for this question.",
+          "html_file": "question_024.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 25,
+          "section": "CSE 2027-Subjectwise Test-26 (DBMS-2|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 25\nBookmark\n\nA database system uses the basic timestamp ordering protocol for concurrency control.\nEach transaction \n𝑇\n𝑖\n is assigned a unique increasing timestamp \n𝑇\n𝑆\n(\n𝑇\n𝑖\n)\n at its start.\nFor every data item X, the system maintains two timestamps:\n\n𝑅\n𝑇\n𝑆\n(\n𝑋\n)\n: the largest timestamp of any transaction that has read X, and\n \n𝑊\n𝑇\n𝑆\n(\n𝑋\n)\n: the largest timestamp of any transaction that has written X.\n\nConsider the following sequence of operations (executed in the order shown):\n\nT1: read(X)\n\n\nT2: write(X)\n\n\nT3: read(X)\n\n\nT1: write(X)\n\nThe timestamps are assigned in increasing order of transaction start time, i.e.\n\nTS\n(\nT\n1\n)\n<\nTS\n(\nT\n2\n)\n<\nTS\n(\nT\n3\n)\n\nAssume that all operations are checked for timestamp ordering rules immediately upon issue.\nThe system uses basic timestamp ordering (no Thomas write rule).\nWhich of the following operations are allowed to execute successfully, and which ones are rejected due to violation of the timestamp ordering protocol?\nChoose the correct sequence of \"Allowed (A)\" and \"Rejected (R)\" corresponding to the four operations above.\n\nA\n,\nA\n,\nA\n,\nR\n\n \nCORRECT ANSWER\nA\n,\nR\n,\nA\n,\nR\n\n \nA\n,\nA\n,\nR\n,\nR\n\n \nA\n,\nR\n,\nR\n,\nR\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A\nDetailed solution not provided for this question.",
+          "html_file": "question_025.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        }
+      ]
+    }
+  ]
+}

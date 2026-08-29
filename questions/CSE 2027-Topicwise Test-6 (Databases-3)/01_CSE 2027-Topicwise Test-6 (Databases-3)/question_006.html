@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE 2027-Topicwise Test-6 (Databases-3) - Question 6</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="player-qbody">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <div class="player-qnum" id="playerQNum" style="margin-bottom: 0;">Question No. 6</div>
+            <div style="display: flex; gap: 10px;">
+
+              <button id="playerBookmarkBtn" onclick="togglePlayerBookmark()" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid rgb(203, 213, 225); border-radius: 4px; background: transparent; cursor: pointer; color: rgb(71, 85, 105); font-weight: 500; transition: 0.2s; box-shadow: none;">
+                <svg viewBox="0 0 24 24" style="width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2;" id="playerBookmarkSvg"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+                <span id="playerBookmarkText" style="color: rgb(100, 116, 139);">Bookmark</span>
+              </button>
+            </div>
+          </div>
+          <div class="player-qtext" id="playerQText"><p>Consider the following Student database and the relations in it :</p>
+<ul>
+  <li><mjx-container class="MathJax CtxtMenu_Attached_0" jax="SVG" tabindex="0" ctxtmenu_counter="299" style="position: relative;"><svg xmlns="http://www.w3.org/2000/svg" width="25.387ex" height="2.262ex" role="img" focusable="false" viewBox="0 -750 11221 1000" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.566ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mtext"><use data-c="1D5B2" xlink:href="#MJX-TEX-SS-1D5B2"></use><use data-c="1D5CD" xlink:href="#MJX-TEX-SS-1D5CD" transform="translate(556,0)"></use><use data-c="1D5CE" xlink:href="#MJX-TEX-SS-1D5CE" transform="translate(917,0)"></use><use data-c="1D5BD" xlink:href="#MJX-TEX-SS-1D5BD" transform="translate(1434,0)"></use><use data-c="1D5BE" xlink:href="#MJX-TEX-SS-1D5BE" transform="translate(1951,0)"></use><use data-c="1D5C7" xlink:href="#MJX-TEX-SS-1D5C7" transform="translate(2395,0)"></use><use data-c="1D5CD" xlink:href="#MJX-TEX-SS-1D5CD" transform="translate(2912,0)"></use><use data-c="20" xlink:href="#MJX-TEX-SS-20" transform="translate(3273,0)"></use><use data-c="28" xlink:href="#MJX-TEX-SS-28" transform="translate(3523,0)"></use><use data-c="1D5CC" xlink:href="#MJX-TEX-SS-1D5CC" transform="translate(3912,0)"></use><use data-c="1D5C2" xlink:href="#MJX-TEX-SS-1D5C2" transform="translate(4295,0)"></use><use data-c="1D5BD" xlink:href="#MJX-TEX-SS-1D5BD" transform="translate(4534,0)"></use><use data-c="2C" xlink:href="#MJX-TEX-SS-2C" transform="translate(5051,0)"></use><use data-c="20" xlink:href="#MJX-TEX-SS-20" transform="translate(5329,0)"></use><use data-c="1D5C7" xlink:href="#MJX-TEX-SS-1D5C7" transform="translate(5579,0)"></use><use data-c="1D5BA" xlink:href="#MJX-TEX-SS-1D5BA" transform="translate(6096,0)"></use><use data-c="1D5C6" xlink:href="#MJX-TEX-SS-1D5C6" transform="translate(6577,0)"></use><use data-c="1D5BE" xlink:href="#MJX-TEX-SS-1D5BE" transform="translate(7371,0)"></use><use data-c="2C" xlink:href="#MJX-TEX-SS-2C" transform="translate(7815,0)"></use><use data-c="20" xlink:href="#MJX-TEX-SS-20" transform="translate(8093,0)"></use><use data-c="1D5C6" xlink:href="#MJX-TEX-SS-1D5C6" transform="translate(8343,0)"></use><use data-c="1D5BA" xlink:href="#MJX-TEX-SS-1D5BA" transform="translate(9137,0)"></use><use data-c="1D5CB" xlink:href="#MJX-TEX-SS-1D5CB" transform="translate(9618,0)"></use><use data-c="1D5C4" xlink:href="#MJX-TEX-SS-1D5C4" transform="translate(9960,0)"></use><use data-c="1D5CC" xlink:href="#MJX-TEX-SS-1D5CC" transform="translate(10449,0)"></use><use data-c="29" xlink:href="#MJX-TEX-SS-29" transform="translate(10832,0)"></use></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mtext mathvariant="sans-serif">Student (sid, name, marks)</mtext></math></mjx-assistive-mml></mjx-container></li>
+  <li><mjx-container class="MathJax CtxtMenu_Attached_0" jax="SVG" tabindex="0" ctxtmenu_counter="300" style="position: relative;"><svg xmlns="http://www.w3.org/2000/svg" width="21.256ex" height="2.262ex" role="img" focusable="false" viewBox="0 -750 9395 1000" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.566ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mtext"><use data-c="1D5A2" xlink:href="#MJX-TEX-SS-1D5A2"></use><use data-c="1D5C8" xlink:href="#MJX-TEX-SS-1D5C8" transform="translate(639,0)"></use><use data-c="1D5CE" xlink:href="#MJX-TEX-SS-1D5CE" transform="translate(1139,0)"></use><use data-c="1D5CB" xlink:href="#MJX-TEX-SS-1D5CB" transform="translate(1656,0)"></use><use data-c="1D5CC" xlink:href="#MJX-TEX-SS-1D5CC" transform="translate(1998,0)"></use><use data-c="1D5BE" xlink:href="#MJX-TEX-SS-1D5BE" transform="translate(2381,0)"></use><use data-c="20" xlink:href="#MJX-TEX-SS-20" transform="translate(2825,0)"></use><use data-c="28" xlink:href="#MJX-TEX-SS-28" transform="translate(3075,0)"></use><use data-c="1D5BC" xlink:href="#MJX-TEX-SS-1D5BC" transform="translate(3464,0)"></use><use data-c="1D5C2" xlink:href="#MJX-TEX-SS-1D5C2" transform="translate(3908,0)"></use><use data-c="1D5BD" xlink:href="#MJX-TEX-SS-1D5BD" transform="translate(4147,0)"></use><use data-c="2C" xlink:href="#MJX-TEX-SS-2C" transform="translate(4664,0)"></use><use data-c="20" xlink:href="#MJX-TEX-SS-20" transform="translate(4942,0)"></use><use data-c="1D5C6" xlink:href="#MJX-TEX-SS-1D5C6" transform="translate(5192,0)"></use><use data-c="1D5C2" xlink:href="#MJX-TEX-SS-1D5C2" transform="translate(5986,0)"></use><use data-c="1D5C7" xlink:href="#MJX-TEX-SS-1D5C7" transform="translate(6225,0)"></use><use data-c="2C" xlink:href="#MJX-TEX-SS-2C" transform="translate(6742,0)"></use><use data-c="20" xlink:href="#MJX-TEX-SS-20" transform="translate(7020,0)"></use><use data-c="1D5C6" xlink:href="#MJX-TEX-SS-1D5C6" transform="translate(7270,0)"></use><use data-c="1D5BA" xlink:href="#MJX-TEX-SS-1D5BA" transform="translate(8064,0)"></use><use data-c="1D5D1" xlink:href="#MJX-TEX-SS-1D5D1" transform="translate(8545,0)"></use><use data-c="29" xlink:href="#MJX-TEX-SS-29" transform="translate(9006,0)"></use></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mtext mathvariant="sans-serif">Course (cid, min, max)</mtext></math></mjx-assistive-mml></mjx-container></li>
+</ul>
+
+<p>Student relation has the following set of tuples :</p>
+<table style="border-collapse: collapse; width: 100%; max-width: 400px; margin-bottom: 20px;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #ddd; padding: 8px; background-color: #f2f2f2;">sid</th>
+      <th style="border: 1px solid #ddd; padding: 8px; background-color: #f2f2f2;">name</th>
+      <th style="border: 1px solid #ddd; padding: 8px; background-color: #f2f2f2;">marks</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td style="border: 1px solid #ddd; padding: 8px;">101</td><td style="border: 1px solid #ddd; padding: 8px;">a</td><td style="border: 1px solid #ddd; padding: 8px;">50</td></tr>
+    <tr><td style="border: 1px solid #ddd; padding: 8px;">102</td><td style="border: 1px solid #ddd; padding: 8px;">b</td><td style="border: 1px solid #ddd; padding: 8px;">52</td></tr>
+    <tr><td style="border: 1px solid #ddd; padding: 8px;">103</td><td style="border: 1px solid #ddd; padding: 8px;">c</td><td style="border: 1px solid #ddd; padding: 8px;">60</td></tr>
+    <tr><td style="border: 1px solid #ddd; padding: 8px;">104</td><td style="border: 1px solid #ddd; padding: 8px;">d</td><td style="border: 1px solid #ddd; padding: 8px;">70</td></tr>
+  </tbody>
+</table>
+
+<p>Course relation has the following set of tuples :</p>
+<table style="border-collapse: collapse; width: 100%; max-width: 400px; margin-bottom: 20px;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #ddd; padding: 8px; background-color: #f2f2f2;">cid</th>
+      <th style="border: 1px solid #ddd; padding: 8px; background-color: #f2f2f2;">min</th>
+      <th style="border: 1px solid #ddd; padding: 8px; background-color: #f2f2f2;">max</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td style="border: 1px solid #ddd; padding: 8px;">c1</td><td style="border: 1px solid #ddd; padding: 8px;">20</td><td style="border: 1px solid #ddd; padding: 8px;">90</td></tr>
+    <tr><td style="border: 1px solid #ddd; padding: 8px;">c2</td><td style="border: 1px solid #ddd; padding: 8px;">15</td><td style="border: 1px solid #ddd; padding: 8px;">95</td></tr>
+    <tr><td style="border: 1px solid #ddd; padding: 8px;">c3</td><td style="border: 1px solid #ddd; padding: 8px;">10</td><td style="border: 1px solid #ddd; padding: 8px;">100</td></tr>
+  </tbody>
+</table>
+
+<p>Consider the following query : </p>
+<pre style="background-color: #f8f9fa; padding: 15px; border-radius: 5px; border: 1px solid #ddd; overflow-x: auto; font-family: monospace; font-size: 14px;">SELECT S.sid
+FROM Student S
+WHERE EXISTS ( SELECT COUNT(*)
+               FROM Course C
+               WHERE S.marks &gt; C.min AND S.marks &gt; C.max)
+</pre>
+<p>How many tuples will be in the output of the above SQL Query?</p></div>
+          <div id="playerQImageSlot"></div>
+          <div class="player-options" id="playerOptions">
+        <div class="player-nat-wrap">
+          <div style="font-weight:bold; margin-bottom: 10px;">Your Answer: <span style="color:var(--gray-9);">Not Attempted</span></div>
+          <div style="font-weight:bold; color:var(--success);">Correct Answer Range: 4 to 4</div>
+        </div>
+      </div>
+          <div class="player-solution-box" id="playerSolutionBox" style="display: block;">
+            <div class="psb-stats">
+              <div class="psb-stat-line">
+                <b>Most Popular Choice <span class="psb-icon">i</span> :</b> <span id="psbPopular">Data not available</span>
+              </div>
+              <div class="psb-stat-line">
+                <b>Avg Attempt Rate:</b> <span id="psbAttemptRate">0%</span>
+                <b style="margin-left: 20px;">Avg Time Taken:</b> <span id="psbAvgTime">0s</span> <span class="psb-icon">i</span>
+              </div>
+            </div>
+
+            <div class="psb-content">
+              <h3 class="psb-heading">Solution</h3>
+              <div class="psb-correct-label" id="psbCorrectLabel">Correct Answer: 4 to 4</div>
+              <div class="psb-details" id="psbDetails"><div class="res_solution"> </div></div>
+            </div>
+          </div>
+        </div>
+</body>
+</html>

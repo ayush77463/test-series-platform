@@ -1,0 +1,2774 @@
+{
+  "test_name": "CSE 2027-Subjectwise Test-18 (Operating System-3|Complete OS Syllabus)",
+  "source_url": "https://test.mohitwithglasses.art/",
+  "rendering": {
+    "external_stylesheets": [
+      "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css",
+      "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.css",
+      "https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap",
+      "https://test.mohitwithglasses.art/css/style.css?v=5",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/skins/moono-lisa/editor.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/scayt/skins/moono-lisa/scayt.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/scayt/dialogs/dialog.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/tableselection/styles/tableselection.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/dialog/styles/dialog.css?t=N5UC"
+    ],
+    "downloaded_stylesheets": [
+      "@import url(\"styles/source_001.css\");",
+      "@import url(\"styles/source_002.css\");",
+      "@import url(\"styles/source_003.css\");",
+      "@import url(\"styles/source_004.css\");",
+      "@import url(\"styles/source_005.css\");",
+      "@import url(\"styles/source_006.css\");",
+      "@import url(\"styles/source_007.css\");",
+      "@import url(\"styles/source_008.css\");",
+      "@import url(\"styles/source_009.css\");",
+      "@import url(\"styles/inline.css\");"
+    ],
+    "inline_style_blocks": 7
+  },
+  "sections": [
+    {
+      "name": "CSE 2027-Subjectwise Test-18 (Operating System-3|Complete OS Syllabus)",
+      "question_count": 30,
+      "questions": [
+        {
+          "number": 1,
+          "section": "CSE 2027-Subjectwise Test-18 (Operating System-3|Complete OS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 1\nBookmark\n\nVoid main() {\n    int a = 0;\n    for (int i = 0; i < 4; i++) {\n        if (fork() == 0) {\n            a++;\n            return ;\n        } else {\n            a++;\n        }\n    }\n}\n\n\nThe number of possible values(excluding initial value \n0\n ) of 'a' after complete execution of the main function?\n\n1\n2\nCORRECT ANSWER\n4\n8\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B\nDetailed solution not provided for this question.",
+          "html_file": "question_001.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 2,
+          "section": "CSE 2027-Subjectwise Test-18 (Operating System-3|Complete OS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 2\nBookmark\n\nA system shares \n12\n resources of the same type between \n3\n processes P1, P2 and P3. The current allocation and maximum requirements of the processes are shown below:\n\nProcess\n\t\nCurrent Allocation\n\t\nMaximum Requirement\n\n\n𝑃\n1\n\t\n3\n\t\n4\n\n\n𝑃\n2\n\t\n4\n\t\n9\n\n\n𝑃\n3\n\t\n4\n\t\n8\n\nWhich of the following best describes the current state of the system?\n\nSafe, Deadlocked\nSafe, Not Deadlocked\nCORRECT ANSWER\nNot Safe, Deadlocked\nNot Safe, Not Deadlocked\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B\nDetailed solution not provided for this question.",
+          "html_file": "question_002.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 3,
+          "section": "CSE 2027-Subjectwise Test-18 (Operating System-3|Complete OS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 3\nBookmark\n\nA system is composed of four processes, \n{\nP\n1\n,\nP\n2\n,\nP\n3\n,\nP\n4\n}\n, and two types of consumable resources, \n{\nR\n1\n,\nR\n2\n}\n. There are 2 units of each type of resource.\n\nP\n1\n acquired 1 unit of R2 and requested 1 unit of R1.\nP\n2\n acquired 1 unit of R1.\nP\n3\n acquired 1 unit of R1 and requested 1 unit of R2.\nP\n4\n acquired 1 unit of R2.\n\nWhich of the following processes are NOT in deadlock?\n\nP\n1\nCORRECT ANSWER\nP\n2\nCORRECT ANSWER\nP\n3\nCORRECT ANSWER\nP\n4\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, B, C, D\nDetailed solution not provided for this question.",
+          "html_file": "question_003.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 4,
+          "section": "CSE 2027-Subjectwise Test-18 (Operating System-3|Complete OS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 4\nBookmark\n\nIn a uniprocessor machine one process can run at a time, in such a machine four threads \nP\n1\n,\nP\n2\n,\nP\n3\n and \nP\n4\n of a process P are running concurrently, sharing a critical section. The critical section has some property that every thread must enter in their critical section according to the given topological order of their dependency.\n\n\nThe minimum number of binary semaphores required to maintain this dependency?\n\n1\n2\nCORRECT ANSWER\n3\n4\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B\nDetailed solution not provided for this question.",
+          "html_file": "question_004.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/go-swt-os-3/q_img1.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/quiz/go-swt-os-3/q_img1.png": "ad5dfda4d2f5.png",
+            "/images/quiz/go-swt-os-3/q_img1.png": "ad5dfda4d2f5.png"
+          }
+        },
+        {
+          "number": 5,
+          "section": "CSE 2027-Subjectwise Test-18 (Operating System-3|Complete OS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 5\nBookmark\n\nConsider a process Z with three threads A, B, and C. A single semaphore is to be used for synchronization among these threads. For which of the following synchronization scenarios would it be appropriate to use a single semaphore initialized to the value \n2\n ?\n\nEnsuring that Thread A completes before Thread B.\nPreventing more than 2 of the threads from running function \n𝑓\n(\n)\n simultaneously.\nCORRECT ANSWER\nEnsuring that Thread A runs after Thread B and Thread C have both completed.\nPreventing Thread \n𝐴\n or \n𝐵\n from running function \n𝑓\n(\n)\n simultaneously.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B\nDetailed solution not provided for this question.",
+          "html_file": "question_005.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 6,
+          "section": "CSE 2027-Subjectwise Test-18 (Operating System-3|Complete OS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 6\nBookmark\n\nWhich of the following statements are FALSE about threading?\n\nThreads share an address space with other threads in the same process.\nThreads share register state and stack in the same process.\nCORRECT ANSWER\nThe kernel can only create threads equal to the number of processors in the system.\nCORRECT ANSWER\nSwitching between threads of a process requires flushing of TLB.\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B, C, D\nDetailed solution not provided for this question.",
+          "html_file": "question_006.html",
+          "images": [],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 7,
+          "section": "CSE 2027-Subjectwise Test-18 (Operating System-3|Complete OS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 7\nBookmark\n\nWhich of the following problems are associated with spin locks?\n\nDeadlock\nCORRECT ANSWER\nStarvation due to lack of fairness\nCORRECT ANSWER\nPriority inversion cannot occur\nContext-switch overhead is eliminated\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, B\nDetailed solution not provided for this question.",
+          "html_file": "question_007.html",
+          "images": [],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 8,
+          "section": "CSE 2027-Subjectwise Test-18 (Operating System-3|Complete OS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 8\nBookmark\n\nMeasurements of a certain system have shown that the average process runs for a time T before blocking on \nI\n/\nO\n. A context switch(switching to a ready process after the termination of another process is also considered a context switch) requires a time S , which is effectively wasted. For round-robin scheduling with quantum \n𝑄\n, if the efficiency of cpu is \n50\n%\n then which of the following is true?\n\nQ\n>\nT\nS\n<\nQ\n<\nT\n𝑄\n=\n𝑆\nCORRECT ANSWER\nQ\n nearly \n0\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C\nDetailed solution not provided for this question.",
+          "html_file": "question_008.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 9,
+          "section": "CSE 2027-Subjectwise Test-18 (Operating System-3|Complete OS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 9\nBookmark\n\nSuppose that the following processes arrive for execution at the times indicated. Each process will run the listed amount of time.\nProcesses\n\t\nArrival Time (sec)\n\t\nRunning Time (sec)\n\n\n𝑃\n1\n\t\n0.0\n\t\n16\n\n\n𝑃\n2\n\t\n0.3\n\t\n5\n\n\n𝑃\n3\n\t\n1.0\n\t\n3\nWhat will be the average turnaround time if the shortest remaining first scheduling is used(roundoff to \n2\n decimal places)?\n\nYour Answer: Not Attempted\nCorrect Answer Range: 11.67 to 11.67\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 11.67 to 11.67\nDetailed solution not provided for this question.",
+          "html_file": "question_009.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 10,
+          "section": "CSE 2027-Subjectwise Test-18 (Operating System-3|Complete OS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 10\nBookmark\n\nConsider a system with \n16\n-bit virtual address space and a single-level page table. Page size is \n16\n Byte and each page-table entry (PTE) occupies \n1\n byte. The snapshot of the main memory for the process is given below:\n\n \n\nvirtual address: 8192\nvirtual address: 4095\n\nWhat are the physical addresses corresponding to the given virtual addresses?\n\n(i) \n256\n,     (ii) \n16015\n(i) \n1072\n,   (ii) \n65535\n(i) \n256\n,     (ii) \n65535\n(ii) \n1072\n,  (ii) \n16015\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: D\nDetailed solution not provided for this question.",
+          "html_file": "question_010.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/go-swt-os-3/q_img2.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/go-swt-os-3/q_img2.png": "6694cd9a0646.png"
+          }
+        },
+        {
+          "number": 11,
+          "section": "CSE 2027-Subjectwise Test-18 (Operating System-3|Complete OS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 11\nBookmark\n\nA computer system provides each process a maximum of \n256\n TeraBytes(1 TeraByte \n=\n2\n40\n bytes) of address space and a physical memory of \n4\nGB. The system uses paging with a page size of \n8\n KB. Assuming a single-level linear page table is implemented to map virtual pages to physical frames, and \n𝑏\n-bit are required for the indexing in the page table. Each entry of the page table uses 8 bytes. All the pages in the system have the same size. The value of \n𝑏\n is ____________ . (Answer in integer)\n\nYour Answer: Not Attempted\nCorrect Answer Range: 35 to 35\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 35 to 35\nDetailed solution not provided for this question.",
+          "html_file": "question_011.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 12,
+          "section": "CSE 2027-Subjectwise Test-18 (Operating System-3|Complete OS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 12\nBookmark\n\nA computer system has N bytes of physical memory and M bytes of virtual address space. The page table(single-level) of a process contains Q entries, and each page-table entry (PTE) requires exactly K bytes. Assume that the page table stores only the frame number. What is the size of a page in this system?\n\n Physical address space \n=\n Number of frames \n∗\n page size \n\n\n Virtual address space \n=\n Number of pages \n∗\n page size \n\nN\n/\nQ\nM\n/\nQ\nCORRECT ANSWER\n𝑁\n/\n𝑄\n∗\n𝐾\nM\n/\nQ\n∗\n \nK\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B\nDetailed solution not provided for this question.",
+          "html_file": "question_012.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 13,
+          "section": "CSE 2027-Subjectwise Test-18 (Operating System-3|Complete OS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 13\nBookmark\n\nA computer system uses a \n48\n-bit virtual address space and a \n32\n-bit physical address space. The page table is currently organized as a three-level page table, with \n4\n KB page size. The size of page table entry (PTE) at all levels is \n1\n byte, and all pages are of equal size. The system designers intend to reduce the page table structure from \n3\n levels to \n2\nlevels to reduce the number of memory accesses in address translation. What should be the maximum page size (in KB) for such page table organisation?\n\nYour Answer: Not Attempted\nCorrect Answer Range: 64 to 64\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 64 to 64\nDetailed solution not provided for this question.",
+          "html_file": "question_013.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 14,
+          "section": "CSE 2027-Subjectwise Test-18 (Operating System-3|Complete OS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 14\nBookmark\n\n1. Trap to the operating system.\n2. Check that the page reference was legal, and determine the location of the page in secondary storage and issue a read request.\n3. Save the registers and process state.\n4. allocate the CPU core to some other process(while blocked).\n5. Receive an interrupt from the storage \nI\n/\nO\n subsystem (I/O completed).\n6. Correct the page table and other tables to show that the desired page is now in memory.\n7. Save the registers and process state for the other process.\n8. Wait for the CPU core to be allocated to this process again.\n9. Restore the registers, process state, and new page table, and then resume the interrupted instruction.\nWhich of the following is the correct order of execution for the fault service?\n\n1\n,\n2\n,\n3\n,\n4\n,\n5\n,\n6\n,\n7\n,\n8\n,\n9\n1\n,\n3\n,\n2\n,\n4\n,\n5\n,\n7\n,\n6\n,\n8\n,\n9\nCORRECT ANSWER\n1\n,\n2\n,\n3\n,\n5\n,\n4\n,\n7\n,\n6\n,\n8\n,\n9\n1\n,\n3\n,\n2\n,\n4\n,\n5\n,\n6\n,\n7\n,\n8\n,\n9\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B\nDetailed solution not provided for this question.",
+          "html_file": "question_014.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 15,
+          "section": "CSE 2027-Subjectwise Test-18 (Operating System-3|Complete OS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 15\nBookmark\n\nA unix file system has \n2\n KB blocks and \n4\n byte disk addresses. Each i-node contains \n10\n direct entries, one singly-indirect entry and one doubly-indirect entry. The space occupied by the i-node in this file system if file descriptors and other administrative information take \n1\n KB of space is __________ ?\n\n2048\n Bytes\n1048\n Bytes\n2088\n Bytes\n1072\n Bytes\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: D\nDetailed solution not provided for this question.",
+          "html_file": "question_015.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 16,
+          "section": "CSE 2027-Subjectwise Test-18 (Operating System-3|Complete OS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 16\nBookmark\n\nConsider a memory system with a TLB access time of \n10\n ns and a memory access time of \n110\n ns - assume the memory access time includes the time to check the TLB. If the effective access time is \n10\n%\n greater than the TLB access time, what is the hit ratio H?\n\nYour Answer: Not Attempted\nCorrect Answer Range: 0.99 to 0.99\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 0.99 to 0.99\nDetailed solution not provided for this question.",
+          "html_file": "question_016.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 17,
+          "section": "CSE 2027-Subjectwise Test-18 (Operating System-3|Complete OS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 17\nBookmark\n\nConsider a swapping system in which memory consists of the following hole sizes in order:\n\n10\nMB\n,\n4\nMB\n,\n20\nMB\n,\n18\nMB\n,\n7\nMB\n,\n9\nMB\n,\n12\nMB\n,\n15\nMB\n\nSuccessive segment requests of sizes \n12\nMB\n,\n10\nMB\n,\n9\nMB\n arrive for allocation. If the Next-Fit allocation strategy is used, the memory holes selected for these requests are:\n\n12\nMB\n,\n15\nMB\n,\n10\nMB\n20\nMB\n,\n12\nMB\n,\n15\nMB\n12\nMB\n,\n10\nMB\n,\n9\nMB\n20\nMB\n,\n18\nMB\n,\n9\nMB\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: D\nDetailed solution not provided for this question.",
+          "html_file": "question_017.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 18,
+          "section": "CSE 2027-Subjectwise Test-18 (Operating System-3|Complete OS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 18\nBookmark\n\nConsider a virtual memory system with TLB that can hold \n1024\n entries and can be accessed in \n1\n ns, page table entries can be found in \n100\n ns in main-memory and the average page replacement time is \n6\n ms. If page references are handled by the TLB 99 \n%\n of the time, and only \n0.01\n%\n lead to a page fault, what is the effective address-translation time(in nanoseconds, round of \n2\n decimal places)?\n\nYour Answer: Not Attempted\nCorrect Answer Range: 8 to 8\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 8 to 8\nDetailed solution not provided for this question.",
+          "html_file": "question_018.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 19,
+          "section": "CSE 2027-Subjectwise Test-18 (Operating System-3|Complete OS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 19\nBookmark\n\nConsider in a system the following page replacement policies are used:\n\nFIFO (First-In First-Out): Evicts the page that entered memory earliest.\nLRU (Least Recently Used): Evicts the page that was least recently referenced.\nOPT (Optimal): Evicts the page that will not be used for the longest time in the future.\n\nWhich of the following statements is/are correct?\n\nLRU can never perform worse than FIFO for the same reference string and number of page frames.\nLRU and FIFO perform the same when all referenced pages are distinct.\nCORRECT ANSWER\nFIFO suffers from Belady's anomaly, but LRU and OPT do not.\nCORRECT ANSWER\nIncreasing the number of frames in FIFO incurs the same page misses as of LRU.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B, C\nDetailed solution not provided for this question.",
+          "html_file": "question_019.html",
+          "images": [],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 20,
+          "section": "CSE 2027-Subjectwise Test-18 (Operating System-3|Complete OS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 20\nBookmark\n\nWhich of the following is/are True about the Bankers algorithm?\n\nBanker’s algorithm implements the deadlock avoidance strategy. \nCORRECT ANSWER\nIf a resource request is not approved and the resource request is still processed, then the system may enter into  deadlock. \nA system always causes deadlock if no safe sequence exists. \nA process having request >= available resources is always granted by Banker’s algorithm.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A\nDetailed solution not provided for this question.",
+          "html_file": "question_020.html",
+          "images": [],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 21,
+          "section": "CSE 2027-Subjectwise Test-18 (Operating System-3|Complete OS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 21\nBookmark\n\nConsider a system with \n32\n-bit virtual address space with \n64\n-Byte page frames mapping to a physical memory having \n1\n M words. The word length is \n32\n bits. A \n4\n-way set associative TLB of \n256\n words is used to optimize the page access time. The number of virtual address space that can be accessed without a page table walk, if the entire TLB is fully utilized?\n\n2\n6\n2\n8\n2\n9\nCORRECT ANSWER\n2\n16\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C\nDetailed solution not provided for this question.",
+          "html_file": "question_021.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 22,
+          "section": "CSE 2027-Subjectwise Test-18 (Operating System-3|Complete OS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 22\nBookmark\n\nA unix file system has \n2\n KB blocks and \n4\n byte disk addresses. Each i-node contains \n10\n direct entries, one singly-indirect entry and one doubly-indirect entry. Suppose half of the files are exactly \n1.5\n KB and the other half of all files are exactly \n2\nKB\n, what percentage fraction of disk space would be wasted?\n\nYour Answer: Not Attempted\nCorrect Answer Range: 12.5 to 12.5\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 12.5 to 12.5\nDetailed solution not provided for this question.",
+          "html_file": "question_022.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 23,
+          "section": "CSE 2027-Subjectwise Test-18 (Operating System-3|Complete OS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 23\nBookmark\n\nConsider a system that uses \n2\n-level page tables for the processes. Page tables for both levels are in the main-memory. The system has a TLB with \n90\n%\n hit ratio. The Access time of TLB is \n2\n ns and main-memory access time is \n50\n ns . For a certain process the page table has \n10\n%\n dirty pages that require page transfer from secondary storage to main-memory. The page service time is \n1000\n ns. The average time(in ns ) taken to translate virtual address to physical address ?\n\nYour Answer: Not Attempted\nCorrect Answer Range: 22 to 22\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 22 to 22\nDetailed solution not provided for this question.",
+          "html_file": "question_023.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 24,
+          "section": "CSE 2027-Subjectwise Test-18 (Operating System-3|Complete OS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 24\nBookmark\n\nConsider the following C program:\n\n\nAssume\n\nint\n occupies \n4\n bytes,\npage size \n=\n1\n \nKB\n (1024 bytes),\nTLB has \n16\n entries, and the TLB uses LRU replacement policy.\n\nIf \n𝑀\n and \n𝑁\n (positive integers) are chosen such that the program suffers a TLB miss on every execution of the inner loop (i.e., every reference \n𝑥\n[\n𝑖\n]\n in one full for loop iteration sequence causes a TLB miss on every run of the for loop), then the minimum value of \n(\nM\n+\nN\n)\n is \n .\n\nYour Answer: Not Attempted\nCorrect Answer Range: 4353 to 4353\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 4353 to 4353\nDetailed solution not provided for this question.",
+          "html_file": "question_024.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/go-swt-os-3/q_img3.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/go-swt-os-3/q_img3.png": "5ff736212785.png"
+          }
+        },
+        {
+          "number": 25,
+          "section": "CSE 2027-Subjectwise Test-18 (Operating System-3|Complete OS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 25\nBookmark\n\nConsider a system with K resources of the same type, and each processes is requesting for \nm\n,\n(\nK\n>\nm\n)\n number of resources. What could be the maximum number of processes such that the system is in safe state?\n\n≤\n⌊\n𝐾\n−\n1\n𝑚\n−\n1\n⌋\nCORRECT ANSWER\n≤\n𝐾\n−\n1\n≤\n⌊\n𝐾\n−\n1\n𝑚\n⌋\n≤\n𝐾\n−\n𝑚\n+\n1\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A\nDetailed solution not provided for this question.",
+          "html_file": "question_025.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 26,
+          "section": "CSE 2027-Subjectwise Test-18 (Operating System-3|Complete OS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 26\nBookmark\n\nConsider a multi-threaded program with two threads T1 and T2. The threads share two semaphores: S1 and S2 both initialised to \n1\n. The threads also share a global variable \n𝑥\n (initialized to \n0\n ). The threads execute the code shown below.\n\nThread T1:\n\t\nThread T2:\n\n\nwait\n(\n𝑆\n1\n)\n;\n\t\nwait\n(\n𝑆\n2\n)\n;\n\n\n𝑥\n=\n𝑥\n+\n1\n;\n\t\nwait\n(\n𝑆\n1\n)\n;\n\n\nprint\n(\n𝑥\n)\n;\n\t\n𝑥\n=\n𝑥\n+\n2\n;\n\n\nsignal\n(\n𝑆\n1\n)\n;\n\t\nprint\n(\n𝑥\n)\n;\n\n\t\nsignal\n(\n𝑆\n2\n)\n;\n\nWhich of the following outcomes is/are possible when threads execute concurrently?\n\nT1 runs first and prints \n1\n, T2 runs next and prints \n3\n.\nCORRECT ANSWER\nT2 runs first and prints \n2\n, T1 runs next and prints \n3\n.\nT1 runs first and prints \n1\n, T2 does not print anything (deadlock)\nT2 runs first and prints \n2\n, T1 does not print anything (deadlock)\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, D\nDetailed solution not provided for this question.",
+          "html_file": "question_026.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 27,
+          "section": "CSE 2027-Subjectwise Test-18 (Operating System-3|Complete OS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 27\nBookmark\n\nConsider the following two threads, to be run concurrently in a shared memory (all variables are shared between the two threads):\nAssume a single-processor system, that load and store are atomic, x is initialized to \n0\n before either thread starts, and that x must be loaded into a register before being incremented (and stored back to memory afterwards). Which of the following are the possible values after the completion of both the threads?\n\n11\nCORRECT ANSWER\n12\nCORRECT ANSWER\n14\nCORRECT ANSWER\n15\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, B, C, D\nDetailed solution not provided for this question.",
+          "html_file": "question_027.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/go-swt-os-3/q_img4.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/go-swt-os-3/q_img4.png": "648b0bee579b.png"
+          }
+        },
+        {
+          "number": 28,
+          "section": "CSE 2027-Subjectwise Test-18 (Operating System-3|Complete OS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 28\nBookmark\n\nConsider the following two threads, to be run concurrently in a shared memory (all variables are shared between the two threads):\n\n\nAssume a single-processor system, that load and store are atomic, x is initialized to 0 before either thread starts, and that x must be loaded into a register before being incremented (and stored back to memory afterwards). Suppose we replace ' \nx\n=\nx\n+\n2\n ' in Thread B with an atomic double increment operation atomicIncr2(x) then Which of the following are the possible values after the completion of both the threads?\n\n11\nCORRECT ANSWER\n12\n14\n15\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, D\nDetailed solution not provided for this question.",
+          "html_file": "question_028.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/go-swt-os-3/q_img5.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/go-swt-os-3/q_img5.png": "9265fe42197c.png"
+          }
+        },
+        {
+          "number": 29,
+          "section": "CSE 2027-Subjectwise Test-18 (Operating System-3|Complete OS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 29\nBookmark\n\nA computer has \n4\n GB of RAM of which the operating system occupies \n512\n MB. The processes are all \n256\n MB and are independent of each other. If the CPU utilization is \n99\n%\n, then what is the maximum I/O probability that can be tolerated?\n\n1\n%\n50\n%\n72\n%\nCORRECT ANSWER\n85\n%\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C\nDetailed solution not provided for this question.",
+          "html_file": "question_029.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 30,
+          "section": "CSE 2027-Subjectwise Test-18 (Operating System-3|Complete OS Syllabus)",
+          "question_type": null,
+          "text": "Question No. 30\nBookmark\n\nAssume a system with following specification:\n1. A two set associative TLB\n2. A TLB with 8 total entries\n3. \n2\n8\n byte page size\n4. \n2\n16\n bytes of virtual memory\n\n\nWhich of the flowing addresses will take place in missing entries of the above page table ( Invalid: invalid entry in TLB)?\n\n(i) invalid,    (ii) Invalid,      (iii) \n0\n𝑥\n1320\n(i) invalid,    (ii) \n0\nx\n3440\n,   (iii) \n0\nx\n4\nC\n20\n(i) \n0\nx\n9585\n, (ii) Invalid,      (iii) \n0\nx\n1320\n(i) \n0\nx\n9585\n, (ii) Invalid,      (iii) \n0\nx\n4\n𝐶\n20\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: D\nDetailed solution not provided for this question.",
+          "html_file": "question_030.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/go-swt-os-3/q_img6.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            },
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/go-swt-os-3/q_img7.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/go-swt-os-3/q_img6.png": "f24c5d197bfa.png",
+            "/images/quiz/go-swt-os-3/q_img7.png": "01a7b1162aa5.png"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,981 @@
+{
+  "test_name": "CSE 2027-Topicwise Test-10 (C-Programing-2)",
+  "source_url": "https://test.mohitwithglasses.art/",
+  "rendering": {
+    "external_stylesheets": [
+      "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css",
+      "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.css",
+      "https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap",
+      "https://test.mohitwithglasses.art/css/style.css?v=5",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/skins/moono-lisa/editor.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/scayt/skins/moono-lisa/scayt.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/scayt/dialogs/dialog.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/tableselection/styles/tableselection.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/dialog/styles/dialog.css?t=N5UC"
+    ],
+    "downloaded_stylesheets": [
+      "@import url(\"styles/source_001.css\");",
+      "@import url(\"styles/source_002.css\");",
+      "@import url(\"styles/source_003.css\");",
+      "@import url(\"styles/source_004.css\");",
+      "@import url(\"styles/source_005.css\");",
+      "@import url(\"styles/source_006.css\");",
+      "@import url(\"styles/source_007.css\");",
+      "@import url(\"styles/source_008.css\");",
+      "@import url(\"styles/source_009.css\");",
+      "@import url(\"styles/inline.css\");"
+    ],
+    "inline_style_blocks": 7
+  },
+  "sections": [
+    {
+      "name": "CSE 2027-Topicwise Test-10 (C-Programing-2)",
+      "question_count": 15,
+      "questions": [
+        {
+          "number": 1,
+          "section": "CSE 2027-Topicwise Test-10 (C-Programing-2)",
+          "question_type": null,
+          "text": "Question No. 1\nBookmark\n\nConsider the below program.\n\n1#include<stdio.h> \n2void fun (int);\n3static int i = 3;\n4main()\n5{\n6    fun(3);\n7    printf(\"%d\", i);\n8}\n9 \nProgram will get compiled successfully but linker will produce error\nCORRECT ANSWER\nProgram will not get compiled i.e. it will produce compiler error\nProgram will produce run time error.\nOn running the Program, it will produce output \n3.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A\nDetailed solution not provided for this question.",
+          "html_file": "question_001.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 2,
+          "section": "CSE 2027-Topicwise Test-10 (C-Programing-2)",
+          "question_type": null,
+          "text": "Question No. 2\nBookmark\n\nWhat is/are possible choice(s) for \n“Line 1”\n to produce output \n2123\n?\n\n1void fun(int n)\n2{\n3    printf(\"%d\",n);\n4    static int i = 0;\n5    //Line 1\n6    {\n7        i++;\n8        fun(i);\n9    }\n10}\n11int main()\n12{\n13    fun(2);\n14}\n1if(i<=2)\nCORRECT ANSWER\n1while(i<=2)\nCORRECT ANSWER\n1if(i>2) return;\nCORRECT ANSWER\n1if(i>2)\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, B, C\nDetailed solution not provided for this question.",
+          "html_file": "question_002.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 3,
+          "section": "CSE 2027-Topicwise Test-10 (C-Programing-2)",
+          "question_type": null,
+          "text": "Question No. 3\nBookmark\n\nWhat will be the output of the following program?\n\n1#include<stdio.h> \n2int sum() {\n3  static int n =5;\n4  if (n == 2) return 2;\n5  return sum(n-1)*n ;\n6}\n7int main() {\n8    printf(\"%d\\n\", sum() );\n9    return 0;\n10}\n54\n120\n16\nNone of these\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: D\nDetailed solution not provided for this question.",
+          "html_file": "question_003.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 4,
+          "section": "CSE 2027-Topicwise Test-10 (C-Programing-2)",
+          "question_type": null,
+          "text": "Question No. 4\nBookmark\n\nConsider the program:\n\n1#include<stdio.h>\n2int main() {\n3    int k = 0;\n4    int j = 0;\n5    while(k == j)\n6    {\n7        int k;\n8        for(k = 0; k < 3; k++)\n9        j = j+k;\n10    }\n11    k++;\n12    printf(“%d”, j);\n13    printf(“%d”, k);\n14    return 0;\n15}\n\nWhich of the following is true?\n\nThere is a compilation error.\nThere is no compilation error, and \n31\n is printed.\nCORRECT ANSWER\nThere is a run time error.\nThere is no compilation error, and \n34\n is printed.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B\nDetailed solution not provided for this question.",
+          "html_file": "question_004.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 5,
+          "section": "CSE 2027-Topicwise Test-10 (C-Programing-2)",
+          "question_type": null,
+          "text": "Question No. 5\nBookmark\n\nWhich of the following C -functions will correctly return true if its argument is an odd positive integer?\n\n1bool IsOdd (int x) {\n2    return (x % 2 == 1);\n3}\n1bool IsOdd (int x) {\n2    return (x / 2 == 1);\n3}\n1bool IsOdd (int x) {\n2if (x % 2 == 1)\n3    return true;\n4else\n5    return false;\n6}\n1bool IsOdd (int x) { \n2    if (x / 2 == 1) \n3        return true;\n4    else \n5        return false;\n6}\n\nI\nCORRECT ANSWER\nII\nIII\nCORRECT ANSWER\nIV\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, C\nDetailed solution not provided for this question.",
+          "html_file": "question_005.html",
+          "images": [],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 6,
+          "section": "CSE 2027-Topicwise Test-10 (C-Programing-2)",
+          "question_type": null,
+          "text": "Question No. 6\nBookmark\n\nAs shown below, the file \\( f.c \\) defines a function f whose code refers to the variable \\( x \\) that is not a local variable or a parameter. The file \\( g.c \\) defines a function \\( g \\) whose code refers to the variable \\( x \\) that is not a local variable or a parameter.\n\n1// file f.c\n2// declaration for x\n3 \n4void f(int a){\n5    ...\n6    x = ...\n7}\n1// file g.c\n2// declaration for x\n3 \n4void g(char* p){\n5    ...\n6    x = ...\n7}\n\n\nThe following table below shows how the variable x is defined in each file. For each row in the table, indicate in Column (c) whether the two functions at run-time refer to the SAME identifier (memory location) or to DIFFERENT identifiers (memory locations)\n\\[ \\begin{array} {|l|l|c|} \\hline \\qquad \\textbf{Column A} & \\qquad \\textbf{Column B} & \\textbf{Column C} \\\\ \\textbf{declaration in f.c} & \\textbf{declaration in g.c} & \\textbf{SAME or DIFFERENT} \\\\\\hline \\text{int x;} & \\text{extern int x;} & {\\color{Red} {\\textbf{SAME}}} \\\\\\hline \\text{int x = 0;} & \\text{static int x;} & \\\\\\hline \\text{static int x;} & \\text{static int x;} & \\\\\\hline \\text{static int x;} & \\text{extern int x = 0;} & \\\\\\hline \\end{array} \\]\n\nThe first row of column C has been filled for hints. What will be in the \\( 2 \\)nd, \\( 3 \\)rd, and \\( 4 \\)th row of Column C, respectively?\n\n\nSAME, DIFFERENT, DIFFERENT\nSAME, SAME, SAME\nDIFFERENT, DIFFERENT, DIFFERENT\nCORRECT ANSWER\nDIFFERENT, SAME, DIFFERENT\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C\nDetailed solution not provided for this question.",
+          "html_file": "question_006.html",
+          "images": [],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 7,
+          "section": "CSE 2027-Topicwise Test-10 (C-Programing-2)",
+          "question_type": null,
+          "text": "Question No. 7\nBookmark\n\nWhat will be the output of the following program (which is broken down into two files: f \n1\n.c and f \n2\n.c).\n\n\ng: \n1\n0\n\ng: \n1\n1\n\np: \n2\n3\n\ns: \n2\n0\nCORRECT ANSWER\n\ng: \n2\n3\n\ng: \n1\n1\n\np: \n2\n3\n\ns: \n0\n0\n\ng: \n2\n0\n\ng: \n1\n3\n\np: \n2\n3\n\ns: \n0\n3\n\ng: \n2\n3\n\ng: \n1\n1\n\np: \n2\n3\n\ns: \n2\n3\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A\nDetailed solution not provided for this question.",
+          "html_file": "question_007.html",
+          "images": [
+            {
+              "src": "https://lh6.googleusercontent.com/p2oOVtxzMAZc-DD6wt9Q46DBCB8FLbCkTXeAwoAYRnHLyhYsZYePLQPMwG_34wglBJsrFdRYRCYOjqbtd_SSFE16scpeMd4YLBYfyWCvA8SZ0F2iCEyZHZMu_OcGRZv3iQ-EAUOi",
+              "alt": "",
+              "width": "624",
+              "height": "553"
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://lh6.googleusercontent.com/p2oOVtxzMAZc-DD6wt9Q46DBCB8FLbCkTXeAwoAYRnHLyhYsZYePLQPMwG_34wglBJsrFdRYRCYOjqbtd_SSFE16scpeMd4YLBYfyWCvA8SZ0F2iCEyZHZMu_OcGRZv3iQ-EAUOi": "1896a02d2c6b.png"
+          }
+        },
+        {
+          "number": 8,
+          "section": "CSE 2027-Topicwise Test-10 (C-Programing-2)",
+          "question_type": null,
+          "text": "Question No. 8\nBookmark\n\nWhich of the following(s) are true for following function?\n\n1int mystery(int a) {\n2    if(a == 256) return 3;\n3    return 1 + 2 * mystery(a*4); //line 3\n4}\nmystery(255)\n is an example of infinite recursion\nCORRECT ANSWER\nif we replace line \n3\nby following line return \n1\n+\n mystery(a*4)+ mystery(a*4)\n;\n then also output is same\nCORRECT ANSWER\nOnly possible outputs are \n3\n,\n7\n,\n15\n,\n31\nmystery(i)\n gives output if and only if \n𝑖\n is \n1\n or multiple of \n4\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, B\nDetailed solution not provided for this question.",
+          "html_file": "question_008.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 9,
+          "section": "CSE 2027-Topicwise Test-10 (C-Programing-2)",
+          "question_type": null,
+          "text": "Question No. 9\nBookmark\n\nConsider the following variable and function definitions:\n\n1int g=10;\n2int q3() {\n3    static int g=5;\n4    return ++g;\n5}\n6int q4() {\n7    extern int g;\n8    return ++g;\n9}\n10int q5() {\n11    int g=1;\n12    return ++g;\n13}\n\n\nWhat is the value of the expression \n𝑞\n3\n(\n)\n+\n𝑞\n3\n(\n)\n+\n𝑞\n4\n(\n)\n+\n𝑞\n4\n(\n)\n+\n𝑞\n5\n(\n)\n+\n𝑞\n5\n(\n)\n?\n\nYour Answer: Not Attempted\nCorrect Answer Range: 40 to 40\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 40 to 40\nDetailed solution not provided for this question.",
+          "html_file": "question_009.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 10,
+          "section": "CSE 2027-Topicwise Test-10 (C-Programing-2)",
+          "question_type": null,
+          "text": "Question No. 10\nBookmark\n\nWhat will be the output of the following program -\n\n1#include<stdio.h>\n2int recur (int *a, int n){\n3    if (n<=0) return 0;\n4    else return *a-recur(a+1,n-1);\n5}\n6main (){\n7    int a[10] = {10,9,8,7,6,5,4,3,2,1};\n8    int n = recur(a,10);\n9    printf(\"%d\", n);\n10}\n5\nCORRECT ANSWER\n−\n35\n−\n37\n35\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A\nDetailed solution not provided for this question.",
+          "html_file": "question_010.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 11,
+          "section": "CSE 2027-Topicwise Test-10 (C-Programing-2)",
+          "question_type": null,
+          "text": "Question No. 11\nBookmark\n\nConsider the following pair of mutually recursive functions. What does \n𝑔\n(\n𝑔\n(\n2\n)\n)\n evaluate to?\n\n1int f(int n){\n2    if (n==0) return 0;\n3    return f(n-1)+g(n-1);\n4}\n5int g(int n){\n6    if (n==0) return 1;\n7    return g(n-1) + f(n);\n8}\nYour Answer: Not Attempted\nCorrect Answer Range: 89 to 89\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 89 to 89\nDetailed solution not provided for this question.",
+          "html_file": "question_011.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 12,
+          "section": "CSE 2027-Topicwise Test-10 (C-Programing-2)",
+          "question_type": null,
+          "text": "Question No. 12\nBookmark\n\nWhat will be the output of the following program?\n\n1#include<stdio.h> \n2int find(int *a, int n)\n3{\n4    if (n == 1)\n5        return a[0];\n6    n--;\n7    return find(a + (a[0] < a[n]), n);\n8}\n9main() {\n10    int a[10] = {4, 10, 5, 6, 9, 3, 1, 20, 7};\n11    printf(\"%d\\n\", find(a , 10) );\n12}\nYour Answer: Not Attempted\nCorrect Answer Range: 20 to 20\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 20 to 20\nDetailed solution not provided for this question.",
+          "html_file": "question_012.html",
+          "images": [],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 13,
+          "section": "CSE 2027-Topicwise Test-10 (C-Programing-2)",
+          "question_type": null,
+          "text": "Question No. 13\nBookmark\n\nWhat will be the output of the following program?\n\n1#include<stdio.h>\n2int y = 20;\n3int fun()\n4{\n5    int static x = 22;\n6    return x -= 2;\n7}\n8int GOClasses(int n)\n9{\n10    if (n % 5)\n11    {\n12        y += n+fun();\n13        return y;  \n14    }\n15    else  return GOClasses (n+3);\n16}\n17int main()\n18{\n19    int p;\n20    for (int i =0; i <2; i++)\n21    p = GOClasses(GOClasses(i));\n22    printf(\"%d\", p);\n23    return 0;\n24}\nYour Answer: Not Attempted\nCorrect Answer Range: 256 to 256\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 256 to 256\nDetailed solution not provided for this question.",
+          "html_file": "question_013.html",
+          "images": [],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 14,
+          "section": "CSE 2027-Topicwise Test-10 (C-Programing-2)",
+          "question_type": null,
+          "text": "Question No. 14\nBookmark\n\nIn C language, the Order of evaluation of any part of any expression is unspecified.\n\nThat means if we have two functions \n𝑓\n(\n)\n and \n𝑔\n(\n)\n,\n in a single expression, then it is unspecified which one will be called first.\n\n1 int x = f(2) + g(3); \n2// unspecified whether f() or g() is called first\n\nConsider below the C program.\n\nHow many outcomes are possible if we execute the given program on different compilers?\n\n1#include<stdio.h> \n2int a() {\n3    printf(\"a\");\n4    return 1;\n5}\n6int b() {\n7    printf(\"b\");\n8    return 1;\n9}\n10int c() {\n11    printf(\"c\");\n12    return 1;\n13}\n14main() {\n15    a()+b()+c();\n16}\n17 \nYour Answer: Not Attempted\nCorrect Answer Range: 6 to 6\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 6 to 6\nDetailed solution not provided for this question.",
+          "html_file": "question_014.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 15,
+          "section": "CSE 2027-Topicwise Test-10 (C-Programing-2)",
+          "question_type": null,
+          "text": "Question No. 15\nBookmark\n\nConsider the following C-program.\n\n1#include<stdio.h>\n2int Count(int x, int y)\n3{\n4    if(x < y) return 0;\n5    else if(x==y) return x + Count(x-1,y);\n6    else return y + Count(x-2,y-1);\n7}\n8int main()\n9{\n10    printf(\"%d\" , Count(9,6));\n11    return 0;\n12}\n\n\nThe output of the program is _________\n\nYour Answer: Not Attempted\nCorrect Answer Range: 18 to 18\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 18 to 18\nDetailed solution not provided for this question.",
+          "html_file": "question_015.html",
+          "images": [],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE 2027-Subjectwise Test-27 (DBMS-3|Complete Database Syllabus) - Question 19</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="player-qbody">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <div class="player-qnum" id="playerQNum" style="margin-bottom: 0;">Question No. 19</div>
+            <div style="display: flex; gap: 10px;">
+
+              <button id="playerBookmarkBtn" onclick="togglePlayerBookmark()" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid rgb(203, 213, 225); border-radius: 4px; background: transparent; cursor: pointer; color: rgb(71, 85, 105); font-weight: 500; transition: 0.2s; box-shadow: none;">
+                <svg viewBox="0 0 24 24" style="width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2;" id="playerBookmarkSvg"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+                <span id="playerBookmarkText" style="color: rgb(100, 116, 139);">Bookmark</span>
+              </button>
+            </div>
+          </div>
+          <div class="player-qtext" id="playerQText"><p></p> <p>Consider the following relation:<br> <mjx-container class="MathJax CtxtMenu_Attached_0" jax="SVG" display="true" tabindex="0" ctxtmenu_counter="21428" style="position: relative;"><svg xmlns="http://www.w3.org/2000/svg" width="35.543ex" height="2.262ex" role="img" focusable="false" viewBox="0 -750 15710 1000" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.566ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="TeXAtom" data-mjx-texclass="ORD"><g data-mml-node="mi"><use data-c="53" xlink:href="#MJX-TEX-N-53"></use><use data-c="63" xlink:href="#MJX-TEX-N-63" transform="translate(556,0)"></use><use data-c="6F" xlink:href="#MJX-TEX-N-6F" transform="translate(1000,0)"></use><use data-c="72" xlink:href="#MJX-TEX-N-72" transform="translate(1500,0)"></use><use data-c="65" xlink:href="#MJX-TEX-N-65" transform="translate(1892,0)"></use><use data-c="73" xlink:href="#MJX-TEX-N-73" transform="translate(2336,0)"></use></g><g data-mml-node="mo" transform="translate(2730,0)"><use data-c="28" xlink:href="#MJX-TEX-N-28"></use></g><g data-mml-node="mi" transform="translate(3119,0)"><use data-c="54" xlink:href="#MJX-TEX-N-54"></use><use data-c="65" xlink:href="#MJX-TEX-N-65" transform="translate(722,0)"></use><use data-c="61" xlink:href="#MJX-TEX-N-61" transform="translate(1166,0)"></use><use data-c="6D" xlink:href="#MJX-TEX-N-6D" transform="translate(1666,0)"></use></g><g data-mml-node="mo" transform="translate(5618,0)"><use data-c="2C" xlink:href="#MJX-TEX-N-2C"></use></g><g data-mml-node="mi" transform="translate(6062.7,0)"><use data-c="44" xlink:href="#MJX-TEX-N-44"></use><use data-c="61" xlink:href="#MJX-TEX-N-61" transform="translate(764,0)"></use><use data-c="79" xlink:href="#MJX-TEX-N-79" transform="translate(1264,0)"></use></g><g data-mml-node="mo" transform="translate(7854.7,0)"><use data-c="2C" xlink:href="#MJX-TEX-N-2C"></use></g><g data-mml-node="mi" transform="translate(8299.3,0)"><use data-c="4F" xlink:href="#MJX-TEX-N-4F"></use><use data-c="70" xlink:href="#MJX-TEX-N-70" transform="translate(778,0)"></use><use data-c="70" xlink:href="#MJX-TEX-N-70" transform="translate(1334,0)"></use><use data-c="6F" xlink:href="#MJX-TEX-N-6F" transform="translate(1890,0)"></use><use data-c="6E" xlink:href="#MJX-TEX-N-6E" transform="translate(2390,0)"></use><use data-c="65" xlink:href="#MJX-TEX-N-65" transform="translate(2946,0)"></use><use data-c="6E" xlink:href="#MJX-TEX-N-6E" transform="translate(3390,0)"></use><use data-c="74" xlink:href="#MJX-TEX-N-74" transform="translate(3946,0)"></use></g><g data-mml-node="mo" transform="translate(12634.3,0)"><use data-c="2C" xlink:href="#MJX-TEX-N-2C"></use></g><g data-mml-node="mi" transform="translate(13079,0)"><use data-c="52" xlink:href="#MJX-TEX-N-52"></use><use data-c="75" xlink:href="#MJX-TEX-N-75" transform="translate(736,0)"></use><use data-c="6E" xlink:href="#MJX-TEX-N-6E" transform="translate(1292,0)"></use><use data-c="73" xlink:href="#MJX-TEX-N-73" transform="translate(1848,0)"></use></g><g data-mml-node="mo" transform="translate(15321,0)"><use data-c="29" xlink:href="#MJX-TEX-N-29"></use></g></g></g></g></svg><mjx-assistive-mml unselectable="on" display="block"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow data-mjx-texclass="ORD"><mi data-mjx-auto-op="false">Scores</mi><mo stretchy="false">(</mo><mi data-mjx-auto-op="false">Team</mi><mo>,</mo><mi data-mjx-auto-op="false">Day</mi><mo>,</mo><mi data-mjx-auto-op="false">Opponent</mi><mo>,</mo><mi data-mjx-auto-op="false">Runs</mi><mo stretchy="false">)</mo></mrow></math></mjx-assistive-mml></mjx-container><br>Given that: </p> <ul> <li>Each tuple represents the number of runs scored by Team against Opponent on a given Day.</li> <li>A team plays at most one match per day.</li> <li>The attribute Runs is an integer and never NULL.</li> <li>There are multiple matches on the same day.</li> </ul> <p>Query Q1</p> <pre data-pbcklang="sql" data-pbcktabsize="4" class="prettyprint linenums lang-sql prettyprinted" style=""><ol class="linenums"><li class="L0"><span class="pln">SELECT S1</span><span class="pun">.</span><span class="typ">Team</span><span class="pun">,</span><span class="pln"> S1</span><span class="pun">.</span><span class="typ">Day</span></li><li class="L1"><span class="pln">FROM </span><span class="typ">Scores</span><span class="pln"> S1</span></li><li class="L2"><span class="pln">WHERE S1</span><span class="pun">.</span><span class="typ">Runs</span><span class="pln"> </span><span class="pun">&lt;=</span><span class="pln"> ALL </span><span class="pun">(</span></li><li class="L3"><span class="pln">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SELECT S2</span><span class="pun">.</span><span class="typ">Runs</span></li><li class="L4"><span class="pln">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FROM </span><span class="typ">Scores</span><span class="pln"> S2</span></li><li class="L5"><span class="pln">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WHERE S2</span><span class="pun">.</span><span class="typ">Day</span><span class="pln"> </span><span class="pun">=</span><span class="pln"> S1</span><span class="pun">.</span><span class="typ">Day</span></li><li class="L6"><span class="pln">&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="pun">);</span></li></ol></pre> <p><br>Query Q2</p> <pre data-pbcklang="sql" data-pbcktabsize="4" class="prettyprint linenums lang-sql prettyprinted" style=""><ol class="linenums"><li class="L0"><span class="pln">SELECT S1</span><span class="pun">.</span><span class="typ">Team</span><span class="pun">,</span><span class="pln"> S1</span><span class="pun">.</span><span class="typ">Day</span></li><li class="L1"><span class="pln">FROM </span><span class="typ">Scores</span><span class="pln"> S1</span></li><li class="L2"><span class="pln">WHERE NOT EXISTS </span><span class="pun">(</span></li><li class="L3"><span class="pln">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SELECT </span><span class="pun">*</span></li><li class="L4"><span class="pln">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FROM </span><span class="typ">Scores</span><span class="pln"> S2</span></li><li class="L5"><span class="pln">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WHERE S2</span><span class="pun">.</span><span class="typ">Day</span><span class="pln"> </span><span class="pun">=</span><span class="pln"> S1</span><span class="pun">.</span><span class="typ">Day</span></li><li class="L6"><span class="pln">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND S2</span><span class="pun">.</span><span class="typ">Runs</span><span class="pln"> </span><span class="pun">&lt;</span><span class="pln"> S1</span><span class="pun">.</span><span class="typ">Runs</span></li><li class="L7"><span class="pln">&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="pun">);</span></li></ol></pre> <p><br>Query Q3</p> <pre data-pbcklang="sql" data-pbcktabsize="4" class="prettyprint linenums lang-sql prettyprinted" style=""><ol class="linenums"><li class="L0"><span class="pln">SELECT S1</span><span class="pun">.</span><span class="typ">Team</span><span class="pun">,</span><span class="pln"> S1</span><span class="pun">.</span><span class="typ">Day</span></li><li class="L1"><span class="pln">FROM </span><span class="typ">Scores</span><span class="pln"> S1</span></li><li class="L2"><span class="pln">WHERE S1</span><span class="pun">.</span><span class="typ">Runs</span><span class="pln"> </span><span class="pun">=</span><span class="pln"> </span><span class="pun">(</span></li><li class="L3"><span class="pln">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SELECT MIN</span><span class="pun">(</span><span class="pln">S2</span><span class="pun">.</span><span class="typ">Runs</span><span class="pun">)</span></li><li class="L4"><span class="pln">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FROM </span><span class="typ">Scores</span><span class="pln"> S2</span></li><li class="L5"><span class="pln">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WHERE S2</span><span class="pun">.</span><span class="typ">Day</span><span class="pln"> </span><span class="pun">=</span><span class="pln"> S1</span><span class="pun">.</span><span class="typ">Day</span></li><li class="L6"><span class="pln">&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="pun">);</span></li></ol></pre> <p><br>Which of the following statements are CORRECT?</p> <p></p></div>
+          <div id="playerQImageSlot"></div>
+          <div class="player-options" id="playerOptions">
+          <label class="player-opt correct-bg">
+            <input type="checkbox" name="playerOptMsq" value="0" disabled="" onchange="playerToggleMsqOption(0)">
+            <span>Query Q1 and Query Q2 always produce identical results.</span>
+            <div class="solution-tag correct">Correct Answer</div>
+          </label>
+          <label class="player-opt correct-bg">
+            <input type="checkbox" name="playerOptMsq" value="1" disabled="" onchange="playerToggleMsqOption(1)">
+            <span>Query Q1 and Query Q3 always produce identical results.</span>
+            <div class="solution-tag correct">Correct Answer</div>
+          </label>
+          <label class="player-opt correct-bg">
+            <input type="checkbox" name="playerOptMsq" value="2" disabled="" onchange="playerToggleMsqOption(2)">
+            <span>Query Q2 and Query Q3 always produce identical results.</span>
+            <div class="solution-tag correct">Correct Answer</div>
+          </label>
+          <label class="player-opt correct-bg">
+            <input type="checkbox" name="playerOptMsq" value="3" disabled="" onchange="playerToggleMsqOption(3)">
+            <span>For a given day, if multiple teams have the same minimum runs, all such teams appear in the output of all three queries.</span>
+            <div class="solution-tag correct">Correct Answer</div>
+          </label></div>
+          <div class="player-solution-box" id="playerSolutionBox" style="display: block;">
+            <div class="psb-stats">
+              <div class="psb-stat-line">
+                <b>Most Popular Choice <span class="psb-icon">i</span> :</b> <span id="psbPopular">Data not available</span>
+              </div>
+              <div class="psb-stat-line">
+                <b>Avg Attempt Rate:</b> <span id="psbAttemptRate">0%</span>
+                <b style="margin-left: 20px;">Avg Time Taken:</b> <span id="psbAvgTime">0s</span> <span class="psb-icon">i</span>
+              </div>
+            </div>
+
+            <div class="psb-content">
+              <h3 class="psb-heading">Solution</h3>
+              <div class="psb-correct-label" id="psbCorrectLabel">Correct Answer: A, B, C, D</div>
+              <div class="psb-details" id="psbDetails"><i>Detailed solution not provided for this question.</i></div>
+            </div>
+          </div>
+        </div>
+</body>
+</html>

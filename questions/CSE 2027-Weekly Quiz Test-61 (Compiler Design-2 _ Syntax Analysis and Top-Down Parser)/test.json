@@ -1,0 +1,2165 @@
+{
+  "test_name": "CSE 2027-Weekly Quiz Test-61 (Compiler Design-2 | Syntax Analysis and Top-Down Parser)",
+  "source_url": "https://test.mohitwithglasses.art/",
+  "rendering": {
+    "external_stylesheets": [
+      "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css",
+      "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.css",
+      "https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap",
+      "https://test.mohitwithglasses.art/css/style.css?v=5",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/skins/moono-lisa/editor.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/scayt/skins/moono-lisa/scayt.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/scayt/dialogs/dialog.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/tableselection/styles/tableselection.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/dialog/styles/dialog.css?t=N5UC"
+    ],
+    "downloaded_stylesheets": [
+      "@import url(\"styles/source_001.css\");",
+      "@import url(\"styles/source_002.css\");",
+      "@import url(\"styles/source_003.css\");",
+      "@import url(\"styles/source_004.css\");",
+      "@import url(\"styles/source_005.css\");",
+      "@import url(\"styles/source_006.css\");",
+      "@import url(\"styles/source_007.css\");",
+      "@import url(\"styles/source_008.css\");",
+      "@import url(\"styles/source_009.css\");",
+      "@import url(\"styles/inline.css\");"
+    ],
+    "inline_style_blocks": 7
+  },
+  "sections": [
+    {
+      "name": "CSE 2027-Weekly Quiz Test-61 (Compiler Design-2 | Syntax Analysis and Top-Down Parser)",
+      "question_count": 15,
+      "questions": [
+        {
+          "number": 1,
+          "section": "CSE 2027-Weekly Quiz Test-61 (Compiler Design-2 | Syntax Analysis and Top-Down Parser)",
+          "question_type": null,
+          "text": "Question No. 1\nBookmark\n\nConsider the \nContext-Free Grammar (CFG)\n defined by the production rules:\n\n𝑆\n→\n𝑆\n𝑆\n+\n|\n𝑆\n𝑆\n∗\n|\n𝑎\n\nWhich of the following statements regarding the properties of this grammar and its generated language are \nCORRECT\n?\n\nThe grammar is unambiguous because every string in the language possesses a unique leftmost derivation.\n \nCORRECT ANSWER\nThe language generated consists of all valid arithmetic expressions in prefix notation using the operand \n𝑎\n.\n \nThe grammar is ambiguous as it allows for multiple parse trees for the string \n𝑎\n𝑎\n+\n𝑎\n∗\n.\n \nThe language generated is the set of all valid postfix expressions over the alphabet \n{\n𝑎\n,\n+\n,\n∗\n}\n.\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, D",
+          "html_file": "question_001.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cd2/1.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/quiz/wqt-cd2/1.png": "2d6e6b5e96d9.png",
+            "/images/quiz/wqt-cd2/1.png": "2d6e6b5e96d9.png"
+          }
+        },
+        {
+          "number": 2,
+          "section": "CSE 2027-Weekly Quiz Test-61 (Compiler Design-2 | Syntax Analysis and Top-Down Parser)",
+          "question_type": null,
+          "text": "Question No. 2\nBookmark\n\nConsider the following grammar for boolean expressions:\n\n                                      \n𝑏\n𝑒\n𝑥\n𝑝\n𝑟\n→\n𝑏\n𝑒\n𝑥\n𝑝\n𝑟\n \n𝑜\n𝑟\n \n𝑏\n𝑡\n𝑒\n𝑟\n𝑚\n∣\n𝑏\n𝑡\n𝑒\n𝑟\n𝑚\n\n                                      \n𝑏\n𝑡\n𝑒\n𝑟\n𝑚\n→\n𝑏\n𝑡\n𝑒\n𝑟\n𝑚\n \n𝑎\n𝑛\n𝑑\n \n𝑏\n𝑓\n𝑎\n𝑐\n𝑡\n𝑜\n𝑟\n∣\n𝑏\n𝑓\n𝑎\n𝑐\n𝑡\n𝑜\n𝑟\n\n                                      \n𝑏\n𝑓\n𝑎\n𝑐\n𝑡\n𝑜\n𝑟\n→\n𝑛\n𝑜\n𝑡\n \n𝑏\n𝑓\n𝑎\n𝑐\n𝑡\n𝑜\n𝑟\n∣\n(\n𝑏\n𝑒\n𝑥\n𝑝\n𝑟\n)\n∣\n𝑡\n𝑟\n𝑢\n𝑒\n∣\n𝑓\n𝑎\n𝑙\n𝑠\n𝑒\n\nWhich of the following statements regarding this grammar are \nCORRECT\n?\n\nThe operator and has higher precedence than or because it is defined further down the hierarchy of productions.\n \nCORRECT ANSWER\nThe expression true or false and false is ambiguous as it can result in two different truth values depending on the derivation.\n \nThe grammar is left-recursive, making the operators or and and left-associative.\n \nCORRECT ANSWER\nThe string not true and false is interpreted by the grammar as (not true) and false.\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, C, D",
+          "html_file": "question_002.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cd2/2.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/quiz/wqt-cd2/2.png": "5598f789014d.png",
+            "/images/quiz/wqt-cd2/2.png": "5598f789014d.png"
+          }
+        },
+        {
+          "number": 3,
+          "section": "CSE 2027-Weekly Quiz Test-61 (Compiler Design-2 | Syntax Analysis and Top-Down Parser)",
+          "question_type": null,
+          "text": "Question No. 3\nBookmark\n\nConsider the Context-Free Grammar (CFG) \n𝐺\n defined by the following production rules:\n\n\t\n𝑆\n→\n0\n∣\n𝐴\n\n\t\n𝐴\n→\n𝐴\n𝐵\n\n\t\n𝐵\n→\n1\n\nAfter applying the algorithm to eliminate all \nuseless symbols\n (symbols that are either nongenerating or unreachable), which of the following represents the resulting simplified grammar?\n\n𝑆\n→\n0\n∣\n𝐴\n,\n𝐴\n→\n𝐴\n𝐵\n,\n𝐵\n→\n1\n\n \n𝑆\n→\n0\n,\n𝐵\n→\n1\n\n \n𝑆\n→\n0\n\n \nCORRECT ANSWER\n𝑆\n→\n0\n,\n𝐴\n→\n𝐴\n𝐵\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C",
+          "html_file": "question_003.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cd2/3.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cd2/3.png": "c768253fb684.png"
+          }
+        },
+        {
+          "number": 4,
+          "section": "CSE 2027-Weekly Quiz Test-61 (Compiler Design-2 | Syntax Analysis and Top-Down Parser)",
+          "question_type": null,
+          "text": "Question No. 4\nBookmark\n\nConsider the following Context-Free Grammar (CFG), which includes an \n𝜖\n (epsilon) production for the non-terminal \n𝐴\n :\n\n\t\n𝑆\n→\n𝐴\n𝐵\n$\n\n\t\n𝐴\n→\n𝑥\n𝐴\n|\n𝐵\n|\n𝜖\n\n\t\n𝐵\n→\n𝑦\n𝑧\n𝐵\n∣\n𝑧\n\nWith the addition of the rule \n𝐴\n→\n𝜖\n, is the grammar still an LL(1) grammar? Choose the correct classification and justification.\n \n\nYes, the grammar remains \nLL\n(\n1\n)\n because \nFIRST\n(\n𝜖\n)\n=\n{\n𝜖\n}\n , which is disjoint from \nFirst\n(\n𝑥\n𝐴\n)\n and \nFiRST\n(\n𝐵\n)\n.\n \nNo, the grammar is no longer \nLL\n(\n1\n)\n because adding \n𝐴\n→\n𝜖\n creates a FIRST-FIRST conflict between \n𝐴\n→\n𝑥\n𝐴\n and \n𝐴\n→\n𝐵\n.\n \nNo, the grammar is no longer \nLL\n(\n1\n)\n because the addition of \n𝐴\n→\n𝜖\n introduces a FIRST-FOLLOW conflict for non-terminal \n𝐴\n on lookaheads \n𝑦\n and \n𝑧\n.\n \nCORRECT ANSWER\nYes, the grammar remains \nLL\n(\n1\n)\n because \nFOLLOW\n(\n𝐴\n)\n=\n{\n$\n}\n, which does not intersect with the FIRST sets of \n𝐴\n 's other productions.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C",
+          "html_file": "question_004.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cd2/4.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/quiz/wqt-cd2/4.png": "6c4ce21953c8.png",
+            "/images/quiz/wqt-cd2/4.png": "6c4ce21953c8.png"
+          }
+        },
+        {
+          "number": 5,
+          "section": "CSE 2027-Weekly Quiz Test-61 (Compiler Design-2 | Syntax Analysis and Top-Down Parser)",
+          "question_type": null,
+          "text": "Question No. 5\nBookmark\n\nConsider the following Context-Free Grammar (CFG) from the provided parsing table example:\n\n\t\n𝑆\n→\n𝐴\n𝐵\n∣\n𝑒\n𝐷\n𝑎\n\n\t\n𝐴\n→\n𝑎\n𝑏\n∣\n𝑐\n\n\t\n𝐵\n→\n𝑑\n𝐶\n\n\t\n𝐶\n→\n𝑒\n𝐶\n∣\n𝜖\n\n\t\n𝐷\n→\n𝑓\n𝐷\n∣\n𝜖\n\n\n\nBased on the properties of the grammar and the construction of its predictive parsing table, which of the following statements is TRUE?\n\nThe grammar is not LL(1) because there is a FIRST-FIRST conflict for the non-terminal \n𝑆\n.\n \nThe grammar is not LL(1) because the nullable non-terminal \n𝐷\n creates a FIRST-FOLLOW conflict on the terminal \n𝑎\n.\n \nThe grammar is not \nLL\n(\n1\n)\n because the nullable non-terminal \n𝐶\n creates a FIRST-FOLLOW conflict on the terminal \n𝑒\n.\n \nThe grammar is LL(1) because there are no FIRST-FIRST or FIRST-FOLLOW conflicts, resulting in at most one production per parsing table entry.\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: D",
+          "html_file": "question_005.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cd2/5.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cd2/5.png": "168acf74c250.png"
+          }
+        },
+        {
+          "number": 6,
+          "section": "CSE 2027-Weekly Quiz Test-61 (Compiler Design-2 | Syntax Analysis and Top-Down Parser)",
+          "question_type": null,
+          "text": "Question No. 6\nBookmark\n\nConsider the Context-Free Grammar (CFG) \n𝐺\n1\n :\n\n𝑆\n→\n𝑆\n+\n𝑆\n|\n𝑆\n𝑆\n|\n(\n𝑆\n)\n|\n𝑆\n∗\n|\n𝑎\n\nWhich of the following statements regarding \n𝐺\n1\n are \nCORRECT\n?\n\nThe grammar is ambiguous for the string \n𝑎\n𝑎\n+\n𝑎\n.\n \nCORRECT ANSWER\nThe string \n(\n𝑎\n+\n𝑎\n)\n∗\n is a valid member of \n𝐿\n(\n𝐺\n1\n)\n.\n \nCORRECT ANSWER\nThe grammar is unambiguous because of the parentheses rule.\n \nThe string aaa can be derived in multiple ways.\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, B, D",
+          "html_file": "question_006.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cd2/6.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cd2/6.png": "703b216f6d95.png"
+          }
+        },
+        {
+          "number": 7,
+          "section": "CSE 2027-Weekly Quiz Test-61 (Compiler Design-2 | Syntax Analysis and Top-Down Parser)",
+          "question_type": null,
+          "text": "Question No. 7\nBookmark\n\nConsider the grammar \n𝐺\n2\n:\n𝑆\n→\n𝑎\n𝑆\n𝑏\n𝑆\n|\n𝑏\n𝑆\n𝑎\n𝑆\n|\n𝜖\n. Which statements are \nCORRECT\n?\n\nThe string \n𝑎\n𝑏\n𝑎\n𝑏\n has more than one unique parse tree.\n \nCORRECT ANSWER\nEvery string generated has an equal number of \n𝑎\n 's and \n𝑏\n 's.\n \nCORRECT ANSWER\nThe string \n𝑎\n𝑎\n𝑏\n𝑏\n is generated by this grammar.\n \nCORRECT ANSWER\nThe grammar is unambiguous.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, B, C",
+          "html_file": "question_007.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cd2/7.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cd2/7.png": "a74e1ccc1c80.png"
+          }
+        },
+        {
+          "number": 8,
+          "section": "CSE 2027-Weekly Quiz Test-61 (Compiler Design-2 | Syntax Analysis and Top-Down Parser)",
+          "question_type": null,
+          "text": "Question No. 8\nBookmark\n\nConsider the standard algorithm for eliminating left recursion from a contextfree grammar \n𝐺\n (given that \n𝐺\n initially has no cycles or \n𝜖\n-productions), as detailed below:\n\n\nAlgorithm\n: Eliminating left recursion\n\narrange the nonterminals in some order \n𝐴\n1\n,\n𝐴\n2\n,\n…\n,\n𝐴\n𝑛\n.\n for (each \n𝑖\n from 1 to \n𝑛\n ) {\n for (each \n𝑗\n from 1 to \n𝑖\n−\n1\n ) {\nreplace each production of the form \n𝐴\n𝑖\n→\n𝐴\n𝑗\n𝛾\n by the productions \n𝐴\n𝑖\n→\n𝛿\n1\n𝛾\n|\n𝛿\n2\n𝛾\n|\n⋯\n∣\n𝛿\n𝑘\n𝛾\n , where \n𝐴\n𝑗\n→\n𝛿\n1\n|\n𝛿\n2\n|\n⋯\n∣\n𝛿\n𝑘\n are all current \n𝐴\n𝑗\n-productions\n }\n eliminate the immediate left recursion among the \n𝐴\n𝑖\n-productions\n}\n\nIn the context of this algorithm, what is the fundamental computational purpose of the core inner logic executed inside the \n𝑗\n 's for loop (specifically, the substitution happening in Step \n4\n)?\n\nIt eliminates immediate left recursion for the nonterminal \n𝐴\n𝑖\n directly by introducing new primed nonterminals.\n \nIt removes \n𝜖\n-productions from the grammar to ensure the resulting grammar adheres to the strict constraints of top-down parsing.\n \nIt converts indirect left recursion into immediate left recursion by substituting the expanded bodies of previously processed \n𝐴\n𝑗\n-productions into the current \n𝐴\n𝑖\n-productions.\n \nCORRECT ANSWER\nIt reorders the grammar's nonterminals dynamically during runtime to guarantee that \n𝐴\n𝑖\n always derives strings that strictly begin with a terminal symbol.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C",
+          "html_file": "question_008.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cd2/8.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cd2/8.png": "bb9d9a494d91.png"
+          }
+        },
+        {
+          "number": 9,
+          "section": "CSE 2027-Weekly Quiz Test-61 (Compiler Design-2 | Syntax Analysis and Top-Down Parser)",
+          "question_type": null,
+          "text": "Question No. 9\nBookmark\n\nConsider the following Context-Free Grammar (CFG) representing the \"dangling-else\" problem for conditional statements:\n\n\t\n𝑆\n→\n𝑖\n𝐸\n𝑡\n𝑆\n|\n𝑖\n𝐸\n𝑡\n𝑆\n𝑒\n𝑆\n|\n𝑎\n\n\t\n𝐸\n→\n𝑏\n\n(where \n𝑖\n,\n𝑡\n,\n𝑒\n stand for \nif, then, else\n, and \n𝑎\n,\n𝑏\n are other terminals).\n\nTo make this grammar suitable for top-down predictive parsing, we must eliminate non-determinism by applying \nleft-factoring\n. Which of the following represents the correct grammar after applying the left-factoring algorithm?\n\n𝑆\n→\n𝑖\n𝐸\n𝑡\n𝑆\n′\n∣\n𝑎\n\n\n𝑆\n′\n→\n𝑆\n∣\n𝑆\n𝑒\n𝑆\n\n\n𝐸\n→\n𝑏\n\n \n𝑆\n→\n𝑖\n𝐸\n𝑡\n𝑆\n𝑆\n′\n∣\n𝑎\n\n\n𝑆\n′\n→\n𝑒\n𝑆\n∣\n𝜖\n\n\n𝐸\n→\n𝑏\n\n \nCORRECT ANSWER\n𝑆\n→\n𝑖\n𝐸\n𝑡\n𝑆\n𝑆\n′\n𝑒\n𝑆\n∣\n𝑎\n\n\n𝑆\n′\n→\n𝜖\n\n\n𝐸\n→\n𝑏\n\n \n𝑆\n→\n𝑖\n𝐸\n𝑆\n′\n∣\n𝑎\n\n\n𝑆\n′\n→\n𝑡\n𝑆\n∣\n𝑡\n𝑆\n𝑒\n𝑆\n\n\n𝐸\n→\n𝑏\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B",
+          "html_file": "question_009.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cd2/9.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cd2/9.png": "77c858f6440a.png"
+          }
+        },
+        {
+          "number": 10,
+          "section": "CSE 2027-Weekly Quiz Test-61 (Compiler Design-2 | Syntax Analysis and Top-Down Parser)",
+          "question_type": null,
+          "text": "Question No. 10\nBookmark\n\nConsider the following context-free grammar:\n\n\n𝑆\n→\n𝑆\n+\n𝑆\n|\n𝑆\n𝑆\n|\n(\n𝑆\n)\n|\n𝑆\n∗\n|\n𝑎\n\nLeft factoring is a grammar transformation technique used to resolve FIRSTset conflicts when multiple productions for the same non-terminal share a common prefix. If you apply the standard left factoring algorithm to this grammar, which of the following represents the correct transformed grammar?\n\n𝑆\n→\n(\n𝑆\n)\n𝑆\n′\n∣\n𝑎\n𝑆\n′\n\n\n𝑆\n′\n→\n+\n𝑆\n𝑆\n′\n∣\n𝑆\n𝑆\n′\n∣\n∗\n𝑆\n∣\n𝜖\n\n \n𝑆\n→\n𝑆\n𝑆\n′\n∣\n(\n𝑆\n)\n∣\n𝑎\n\n  \n𝑆\n′\n→\n+\n𝑆\n∣\n𝑆\n∣\n∗\n∣\n𝜖\n\n \n𝑆\n→\n𝑆\n𝑆\n′\n∣\n(\n𝑆\n)\n∣\n𝑎\n\n  \n𝑆\n′\n→\n+\n𝑆\n∣\n𝑆\n∣\n∗\n\n \nCORRECT ANSWER\n𝑆\n→\n𝑆\n+\n𝑆\n′\n∣\n𝑆\n𝑆\n′\n∣\n(\n𝑆\n)\n∣\n𝑎\n\n  \n𝑆\n′\n→\n𝑆\n∣\n∗\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C",
+          "html_file": "question_010.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cd2/10.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/quiz/wqt-cd2/10.png": "fdee8008797a.png",
+            "/images/quiz/wqt-cd2/10.png": "fdee8008797a.png"
+          }
+        },
+        {
+          "number": 11,
+          "section": "CSE 2027-Weekly Quiz Test-61 (Compiler Design-2 | Syntax Analysis and Top-Down Parser)",
+          "question_type": null,
+          "text": "Question No. 11\nBookmark\n\nConsider the grammar:\n\n rexp \n\t\n→\n rexp \n+\n rterm \n∣\n rterm \n\n\n rterm \n\t\n→\n rterm \n𝑟\n factor \n∣\n rfactor \n\n\n rfactor \n\t\n→\n rfactor \n∗\n∣\n rprimary \n\n\n rprimary \n\t\n→\n𝑎\n∣\n𝑏\n\nWhich of the following grammars is obtained after removing left recursion?\n\n𝑟\n𝑒\n𝑥\n𝑝\n→\n𝑟\n𝑡\n𝑒\n𝑟\n𝑚\n \n𝑟\n𝑒\n𝑥\n𝑝\n′\n\n\n𝑟\n𝑒\n𝑥\n𝑝\n′\n→\n+\n \n𝑟\n𝑡\n𝑒\n𝑟\n𝑚\n \n𝑟\n𝑒\n𝑥\n𝑝\n′\n∣\n𝜖\n\n\n𝑟\n𝑡\n𝑒\n𝑟\n𝑚\n→\n𝑟\n𝑓\n𝑎\n𝑐\n𝑡\n𝑜\n𝑟\n \n𝑟\n𝑡\n𝑒\n𝑟\n𝑚\n′\n\n\n𝑟\n𝑡\n𝑒\n𝑟\n𝑚\n′\n→\n𝑟\n𝑓\n𝑎\n𝑐\n𝑡\n𝑜\n𝑟\n \n𝑟\n𝑡\n𝑒\n𝑟\n𝑚\n′\n∣\n𝜖\n\n\n𝑟\n𝑓\n𝑎\n𝑐\n𝑡\n𝑜\n𝑟\n→\n𝑟\n𝑝\n𝑟\n𝑖\n𝑚\n𝑎\n𝑟\n𝑦\n \n𝑟\n𝑓\n𝑎\n𝑐\n𝑡\n𝑜\n𝑟\n′\n\n\n𝑟\n𝑓\n𝑎\n𝑐\n𝑡\n𝑜\n𝑟\n′\n→\n∗\n \n𝑟\n𝑓\n𝑎\n𝑐\n𝑡\n𝑜\n𝑟\n′\n∣\n𝜖\n\n\n𝑟\n𝑝\n𝑟\n𝑖\n𝑚\n𝑎\n𝑟\n𝑦\n→\n𝑎\n∣\n𝑏\n\n \nCORRECT ANSWER\n𝑟\n𝑒\n𝑥\n𝑝\n→\n𝑟\n𝑒\n𝑥\n𝑝\n+\n𝑟\n𝑡\n𝑒\n𝑟\n𝑚\n∣\n𝑟\n𝑡\n𝑒\n𝑟\n𝑚\n\n\n𝑟\n𝑡\n𝑒\n𝑟\n𝑚\n→\n𝑟\n𝑓\n𝑎\n𝑐\n𝑡\n𝑜\n𝑟\n \n𝑟\n𝑡\n𝑒\n𝑟\n𝑚\n\n\n𝑟\n𝑡\n𝑒\n𝑟\n𝑚\n′\n→\n𝑟\n𝑓\n𝑎\n𝑐\n𝑡\n𝑜\n𝑟\n∣\n𝜖\n\n\n𝑟\n𝑓\n𝑎\n𝑐\n𝑡\n𝑜\n𝑟\n→\n𝑟\n𝑝\n𝑟\n𝑖\n𝑚\n𝑎\n𝑟\n𝑦\n∗\n∣\n𝑟\n𝑝\n𝑟\n𝑖\n𝑚\n𝑎\n𝑟\n𝑦\n\n\n𝑟\n𝑝\n𝑟\n𝑖\n𝑚\n𝑎\n𝑟\n𝑦\n→\n𝑎\n∣\n𝑏\n\n \n𝑟\n𝑒\n𝑥\n𝑝\n→\n+\n \n𝑟\n𝑡\n𝑒\n𝑟\n𝑚\n \n𝑟\n𝑒\n𝑥\n𝑝\n′\n∣\n𝑟\n𝑡\n𝑒\n𝑟\n𝑚\n\n\n𝑟\n𝑒\n𝑥\n𝑝\n′\n→\n𝑟\n𝑒\n𝑥\n𝑝\n∣\n𝜖\n\n\n𝑟\n𝑡\n𝑒\n𝑟\n𝑚\n→\n𝑟\n𝑓\n𝑎\n𝑐\n𝑡\n𝑜\n𝑟\n\n\n𝑟\n𝑓\n𝑎\n𝑐\n𝑡\n𝑜\n𝑟\n→\n𝑟\n𝑝\n𝑟\n𝑖\n𝑚\n𝑎\n𝑟\n𝑦\n∣\n𝑟\n𝑝\n𝑟\n𝑖\n𝑚\n𝑎\n𝑟\n𝑦\n\n\n𝑟\n𝑝\n𝑟\n𝑖\n𝑚\n𝑎\n𝑟\n𝑦\n→\n𝑎\n∣\n𝑏\n\n \n𝑟\n𝑒\n𝑥\n𝑝\n→\n𝑟\n𝑡\n𝑒\n𝑟\n𝑚\n+\n𝑟\n𝑒\n𝑥\n𝑝\n∣\n𝑟\n𝑡\n𝑒\n𝑟\n𝑚\n\n\n𝑟\n𝑡\n𝑒\n𝑟\n𝑚\n→\n𝑟\n𝑓\n𝑎\n𝑐\n𝑡\n𝑜\n𝑟\n \n𝑟\n𝑡\n𝑒\n𝑟\n𝑚\n∣\n∗\n𝑟\n𝑓\n𝑎\n𝑐\n𝑡\n𝑜\n𝑟\n\n\n𝑟\n𝑓\n𝑎\n𝑐\n𝑡\n𝑜\n𝑟\n→\n𝑟\n𝑝\n𝑟\n𝑖\n𝑚\n𝑎\n𝑟\n𝑦\n∗\n∣\n𝑟\n𝑝\n𝑟\n𝑖\n𝑚\n𝑎\n𝑟\n𝑦\n\n\n𝑟\n𝑝\n𝑟\n𝑖\n𝑚\n𝑎\n𝑟\n𝑦\n→\n𝑎\n∣\n𝑏\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A",
+          "html_file": "question_011.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cd2/11.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/quiz/wqt-cd2/11.png": "f54f7b2dbc73.png",
+            "/images/quiz/wqt-cd2/11.png": "f54f7b2dbc73.png"
+          }
+        },
+        {
+          "number": 12,
+          "section": "CSE 2027-Weekly Quiz Test-61 (Compiler Design-2 | Syntax Analysis and Top-Down Parser)",
+          "question_type": null,
+          "text": "Question No. 12\nBookmark\n\nConsider the following Context-Free Grammar (CFG) for arithmetic expressions:\n\n𝐸\n\t\n→\n𝑇\n𝐸\n′\n\n\n𝐸\n′\n\t\n→\n+\n𝑇\n𝐸\n′\n∣\n𝜖\n\n\n𝑇\n\t\n→\n𝐹\n𝑇\n′\n\n\n𝑇\n′\n\t\n→\n∗\n𝐹\n𝑇\n′\n∣\n𝜖\n\n\n𝐹\n\t\n→\n(\n𝐸\n)\n∣\n id \n\n\nWhich of the following statements correctly describes the properties of this grammar regarding ambiguity and its classification as an LL(1) grammar?\n\nThe grammar is ambiguous and therefore not \nLL\n(\n1\n)\n.\n \nThe grammar is unambiguous but is not \nLL\n(\n1\n)\n because of the \n𝜖\n-productions.\n \nThe grammar is ambiguous but can still be parsed by an \nLL\n(\n1\n)\n parser.\n \nThe grammar is unambiguous and is an LL(1) grammar.\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: D",
+          "html_file": "question_012.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cd2/12.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cd2/12.png": "1be918c2c8ce.png"
+          }
+        },
+        {
+          "number": 13,
+          "section": "CSE 2027-Weekly Quiz Test-61 (Compiler Design-2 | Syntax Analysis and Top-Down Parser)",
+          "question_type": null,
+          "text": "Question No. 13\nBookmark\n\nConsider the following context-free grammar:\n\n\t\n𝑆\n→\n𝐴\n𝑆\n\n\t\n𝐴\n→\n𝑥\n𝐴\n𝑥\n∣\n𝐶\n\n\t\n𝐵\n→\n𝑦\n𝐵\n𝑦\n∣\n𝐶\n\n\t\n𝐶\n→\n𝑧\n𝐵\n𝑧\n|\n𝑤\n𝐴\n𝑤\n|\n𝜖\n\nWhich of the following statements correctly describes the LL(1) parsing property of the given grammar?\n\nThe grammar is \nLL\n(\n1\n)\n because the FIRST sets of all right-hand side alternatives for every non-terminal are mutually disjoint.\n \nThe grammar is not \nLL\n(\n1\n)\n because it contains left recursion, which violates the \nLL\n(\n1\n)\n property.\n \nThe grammar is not LL(1) because there are FIRST-FOLLOW conflicts caused by nullable productions (e.g., for non-terminal \n𝐴\n on lookahead \n𝑥\n ).\n \nCORRECT ANSWER\nThe grammar is \nLL\n(\n1\n)\n because it is left-factored and unambiguous.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C",
+          "html_file": "question_013.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cd2/13.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cd2/13.png": "f8734e9815a1.png"
+          }
+        },
+        {
+          "number": 14,
+          "section": "CSE 2027-Weekly Quiz Test-61 (Compiler Design-2 | Syntax Analysis and Top-Down Parser)",
+          "question_type": null,
+          "text": "Question No. 14\nBookmark\n\nConsider the following Context-Free Grammar (CFG) with the start symbol \n𝑆\n :\n\n𝑆\n→\n𝐴\n𝐵\n$\n\t\n(\n1\n)\n\n\n𝐴\n→\n𝑥\n𝐴\n\t\n(\n2\n)\n\n\n𝐴\n→\n𝐵\n\t\n(\n3\n)\n\n\n𝐵\n→\n𝑦\n𝑧\n𝐵\n\t\n(\n4\n)\n\n\n𝐵\n→\n𝑧\n\t\n(\n5\n)\n\n\nWhich of the following statements correctly evaluates whether the given grammar is an LL(1) grammar?\n\nThe grammar is not LL(1) because there is a FIRST-FIRST conflict for the productions of non-terminal \n𝐴\n.\n \nThe grammar is not LL(1) because it contains indirect left recursion.\n \nThe grammar is LL(1) because the FIRST sets of the right-hand sides of all alternative productions for every non-terminal are mutually disjoint.\n \nCORRECT ANSWER\nThe grammar is not LL(1) because there is a FIRST-FOLLOW conflict for the non-terminal B.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C",
+          "html_file": "question_014.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cd2/14.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cd2/14.png": "3b1c92f2c7b8.png"
+          }
+        },
+        {
+          "number": 15,
+          "section": "CSE 2027-Weekly Quiz Test-61 (Compiler Design-2 | Syntax Analysis and Top-Down Parser)",
+          "question_type": null,
+          "text": "Question No. 15\nBookmark\n\nConsider the following Context-Free Grammar (CFG) for arithmetic expressions, where \n𝑛\n is a terminal representing a number or identifier:\n\n𝑆\n\t\n→\n𝑇\n𝑆\n′\n\n\n𝑆\n′\n\t\n→\n+\n𝑆\n∣\n𝜖\n\n\n𝑇\n\t\n→\n𝐹\n𝑇\n′\n\n\n𝑇\n′\n\t\n→\n∗\n𝑇\n∣\n𝜖\n\n\n𝐹\n\t\n→\n𝑛\n∣\n(\n𝑆\n)\n\n\n\n\nWhich of the following statements is TRUE regarding whether the given grammar is LL(1)?\n\nThe grammar is not \nLL\n(\n1\n)\n because it contains left recursion in the productions for \n𝑆\n′\n and \n𝑇\n′\n.\n \nThe grammar is not LL(1) because there is a FIRST-FOLLOW conflict for the non-terminal \n𝑆\n′\n.\n \nThe grammar is not LL(1) because there is a FIRST-FOLLOW conflict for the non-terminal \n𝑇\n′\n.\n \nThe grammar is \nLL\n(\n1\n)\n because it is free of left recursion, and for every non-terminal with multiple productions, the required FIRST and FOLLOW set conditions are strictly satisfied.\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: D",
+          "html_file": "question_015.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cd2/15.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cd2/15.png": "df55b245a9b0.png"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE 2027-Weekly Quiz Test-82 (Operating System-1 | Process Synchronization) - Question 4</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="player-qbody">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <div class="player-qnum" id="playerQNum" style="margin-bottom: 0;">Question No. 4</div>
+            <div style="display: flex; gap: 10px;">
+
+              <button id="playerBookmarkBtn" onclick="togglePlayerBookmark()" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid rgb(203, 213, 225); border-radius: 4px; background: transparent; cursor: pointer; color: rgb(71, 85, 105); font-weight: 500; transition: 0.2s; box-shadow: none;">
+                <svg viewBox="0 0 24 24" style="width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2;" id="playerBookmarkSvg"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+                <span id="playerBookmarkText" style="color: rgb(100, 116, 139);">Bookmark</span>
+              </button>
+            </div>
+          </div>
+          <div class="player-qtext" id="playerQText"><p></p> <p>Which of the following are true about semaphores?</p> <p></p></div>
+          <div id="playerQImageSlot"></div>
+          <div class="player-options" id="playerOptions">
+          <label class="player-opt correct-bg">
+            <input type="checkbox" name="playerOptMsq" value="0" disabled="" onchange="playerToggleMsqOption(0)">
+            <span>Semaphore  <mjx-container class="MathJax CtxtMenu_Attached_0" jax="SVG" tabindex="0" ctxtmenu_counter="9602" style="position: relative;"><svg xmlns="http://www.w3.org/2000/svg" width="3.457ex" height="2.262ex" role="img" focusable="false" viewBox="0 -750 1528 1000" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.566ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mtext"><use data-c="56" xlink:href="#MJX-TEX-N-56"></use><use data-c="28" xlink:href="#MJX-TEX-N-28" transform="translate(750,0)"></use><use data-c="29" xlink:href="#MJX-TEX-N-29" transform="translate(1139,0)"></use></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mtext>V()</mtext></math></mjx-assistive-mml></mjx-container> increments the value of the semaphore and wakes a sleeping thread if the value of the semaphore is  <mjx-container class="MathJax CtxtMenu_Attached_0" jax="SVG" tabindex="0" ctxtmenu_counter="9603" style="position: relative;"><svg xmlns="http://www.w3.org/2000/svg" width="5.28ex" height="1.692ex" role="img" focusable="false" viewBox="0 -666 2333.8 748" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.186ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mo"><g data-mml-node="text"><use data-c="3C" xlink:href="#MJX-TEX-N-3C"></use></g><g data-mml-node="text" transform="translate(778,0)"><use data-c="3D" xlink:href="#MJX-TEX-N-3D"></use></g></g><g data-mml-node="mn" transform="translate(1833.8,0)"><use data-c="30" xlink:href="#MJX-TEX-N-30"></use></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mo>&lt;=</mo><mn>0</mn></math></mjx-assistive-mml></mjx-container></span>
+            <div class="solution-tag correct">Correct Answer</div>
+          </label>
+          <label class="player-opt ">
+            <input type="checkbox" name="playerOptMsq" value="1" disabled="" onchange="playerToggleMsqOption(1)">
+            <span>Semaphores can NOT be used for locking.</span>
+            
+          </label>
+          <label class="player-opt ">
+            <input type="checkbox" name="playerOptMsq" value="2" disabled="" onchange="playerToggleMsqOption(2)">
+            <span>The interface for Semaphore  <mjx-container class="MathJax CtxtMenu_Attached_0" jax="SVG" tabindex="0" ctxtmenu_counter="9604" style="position: relative;"><svg xmlns="http://www.w3.org/2000/svg" width="3.301ex" height="2.262ex" role="img" focusable="false" viewBox="0 -750 1459 1000" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.566ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mtext"><use data-c="50" xlink:href="#MJX-TEX-N-50"></use><use data-c="28" xlink:href="#MJX-TEX-N-28" transform="translate(681,0)"></use><use data-c="29" xlink:href="#MJX-TEX-N-29" transform="translate(1070,0)"></use></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mtext>P()</mtext></math></mjx-assistive-mml></mjx-container> is specified in a way that prevents its implementation from busy waiting, even for a brief period of time.</span>
+            
+          </label>
+          <label class="player-opt correct-bg">
+            <input type="checkbox" name="playerOptMsq" value="3" disabled="" onchange="playerToggleMsqOption(3)">
+            <span>The pure semaphore interface does not allow querying for the current value of the semaphore.</span>
+            <div class="solution-tag correct">Correct Answer</div>
+          </label></div>
+          <div class="player-solution-box" id="playerSolutionBox" style="display: block;">
+            <div class="psb-stats">
+              <div class="psb-stat-line">
+                <b>Most Popular Choice <span class="psb-icon">i</span> :</b> <span id="psbPopular">Data not available</span>
+              </div>
+              <div class="psb-stat-line">
+                <b>Avg Attempt Rate:</b> <span id="psbAttemptRate">0%</span>
+                <b style="margin-left: 20px;">Avg Time Taken:</b> <span id="psbAvgTime">0s</span> <span class="psb-icon">i</span>
+              </div>
+            </div>
+
+            <div class="psb-content">
+              <h3 class="psb-heading">Solution</h3>
+              <div class="psb-correct-label" id="psbCorrectLabel">Correct Answer: A, D</div>
+              <div class="psb-details" id="psbDetails"><img src="assets/61d93c527ef5.png" style="max-width: 75%;"></div>
+            </div>
+          </div>
+        </div>
+</body>
+</html>

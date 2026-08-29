@@ -1,0 +1,3291 @@
+{
+  "test_name": "CSE 2027-Subjectwise Test-27 (DBMS-3|Complete Database Syllabus)",
+  "source_url": "https://test.mohitwithglasses.art/",
+  "rendering": {
+    "external_stylesheets": [
+      "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css",
+      "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.css",
+      "https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap",
+      "https://test.mohitwithglasses.art/css/style.css?v=5",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/skins/moono-lisa/editor.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/scayt/skins/moono-lisa/scayt.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/scayt/dialogs/dialog.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/tableselection/styles/tableselection.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/dialog/styles/dialog.css?t=N5UC"
+    ],
+    "downloaded_stylesheets": [
+      "@import url(\"styles/source_001.css\");",
+      "@import url(\"styles/source_002.css\");",
+      "@import url(\"styles/source_003.css\");",
+      "@import url(\"styles/source_004.css\");",
+      "@import url(\"styles/source_005.css\");",
+      "@import url(\"styles/source_006.css\");",
+      "@import url(\"styles/source_007.css\");",
+      "@import url(\"styles/source_008.css\");",
+      "@import url(\"styles/source_009.css\");",
+      "@import url(\"styles/inline.css\");"
+    ],
+    "inline_style_blocks": 7
+  },
+  "sections": [
+    {
+      "name": "CSE 2027-Subjectwise Test-27 (DBMS-3|Complete Database Syllabus)",
+      "question_count": 30,
+      "questions": [
+        {
+          "number": 1,
+          "section": "CSE 2027-Subjectwise Test-27 (DBMS-3|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 1\nBookmark\n\nConsider a \nB\n+\n Tree of order \n𝑑\n=\n2\n  (Note: Order is defined as maximum pointers = \n2\n𝑑\n+\n1\n, minimum entries = \n𝑑\n).\n\nMax pointers per node = \n5\n.\n \nMax keys per node = \n4\n.\n \nMin keys per node = \n2\n.\n\nWe insert the following keys in this specific order into an initially empty tree:\n\n1\n,\n2\n,\n3\n,\n4\n,\n5\n,\n6\n,\n7\n,\n8\n,\n9\n,\n10\n\nHowever, the insertion strategy is Standard Insertion (splitting nodes as they fill), NOT \"Bulk Loading\".\n\nHow many node splits (including leaf and internal nodes) occur during this entire process?\n\nYour Answer: Not Attempted\nCorrect Answer Range: 3 to 3\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 3 to 3\nDetailed solution not provided for this question.",
+          "html_file": "question_001.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 2,
+          "section": "CSE 2027-Subjectwise Test-27 (DBMS-3|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 2\nBookmark\n\nIn a database using WaitDie deadlock prevention protocol:\n\nTransaction \n𝑇\n𝑜\n𝑙\n𝑑\n has timestamp \n10\n.\n \nTransaction \n𝑇\n𝑦\n𝑜\n𝑢\n𝑛\n𝑔\n has timestamp \n20\n.\n\n(Smaller timestamp = Older transaction)\n\nWhich of the following scenarios are allowed/true?\n\nIf \n𝑇\n𝑜\n𝑙\n𝑑\n requests a lock held by \n𝑇\n𝑦\n𝑜\n𝑢\n𝑛\n𝑔\n, \n𝑇\n𝑜\n𝑙\n𝑑\n waits.\n \nCORRECT ANSWER\nIf \n𝑇\n𝑜\n𝑙\n𝑑\n requests a lock held by \n𝑇\n𝑦\n𝑜\n𝑢\n𝑛\n𝑔\n, \n𝑇\n𝑜\n𝑙\n𝑑\n is aborted (dies).\n \nIf \n𝑇\n𝑦\n𝑜\n𝑢\n𝑛\n𝑔\n requests a lock held by \n𝑇\n𝑜\n𝑙\n𝑑\n, \n𝑇\n𝑦\n𝑜\n𝑢\n𝑛\n𝑔\n waits.\n \nIf \n𝑇\n𝑦\n𝑜\n𝑢\n𝑛\n𝑔\n requests a lock held by \n𝑇\n𝑜\n𝑙\n𝑑\n, \n𝑇\n𝑦\n𝑜\n𝑢\n𝑛\n𝑔\n is aborted (dies).\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, D\nDetailed solution not provided for this question.",
+          "html_file": "question_002.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 3,
+          "section": "CSE 2027-Subjectwise Test-27 (DBMS-3|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 3\nBookmark\n\nTable \n𝑇\n has attributes \n(\nA\n,\nB\n,\nC\n)\n. \nA\n is the Primary Key.\n\nQuery:\n\nSELECT T1.A\nFROM T AS T1, T AS T2\nWHERE T1.C = T2.C\n\n\n\nIf table \n𝑇\n has \n1000\n tuples, and the attribute \n𝐶\n has \n1000\n distinct values (all unique), what is the cardinality of the result set?\n\nYour Answer: Not Attempted\nCorrect Answer Range: 1000 to 1000\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 1000 to 1000\nDetailed solution not provided for this question.",
+          "html_file": "question_003.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 4,
+          "section": "CSE 2027-Subjectwise Test-27 (DBMS-3|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 4\nBookmark\n\nA database file has \n1\n,\n000\n,\n000\n records.The file is ordered by the primary key ID.\n\nBlock Size = \n4096\n bytes\n \nRecord Size = \n100\n bytes\n \nKey Size = \n10\n bytes\n \nPointer Size = \n6\n bytes\n\nWe construct a Primary Sparse Index on ID.\nWhat is the maximum number of block I/Os required to fetch a random record using this index (worst case), assuming the index and data are on disk and no caching?\n\n⌈\nlog\n2\n⁡\n(\n1000000\n)\n⌉\n+\n1\n\n \n⌈\nlog\n256\n⁡\n(\n25000\n)\n⌉\n+\n1\n\n \nCORRECT ANSWER\n⌈\nlog\n256\n⁡\n(\n25000\n)\n⌉\n+\n2\n\n \n⌈\nlog\n256\n⁡\n(\n1000000\n)\n⌉\n+\n1\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B\nDetailed solution not provided for this question.",
+          "html_file": "question_004.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 5,
+          "section": "CSE 2027-Subjectwise Test-27 (DBMS-3|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 5\nBookmark\n\nConsider a relation schema\n\nR\n(\nE\n,\nF\n,\nG\n,\nH\n)\n\nIt is given that:\n\nE is a key for R.\n \nNo other non-trivial functional dependencies are known to hold.\n \nAttribute E is atomic and does not contain NULL values.\n \nThe term superkey is used in its formal relational sense.\n\nThe maximum number of superkeys for the relation schema \nR\n(\nE\n,\nF\n,\nG\n,\nH\n)\n is ________ \n\nYour Answer: Not Attempted\nCorrect Answer Range: 8 to 8\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 8 to 8\nDetailed solution not provided for this question.",
+          "html_file": "question_005.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 6,
+          "section": "CSE 2027-Subjectwise Test-27 (DBMS-3|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 6\nBookmark\n\nConsider the following relational schemas used in a university library database:\n\nBook\n(\nTitle\n,\nAuthor\n,\nCatalog\nno\n,\nPublisher\n,\nYear\n,\nPrice\n)\n\n\nCollection\n(\nTitle\n,\nAuthor\n,\nCatalog\nno\n)\n\nThe following functional dependencies are known to hold:\n\n{\nTitle\n,\nAuthor\n}\n→\nCatalog\nno\n\n \nCatalog\nno\n→\nTitle\n,\nAuthor\n,\nPublisher\n,\nYear\n\n \n{\nPublisher\n,\nTitle\n,\nYear\n}\n→\nPrice\n\nAssume that {Title, Author} is a candidate key for both Book and Collection.\nWhich of the following statements is TRUE?\n\nBoth Book and Collection are in BCNF\n \nBoth Book and Collection are in 3NF only\n \nBook is in 2NF but not in 3NF, and Collection is in 3NF\n \nCORRECT ANSWER\nBoth Book and Collection are in 2NF only\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C\nDetailed solution not provided for this question.",
+          "html_file": "question_006.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 7,
+          "section": "CSE 2027-Subjectwise Test-27 (DBMS-3|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 7\nBookmark\n\nConsider a relation schema\n\nR\n(\nA\n,\nB\n,\nC\n,\nD\n,\nE\n)\n\nWith the following set of functional dependencies:\n\n𝐹\n=\n{\nA\n→\nB\n,\nC\n→\nD\n,\nA\nC\n→\nE\n}\n\nA student proposes the following decomposition of R :\n\nR\n1\n(\n \nA\n,\n \nB\n)\n,\nR\n2\n(\nC\n,\nD\n)\n,\nR\n3\n(\n \nA\n,\nC\n,\nE\n)\n\nWhich of the following statements about the above decomposition is CORRECT?\n\nThe decomposition is lossless join and dependency preserving.\n \nCORRECT ANSWER\nThe decomposition is lossless join but not dependency preserving.\n \nThe decomposition is dependency preserving but not lossless join.\n \nThe decomposition is neither lossless join nor dependency preserving.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A\nDetailed solution not provided for this question.",
+          "html_file": "question_007.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 8,
+          "section": "CSE 2027-Subjectwise Test-27 (DBMS-3|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 8\nBookmark\n\nLet \n𝐴\n and \n𝐵\n be two relations, and let  \n𝐶\n be an arbitrary join condition involving attributes from both \n𝐴\n and \n𝐵\n.\n\nIn relational algebra, the inner join of \n𝐴\n and \n𝐵\n with respect to condition \n𝐶\n is denoted as:\n\n𝐴\n⋈\n𝐶\n𝐵\n\nAssume that:\n\nNo outer join semantics are implied.\nNo projection is applied unless explicitly stated, and\nTuples are combined strictly according to relational algebra definitions.\n\nWhich of the following most accurately describes the result of the operation \n𝐴\n⋈\n𝐶\n𝐵\n ?\n\nFor every pair of tuples \n(\n𝑎\n,\n𝑏\n)\n such that \n𝑎\n∈\n𝐴\n and \n𝑏\n∈\n𝐵\n, the tuples are concatenated if and only if condition \n𝐶\n evaluates to true; all other tuples are excluded from the result.\n \nCORRECT ANSWER\nFor every tuple in \n𝐴\n, if no tuple in \n𝐵\n satisfies condition \n𝐶\n, the tuple from \n𝐴\n appears in the result with NULL values for attributes of \n𝐵\n.\n \nFor every tuple in \n𝐵\n, if no tuple in \n𝐴\n satisfies condition \n𝐶\n, the tuple from \n𝐵\n appears in the result with NULL values for attributes of \n𝐴\n.\n \nThe result consists of all possible concatenations of tuples from \n𝐴\n and \n𝐵\n, irrespective of condition \n𝐶\n.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A\nDetailed solution not provided for this question.",
+          "html_file": "question_008.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 9,
+          "section": "CSE 2027-Subjectwise Test-27 (DBMS-3|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 9\nBookmark\n\nLet the relation schema be:\n\nR\n(\ncid\n,\ntitle\n,\nyear\n,\ndept\n)\n\nAssume the following set of functional dependencies holds on R :\n\nF\n=\n{\ncid\n→\ntitle\n,\ntitle\n→\ndept\n,\n(\ncid\n,\nyear\n)\n→\ndept\n}\n\nNo other functional dependencies hold except those implied by Armstrong's axioms.\nWhich of the following tuple sets can exist in a legal instance of \n𝑅\n ?\n\n(\nc\n1\n,\nDB\n,\n2010\n,\nCS\n)\n,\n(\nc\n1\n,\nDB\n,\n2011\n,\nEE\n)\n\n \n(\nc\n1\n,\nDB\n,\n2010\n,\nCS\n)\n,\n(\nc\n2\n,\nDB\n,\n2012\n,\nCS\n)\n\n \nCORRECT ANSWER\n(\nc\n1\n,\nDB\n,\n2010\n,\nCS\n)\n,\n(\nc\n1\n,\nAI\n,\n2011\n,\nCS\n)\n\n \n(\nc\n1\n,\nDB\n,\n2010\n,\nCS\n)\n,\n(\nc\n2\n,\nAI\n,\n2012\n,\nEE\n)\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B, D\nDetailed solution not provided for this question.",
+          "html_file": "question_009.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 10,
+          "section": "CSE 2027-Subjectwise Test-27 (DBMS-3|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 10\nBookmark\n\nLet \nR\n(\nA\n,\nB\n,\nC\n,\nD\n)\n be a relation schema, and let \n𝑋\n→\n𝑌\n be a functional dependency defined on \n𝑅\n.\n\nA functional dependency is said to be trivial if \n𝑌\n⊆\n𝑋\n.\n \nA functional dependency is said to be completely non-trivial if no attribute on the right-hand side appears on the left-hand side.\n\nWhich of the following statements best characterizes a completely non-trivial functional dependency?\n\nA functional dependency \nX\n→\nY\n where \nY\n⊆\nX\n\n \nA functional dependency \nX\n→\nY\n where \nX\n∩\nY\n=\n∅\n\n \nCORRECT ANSWER\nA functional dependency \nX\n→\nY\n where \nY\n⊄\nX\n\n \nNone of the above\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B\nDetailed solution not provided for this question.",
+          "html_file": "question_010.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 11,
+          "section": "CSE 2027-Subjectwise Test-27 (DBMS-3|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 11\nBookmark\n\nConsider the following two relations \n𝑇\n1\n(\n𝑃\n,\n𝑄\n)\n and \n𝑇\n2\n(\n𝑅\n,\n𝑆\n)\n with the instances shown below.\n\nIn relation T1, attribute \n𝑝\n is the primary key.\nIn relation T2, attribute \n𝑅\n is the primary key.\nAttribute \n𝑆\n in T2 is a foreign key that references T1(P).\n\nThe referential integrity constraints are defined as follows:\n\nON DELETE CASCADE\nON UPDATE SET NULL\n\n\nThe current contents of the relations are:\n\nT1\n(\n𝑃\n,\n𝑄\n)\n=\n𝑃\n\t\n𝑄\n\n\n2\n\t\n2\n\n\n3\n\t\n8\n\n\n5\n\t\n8\n\n\n6\n\t\n9\n\n\n7\n\t\n3\n\n\n8\n\t\n5\n\n\n9\n\t\n8\n\n\nT2\n(\n𝑅\n,\n𝑆\n)\n=\n𝑅\n\t\n𝑆\n\n\n2\n\t\n2\n\n\n3\n\t\n2\n\n\n5\n\t\n7\n\n\n7\n\t\n2\n\n\n8\n\t\n3\n\n\n9\n\t\n7\n\nNow, the following sequence of SQL operations is issued in the given order:\n \n\n1. UPDATE T1 SET P = 10 WHERE P = 2;\n \n2. DELETE FROM T1 WHERE P = 7;\n \n3. UPDATE T1 SET P = 3 WHERE P = 8;\n\n\n\nAssume that:\n\nAll constraints are immediately enforced\nNo other constraints exist\nNo transaction rollback occurs unless explicitly forced by a constraint violation\n\nAfter the execution of all the above operations, how many tuples remain in relation T2?\n\nYour Answer: Not Attempted\nCorrect Answer Range: 4 to 4\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 4 to 4\nDetailed solution not provided for this question.",
+          "html_file": "question_011.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 12,
+          "section": "CSE 2027-Subjectwise Test-27 (DBMS-3|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 12\nBookmark\n\nLet \nR\n1\n(\na\n,\nb\n,\nc\n)\n and \nR\n2\n(\nx\n,\ny\n,\nz\n)\n be two relations in a relational database, and the attribute \"a\" of relation \n𝑅\n1\n is a foreign key that references the primary key \n𝑥\n of relation \n𝑅\n2\n.\n\nAssume that:\n\nNo ON DELETE or ON UPDATE actions (CASCADE / SET NULL / SET DEFAULT) are specified.\n \nReferential integrity constraints are immediately enforced.\n \nAll attributes are NOT NULL, unless forced otherwise by constraint semantics.\n\nConsider the following operations issued independently (each operation is applied to the initial database state, not cumulatively):\n\nInsert a tuple into \n𝑅\n1\n\n \nInsert a tuple into \n𝑅\n2\n\n \nDelete a tuple from \n𝑅\n1\n\n \nDelete a tuple from \n𝑅\n2\n\nWhich of the following pairs of operations may cause a violation of the referential integrity constraint, depending on the data values involved?\n\nOperations \n1\n and \n2\n\n \nOperations \n2\n and \n3\n\n \nOperations \n3\n and \n4\n\n \nOperations \n4\n and \n1\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: D\nDetailed solution not provided for this question.",
+          "html_file": "question_012.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 13,
+          "section": "CSE 2027-Subjectwise Test-27 (DBMS-3|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 13\nBookmark\n\nLet the relation schema be:\n\nR\n(\ncid\n,\ntitle\n,\nyear\n,\ndept\n)\n\nAssume the following set of functional dependencies holds on R:\n\n\nF\n=\n{\ncid\n→\ntitle\n,\ntitle\n→\ndept\n,\n(\ncid\n,\nyear\n)\n→\ndept\n}\n\nNo other functional dependencies hold except those implied by Armstrong's axioms.\nWhich of the following statements are necessarily true?\n\n{\ncid\n}\n is a candidate key of \n𝑅\n\n \n{\ncid\n,\nyear\n}\n is a superkey but not a candidate key\n \nThe dependency (cid, year)  dept is redundant\n \nCORRECT ANSWER\nTwo tuples with the same title but different dept values can never co-exist in any legal instance of \n𝑅\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C, D\nDetailed solution not provided for this question.",
+          "html_file": "question_013.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 14,
+          "section": "CSE 2027-Subjectwise Test-27 (DBMS-3|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 14\nBookmark\n\nConsider the following database schema:\n\nSailors\n(\nsid\n,\nsname\n,\nrating\n,\nage\n)\n\n \nBoats\n(\nbid\n,\nbname\n,\ncolor\n)\n\n \nReserves\n(\nsid\n,\nbid\n,\nday\n)\n\nAssume the following:\n\nsid is the primary key of Sailors.\n \nbid is the primary key of Boats.\n \n(sid, bid, day) is the primary key of Reserves.\n \nSQL follows set semantics (that is, duplicate tuples are eliminated).\n \nEvery sailor may reserve the same boat on multiple days.\n \nBoats can have colors other than 'red' and 'green'.\n\nNow consider the following SQL query:\n \n\nSELECT S.sid\nFROM Sailors S, Reserves R, Boats B\nWHERE S.sid = R.sid\n    AND R.bid = B.bid\n    AND B.color = 'red'\nEXCEPT\nSELECT S2.sid\nFROM Sailors S2, Reserves R2, Boats B2\nWHERE S2.sid = R2.sid\n    AND R2.bid = B2.bid\n    AND B2.color = 'green';\n\n\n\n\nWhich of the following statements MOST ACCURATELY describes the result produced by the above query?\n\nThe query returns the sid of every sailor who has reserved at least one red boat and has never reserved any green boat.\n \nCORRECT ANSWER\nThe query returns the sid of every sailor who has reserved only red boats and no boat of any other color.\n \nThe query returns the sid of every sailor who has reserved all red boats in the database but no green boat.\n \nThe query returns the sid of every sailor who has reserved a red boat and a green boat on different days.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A\nDetailed solution not provided for this question.",
+          "html_file": "question_014.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 15,
+          "section": "CSE 2027-Subjectwise Test-27 (DBMS-3|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 15\nBookmark\n\nConsider a relational table STUDENT, which stores exactly one tuple for each registered student in a university.\nThe table has the following attributes:\n\n1. Registration_Num: A unique registration number assigned by the university to each registered student.\n\n2. UID: A unique identity number assigned at the national level to each citizen.\n\n3. BankAccount_Num: A bank account number.\n\nA student may have multiple bank accounts.\n \nA bank account may be a joint account shared by multiple individuals.\n \nThis attribute stores only one (primary) account number for the student.\n\n4. Name: Name of the student.\n\n5. Hostel_Room: Hostel room number assigned to the student (if any).\n\nAssume the following:\n\nThe table contains no duplicate tuples.\n \nNULL values may appear wherever logically applicable.\n \nNo additional integrity constraints are enforced other than those explicitly stated above.\n\nWhich of the following statements is INCORRECT?\n\nBankAccount_Num is a candidate key.\n \nCORRECT ANSWER\nRegistration_Num can be chosen as a primary key.\n \nUID is a candidate key if all students are from the same country.\n \nIf \n𝑆\n is a superkey such that \nS\n∩\nUID\n \n=\n∅\n, then \nS\n∪\nUID\n is also a superkey.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A\nDetailed solution not provided for this question.",
+          "html_file": "question_015.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 16,
+          "section": "CSE 2027-Subjectwise Test-27 (DBMS-3|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 16\nBookmark\n\nConsider a relation \nR\n(\nA\n,\nB\n)\n where:\n\nAttribute A may contain duplicate values,\n \nAttribute B may contain duplicate values as well as NULLs.\n\nAssume that the SQL engine strictly follows the SQL standard.\nLet the following SQL queries be executed on relation R:\n\nQ1: SELECT COUNT(*) FROM R;\n \nQ2: SELECT COUNT(DISTINCT A) FROM R;\n \nQ3: SELECT COUNT(DISTINCT B) FROM R;\n \nQ4: SELECT COUNT(DISTINCT *) FROM R;\n \nQ5: SELECT MAX(DISTINCT A) FROM R;\n\n\nWhich of the following statements is CORRECT?\n\nQueries Q1, Q2, Q3, and Q5 are valid SQL queries, but Q4 is syntactically invalid.\n \nCORRECT ANSWER\nQueries Q2, Q3, and Q5 are valid SQL queries, but Q1 and Q4 are syntactically invalid.\n \nQueries Q1, Q2, Q3, and Q4 are valid SQL queries, but Q5 is syntactically invalid.\n \nOnly queries Q1, Q2, and Q3 are valid SQL queries.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A\nDetailed solution not provided for this question.",
+          "html_file": "question_016.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 17,
+          "section": "CSE 2027-Subjectwise Test-27 (DBMS-3|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 17\nBookmark\n\nConsider a relation \n𝑅\n(\n𝐴\n,\n𝐵\n)\n with the following multiset (bag) of tuples:\n\n\t\n(\n1\n,\n10\n)\n\n\t\n(\n2\n,\nNULL\n)\n\n\t\n(\n3\n,\nNULL\n)\n\n\t\n(\n4\n,\n10\n)\n\n\t\n(\n5\n,\nNULL\n)\n\nAssume that the SQL system strictly follows the SQL standard regarding NULL values and aggregate function semantics.\nNow consider the following SQL queries executed independently on relation R:\n\nQ1: SELECT COUNT(*) FROM R;\n \nQ2: SELECT COUNT(B) FROM R;\n \nQ3: SELECT COUNT(DISTINCT B) FROM R;\n \nQ4: SELECT SUM(B) FROM R;\n \nQ5: SELECT AVG(B) FROM R;\n \nQ6: SELECT SUM(DISTINCT B) FROM R;\n\n\nWhich of the following options gives the CORRECT ordered result\n\n(\nQ\n1\n,\nQ\n2\n,\nQ\n3\n,\nQ\n4\n,\nQ\n5\n,\nQ\n6\n)\n?\n\n(\n5\n,\n2\n,\n1\n,\n20\n,\n10\n,\n10\n)\n\n \nCORRECT ANSWER\n(\n5\n,\n2\n,\n1\n,\n20\n,\n20\n,\n10\n)\n\n \n( \n5\n,\n5\n,\n2\n, NULL, NULL, NULL)\n \n(\n5\n,\n2\n,\n2\n,\n20\n,\n10\n,\n20\n)\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A\nDetailed solution not provided for this question.",
+          "html_file": "question_017.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 18,
+          "section": "CSE 2027-Subjectwise Test-27 (DBMS-3|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 18\nBookmark\n\nConsider a relation \nR\n(\nA\n,\nB\n,\nC\n)\n, where \nC\n is an integer-valued attribute that is allowed to take NULL values.\nAssume that the SQL system follows the SQL standard semantics, including three-valued logic (TRUE, FALSE, UNKNOWN).\nConsider the following SQL query:\n\nSELECT *\nFROM R\nWHERE (C>10)OR(C<=10);\n\n\nWhich of the following statements about the result of the above query are CORRECT?\n(Select ALL correct options.)\n\nEvery tuple in \nR\n for which \nC\n is NOT NULL will appear in the result.\n \nCORRECT ANSWER\nEvery tuple in \nR\n for which \nC\n is NULL will appear in the result.\n \nThe result of the query is identical to the result of: \nSELECT * FROM R WHERE C IS NOT NULL;\n\n \nCORRECT ANSWER\nFor any tuple \n𝑡\n in \nR\n, if \nC\n evaluates to UNKNOWN in both comparisons, then \n𝑡\n is excluded from the result.\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, C, D\nDetailed solution not provided for this question.",
+          "html_file": "question_018.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 19,
+          "section": "CSE 2027-Subjectwise Test-27 (DBMS-3|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 19\nBookmark\n\nConsider the following relation:\n\nScores\n(\nTeam\n,\nDay\n,\nOpponent\n,\nRuns\n)\n\nGiven that:\n\nEach tuple represents the number of runs scored by Team against Opponent on a given Day.\nA team plays at most one match per day.\nThe attribute Runs is an integer and never NULL.\nThere are multiple matches on the same day.\n\nQuery Q1\n\nSELECT S1.Team, S1.Day\nFROM Scores S1\nWHERE S1.Runs <= ALL (\n        SELECT S2.Runs\n        FROM Scores S2\n        WHERE S2.Day = S1.Day\n    );\n\n\nQuery Q2\n\nSELECT S1.Team, S1.Day\nFROM Scores S1\nWHERE NOT EXISTS (\n        SELECT *\n        FROM Scores S2\n        WHERE S2.Day = S1.Day\n            AND S2.Runs < S1.Runs\n    );\n\n\nQuery Q3\n\nSELECT S1.Team, S1.Day\nFROM Scores S1\nWHERE S1.Runs = (\n        SELECT MIN(S2.Runs)\n        FROM Scores S2\n        WHERE S2.Day = S1.Day\n    );\n\n\nWhich of the following statements are CORRECT?\n\nQuery Q1 and Query Q2 always produce identical results.\nCORRECT ANSWER\nQuery Q1 and Query Q3 always produce identical results.\nCORRECT ANSWER\nQuery Q2 and Query Q3 always produce identical results.\nCORRECT ANSWER\nFor a given day, if multiple teams have the same minimum runs, all such teams appear in the output of all three queries.\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, B, C, D\nDetailed solution not provided for this question.",
+          "html_file": "question_019.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 20,
+          "section": "CSE 2027-Subjectwise Test-27 (DBMS-3|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 20\nBookmark\n\nConsider the following Entity-Relationship (ER) model of a banking system.\n\n\nThere are two entity sets:\n\nAccount, with attributes: account_number (key attribute), balance\n \nCheck, with attributes: check_number (partial key), check_date, recipient, amount, memo\n\nThe entity set Check is related to Account through a relationship check_txn, as shown in the ER diagram.\nThe relationship check_txn is an identifying relationship, and Check is a weak entity set.\nAssume the following semantics derived from the ER diagram:\n\nEvery Check is associated with exactly one Account.\nAn Account may be associated with zero or more Checks.\nA Check cannot exist without being associated with an Account.\nThe attribute check_number is unique only within an Account, but not globally unique.\nNo additional constraints are assumed unless logically implied by the ER model.\n\nWhich of the following statements is/are CORRECT?\n\nThe primary key of the relation corresponding to Check must include account_number along with check_number.\n \nCORRECT ANSWER\nThe participation of Check in the relationship check_txn is total, whereas the participation of Account in check_txn is partial.\n \nCORRECT ANSWER\nThe relationship check_txn must be many-to-one from Check to Account.\n \nCORRECT ANSWER\nIt is possible for two different Accounts to have Checks with the same check_number.\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, B, C, D\nDetailed solution not provided for this question.",
+          "html_file": "question_020.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/go-swt-dbms-3/q_img1.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/go-swt-dbms-3/q_img1.png": "40a2233f7ce6.png"
+          }
+        },
+        {
+          "number": 21,
+          "section": "CSE 2027-Subjectwise Test-27 (DBMS-3|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 21\nBookmark\n\nConsider the following ER model used by a financial institution.\n\nCustomer is a strong entity with attributes: cust_id (primary key), name, and city.\n \nLoan is a strong entity with attributes: loan_id (primary key) and amount.\n \nPayment is a weak entity with attributes: payment_no (partial key) and payment_date.\n \nA Payment is related to Loan via an identifying relationship pays_for.\n\nThe model satisfies the following constraints:\n\nEvery Payment is associated with exactly one Loan.\n \nA Loan may have zero or more Payments.\n \nPayment has total participation in pays_for.\n \npayment_no is unique only within a Loan, not across all Loans.\n \nNo other business rules are assumed.\n\nThe ER model is converted into relations using standard ER-to-relational mapping rules.\nWhich of the following statements are TRUE? (Select ALL that apply)\n\nThe primary key of the relation corresponding to Payment must be (loan_id, payment_no).\n \nCORRECT ANSWER\nDeleting a Loan tuple may require deletion of multiple Payment tuples.\n \nCORRECT ANSWER\nIt is possible for two different Loans to have a Payment with the same payment_no.\n \nCORRECT ANSWER\nAll constraints of the ER model can be enforced using only PRIMARY KEY, FOREIGN KEY, and NOT NULL constraints in SQL.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, B, C\nDetailed solution not provided for this question.",
+          "html_file": "question_021.html",
+          "images": [],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 22,
+          "section": "CSE 2027-Subjectwise Test-27 (DBMS-3|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 22\nBookmark\n\nConsider a database with two integer variables A and B.\nThe only consistency constraint on the database is:\n\n0\n<=\nA\n<=\nB\n\nA transaction is said to preserve consistency if for every initial state satisfying the constraint, the final committed state also satisfies the constraint.\nGiven:\n\nEach transaction executes atomically\nStatements inside a transaction are executed sequentially\nNo overflow occurs\nNo concurrency (single transaction at a time)\nTransaction  T:\n\n1.\n\t\n𝐴\n:=\n𝐴\n+\n𝐵\n\n\n2.\n\t\n𝐵\n:=\n𝐵\n+\n1\n\n\n3.\n\t\n𝐴\n:=\n𝐵\n−\n𝐴\n\n\n4.\n\t\n𝐵\n:=\n𝐴\n+\n𝐵\n\nWhich of the following statements are TRUE?\n\nTransaction T preserves the consistency constraint for all valid initial states.\n \nTransaction T violates the constraint for some valid initial state.\n \nCORRECT ANSWER\nAt some intermediate step, the constraint may be violated, but the final state always satisfies the constraint.\n \nThere exists an initial state satisfying the constraint such that after step (1) itself, the constraint is violated.\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B, D\nDetailed solution not provided for this question.",
+          "html_file": "question_022.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 23,
+          "section": "CSE 2027-Subjectwise Test-27 (DBMS-3|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 23\nBookmark\n\nConsider a database system that supports transactions with the following guarantees:\n\nAtomicity is implemented using write-ahead logging (WAL).\nDurability is ensured by forcing the log to stable storage at commit.\nIsolation is implemented using strict two-phase locking (Strict 2PL).\nConsistency is enforced only through application-level constraints, not by the DBMS itself.\n\nAssume the database enforces the invariant \n𝐴\n+\n𝐵\n=\n100\n, where \n𝐴\n and \n𝐵\n are integer-valued database items.\n\nTwo transactions \n𝑇\n1\n and \n𝑇\n2\n execute concurrently as follows:\n\nTransaction \n𝑇\n1\n:\n\nread(A);\nA := A - 10;\nwrite(A);\nCommit;\n\n\nTransaction \n𝑇\n2\n:\n\nread(B);\nB := B + 10;\nwrite(B);\nCommit;\n\n\nAssume:\n\nBoth transactions individually preserve the invariant when executed alone.\nA system crash occurs immediately after both transactions have written their updates to the database buffer but before any commit record is written to disk.\nRecovery follows the standard ARIES protocol.\n\nWhich of the following statements is/are TRUE?\n\nAtomicity guarantees that either both updates of each transaction appear in the database or none appear.\n \nCORRECT ANSWER\nAfter recovery, the database state is guaranteed to satisfy the invariant \nA\n+\nB\n=\n100\n.\n \nCORRECT ANSWER\nDurability plays no role in preserving the invariant in this execution.\n \nIt is possible for the database to violate consistency after recovery even though Atomicity, Isolation, and Durability are all correctly implemented.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, B\nDetailed solution not provided for this question.",
+          "html_file": "question_023.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 24,
+          "section": "CSE 2027-Subjectwise Test-27 (DBMS-3|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 24\nBookmark\n\nConsider two database items \n𝐴\n and \n𝐵\n, with initial values:\n\n𝐴\n=\n25\n,\n𝐵\n=\n25\n\nTwo transactions \n𝑇\n1\n and \n𝑇\n2\n execute concurrently under an unspecified concurrency control protocol, following the interleaved schedule shown below.\nTransaction \n𝑇\n1\n\nREAD(A, t)\nt := t + 100\nWRITE(A, t)\nREAD(B, t)\nt := t + 100\nWRITE(B, t)\n\n\nTransaction \n𝑇\n2\n\nREAD(A, s)\ns := s * 2\nWRITE(A, s)\nREAD(B, s)\ns := s * 2\nWRITE(B, s)\n\n\nAssume:\n\nAll read and write operations occur exactly in the order shown.\nNo transaction aborts.\nThere is no crash.\nThe DBMS does not enforce serializability.\nAll writes overwrite the previous value immediately.\n\nLet \n𝑆\n=\n𝐴\n+\n𝐵\n be the final sum of database values after both transactions are complete.\n\nWhat is the value of \n𝑆\n ?\n\nYour Answer: Not Attempted\nCorrect Answer Range: 500 to 500\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 500 to 500\nDetailed solution not provided for this question.",
+          "html_file": "question_024.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 25,
+          "section": "CSE 2027-Subjectwise Test-27 (DBMS-3|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 25\nBookmark\n\nConsider the following schedule \n𝑆\n consisting of three transactions \n𝑇\n1\n,\n𝑇\n2\n,\n and \n𝑇\n3\n operating on data items \n𝑋\n,\n𝑌\n,\n and \n𝑍\n.\n(Note: \n𝑅\n(\n𝐴\n)\n denotes Read \n𝐴\n, and \n𝑊\n(\n𝐴\n)\n denotes Write \n𝐴\n).\n\n𝑆\n:\n𝑅\n1\n(\n𝑋\n)\n,\n𝑊\n2\n(\n𝑋\n)\n,\n𝑊\n1\n(\n𝑋\n)\n,\n𝑅\n3\n(\n𝑋\n)\n,\n𝑊\n3\n(\n𝑌\n)\n,\n𝑊\n2\n(\n𝑌\n)\n,\n𝐶\n1\n,\n𝐶\n3\n,\n𝐶\n2\n\nWhich of the following statements is TRUE regarding schedule \n𝑆\n?\n\n𝑆\n is Conflict Serializable but not Recoverable.\n \n𝑆\n is View Serializable but not Conflict Serializable.\n \n𝑆\n is not View Serializable because of a blind write on \n𝑋\n.\n \nCORRECT ANSWER\n𝑆\n is Recoverable and Cascadeless.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C\nDetailed solution not provided for this question.",
+          "html_file": "question_025.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 26,
+          "section": "CSE 2027-Subjectwise Test-27 (DBMS-3|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 26\nBookmark\n\nConsider a \nB\n+\n Tree with the following specifications:\n\nBlock Size: \n1024\n Bytes\nBlock Pointer Size: \n8\n Bytes\nRecord Pointer Size: \n9\n Bytes\nSearch Key Size: \n15\n Bytes\n\nThe nodes are completely filled to their maximum capacity ( \n100\n%\n fill factor for calculation). If the B+ tree is used to index a table with \n1\n,\n000\n,\n000\n ( \n1\n million) records, what is the minimum depth (height) of the index? (Assume root is at level \n1\n, children at level \n2\n, etc.)\n\nYour Answer: Not Attempted\nCorrect Answer Range: 4 to 4\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 4 to 4\nDetailed solution not provided for this question.",
+          "html_file": "question_026.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 27,
+          "section": "CSE 2027-Subjectwise Test-27 (DBMS-3|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 27\nBookmark\n\nLet \n𝑅\n(\n𝐴\n,\n𝐵\n,\n𝐶\n,\n𝐷\n,\n𝐸\n)\n be a relation schema with the following Functional Dependencies (FDs):\n\n𝐹\n=\n{\n𝐴\n𝐵\n→\n𝐶\n,\n𝐶\n→\n𝐷\n,\n𝐷\n→\n𝐸\n,\n𝐸\n→\n𝐴\n}\n\nWhich of the following statements are CORRECT?\n\nThe decomposition of \n𝑅\n into \n𝑅\n1\n(\n𝐴\n,\n𝐵\n,\n𝐶\n)\n and \n𝑅\n2\n(\n𝐶\n,\n𝐷\n,\n𝐸\n)\n is Lossless.\n \nCORRECT ANSWER\nThe relation \n𝑅\n is in 3NF but not in BCNF.\n \nCORRECT ANSWER\nThe attribute \n𝐵\n is a prime attribute.\n \nCORRECT ANSWER\nThe decomposition of \n𝑅\n into \n𝑅\n1\n(\n𝐴\n,\n𝐵\n,\n𝐶\n)\n, \n𝑅\n2\n(\n𝐶\n,\n𝐷\n)\n, \n𝑅\n3\n(\n𝐷\n,\n𝐸\n)\n, \n𝑅\n4\n(\n𝐸\n,\n𝐴\n)\n is Dependency Preserving.\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, B, C, D\nDetailed solution not provided for this question.",
+          "html_file": "question_027.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 28,
+          "section": "CSE 2027-Subjectwise Test-27 (DBMS-3|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 28\nBookmark\n\nConsider the following schedule involving 3 transactions:\n\n𝑆\n:\n𝑅\n1\n(\n𝑋\n)\n,\n𝑅\n2\n(\n𝑍\n)\n,\n𝑅\n1\n(\n𝑍\n)\n,\n𝑅\n3\n(\n𝑋\n)\n,\n𝑅\n3\n(\n𝑌\n)\n,\n𝑊\n1\n(\n𝑋\n)\n,\n𝐶\n1\n,\n𝑊\n3\n(\n𝑌\n)\n,\n𝐶\n3\n,\n𝑅\n2\n(\n𝑌\n)\n,\n𝑊\n2\n(\n𝑍\n)\n,\n𝑊\n2\n(\n𝑌\n)\n,\n𝐶\n2\n\nWhy does the Thomas Write Rule fail to make this schedule Serializable, or does it?\n\nThomas Write Rule applies, making it Serializable.\n \nThomas Write Rule only applies to obsolete writes; here we have Read-Write conflicts that form a cycle.\n \nCORRECT ANSWER\nThe schedule is not View Serializable.\n \nBoth B and C are correct.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B\nDetailed solution not provided for this question.",
+          "html_file": "question_028.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 29,
+          "section": "CSE 2027-Subjectwise Test-27 (DBMS-3|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 29\nBookmark\n\nTable \nEmp\n has column \nSalary\n with values: \n{\n1000\n,\n2000\n,\nN\nU\nL\nL\n,\n3000\n}\n. \n\nConsider the query:\n\nSELECT count(*) FROM Emp\nWHERE Salary > ALL (SELECT Salary FROM Emp WHERE Salary = 2000);\n\n\n\n\nWhat is the output?\n\n1\n (The value \n3000\n)\n \nCORRECT ANSWER\n2\n (Values NULL and \n3000\n)\n \n0\n\n \nError\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A\nDetailed solution not provided for this question.",
+          "html_file": "question_029.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 30,
+          "section": "CSE 2027-Subjectwise Test-27 (DBMS-3|Complete Database Syllabus)",
+          "question_type": null,
+          "text": "Question No. 30\nBookmark\n\nConsider a B+ Tree index constructed on a database relation containing   \n \nN\n=\n1\n,\n000\n,\n000\n  (one million) records.\nThe system parameters are as follows:\n\nDisk Block Size: \n1024\n Bytes\n \nSearch Key Size: \n14\n Bytes\n \nBlock Pointer Size (Tree Pointer): \n8\n Bytes\n \nRecord Pointer Size (Data Pointer): \n10\n Bytes\n \nLeaf Node Structure: Each leaf node contains a sequence of \n(\nKey\n,\nRecordPointer\n)\n pairs and one \"Next Leaf\" pointer ( \n8\n Bytes) to maintain the linked list.\n \nInternal Node Structure: Each internal node contains a sequence of \n \nK\n keys and \n \nK\n+\n1\n block pointers.\n\nAssume the B+ Tree is in its worst-case space utilization (i.e., every node is filled to the minimum requirement allowed by the B+ Tree properties).\n\nWhat is the maximum height of this B+ Tree?\n(Note: Root is at Height \n1\n).\n\n4\n\n \n5\n\n \nCORRECT ANSWER\n6\n\n \n7\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B\nDetailed solution not provided for this question.",
+          "html_file": "question_030.html",
+          "images": [],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        }
+      ]
+    }
+  ]
+}

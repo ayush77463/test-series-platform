@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE 2027-Topicwise Test-20 (Data Structure-1) - Question 11</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="player-qbody">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <div class="player-qnum" id="playerQNum" style="margin-bottom: 0;">Question No. 11</div>
+            <div style="display: flex; gap: 10px;">
+
+              <button id="playerBookmarkBtn" onclick="togglePlayerBookmark()" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid rgb(203, 213, 225); border-radius: 4px; background: transparent; cursor: pointer; color: rgb(71, 85, 105); font-weight: 500; transition: 0.2s; box-shadow: none;">
+                <svg viewBox="0 0 24 24" style="width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2;" id="playerBookmarkSvg"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+                <span id="playerBookmarkText" style="color: rgb(100, 116, 139);">Bookmark</span>
+              </button>
+            </div>
+          </div>
+          <div class="player-qtext" id="playerQText"><p>Consider the following function Merge() that takes the head of two linked lists.</p> <pre style="background-color: #f8f9fa; padding: 15px; border-radius: 5px; border: 1px solid #ddd; overflow-x: auto; font-family: monospace; font-size: 14px; line-height: 1.5;"><span style="color: #999; margin-right: 15px; display: inline-block; width: 20px; text-align: right;">1</span><span class="kwd">struct</span><span class="pln"> node </span><span class="pun">{</span>
+<span style="color: #999; margin-right: 15px; display: inline-block; width: 20px; text-align: right;">2</span><span class="pln">    </span><span class="kwd">int</span><span class="pln"> </span><span class="kwd">value</span><span class="pun">;</span>
+<span style="color: #999; margin-right: 15px; display: inline-block; width: 20px; text-align: right;">3</span><span class="pln">    </span><span class="kwd">struct</span><span class="pln"> node </span><span class="pun">*</span><span class="kwd">next</span><span class="pun">;</span>
+<span style="color: #999; margin-right: 15px; display: inline-block; width: 20px; text-align: right;">4</span><span class="pun">};</span>
+<span style="color: #999; margin-right: 15px; display: inline-block; width: 20px; text-align: right;">5</span><span class="kwd">typedef</span><span class="pln"> </span><span class="kwd">struct</span><span class="pln"> node </span><span class="typ">Node</span><span class="pun">;</span>
+<span style="color: #999; margin-right: 15px; display: inline-block; width: 20px; text-align: right;">6</span><span class="pln"> </span>
+<span style="color: #999; margin-right: 15px; display: inline-block; width: 20px; text-align: right;">7</span><span class="typ">Node</span><span class="pln"> </span><span class="pun">*</span><span class="pln"> </span><span class="typ">Merge</span><span class="pun">(</span><span class="typ">Node</span><span class="pln"> </span><span class="pun">*</span><span class="pln"> head1</span><span class="pun">,</span><span class="pln"> </span><span class="typ">Node</span><span class="pln"> </span><span class="pun">*</span><span class="pln"> head2</span><span class="pun">)</span><span class="pln"> </span><span class="pun">{</span>
+<span style="color: #999; margin-right: 15px; display: inline-block; width: 20px; text-align: right;">8</span><span class="pln">    </span><span class="kwd">if</span><span class="pln"> </span><span class="pun">(</span><span class="pln">head1 </span><span class="pun">==</span><span class="pln"> NULL</span><span class="pun">)</span><span class="pln"> </span><span class="kwd">return</span><span class="pln"> head2</span><span class="pun">;</span>
+<span style="color: #999; margin-right: 15px; display: inline-block; width: 20px; text-align: right;">9</span><span class="pln">    </span><span class="kwd">if</span><span class="pln"> </span><span class="pun">(</span><span class="pln">head2 </span><span class="pun">==</span><span class="pln"> NULL</span><span class="pun">)</span><span class="pln"> </span><span class="kwd">return</span><span class="pln"> head1</span><span class="pun">;</span>
+<span style="color: #999; margin-right: 15px; display: inline-block; width: 20px; text-align: right;">10</span><span class="pln">    </span><span class="typ">Node</span><span class="pln"> </span><span class="pun">*</span><span class="pln"> head </span><span class="pun">=</span><span class="pln"> NULL</span><span class="pun">;</span>
+<span style="color: #999; margin-right: 15px; display: inline-block; width: 20px; text-align: right;">11</span><span class="pln">    </span><span class="kwd">if</span><span class="pln"> </span><span class="pun">(</span><span class="pln">head1 </span><span class="pun">-&gt;</span><span class="pln"> </span><span class="kwd">value</span><span class="pln"> </span><span class="pun">&lt;</span><span class="pln"> head2 </span><span class="pun">-&gt;</span><span class="pln"> </span><span class="kwd">value</span><span class="pun">)</span><span class="pln"> </span><span class="pun">{</span>
+<span style="color: #999; margin-right: 15px; display: inline-block; width: 20px; text-align: right;">12</span><span class="pln">        head </span><span class="pun">=</span><span class="pln"> head1</span><span class="pun">;</span>
+<span style="color: #999; margin-right: 15px; display: inline-block; width: 20px; text-align: right;">13</span><span class="pln">        head </span><span class="pun">-&gt;</span><span class="pln"> </span><span class="kwd">next</span><span class="pln"> </span><span class="pun">=</span><span class="pln"> </span><span class="typ">Merge</span><span class="pun">(</span><span class="pln">head1 </span><span class="pun">-&gt;</span><span class="pln"> </span><span class="kwd">next</span><span class="pun">,</span><span class="pln"> head2</span><span class="pun">);</span>
+<span style="color: #999; margin-right: 15px; display: inline-block; width: 20px; text-align: right;">14</span><span class="pln">    </span><span class="pun">}</span>
+<span style="color: #999; margin-right: 15px; display: inline-block; width: 20px; text-align: right;">15</span><span class="pln">    </span><span class="kwd">else</span><span class="pln"> </span><span class="kwd">if</span><span class="pln"> </span><span class="pun">(</span><span class="pln">head1 </span><span class="pun">-&gt;</span><span class="pln"> </span><span class="kwd">value</span><span class="pln"> </span><span class="pun">&gt;</span><span class="pln"> head2 </span><span class="pun">-&gt;</span><span class="pln"> </span><span class="kwd">value</span><span class="pun">)</span><span class="pln"> </span><span class="pun">{</span>
+<span style="color: #999; margin-right: 15px; display: inline-block; width: 20px; text-align: right;">16</span><span class="pln">        head </span><span class="pun">=</span><span class="pln"> head2</span><span class="pun">;</span>
+<span style="color: #999; margin-right: 15px; display: inline-block; width: 20px; text-align: right;">17</span><span class="pln">        head </span><span class="pun">-&gt;</span><span class="pln"> </span><span class="kwd">next</span><span class="pln"> </span><span class="pun">=</span><span class="pln"> </span><span class="typ">Merge</span><span class="pun">(</span><span class="pln">head1</span><span class="pun">,</span><span class="pln"> head2 </span><span class="pun">-&gt;</span><span class="pln"> </span><span class="kwd">next</span><span class="pun">);</span>
+<span style="color: #999; margin-right: 15px; display: inline-block; width: 20px; text-align: right;">18</span><span class="pln">    </span><span class="pun">}</span>
+<span style="color: #999; margin-right: 15px; display: inline-block; width: 20px; text-align: right;">19</span><span class="kwd">return</span><span class="pln"> head</span><span class="pun">;</span>
+<span style="color: #999; margin-right: 15px; display: inline-block; width: 20px; text-align: right;">20</span><span class="pun">}</span>
+</pre> <p>Assume that the input lists are correctly sorted. Which of the following are some of the possible behaviors when Merge() is executed with well-formed and valid inputs? Correctly merged linked list is merged sorted linked list.</p></div>
+          <div id="playerQImageSlot"></div>
+          <div class="player-options" id="playerOptions">
+          <label class="player-opt ">
+            <input type="checkbox" name="playerOptMsq" value="0" disabled="" onchange="playerToggleMsqOption(0)">
+            <span>The function will produce a correctly merged linked list.</span>
+            
+          </label>
+          <label class="player-opt ">
+            <input type="checkbox" name="playerOptMsq" value="1" disabled="" onchange="playerToggleMsqOption(1)">
+            <span>The function may lead to a null pointer dereference.</span>
+            
+          </label>
+          <label class="player-opt correct-bg">
+            <input type="checkbox" name="playerOptMsq" value="2" disabled="" onchange="playerToggleMsqOption(2)">
+            <span>The function may result in an incorrectly merged linked list.</span>
+            <div class="solution-tag correct">Correct Answer</div>
+          </label>
+          <label class="player-opt correct-bg">
+            <input type="checkbox" name="playerOptMsq" value="3" disabled="" onchange="playerToggleMsqOption(3)">
+            <span>Merge() will work on the following two lists.<br><br><mjx-container class="MathJax CtxtMenu_Attached_0" jax="SVG" tabindex="0" ctxtmenu_counter="11183" style="position: relative;"><svg xmlns="http://www.w3.org/2000/svg" width="29.647ex" height="1.62ex" role="img" focusable="false" viewBox="0 -694 13103.8 716" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.05ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mtext"><use data-c="4C" xlink:href="#MJX-TEX-N-4C"></use><use data-c="69" xlink:href="#MJX-TEX-N-69" transform="translate(625,0)"></use><use data-c="73" xlink:href="#MJX-TEX-N-73" transform="translate(903,0)"></use><use data-c="74" xlink:href="#MJX-TEX-N-74" transform="translate(1297,0)"></use></g><g data-mml-node="mn" transform="translate(1686,0)"><use data-c="31" xlink:href="#MJX-TEX-N-31"></use></g><g data-mml-node="mo" transform="translate(2463.8,0)"><use data-c="3A" xlink:href="#MJX-TEX-N-3A"></use></g><g data-mml-node="mn" transform="translate(3019.6,0)"><use data-c="31" xlink:href="#MJX-TEX-N-31"></use></g><g data-mml-node="mo" transform="translate(3797.3,0)"><use data-c="2192" xlink:href="#MJX-TEX-N-2192"></use></g><g data-mml-node="mn" transform="translate(5075.1,0)"><use data-c="33" xlink:href="#MJX-TEX-N-33"></use></g><g data-mml-node="mo" transform="translate(5852.9,0)"><use data-c="2192" xlink:href="#MJX-TEX-N-2192"></use></g><g data-mml-node="mn" transform="translate(7130.7,0)"><use data-c="35" xlink:href="#MJX-TEX-N-35"></use></g><g data-mml-node="mo" transform="translate(7908.4,0)"><use data-c="2192" xlink:href="#MJX-TEX-N-2192"></use></g><g data-mml-node="mn" transform="translate(9186.2,0)"><use data-c="37" xlink:href="#MJX-TEX-N-37"></use></g><g data-mml-node="mo" transform="translate(9964,0)"><use data-c="2192" xlink:href="#MJX-TEX-N-2192"></use></g><g data-mml-node="mtext" transform="translate(11241.8,0)"><use data-c="4E" xlink:href="#MJX-TEX-N-4E"></use><use data-c="75" xlink:href="#MJX-TEX-N-75" transform="translate(750,0)"></use><use data-c="6C" xlink:href="#MJX-TEX-N-6C" transform="translate(1306,0)"></use><use data-c="6C" xlink:href="#MJX-TEX-N-6C" transform="translate(1584,0)"></use></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mtext>List</mtext><mn>1</mn><mo>:</mo><mn>1</mn><mo stretchy="false">→</mo><mn>3</mn><mo stretchy="false">→</mo><mn>5</mn><mo stretchy="false">→</mo><mn>7</mn><mo stretchy="false">→</mo><mtext>Null</mtext></math></mjx-assistive-mml></mjx-container><br><br><mjx-container class="MathJax CtxtMenu_Attached_0" jax="SVG" tabindex="0" ctxtmenu_counter="11184" style="position: relative;"><svg xmlns="http://www.w3.org/2000/svg" width="41.21ex" height="1.62ex" role="img" focusable="false" viewBox="0 -694 18214.9 716" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.05ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mtext"><use data-c="4C" xlink:href="#MJX-TEX-N-4C"></use><use data-c="69" xlink:href="#MJX-TEX-N-69" transform="translate(625,0)"></use><use data-c="73" xlink:href="#MJX-TEX-N-73" transform="translate(903,0)"></use><use data-c="74" xlink:href="#MJX-TEX-N-74" transform="translate(1297,0)"></use></g><g data-mml-node="mn" transform="translate(1686,0)"><use data-c="32" xlink:href="#MJX-TEX-N-32"></use></g><g data-mml-node="mo" transform="translate(2463.8,0)"><use data-c="3A" xlink:href="#MJX-TEX-N-3A"></use></g><g data-mml-node="mn" transform="translate(3019.6,0)"><use data-c="32" xlink:href="#MJX-TEX-N-32"></use></g><g data-mml-node="mo" transform="translate(3797.3,0)"><use data-c="2192" xlink:href="#MJX-TEX-N-2192"></use></g><g data-mml-node="mn" transform="translate(5075.1,0)"><use data-c="34" xlink:href="#MJX-TEX-N-34"></use></g><g data-mml-node="mo" transform="translate(5852.9,0)"><use data-c="2192" xlink:href="#MJX-TEX-N-2192"></use></g><g data-mml-node="mn" transform="translate(7130.7,0)"><use data-c="36" xlink:href="#MJX-TEX-N-36"></use></g><g data-mml-node="mo" transform="translate(7908.4,0)"><use data-c="2192" xlink:href="#MJX-TEX-N-2192"></use></g><g data-mml-node="mn" transform="translate(9186.2,0)"><use data-c="38" xlink:href="#MJX-TEX-N-38"></use></g><g data-mml-node="mo" transform="translate(9964,0)"><use data-c="2192" xlink:href="#MJX-TEX-N-2192"></use></g><g data-mml-node="mn" transform="translate(11241.8,0)"><use data-c="31" xlink:href="#MJX-TEX-N-31"></use><use data-c="30" xlink:href="#MJX-TEX-N-30" transform="translate(500,0)"></use></g><g data-mml-node="mo" transform="translate(12519.6,0)"><use data-c="2192" xlink:href="#MJX-TEX-N-2192"></use></g><g data-mml-node="mn" transform="translate(13797.3,0)"><use data-c="31" xlink:href="#MJX-TEX-N-31"></use><use data-c="32" xlink:href="#MJX-TEX-N-32" transform="translate(500,0)"></use></g><g data-mml-node="mo" transform="translate(15075.1,0)"><use data-c="2192" xlink:href="#MJX-TEX-N-2192"></use></g><g data-mml-node="mtext" transform="translate(16352.9,0)"><use data-c="4E" xlink:href="#MJX-TEX-N-4E"></use><use data-c="75" xlink:href="#MJX-TEX-N-75" transform="translate(750,0)"></use><use data-c="6C" xlink:href="#MJX-TEX-N-6C" transform="translate(1306,0)"></use><use data-c="6C" xlink:href="#MJX-TEX-N-6C" transform="translate(1584,0)"></use></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mtext>List</mtext><mn>2</mn><mo>:</mo><mn>2</mn><mo stretchy="false">→</mo><mn>4</mn><mo stretchy="false">→</mo><mn>6</mn><mo stretchy="false">→</mo><mn>8</mn><mo stretchy="false">→</mo><mn>10</mn><mo stretchy="false">→</mo><mn>12</mn><mo stretchy="false">→</mo><mtext>Null</mtext></math></mjx-assistive-mml></mjx-container></span>
+            <div class="solution-tag correct">Correct Answer</div>
+          </label></div>
+          <div class="player-solution-box" id="playerSolutionBox" style="display: block;">
+            <div class="psb-stats">
+              <div class="psb-stat-line">
+                <b>Most Popular Choice <span class="psb-icon">i</span> :</b> <span id="psbPopular">Data not available</span>
+              </div>
+              <div class="psb-stat-line">
+                <b>Avg Attempt Rate:</b> <span id="psbAttemptRate">0%</span>
+                <b style="margin-left: 20px;">Avg Time Taken:</b> <span id="psbAvgTime">0s</span> <span class="psb-icon">i</span>
+              </div>
+            </div>
+
+            <div class="psb-content">
+              <h3 class="psb-heading">Solution</h3>
+              <div class="psb-correct-label" id="psbCorrectLabel">Correct Answer: C, D</div>
+              <div class="psb-details" id="psbDetails"><img src="assets/9ab103c16124.png" style="width:75%;"></div>
+            </div>
+          </div>
+        </div>
+</body>
+</html>

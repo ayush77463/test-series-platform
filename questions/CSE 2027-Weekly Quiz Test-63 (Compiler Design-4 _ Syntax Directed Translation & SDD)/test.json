@@ -1,0 +1,1356 @@
+{
+  "test_name": "CSE 2027-Weekly Quiz Test-63 (Compiler Design-4 | Syntax Directed Translation & SDD)",
+  "source_url": "https://test.mohitwithglasses.art/",
+  "rendering": {
+    "external_stylesheets": [
+      "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css",
+      "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.css",
+      "https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap",
+      "https://test.mohitwithglasses.art/css/style.css?v=5",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/skins/moono-lisa/editor.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/scayt/skins/moono-lisa/scayt.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/scayt/dialogs/dialog.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/tableselection/styles/tableselection.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/dialog/styles/dialog.css?t=N5UC"
+    ],
+    "downloaded_stylesheets": [
+      "@import url(\"styles/source_001.css\");",
+      "@import url(\"styles/source_002.css\");",
+      "@import url(\"styles/source_003.css\");",
+      "@import url(\"styles/source_004.css\");",
+      "@import url(\"styles/source_005.css\");",
+      "@import url(\"styles/source_006.css\");",
+      "@import url(\"styles/source_007.css\");",
+      "@import url(\"styles/source_008.css\");",
+      "@import url(\"styles/source_009.css\");",
+      "@import url(\"styles/inline.css\");"
+    ],
+    "inline_style_blocks": 7
+  },
+  "sections": [
+    {
+      "name": "CSE 2027-Weekly Quiz Test-63 (Compiler Design-4 | Syntax Directed Translation & SDD)",
+      "question_count": 10,
+      "questions": [
+        {
+          "number": 1,
+          "section": "CSE 2027-Weekly Quiz Test-63 (Compiler Design-4 | Syntax Directed Translation & SDD)",
+          "question_type": null,
+          "text": "Question No. 1\nBookmark\n\nConsider the following Syntax-Directed Definition \n(SDD)\n based on a grammar suitable for top-down parsing:\n\t\nPRODUCTION\n\t\nSEMANTIC RULES\n\n\n1.\n\t\n𝑇\n→\n𝐹\n \n𝑇\n′\n\t\n𝑇\n′\n.\n𝑖\n𝑛\nℎ\n=\n𝐹\n.\n𝑣\n𝑎\n𝑙\n\n\t\t\n𝑇\n.\n𝑣\n𝑎\n𝑙\n=\n𝑇\n′\n.\n𝑠\n𝑦\n𝑛\n\n\n2.\n\t\n𝑇\n′\n→\n∗\n \n𝐹\n \n𝑇\n1\n′\n\t\n𝑇\n1\n′\n.\n𝑖\n𝑛\nℎ\n=\n𝑇\n′\n.\n𝑖\n𝑛\nℎ\n×\n𝐹\n.\n𝑣\n𝑎\n𝑙\n\n\t\t\n𝑇\n′\n.\n𝑠\n𝑦\n𝑛\n=\n𝑇\n1\n′\n.\n𝑠\n𝑦\n𝑛\n\n\n3.\n\t\n𝑇\n′\n→\n𝜖\n\t\n𝑇\n′\n.\n𝑠\n𝑦\n𝑛\n=\n𝑇\n′\n.\n𝑖\n𝑛\nℎ\n\n\n4.\n\t\n𝐹\n→\ndigit\n\t\n𝐹\n.\n𝑣\n𝑎\n𝑙\n=\ndigit\n.\n𝑙\n𝑒\n𝑥\n𝑣\n𝑎\n𝑙\nIn this \nSDD\n, nonterminals \n𝑇\n and \n𝐹\n have a synthesized attribute \n𝑣\n𝑎\n𝑙\n. The terminal \ndigit\n has a synthesized attribute \n𝑙\n𝑒\n𝑥\n𝑣\n𝑎\n𝑙\n. The nonterminal \n𝑇\n′\n has an inherited attribute \n𝑖\n𝑛\nℎ\n and a synthesized attribute \n𝑠\n𝑦\n𝑛\n. For the input string \n3 * 5\n, an annotated parse tree is constructed. What is the evaluated value of the attribute \n𝑇\n.\n𝑣\n𝑎\n𝑙\n at the root of the parse tree?\n\nYour Answer: Not Attempted\nCorrect Answer Range: 15 to 15\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 15 to 15",
+          "html_file": "question_001.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cd4/1.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/quiz/wqt-cd4/1.png": "c47430ad9786.png",
+            "/images/quiz/wqt-cd4/1.png": "c47430ad9786.png"
+          }
+        },
+        {
+          "number": 2,
+          "section": "CSE 2027-Weekly Quiz Test-63 (Compiler Design-4 | Syntax Directed Translation & SDD)",
+          "question_type": null,
+          "text": "Question No. 2\nBookmark\n\nSuppose that we have a production \n𝐴\n→\n𝐵\n𝐶\n𝐷\n. Each of the four nonterminals \n𝐴\n,\n𝐵\n,\n𝐶\n,\n and \n𝐷\n has two attributes: \n𝑠\n is a synthesized attribute, and \n𝑖\n is an inherited attribute.\n\nConsider the following two sets of semantic rules associated with this production:\n\n  \nSet (a)\n:\n𝐴\n.\n𝑠\n=\n𝐵\n.\n𝑖\n+\n𝐶\n.\n𝑠\n\n \n  \nSet (b)\n:\n𝐴\n.\n𝑠\n=\n𝐵\n.\n𝑖\n+\n𝐶\n.\n𝑠\n and \n𝐷\n.\n𝑖\n=\n𝐴\n.\n𝑖\n+\n𝐵\n.\n𝑠\n\nWhich of the following statements is correct ?\n\nBoth \nSet (a)\n and \nSet (b)\n are consistent with an S-attributed definition.\nNeither \nSet (a)\n nor \nSet (b)\n are consistent with an S-attributed definition.\nSet (a)\n is consistent with an S-attributed definition, but \nSet (b)\n is not.\nCORRECT ANSWER\nSet (b)\n is consistent with an S-attributed definition, but \nSet (a)\n is not.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C",
+          "html_file": "question_002.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cd4/2.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cd4/2.png": "e04b8eaa193b.png"
+          }
+        },
+        {
+          "number": 3,
+          "section": "CSE 2027-Weekly Quiz Test-63 (Compiler Design-4 | Syntax Directed Translation & SDD)",
+          "question_type": null,
+          "text": "Question No. 3\nBookmark\n\nSuppose that we have a production \n𝐴\n→\n𝐵\n𝐶\n𝐷\n. Each of the four nonterminals \n𝐴\n,\n𝐵\n,\n𝐶\n,\n and \n𝐷\n has two attributes: \n𝑠\n is a synthesized attribute, and \n𝑖\n is an inherited attribute.\n\nConsider the following two sets of semantic rules associated with this production:\n\nSet (a)\n:\n𝐴\n.\n𝑠\n=\n𝐵\n.\n𝑠\n+\n𝐷\n.\n𝑠\n\n \nSet (b)\n:\n𝐴\n.\n𝑠\n=\n𝐷\n.\n𝑖\n,\n𝐵\n.\n𝑖\n=\n𝐴\n.\n𝑠\n+\n𝐶\n.\n𝑠\n,\n𝐶\n.\n𝑖\n=\n𝐵\n.\n𝑠\n,\nand\n𝐷\n.\n𝑖\n=\n𝐵\n.\n𝑖\n+\n𝐶\n.\n𝑖\n\nWhich of the following statements is correct ?\n\nA. Both \nSet (a)\n and \nSet (b)\n are consistent with an L-attributed definition.\n\nB. Neither \nSet (a)\n nor \nSet (b)\n are consistent with an L-attributed definition.\n\nC. \nSet (a)\n is consistent with an L-attributed definition, but \nSet (b)\n is not.\n\nD. \nSet (b)\n is consistent with an L-attributed definition, but \nSet (a)\n is not.\n\nA\nB\nC\nCORRECT ANSWER\nD\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C",
+          "html_file": "question_003.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cd4/3.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cd4/3.png": "1ef21ea57f70.png"
+          }
+        },
+        {
+          "number": 4,
+          "section": "CSE 2027-Weekly Quiz Test-63 (Compiler Design-4 | Syntax Directed Translation & SDD)",
+          "question_type": null,
+          "text": "Question No. 4\nBookmark\n\nConsider the following Syntax-Directed Translation \n(SDT)\n scheme, where semantic actions contain print statements:\n\n𝐴\n→\n𝐴\n \n{\nprint 'a'\n}\n \n𝐵\n∣\n𝐴\n𝐵\n \n{\nprint 'b'\n}\n∣\n0\n𝐵\n→\n𝐵\n \n{\nprint 'c'\n}\n \n𝐴\n∣\n𝐵\n𝐴\n \n{\nprint 'd'\n}\n∣\n1\nIf this \nSDT\n is used to parse the input string \n01001011\n, what will be the resulting printed output sequence?\n\na c a c b d a b\n\n \nb d c a b d c a\n\n \na a b c c d a b\n\n \nThe printed output cannot be uniquely determined because the grammar is ambiguous and contains syntactically identical productions with conflicting semantic actions.\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: D",
+          "html_file": "question_004.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cd4/4.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cd4/4.png": "670e9572a97a.png"
+          }
+        },
+        {
+          "number": 5,
+          "section": "CSE 2027-Weekly Quiz Test-63 (Compiler Design-4 | Syntax Directed Translation & SDD)",
+          "question_type": null,
+          "text": "Question No. 5\nBookmark\n\nIn the context of syntax-directed definitions \n(SDD)\n, consider a parse-tree node \n𝑁\n representing a nonterminal. Which of the following statements correctly identifies the dependencies of synthesized and inherited attributes at node \n𝑁\n?\n\nA synthesized attribute at node \n𝑁\n is defined only in terms of attribute values at the children of \n𝑁\n.\nAn inherited attribute at node \n𝑁\n is defined only in terms of attribute values at \n𝑁\n′\n𝑠\n parent, \n𝑁\n itself, and \n𝑁\n′\n𝑠\n left siblings.\nAn inherited attribute at node \n𝑁\n is defined only in terms of attribute values at \n𝑁\n′\n𝑠\n parent, \n𝑁\n itself, and \n𝑁\n′\n𝑠\n siblings.\nCORRECT ANSWER\nA synthesized attribute for a nonterminal \n𝐴\n at a parse-tree node \n𝑁\n is defined by a semantic rule associated with the production at a child of \n𝑁\n.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C",
+          "html_file": "question_005.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cd4/5.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/quiz/wqt-cd4/5.png": "64c6c4175042.png",
+            "/images/quiz/wqt-cd4/5.png": "64c6c4175042.png"
+          }
+        },
+        {
+          "number": 6,
+          "section": "CSE 2027-Weekly Quiz Test-63 (Compiler Design-4 | Syntax Directed Translation & SDD)",
+          "question_type": null,
+          "text": "Question No. 6\nBookmark\n\nConsider the following Syntax-Directed Definition \n(SDD)\n for a simple desk calculator:\n\t\nPRODUCTION\n\t\nSEMANTIC RULES\n\n\n1.\n\t\n𝐿\n→\n𝐸\n \nn\n\t\n𝐿\n.\n𝑣\n𝑎\n𝑙\n=\n𝐸\n.\n𝑣\n𝑎\n𝑙\n\n\n2.\n\t\n𝐸\n→\n𝐸\n1\n+\n𝑇\n\t\n𝐸\n.\n𝑣\n𝑎\n𝑙\n=\n𝐸\n1\n.\n𝑣\n𝑎\n𝑙\n+\n𝑇\n.\n𝑣\n𝑎\n𝑙\n\n\n3.\n\t\n𝐸\n→\n𝑇\n\t\n𝐸\n.\n𝑣\n𝑎\n𝑙\n=\n𝑇\n.\n𝑣\n𝑎\n𝑙\n\n\n4.\n\t\n𝑇\n→\n𝑇\n1\n∗\n𝐹\n\t\n𝑇\n.\n𝑣\n𝑎\n𝑙\n=\n𝑇\n1\n.\n𝑣\n𝑎\n𝑙\n×\n𝐹\n.\n𝑣\n𝑎\n𝑙\n\n\n5.\n\t\n𝑇\n→\n𝐹\n\t\n𝑇\n.\n𝑣\n𝑎\n𝑙\n=\n𝐹\n.\n𝑣\n𝑎\n𝑙\n\n\n6.\n\t\n𝐹\n→\n(\n𝐸\n)\n\t\n𝐹\n.\n𝑣\n𝑎\n𝑙\n=\n𝐸\n.\n𝑣\n𝑎\n𝑙\n\n\n7.\n\t\n𝐹\n→\ndigit\n\t\n𝐹\n.\n𝑣\n𝑎\n𝑙\n=\ndigit\n.\n𝑙\n𝑒\n𝑥\n𝑣\n𝑎\n𝑙\nAn annotated parse tree is constructed and evaluated bottom-up for the input string \n1 * (2 + 3) * 4 n\n. What is the final evaluated value of the attribute \n𝐿\n.\n𝑣\n𝑎\n𝑙\n at the root of the parse tree?\n\nYour Answer: Not Attempted\nCorrect Answer Range: 20 to 20\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 20 to 20",
+          "html_file": "question_006.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cd4/6.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cd4/6.png": "847b0fd5298e.png"
+          }
+        },
+        {
+          "number": 7,
+          "section": "CSE 2027-Weekly Quiz Test-63 (Compiler Design-4 | Syntax Directed Translation & SDD)",
+          "question_type": null,
+          "text": "Question No. 7\nBookmark\n\nConsider the following Syntax-Directed Definition \n(SDD)\n for a simple desk calculator:\n\t\nPRODUCTION\n\t\nSEMANTIC RULES\n\n\n1.\n\t\n𝐿\n→\n𝐸\n \nn\n\t\n𝐿\n.\n𝑣\n𝑎\n𝑙\n=\n𝐸\n.\n𝑣\n𝑎\n𝑙\n\n\n2.\n\t\n𝐸\n→\n𝐸\n1\n+\n𝑇\n\t\n𝐸\n.\n𝑣\n𝑎\n𝑙\n=\n𝐸\n1\n.\n𝑣\n𝑎\n𝑙\n+\n𝑇\n.\n𝑣\n𝑎\n𝑙\n\n\n3.\n\t\n𝐸\n→\n𝑇\n\t\n𝐸\n.\n𝑣\n𝑎\n𝑙\n=\n𝑇\n.\n𝑣\n𝑎\n𝑙\n\n\n4.\n\t\n𝑇\n→\n𝑇\n1\n∗\n𝐹\n\t\n𝑇\n.\n𝑣\n𝑎\n𝑙\n=\n𝑇\n1\n.\n𝑣\n𝑎\n𝑙\n×\n𝐹\n.\n𝑣\n𝑎\n𝑙\n\n\n5.\n\t\n𝑇\n→\n𝐹\n\t\n𝑇\n.\n𝑣\n𝑎\n𝑙\n=\n𝐹\n.\n𝑣\n𝑎\n𝑙\n\n\n6.\n\t\n𝐹\n→\n(\n𝐸\n)\n\t\n𝐹\n.\n𝑣\n𝑎\n𝑙\n=\n𝐸\n.\n𝑣\n𝑎\n𝑙\n\n\n7.\n\t\n𝐹\n→\ndigit\n\t\n𝐹\n.\n𝑣\n𝑎\n𝑙\n=\ndigit\n.\n𝑙\n𝑒\n𝑥\n𝑣\n𝑎\n𝑙\nAn annotated parse tree is constructed and evaluated bottom-up for the input string \n(9 + 8 * (7 + 6) + 5) * 4 n\n. What is the final evaluated value of the attribute \n𝐿\n.\n𝑣\n𝑎\n𝑙\n at the root of the parse tree?\n\nYour Answer: Not Attempted\nCorrect Answer Range: 472 to 472\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 472 to 472",
+          "html_file": "question_007.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cd4/7.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cd4/7.png": "9c8898950cbf.png"
+          }
+        },
+        {
+          "number": 8,
+          "section": "CSE 2027-Weekly Quiz Test-63 (Compiler Design-4 | Syntax Directed Translation & SDD)",
+          "question_type": null,
+          "text": "Question No. 8\nBookmark\n\n\nWhat is the total number of valid topological sorts for this dependency graph?\n\n5\n\n \n8\n\n \n10\n\n \nCORRECT ANSWER\n12\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C",
+          "html_file": "question_008.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cd4/q_img1.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            },
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cd4/8.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cd4/q_img1.png": "fadc9627ae21.png",
+            "/images/quiz/wqt-cd4/8.png": "3148f6e7717c.png"
+          }
+        },
+        {
+          "number": 9,
+          "section": "CSE 2027-Weekly Quiz Test-63 (Compiler Design-4 | Syntax Directed Translation & SDD)",
+          "question_type": null,
+          "text": "Question No. 9\nBookmark\n\nConsider the syntax directed translation scheme \n(SDTS)\n given in the following. Assume attribute evaluation with bottom-up parsing, i.e., attributes are evaluated immediately after a reduction.\n\n𝐸\n→\n𝐸\n1\n∗\n𝑇\n{\n𝐸\n.\n𝑣\n𝑎\n𝑙\n=\n𝐸\n1\n.\n𝑣\n𝑎\n𝑙\n∗\n𝑇\n.\n𝑣\n𝑎\n𝑙\n}\n𝐸\n→\n𝑇\n{\n𝐸\n.\n𝑣\n𝑎\n𝑙\n=\n𝑇\n.\n𝑣\n𝑎\n𝑙\n}\n𝑇\n→\n𝐹\n−\n𝑇\n1\n{\n𝑇\n.\n𝑣\n𝑎\n𝑙\n=\n𝐹\n.\n𝑣\n𝑎\n𝑙\n−\n𝑇\n1\n.\n𝑣\n𝑎\n𝑙\n}\n𝑇\n→\n𝐹\n{\n𝑇\n.\n𝑣\n𝑎\n𝑙\n=\n𝐹\n.\n𝑣\n𝑎\n𝑙\n}\n𝐹\n→\n2\n{\n𝐹\n.\n𝑣\n𝑎\n𝑙\n=\n2\n}\n𝐹\n→\n4\n{\n𝐹\n.\n𝑣\n𝑎\n𝑙\n=\n4\n}\n\nUsing this \nSDTS\n,\n for the expression \n4\n−\n2\n−\n4\n∗\n2\n, what will be the \n𝐸\n.\n𝑣\n𝑎\n𝑙\n ?\n\nA. 12\n\nB. 10\n\nC. -6\n\nD. -4\n\nA\nCORRECT ANSWER\nB\nC\nD\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A",
+          "html_file": "question_009.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cd4/9.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/quiz/wqt-cd4/9.png": "491c40d27728.png",
+            "/images/quiz/wqt-cd4/9.png": "491c40d27728.png"
+          }
+        },
+        {
+          "number": 10,
+          "section": "CSE 2027-Weekly Quiz Test-63 (Compiler Design-4 | Syntax Directed Translation & SDD)",
+          "question_type": null,
+          "text": "Question No. 10\nBookmark\n\nConsider the following Syntax-Directed Translation Scheme \n(\n𝑆\n𝐷\n𝑇\n𝑆\n)\n:\n\nSDT Scheme\n\n\n𝐸\n→\n𝐸\n+\n𝑇\n\t\n{\nprint \n′\n+\n′\n}\n\n\n𝐸\n→\n𝐸\n−\n𝑇\n\t\n{\nprint \n′\n−\n′\n}\n\n\n𝐸\n→\n𝑇\n\n\n𝑇\n→\n0\n\t\n{\nprint \n′\n0\n′\n}\n\n\n𝑇\n→\n1\n\t\n{\nprint \n′\n1\n′\n}\n\n\n⋮\n\n\n𝑇\n→\n9\n\t\n{\nprint \n′\n9\n′\n}\n\nIf this \nSDTS\n is used to parse the input string \n1 + 3 - 9 + 5 + 6 - 7 - 4\n, what will be the printed output?\n\n+ - + + - - 1 3 9 5 6 7 4\n\n \n1 3 + 9 - 5 + 6 + 7 - 4 -\n\n \nCORRECT ANSWER\n1 3 9 5 6 7 4 + - + + - -\n\n \n1 3 + 9 5 - + 6 7 - + 4 -\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B",
+          "html_file": "question_010.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cd4/10.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cd4/10.png": "bdaae2e6c8b9.png"
+          }
+        }
+      ]
+    }
+  ]
+}

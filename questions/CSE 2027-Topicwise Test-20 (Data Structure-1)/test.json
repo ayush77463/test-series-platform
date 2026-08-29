@@ -1,0 +1,1746 @@
+{
+  "test_name": "CSE 2027-Topicwise Test-20 (Data Structure-1)",
+  "source_url": "https://test.mohitwithglasses.art/",
+  "rendering": {
+    "external_stylesheets": [
+      "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css",
+      "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.css",
+      "https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap",
+      "https://test.mohitwithglasses.art/css/style.css?v=5",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/skins/moono-lisa/editor.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/scayt/skins/moono-lisa/scayt.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/scayt/dialogs/dialog.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/tableselection/styles/tableselection.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/dialog/styles/dialog.css?t=N5UC"
+    ],
+    "downloaded_stylesheets": [
+      "@import url(\"styles/source_001.css\");",
+      "@import url(\"styles/source_002.css\");",
+      "@import url(\"styles/source_003.css\");",
+      "@import url(\"styles/source_004.css\");",
+      "@import url(\"styles/source_005.css\");",
+      "@import url(\"styles/source_006.css\");",
+      "@import url(\"styles/source_007.css\");",
+      "@import url(\"styles/source_008.css\");",
+      "@import url(\"styles/source_009.css\");",
+      "@import url(\"styles/inline.css\");"
+    ],
+    "inline_style_blocks": 7
+  },
+  "sections": [
+    {
+      "name": "CSE 2027-Topicwise Test-20 (Data Structure-1)",
+      "question_count": 15,
+      "questions": [
+        {
+          "number": 1,
+          "section": "CSE 2027-Topicwise Test-20 (Data Structure-1)",
+          "question_type": null,
+          "text": "Question No. 1\nBookmark\n\nGiven a doubly linked list where each node has two references (prev and next): one that points to a previous node and another that points to a next node. Assume the linked list below and provide the output for the following two lines.\n\nThe list is restored to its initial state before each line executes:\n\n1Line1: printf(“%d”, head->next->next->next->prev->prev->data);\n2Line2: printf(“%d”, tail->prev->prev->prev->prev->next->next->data);\n\n\nWhich of the options is correct.\n\nOutput of line \n1\n is \n7\n and Output of line \n2\n is \n9\nCORRECT ANSWER\nOutput of line \n1\n is \n9\n and Output of line \n2\n is \n7\nBoth lines output \n7\nBoth lines output \n9\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A",
+          "html_file": "question_001.html",
+          "images": [
+            {
+              "src": "https://lh3.googleusercontent.com/rA07BmSdkwyMdbIppsBYIyYw3KTVJ8Sx2m4TTDEvO_w9hLCpqjcQeu0tCVU55Of36oq_YCZirtJqVQOXR8Us3cq73XMmjQccBz5oW2F7qcGvn7sJ-lmA-KAdwFgs-cK5urepC6UP8360GkP6Fg",
+              "alt": "",
+              "width": "608",
+              "height": "116"
+            },
+            {
+              "src": "https://test.mohitwithglasses.art/images/twt_ds1/1.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://lh3.googleusercontent.com/rA07BmSdkwyMdbIppsBYIyYw3KTVJ8Sx2m4TTDEvO_w9hLCpqjcQeu0tCVU55Of36oq_YCZirtJqVQOXR8Us3cq73XMmjQccBz5oW2F7qcGvn7sJ-lmA-KAdwFgs-cK5urepC6UP8360GkP6Fg": "972c339e787c.png",
+            "https://test.mohitwithglasses.art/images/twt_ds1/1.png": "9140a434d09c.png",
+            "images/twt_ds1/1.png": "9140a434d09c.png"
+          }
+        },
+        {
+          "number": 2,
+          "section": "CSE 2027-Topicwise Test-20 (Data Structure-1)",
+          "question_type": null,
+          "text": "Question No. 2\nBookmark\n\nWhat is the run-time complexity of inserting a new element at the beginning of a circular, doubly linked list with a head?\n\n𝑂\n(\n1\n)\n\n\nCORRECT ANSWER\n𝑂\n(\nlog\n⁡\nN\n)\n\n\n𝑂\n(\nN\n)\n\n\n𝑂\n(\nN\n2\n)\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A",
+          "html_file": "question_002.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/twt_ds1/2.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "images/twt_ds1/2.png": "793ca539db33.png"
+          }
+        },
+        {
+          "number": 3,
+          "section": "CSE 2027-Topicwise Test-20 (Data Structure-1)",
+          "question_type": null,
+          "text": "Question No. 3\nBookmark\n\nGiven a circular, doubly-linked list whose contents are sorted in ascending order, what is the run-time complexity for inserting a new element into the list so that it remains correctly sorted? (Including the time required to search for the element’s correct position.)\n\n𝑂\n(\n1\n)\n\n\n𝑂\n(\nlog\n⁡\nN\n)\n\n\n𝑂\n(\n𝑁\n)\n\n\nCORRECT ANSWER\n𝑂\n(\nN\n2\n)\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C",
+          "html_file": "question_003.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/twt_ds1/3.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "images/twt_ds1/3.png": "258046d1d51f.png"
+          }
+        },
+        {
+          "number": 4,
+          "section": "CSE 2027-Topicwise Test-20 (Data Structure-1)",
+          "question_type": null,
+          "text": "Question No. 4\nBookmark\n\nConsider a function findCLL that takes a doubly circular linked list head and an integer value as input.\n\nOne example of doubly circular linked list is given below –\n\n1int findCLL(struct node * first, int n) {\n2 \n3    while (first -> value != n)\n4        first = first -> next;\n5 \n6    if (first -> value == n)\n7        return 1;\n8    else\n9        return -1;\n10}\n\n\n\nConsider two statements \nS1\n and \nS2\n given below.\n\nS1\n:\n Function returns \n1\n if there exists a value in linked list\nS2\n:\n Function returns \n−\n1\n if value does not exist in linked list\n\nWhich of the following is the correct option.\n\nS1\n is True but \nS2\n is False.\nCORRECT ANSWER\nS2\n is True but \nS1\n is False.\nBoth are True.\nBoth are False.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A",
+          "html_file": "question_004.html",
+          "images": [
+            {
+              "src": "https://lh4.googleusercontent.com/sxY8JwjRr2XdCpqU02eJeocIprDrCTXFdo0gcN-V25kwzWG4cdNARKj1w7plxBe7QZGk6TgCR-gvvAQn_Fi7wOhY5glwTMvKwN5TsB7ND-c4wW8FkScoYKixsj8Y84JeGdMp18hrYmO7P6xFjg",
+              "alt": "",
+              "width": "672",
+              "height": "65"
+            },
+            {
+              "src": "https://test.mohitwithglasses.art/images/twt_ds1/4.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://lh4.googleusercontent.com/sxY8JwjRr2XdCpqU02eJeocIprDrCTXFdo0gcN-V25kwzWG4cdNARKj1w7plxBe7QZGk6TgCR-gvvAQn_Fi7wOhY5glwTMvKwN5TsB7ND-c4wW8FkScoYKixsj8Y84JeGdMp18hrYmO7P6xFjg": "ed83c23e1b7d.png",
+            "images/twt_ds1/4.png": "f1fb45d0da62.png"
+          }
+        },
+        {
+          "number": 5,
+          "section": "CSE 2027-Topicwise Test-20 (Data Structure-1)",
+          "question_type": null,
+          "text": "Question No. 5\nBookmark\n\nConsider the following Doubly Linked List:\n\n\n\n\nIf head points to the first node of the linked list then what will be the output of the following node?\n\n1head=head->next->next->next->prev;\n2head->next->next->prev=head;\n3printf(\"%d\",head->next->next->prev->next->value);\n\n1\n3\n5\n7\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: D",
+          "html_file": "question_005.html",
+          "images": [
+            {
+              "src": "https://lh6.googleusercontent.com/0Ls5DjJ0cfyFry2hINdIAxmGw8lvj_gjx7pW6dTykz9p_RB5MS4m3zlVrtnec7ahG3MDNurT3B678z4XtZDNnT9ZZlgKvBT_-B7fFHygjqOQpJCaMGkRHEQ17_dcC6lo8AOP5xVVXP4jMk3JCQ",
+              "alt": "",
+              "width": "624",
+              "height": "37"
+            },
+            {
+              "src": "https://test.mohitwithglasses.art/images/twt_ds1/5.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://lh6.googleusercontent.com/0Ls5DjJ0cfyFry2hINdIAxmGw8lvj_gjx7pW6dTykz9p_RB5MS4m3zlVrtnec7ahG3MDNurT3B678z4XtZDNnT9ZZlgKvBT_-B7fFHygjqOQpJCaMGkRHEQ17_dcC6lo8AOP5xVVXP4jMk3JCQ": "c091165d5847.png",
+            "images/twt_ds1/5.png": "f2600bef901c.png"
+          }
+        },
+        {
+          "number": 6,
+          "section": "CSE 2027-Topicwise Test-20 (Data Structure-1)",
+          "question_type": null,
+          "text": "Question No. 6\nBookmark\n1struct node{\n2    int data;\n3    struct node *next;\n4}\n5void print(struct node *ptr)\n6{\n7    if(ptr)\n8    {\n9        printf(\"%d \",ptr->data);\n10        do {\n11            printf(\"%d \",ptr->data);\n12        }\n13        while(ptr->next);\n14    }\n15}\n16 \n\n\nWhat is the output, if the address of the first node of singly linked list \n1\n→\n2\n→\n3\n→\n4\n→\n5\n is passed in the above C code?\n\n1\n2\n3\n4\n5\n1\n1\n2\n3\n4\n5\n1\n1\n2\n3\n4\n5\n5\nNone of these\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: D",
+          "html_file": "question_006.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/twt_ds1/6.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "images/twt_ds1/6.png": "a6f019dac6e4.png"
+          }
+        },
+        {
+          "number": 7,
+          "section": "CSE 2027-Topicwise Test-20 (Data Structure-1)",
+          "question_type": null,
+          "text": "Question No. 7\nBookmark\n\nConsider the following code fragment.\n\n1struct node {\n2    int data;\n3    struct node *next;\n4};\n5    struct node *curr, *prev, *next;\n6    //front is pointing to the head of the linked list as shown\n7       in figure.\n8    curr = front;\n9    next = curr->next;\n10    prev = NULL;\n11    while (curr != NULL) {\n12    (*)\n13}\n14front = prev;\n\n\nWhich code must be added in the part marked (*) so the above code correctly inverts a non-empty singly linked list? See the figure to understand what ”invert” means.\n\n\n1next->next = prev; prev = curr; curr = next; \n2if (next != NULL) next = next->next;\n\n\n1curr->next= prev; prev = curr; curr = next; \n2if (next != NULL) next = next->next;\n\n\nCORRECT ANSWER\n1next->next=curr; prev = curr; curr = next; \n2if (next != NULL) next = next->next;\n\n\n1prev = curr; curr = next; curr->next= prev; \n2if (next != NULL) next = next->next;\n\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B",
+          "html_file": "question_007.html",
+          "images": [
+            {
+              "src": "https://lh5.googleusercontent.com/ExMplg9UNY-Df-uR_21bRFcr2ebe_V0MpzLyk6rKzmuPhGTGCZ-Bae9rDxak9bucs4lZO7wDhHfUPY1035kA_lIjo8o8feu7hLWLuTmDxe_JRZESbSddAj-kJXTyavSHvkaDfULmuMtL-XJOSw",
+              "alt": "",
+              "width": "756",
+              "height": "62"
+            },
+            {
+              "src": "https://test.mohitwithglasses.art/images/twt_ds1/7.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://lh5.googleusercontent.com/ExMplg9UNY-Df-uR_21bRFcr2ebe_V0MpzLyk6rKzmuPhGTGCZ-Bae9rDxak9bucs4lZO7wDhHfUPY1035kA_lIjo8o8feu7hLWLuTmDxe_JRZESbSddAj-kJXTyavSHvkaDfULmuMtL-XJOSw": "6b740676776a.png",
+            "images/twt_ds1/7.png": "bfb12bdf52c6.png"
+          }
+        },
+        {
+          "number": 8,
+          "section": "CSE 2027-Topicwise Test-20 (Data Structure-1)",
+          "question_type": null,
+          "text": "Question No. 8\nBookmark\n\nThe following code is intended to remove a node p from a doubly linked list. Assume that we know that p is in the list, so the list is not empty.\n\n1struct node {\n2    char value;\n3    struct node *next;\n4    struct node *prev;\n5};\n6struct node *prev *succ;\n7prev = p->prev;\n8succ = p->next;\n9if (p == front) {\n10    front = front->next;\n11    if (front == NULL) rear = NULL;\n12    else front->prev = NULL;\n13}\n14else prev->next = succ;\n15if (p == rear) {\n16    rear = rear->next;\n17    rear->next = NULL;\n18}\n19else succ->prev = prev;\n\n\nGiven three linked lists (a),(b), and (c) as shown below.\n\n\n\nMark the correct option(s).\n\nCode will crash on linked list (a)\nCode will crash on linked list (b)\nCORRECT ANSWER\nCode will crash on linked list (c)\nCORRECT ANSWER\nCode will not crash on any of the given linked lists\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B, C",
+          "html_file": "question_008.html",
+          "images": [
+            {
+              "src": "https://lh5.googleusercontent.com/XPGFupKtI_QF0e9Y3NAHHFagNXJ2gn0RGUDpVVmdFYAxh5tcawigOXLK_zDdG_Pcnkygy5kY7R5sVtVhVf0ub-bVT_sO81sQ1i4BldjDjLKPEcJiMhm8mMg2-Q6xycN_x8laaDHxZOvSK4ZfSw",
+              "alt": "",
+              "width": "875",
+              "height": "125"
+            },
+            {
+              "src": "https://test.mohitwithglasses.art/images/twt_ds1/8.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://lh5.googleusercontent.com/XPGFupKtI_QF0e9Y3NAHHFagNXJ2gn0RGUDpVVmdFYAxh5tcawigOXLK_zDdG_Pcnkygy5kY7R5sVtVhVf0ub-bVT_sO81sQ1i4BldjDjLKPEcJiMhm8mMg2-Q6xycN_x8laaDHxZOvSK4ZfSw": "cbcf78a98481.png",
+            "images/twt_ds1/8.png": "5d30249b1745.png"
+          }
+        },
+        {
+          "number": 9,
+          "section": "CSE 2027-Topicwise Test-20 (Data Structure-1)",
+          "question_type": null,
+          "text": "Question No. 9\nBookmark\n\nConsider a mutual pair of recursive functions g() and h().\n\n1int g(struct node *l) {\n2    if (l == NULL || l->next == NULL) return 1;\n3    if (l->value < l->next->value) return h(l->next);\n4    else return 0;\n5}\n6 \n7int h(struct node *l) {\n8    if (l == NULL || l->next == NULL) return 1;\n9    if (l->value > l->next->value) return g(l->next);\n10    else return 0;\n11}\n\n\nLet head be a pointer to a singly linked list having at least \n3\n nodes.\n\nWhen will the expression (g(head) || h(head)) return \n1\n or \n0\n?\n\ng(head) || h(head) is \n1\n if the linked list is in ascending order.\ng(head) || h(head) is \n1\n if the linked list is in descending order.\ng(head) || h(head) is \n1\n for every unsorted linked list.\ng(head) || h(head) is \n1\n for the linked list \n1\n→\n3\n→\n2\n→\n4\n→\n0\n→\n6\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: D",
+          "html_file": "question_009.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/twt_ds1/9.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "images/twt_ds1/9.png": "3924af7e3910.png"
+          }
+        },
+        {
+          "number": 10,
+          "section": "CSE 2027-Topicwise Test-20 (Data Structure-1)",
+          "question_type": null,
+          "text": "Question No. 10\nBookmark\n\nConsider the following function that takes reference to head of a Doubly Linked List as parameter. Assume that a node of doubly linked list has previous pointer as \nprev\n and next pointer as \nnext\n.\n\n1void fun(struct node **head_ref) \n2{ \n3    struct node *temp=NULL; \n4    struct node *current=*head_ref; \n5    while(current!=NULL) \n6    { \n7        temp=current->prev; \n8        current->prev=current->next; \n9        current->next=temp; \n10        current=current->prev; \n11    } \n12    if(temp!=NULL) \n13        *head_ref=temp->prev; \n14} \n\n\nAssume that reference of head of following doubly linked list is passed to above function\n\n1\n↔\n2\n↔\n3\n↔\n4\n↔\n5\n↔\n6\n . What should be the modified linked list after the function call?\n\n2\n↔\n1\n↔\n4\n↔\n3\n↔\n6\n↔\n5\n5\n↔\n4\n↔\n3\n↔\n2\n↔\n1\n↔\n6\n6\n↔\n5\n↔\n4\n↔\n3\n↔\n2\n↔\n1\nCORRECT ANSWER\n6\n↔\n5\n↔\n4\n↔\n3\n↔\n1\n↔\n2\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C",
+          "html_file": "question_010.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/twt_ds1/10.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/twt_ds1/10.png": "e2b40fd39368.png",
+            "images/twt_ds1/10.png": "e2b40fd39368.png"
+          }
+        },
+        {
+          "number": 11,
+          "section": "CSE 2027-Topicwise Test-20 (Data Structure-1)",
+          "question_type": null,
+          "text": "Question No. 11\nBookmark\n\nConsider the following function Merge() that takes the head of two linked lists.\n\n1struct node {\n2    int value;\n3    struct node *next;\n4};\n5typedef struct node Node;\n6 \n7Node * Merge(Node * head1, Node * head2) {\n8    if (head1 == NULL) return head2;\n9    if (head2 == NULL) return head1;\n10    Node * head = NULL;\n11    if (head1 -> value < head2 -> value) {\n12        head = head1;\n13        head -> next = Merge(head1 -> next, head2);\n14    }\n15    else if (head1 -> value > head2 -> value) {\n16        head = head2;\n17        head -> next = Merge(head1, head2 -> next);\n18    }\n19return head;\n20}\n\n\nAssume that the input lists are correctly sorted. Which of the following are some of the possible behaviors when Merge() is executed with well-formed and valid inputs? Correctly merged linked list is merged sorted linked list.\n\nThe function will produce a correctly merged linked list.\nThe function may lead to a null pointer dereference.\nThe function may result in an incorrectly merged linked list.\nCORRECT ANSWER\nMerge() will work on the following two lists.\n\n\nList\n1\n:\n1\n→\n3\n→\n5\n→\n7\n→\nNull\n\n\n\nList\n2\n:\n2\n→\n4\n→\n6\n→\n8\n→\n10\n→\n12\n→\nNull\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C, D",
+          "html_file": "question_011.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/twt_ds1/11.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "images/twt_ds1/11.png": "9ab103c16124.png"
+          }
+        },
+        {
+          "number": 12,
+          "section": "CSE 2027-Topicwise Test-20 (Data Structure-1)",
+          "question_type": null,
+          "text": "Question No. 12\nBookmark\n\nConsider the following program. printlist() is a function that takes the head of a linked list and prints all nodes values separated by comma. Node is typedefed singly linked list type struct.\n\n1void insert1(Node *head,int data)\n2{\n3    Node *NewNode= (Node *)malloc(sizeof(Node));\n4    NewNode->value=data;\n5    NewNode->next=head;\n6    head=NewNode;\n7}\n8void insert2(Node **head_ref,int data)\n9{\n10    Node *NewNode= (Node *)malloc(sizeof(Node));\n11    NewNode->value=data;\n12    NewNode->next=*(head_ref);\n13    *(head_ref)=NewNode;\n14}\n15int main()\n16{\n17    /* create a linked list 1->2->3->4->5 \n18and head points to the first node.*/\n19    insert1(head,9);\n20    printlist(head); //Line X\n21 \n22    //The list is restored to its initial state\n23 \n24    insert2(&head,9);\n25    printlist(head); //Line Y\n26}\n\n\nWhich of the following is/are true about the above program?\n\nLine \nX\n prints \n9\n,\n1\n,\n2\n,\n3\n,\n4\n,\n5\nLine \nY\n prints \n9\n,\n1\n,\n2\n,\n3\n,\n4\n,\n5\nCORRECT ANSWER\nLine \nX\n prints \n1\n,\n2\n,\n3\n,\n4\n,\n5\nCORRECT ANSWER\nLine \nY\n prints \n1\n,\n2\n,\n3\n,\n4\n,\n5\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B, C",
+          "html_file": "question_012.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/twt_ds1/12.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/twt_ds1/12.png": "0f8082c8ff42.png",
+            "images/twt_ds1/12.png": "0f8082c8ff42.png"
+          }
+        },
+        {
+          "number": 13,
+          "section": "CSE 2027-Topicwise Test-20 (Data Structure-1)",
+          "question_type": null,
+          "text": "Question No. 13\nBookmark\n\nConsider the following function fun() that takes the head of a linked list.\n\n1struct node {\n2    int value;\n3    struct node *next;\n4};\n5typedef struct node Node;\n6 \n7int fun(Node *head){\n8    if(head== NULL) return 1;\n9    Node *p,*q;\n10    p = head;\n11    q = p->next;\n12    while(q!=NULL && q!=p){\n13        q = q->next;\n14    if(q==NULL) return 1;\n15    q = q->next;\n16    p = p->next;\n17    }\n18return (q==NULL);\n19}\n\n\n\nWe say, a linked list has a loop if the last node of linked list points to some node of linked list and does not point to NULL.\n\nWhat does the above function do?\n\nReturns \n0\n is there is loop in linked list\nCORRECT ANSWER\nReturns \n1\n is there is loop in linked list\nReturns \n0\n is length of the linked list is even\nFunction may go to infinite loop if there is a loop in linked list\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A",
+          "html_file": "question_013.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/twt_ds1/13.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "images/twt_ds1/13.png": "ce0b4d8d850a.png"
+          }
+        },
+        {
+          "number": 14,
+          "section": "CSE 2027-Topicwise Test-20 (Data Structure-1)",
+          "question_type": null,
+          "text": "Question No. 14\nBookmark\n\nConsider the following function foo() which takes the head pointer of two singly-linked lists.\n\n1struct node *foo(struct node *head1, struct node *head2)\n2{\n3    struct node *final, *temp;\n4    if (head1 == NULL) return head2;\n5    if (head2 == NULL) return head1;\n6    temp = foo(head1->next, head2->next);\n7    final = head1;\n8    head1 -> next = head2;\n9    head2 -> next = temp;\n10    return final;\n11}\n\n\n\nWhat will be the final linked list returned by foo() if executed upon following linked lists?\n\n1\n,\n2\n,\n3\n,\n4\n,\n5\n,\n7\n,\n8\n,\n9\n,\n10\n1\n,\n2\n,\n3\n,\n4\n,\n5\n,\n7\n,\n8\n,\n10\n,\n9\n,\n10\n1\n,\n2\n,\n3\n,\n4\n,\n5\n,\n8\n,\n7\n,\n10\n,\n9\n,\n10\nCORRECT ANSWER\nNone of these\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C",
+          "html_file": "question_014.html",
+          "images": [
+            {
+              "src": "https://lh6.googleusercontent.com/77vc76YU2XsivCfNo_9oLPh3-wy9gMdxzJ3MHG0LvFIBSzCXWkWQVXDQuJnu8f3cATsyEnH1JZVN5SxsnnKsTXKJYBgEJR3v6aWWSNjyoTFw_d4RD48ypwaRk6iGl4ulneXwCf_85pJroNRE7Q",
+              "alt": "",
+              "width": "624",
+              "height": "43"
+            },
+            {
+              "src": "https://lh3.googleusercontent.com/6bGoQUB2SETmuz8EmIDLC_ys09NX-W8eNYKtbE9kfS5U8OmNB02qqTphTPVti1ZpNaEdfv5hPMmCByWwoBFjxJGj2txD_i4SK07o7BS-C-A2TTSDEBE7_ezYlCJdLgGHO3Bx-UuxGFW4G9W7Kg",
+              "alt": "",
+              "width": "407",
+              "height": "43"
+            },
+            {
+              "src": "https://test.mohitwithglasses.art/images/twt_ds1/14.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://lh6.googleusercontent.com/77vc76YU2XsivCfNo_9oLPh3-wy9gMdxzJ3MHG0LvFIBSzCXWkWQVXDQuJnu8f3cATsyEnH1JZVN5SxsnnKsTXKJYBgEJR3v6aWWSNjyoTFw_d4RD48ypwaRk6iGl4ulneXwCf_85pJroNRE7Q": "43a63e2095bd.png",
+            "https://lh3.googleusercontent.com/6bGoQUB2SETmuz8EmIDLC_ys09NX-W8eNYKtbE9kfS5U8OmNB02qqTphTPVti1ZpNaEdfv5hPMmCByWwoBFjxJGj2txD_i4SK07o7BS-C-A2TTSDEBE7_ezYlCJdLgGHO3Bx-UuxGFW4G9W7Kg": "60fda93b48d7.png",
+            "images/twt_ds1/14.png": "bda10c376812.png"
+          }
+        },
+        {
+          "number": 15,
+          "section": "CSE 2027-Topicwise Test-20 (Data Structure-1)",
+          "question_type": null,
+          "text": "Question No. 15\nBookmark\n\nA doubly linked list is declared as:\n\n1struct Node {\n2    int Value;\n3    struct Node *prev;\n4    struct Node *next;\n5};\n\n\nWhich of the following segment of code deletes the node pointed to by \nX\n from the doubly linked list, if it is assumed that \nX\n points to neither the first nor the last node of the list?\n\nX\n→\n prev \n→\n next \n=\nX\n→\n next \n;\nX\n→\n next \n→\n prev \n=\nX\n→\n prev; free(X);\nCORRECT ANSWER\nX\n→\n prev.next \n=\nX\n→\n next \n;\n𝑋\n.\n next \n→\n prev \n=\nX\n→\n prev; free(X);\nX\n→\n.\n prev \n→\n next \n=\nX\n.\nprev \n;\nX\n→\n next.prev \n=\nX\n.\nprev; free(X);\nX\n→\n prev \n→\n next \n=\nX\n→\n prev \n;\nX\n→\n next \n→\n prev \n=\nX\n→\n next; free(X);\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A",
+          "html_file": "question_015.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/twt_ds1/15.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "images/twt_ds1/15.png": "76d56e916353.png"
+          }
+        }
+      ]
+    }
+  ]
+}

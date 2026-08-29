@@ -1,0 +1,933 @@
+{
+  "test_name": "DEMO 2027-Topicwise Test-6 (Database-1)",
+  "source_url": "https://test.mohitwithglasses.art/",
+  "rendering": {
+    "external_stylesheets": [
+      "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css",
+      "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.css",
+      "https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap",
+      "https://test.mohitwithglasses.art/css/style.css?v=5",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/skins/moono-lisa/editor.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/scayt/skins/moono-lisa/scayt.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/scayt/dialogs/dialog.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/tableselection/styles/tableselection.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/dialog/styles/dialog.css?t=N5UC"
+    ],
+    "downloaded_stylesheets": [
+      "@import url(\"styles/source_001.css\");",
+      "@import url(\"styles/source_002.css\");",
+      "@import url(\"styles/source_003.css\");",
+      "@import url(\"styles/source_004.css\");",
+      "@import url(\"styles/source_005.css\");",
+      "@import url(\"styles/source_006.css\");",
+      "@import url(\"styles/source_007.css\");",
+      "@import url(\"styles/source_008.css\");",
+      "@import url(\"styles/source_009.css\");",
+      "@import url(\"styles/inline.css\");"
+    ],
+    "inline_style_blocks": 7
+  },
+  "sections": [
+    {
+      "name": "DEMO 2027-Topicwise Test-6 (Database-1)",
+      "question_count": 17,
+      "questions": [
+        {
+          "number": 1,
+          "section": "DEMO 2027-Topicwise Test-6 (Database-1)",
+          "question_type": null,
+          "text": "Question No. 1\nBookmark\nConsider the following statements about the relational data model:\nS1 : A foreign key attribute can take NULL values even when it participates in a composite foreign key.\nS2 : If a foreign key in a relation R references a candidate key of another relation, then every non-NULL value of the foreign key must match some tuple in the referenced relation.\n\nWhich of the above statements are correct?\nS1 is false and S2 is true\nBoth S1 and S2 are true\nCORRECT ANSWER\nS1 is true and S2 is false\nBoth S1 and S2 are false\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B\nIn relational model, a composite foreign key can have NULLs. However, referential integrity is enforced only when all components are non-NULL. Partial NULLs are generally allowed (unless explicitly restricted). So, S1 is correct.\n\nA foreign key can reference a candidate key (not only primary key).\nEvery non-NULL foreign key value must match a value in the referenced relation. So, S2 is correct.",
+          "html_file": "question_001.html",
+          "images": [],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 2,
+          "section": "DEMO 2027-Topicwise Test-6 (Database-1)",
+          "question_type": null,
+          "text": "Question No. 2\nBookmark\nConsider a relation schema X with attributes (P, Q, R, S, T, U) and functional dependency set that holds on X :\nF = {U → PT, P → Q, Q → PST, PS → Q, QST → PS}\n\nHow many number of super keys ________?\nYour Answer: Not Attempted\nCorrect Answer Range: 16 to 16\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 16 to 16",
+          "html_file": "question_002.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/js/questions/database-1/19.png",
+              "alt": "Detailed Solution",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "js/questions/database-1/19.png": "59fa04863d00.png"
+          }
+        },
+        {
+          "number": 3,
+          "section": "DEMO 2027-Topicwise Test-6 (Database-1)",
+          "question_type": null,
+          "text": "Question No. 3\nBookmark\nIn a relation, R, an attribute “B” of R is said to be fully functionally dependent on an attribute or set of attributes “A” of R if B is functionally dependent on A but not functionally dependent on any proper subset of A.\nConsider a relation S in which for every functional dependency X → Y, either X is a superkey or every attribute of Y is a prime attribute. What is necessarily true for S?\nRelation S is not in 2NF.\nRelation S is in 2NF and 3NF.\nCORRECT ANSWER\nRelation S is not in 3NF\nRelation S is neither in 2NF nor in 3NF.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B\nGiven:\nFor every functional dependency X → Y in relation S:\nEither X is a superkey, OR.\nEvery attribute of Y is a prime attribute.\nA relation is in 3NF if for every FD X → A, at least one holds:\nX is a superkey, OR.\nA is a prime attribute.\nThe given condition is exactly this definition (extended to set Y).\nTherefore, relation S is in 3NF.\nWe know, 3NF = 2NF\nReason: 3NF eliminates:\nPartial dependency (2NF requirement).\nTransitive dependency (extra condition)\nTherefore, relation S is also in 2NF.",
+          "html_file": "question_003.html",
+          "images": [],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 4,
+          "section": "DEMO 2027-Topicwise Test-6 (Database-1)",
+          "question_type": null,
+          "text": "Question No. 4\nBookmark\nMatch List-I with List-II and select the correct answer using the codes given below the lists:\n(a)\nCORRECT ANSWER\n(b)\n(c)\n(d)\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A\n2NF can't have partial functional dependencies.\n3NF can't have transitive dependencies.\n4NF deals with multi-valued dependencies.\n5NF deals with join dependencies.",
+          "html_file": "question_004.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/js/questions/database-1/14.png",
+              "alt": "Question diagram",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "js/questions/database-1/14.png": "f0a8dcb0cac3.png"
+          }
+        },
+        {
+          "number": 5,
+          "section": "DEMO 2027-Topicwise Test-6 (Database-1)",
+          "question_type": null,
+          "text": "Question No. 5\nBookmark\nConsider relation schema R(A, B, C, D) and the two sets of functional dependency:\nS1 : {A → B, AB → C, AC → D, B → C, B → A}\nS2 : {AB → D, AC → B, B → D, BD → C}\nWhich of the following is true?\nS2 covers S1\nS1 and S2 are equivalent\nS1 covers S2\nCORRECT ANSWER\nNone of these\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C",
+          "html_file": "question_005.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/js/questions/database-1/13.png",
+              "alt": "Detailed Solution",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "js/questions/database-1/13.png": "56de60d674c3.png"
+          }
+        },
+        {
+          "number": 6,
+          "section": "DEMO 2027-Topicwise Test-6 (Database-1)",
+          "question_type": null,
+          "text": "Question No. 6\nBookmark\nIdentify the minimal cover for the following FD set:\n{A → BC, C → A, BC → D, ACD → B, BE → C, EC → FA, CF → BD, D → E}\n{A → BC, C → ADF, D → E, BE → C}\nCORRECT ANSWER\n{A → BC, C → ADEF, D → E, BE → C}\n{A → BC, C → ADF, E → D, BE → C}\n{A → C, C → ADF, D → E, BE → C}\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A\nOption (a) is the minimal/canonical cover of given FD set.",
+          "html_file": "question_006.html",
+          "images": [],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 7,
+          "section": "DEMO 2027-Topicwise Test-6 (Database-1)",
+          "question_type": null,
+          "text": "Question No. 7\nBookmark\nConsider R(A, B, C, D, E) be a relation schema with the following functional dependencies:\nF = {A → BC, CD → E, B → D, E → A}\nWhich of the following is true for decomposition of R into (A, B, C) and (C, D, E)?\nLossless join but not dependency preserving.\nNot lossless join but dependency preserving.\nLossless join and dependency preserving.\nNeither lossless join nor dependency preserving.\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: D\nR1 = {A, B, C} and R2 = {C, D, E}\nR1 ∩ R2 = {C} and C is not a key for either R1 or R2.\nHence decomposition is not lossless join.\nE → A and B → D are not preserved in decomposition.\nHence it is not dependency preserving.",
+          "html_file": "question_007.html",
+          "images": [],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 8,
+          "section": "DEMO 2027-Topicwise Test-6 (Database-1)",
+          "question_type": null,
+          "text": "Question No. 8\nBookmark\nGiven a relation R(A, B, C, D, E) with functional dependencies:\nF = {AB → C, CD → E, C → A, C → D, D → B}\nWhich of the following statements are correct?\nBoth {BD} and {BC} are candidate keys.\nTotal number of candidate keys are 3.\nCORRECT ANSWER\nThe set of prime attribute is {A, B, C, D}.\nCORRECT ANSWER\nBoth {AD} and {AB} are candidate keys.\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B, C, D\n{AB}+ = {A B C D E}\n{AD}+ = {A B C D E}\n{C}+ = {A B C D E}\nTotal number of candidate = 3\n{AB, AD, C} are candidate keys.\n{A, B, C, D} are prime attribute.\nE is non-prime attribute because it does not appear in any candidate key.",
+          "html_file": "question_008.html",
+          "images": [],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 9,
+          "section": "DEMO 2027-Topicwise Test-6 (Database-1)",
+          "question_type": null,
+          "text": "Question No. 9\nBookmark\nWhich of the following statements is/are correct?\nA hash index can be implemented as a sparse index to save space.\nAn unclustered tree index is I/O efficient for searching a key attribute.\nCORRECT ANSWER\nA dense index contains an index record for every search key value in the file.\nCORRECT ANSWER\nA sparse index must contain an entry for every record in the data file.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B, C\nSearching a single key requires traversing the tree (logarithmic I/Os) + one random access to fetch the record. This is considered efficient for a single key search. So, option (a) is correct.\nHash indexes require a mapping for every key to locate its bucket. Sparse indexing would break this mapping → not possible. So, option (b) is incorrect.\nDense index has an entry for every key, allowing direct access. So, option (c) is correct.\nSparse index contains entries for some keys only, usually one per block. So, option (d) is incorrect.",
+          "html_file": "question_009.html",
+          "images": [],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 10,
+          "section": "DEMO 2027-Topicwise Test-6 (Database-1)",
+          "question_type": null,
+          "text": "Question No. 10\nBookmark\nConsider the following statements:\nS1 : B+ tree indexes are more efficient for range queries than B-tree indexes.\nS2 : In a B+ tree, the non-leaf nodes store only search keys and child pointers, whereas in a B-tree, non-leaf nodes must also store pointers to the actual data records.\n\nWhich of the above statements are correct?\nOnly S2 is true\nBoth S1 and S2 are true\nCORRECT ANSWER\nNeither S1 nor S2 is true\nOnly S1 is true\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B\nIn a B+ tree, all actual records are stored at the leaf level. Leaf nodes are linked sequentially, enabling efficient traversal for range queries. In a B-tree, records may be present in internal nodes, making sequential access less efficient. So, S1 is correct.\nIn a B+ tree: Internal (non-leaf) nodes store only search keys and child pointers.\nIn a B-tree: Internal nodes can store keys along with pointers to actual data records (or the records themselves depending on implementation).\nSo the distinction made in the statement is conceptually correct in standard database indexing context. So, S2 is correct.",
+          "html_file": "question_010.html",
+          "images": [],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 11,
+          "section": "DEMO 2027-Topicwise Test-6 (Database-1)",
+          "question_type": null,
+          "text": "Question No. 11\nBookmark\nFind minimum number of tables for given ERD to satisfy BCNF.\n2 tables\n3 tables\n4 tables\nCORRECT ANSWER\n5 tables\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C",
+          "html_file": "question_011.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/js/questions/database-1/9.png",
+              "alt": "Question diagram",
+              "width": null,
+              "height": null
+            },
+            {
+              "src": "https://test.mohitwithglasses.art/js/questions/database-1/10.png",
+              "alt": "Detailed Solution",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "js/questions/database-1/9.png": "3d11b5c667b2.png",
+            "js/questions/database-1/10.png": "dfd3153bb2b6.png"
+          }
+        },
+        {
+          "number": 12,
+          "section": "DEMO 2027-Topicwise Test-6 (Database-1)",
+          "question_type": null,
+          "text": "Question No. 12\nBookmark\nAmy and Bob are working on a project vehicle rental system, they have a file consisting of 10000 records, having block size 1024 bytes, record size 100 bytes. Search key size 9 bytes, pointer 7 bytes. They want to implement single level indexing. Bob suggested to implement 1st level index using dense index, however Amy suggested to implement sparse index. How many blocks are saved by Amy considering only 1st level index ________?\nYour Answer: Not Attempted\nCorrect Answer Range: 141 to 141\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 141 to 141\n\n\n",
+          "html_file": "question_012.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/js/questions/database-1/7.png",
+              "alt": "Detailed Solution",
+              "width": null,
+              "height": null
+            },
+            {
+              "src": "https://test.mohitwithglasses.art/js/questions/database-1/8.png",
+              "alt": "Detailed Solution",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "js/questions/database-1/7.png": "da6ac36c9fe9.png",
+            "js/questions/database-1/8.png": "5248ffc87229.png"
+          }
+        },
+        {
+          "number": 13,
+          "section": "DEMO 2027-Topicwise Test-6 (Database-1)",
+          "question_type": null,
+          "text": "Question No. 13\nBookmark\nFollowing table has two attributes Employee_id and Manager_id, where Employee_id is a primary key and Manager_id is a foreign key referencing Employee id with on-delete cascade.\nOn deleting the tuple (20, 40), the set of other tuples that must be deleted to maintain, the referential integrity of table is\n(30, 35), (50, 20) and (35, 20) only\nCORRECT ANSWER\n(40, 45) and (25, 40) only\n(30, 35) and (35, 20) only\n(40, 45), (25, 40) and (50, 20) only\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A",
+          "html_file": "question_013.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/js/questions/database-1/5.png",
+              "alt": "Question diagram",
+              "width": null,
+              "height": null
+            },
+            {
+              "src": "https://test.mohitwithglasses.art/js/questions/database-1/6.png",
+              "alt": "Detailed Solution",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "js/questions/database-1/5.png": "ab45a0132a30.png",
+            "js/questions/database-1/6.png": "e4ad052cfd80.png"
+          }
+        },
+        {
+          "number": 14,
+          "section": "DEMO 2027-Topicwise Test-6 (Database-1)",
+          "question_type": null,
+          "text": "Question No. 14\nBookmark\nWhich of the following statements are correct?\nA lossless-join and dependency-preserving decomposition into 3NF is always possible\nCORRECT ANSWER\nA prime attribute of a relation R is an attribute that appears in all candidate keys of R.\nAny relation with two attributes is in 4NF.\nCORRECT ANSWER\nNone of the above\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, C\nA relation with only two attributes cannot have non-trivial multivalued dependencies. 4NF removes non-trivial MVDs unless the determinant is a superkey. Since such MVDs cannot exist here, the relation is always in 4NF. So, option (a) is correct.\nThere exists a standard 3NF synthesis algorithm in DBMS. It guarantees a decomposition that is both lossless-join and dependency-preserving. Hence, such a decomposition is always possible. So, option (b) is correct.\nA prime attribute is defined as an attribute that appears in at least one candidate key. It is not required to be present in all candidate keys. Hence, the statement is incorrect. So, option (c) is incorrect.",
+          "html_file": "question_014.html",
+          "images": [],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 15,
+          "section": "DEMO 2027-Topicwise Test-6 (Database-1)",
+          "question_type": null,
+          "text": "Question No. 15\nBookmark\nConsider a B-tree in the given figure,\n where each node has atleast 2 and atmost 4 keys.\nKeys 6 and 21 are inserted into this tree in that order. The number of nodes (disregarding the links) present with exactly same structure given below in the tree after the two insertions is _______.\n\nYour Answer: Not Attempted\nCorrect Answer Range: 4 to 4\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 4 to 4\n\nHence, all the 4 nodes are present in the tree after the two insertion.",
+          "html_file": "question_015.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/js/questions/database-1/2.png",
+              "alt": "B-tree",
+              "width": null,
+              "height": null
+            },
+            {
+              "src": "https://test.mohitwithglasses.art/js/questions/database-1/3.png",
+              "alt": "Detailed Solution",
+              "width": null,
+              "height": null
+            },
+            {
+              "src": "https://test.mohitwithglasses.art/js/questions/database-1/4.png",
+              "alt": "Detailed Solution",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "js/questions/database-1/2.png": "72afd2f7b65c.png",
+            "js/questions/database-1/3.png": "3f788b9102b9.png",
+            "js/questions/database-1/4.png": "5d9f27dfc941.png"
+          }
+        },
+        {
+          "number": 16,
+          "section": "DEMO 2027-Topicwise Test-6 (Database-1)",
+          "question_type": null,
+          "text": "Question No. 16\nBookmark\nWhich of the following functional dependency in a relational database is/are correct?\n(A → B) implies (AC → B)\nCORRECT ANSWER\n(A → B and B → C) implies (A → C)\nCORRECT ANSWER\n(AB → C) implies (ADB → C)\nCORRECT ANSWER\n(AB → C) implies (A → C)\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, B, C\na.(A → B) ⇒ (AC → B)\nBy using Augmentation rule\nA → B ⇒ AC → BC\nAC → B\nSo, option (a) is correct.\n\nb.(A → B and B → C) implies (A → C)\nApply Transitivity rule:\nA → B, B → C ⇒ A → C\nSo, option (b) is correct.\n\nc.(AB → C) implies (ADB → C)\nUsing augmentation, we can add attributes to LHS:\nAB → C ⇒ ABD → C\n(ADB → C)\nSo, option (c) is correct.\n\nd.(AB → C) implies (A → C)\nThis tries to remove attribute B from LHS.\nNo such rule exists in functional dependencies.\nAB → C ⇒ A → C is not possible.\nSo, option (d) is incorrect.",
+          "html_file": "question_016.html",
+          "images": [],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {}
+        },
+        {
+          "number": 17,
+          "section": "DEMO 2027-Topicwise Test-6 (Database-1)",
+          "question_type": null,
+          "text": "Question No. 17\nBookmark\nConsider the following ER diagram:\nEnrollment mapping cardinality is many to many. While converting the ER diagram into a relational\nDBMS model, the relationship set enrollment is convert into a relation Enrollment(roll no, cid, enrollment_year)\nWhich of the following is primary key of enrollment?\n(roll no, cid)\nCORRECT ANSWER\n(roll no, enrollment_year)\n(cid, enrollment_year)\ncid\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A\nFor an M : N (Many-to-Many) relationship like Enrollment, the resulting relation must have a primary key consisting of the union of the primary keys of the participating entity sets.\nSince roll_no and cid uniquely identify each enrollment, the primary key is (roll_no, cid).",
+          "html_file": "question_017.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/js/questions/database-1/1.png",
+              "alt": "Question diagram",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "js/questions/database-1/1.png": "922a54977247.png"
+          }
+        }
+      ]
+    }
+  ]
+}

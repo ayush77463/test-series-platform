@@ -1,0 +1,1403 @@
+{
+  "test_name": "CSE 2027-Weekly Quiz Test-80 (DBMS-16 | Transaction and Concurrency)",
+  "source_url": "https://test.mohitwithglasses.art/",
+  "rendering": {
+    "external_stylesheets": [
+      "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css",
+      "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.css",
+      "https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap",
+      "https://test.mohitwithglasses.art/css/style.css?v=5",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/skins/moono-lisa/editor.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/scayt/skins/moono-lisa/scayt.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/scayt/dialogs/dialog.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/tableselection/styles/tableselection.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/dialog/styles/dialog.css?t=N5UC"
+    ],
+    "downloaded_stylesheets": [
+      "@import url(\"styles/source_001.css\");",
+      "@import url(\"styles/source_002.css\");",
+      "@import url(\"styles/source_003.css\");",
+      "@import url(\"styles/source_004.css\");",
+      "@import url(\"styles/source_005.css\");",
+      "@import url(\"styles/source_006.css\");",
+      "@import url(\"styles/source_007.css\");",
+      "@import url(\"styles/source_008.css\");",
+      "@import url(\"styles/source_009.css\");",
+      "@import url(\"styles/inline.css\");"
+    ],
+    "inline_style_blocks": 7
+  },
+  "sections": [
+    {
+      "name": "CSE 2027-Weekly Quiz Test-80 (DBMS-16 | Transaction and Concurrency)",
+      "question_count": 15,
+      "questions": [
+        {
+          "number": 1,
+          "section": "CSE 2027-Weekly Quiz Test-80 (DBMS-16 | Transaction and Concurrency)",
+          "question_type": null,
+          "text": "Question No. 1\nBookmark\n\nWhich of the following options is/are true?\n\nIf only the last two operations out of many in a committed transaction do not take effect, it is a violation of the Atomicity principle.\n \nCORRECT ANSWER\nInterleaving transactions is always faster than doing them one at a time.\n \nTransaction A reads from relation W, and Transaction B reads from relation W concurrently. They may possibly read any or all of W. This is considered a conflict.\n \nTransaction A writes to relation W, and Transaction B writes to relation W concurrently. They may possibly write to any or all of W. This is considered a conflict.\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, D",
+          "html_file": "question_001.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-dbms16/1.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/quiz/wqt-dbms16/1.png": "7954df74786b.png",
+            "/images/quiz/wqt-dbms16/1.png": "7954df74786b.png"
+          }
+        },
+        {
+          "number": 2,
+          "section": "CSE 2027-Weekly Quiz Test-80 (DBMS-16 | Transaction and Concurrency)",
+          "question_type": null,
+          "text": "Question No. 2\nBookmark\n\nThe following two transactions are run concurrently: \n𝑇\n1\n:\n𝑟\n1\n(\n𝐴\n)\n;\n𝑤\n1\n(\n𝐵\n)\n;\n𝑐\n1\n \n𝑇\n2\n:\n𝑤\n2\n(\n𝐴\n)\n;\n𝑟\n2\n(\n𝐵\n)\n;\n𝑐\n2\n Depending on the scheduler, we may get various combinations of the actions of \n𝑇\n1\n and \n𝑇\n2\n. One example of a resulting schedule could be \n𝑆\n:\n𝑟\n1\n(\n𝐴\n)\n;\n𝑤\n1\n(\n𝐵\n)\n;\n𝑤\n2\n(\n𝐴\n)\n;\n𝑟\n2\n(\n𝐵\n)\n;\n𝑐\n1\n;\n𝑐\n2\n How many interleavings of these two transactions are there?\n\nYour Answer: Not Attempted\nCorrect Answer Range: 20 to 20\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 20 to 20",
+          "html_file": "question_002.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-dbms16/2.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/quiz/wqt-dbms16/2.png": "9996c559b38c.png",
+            "/images/quiz/wqt-dbms16/2.png": "9996c559b38c.png"
+          }
+        },
+        {
+          "number": 3,
+          "section": "CSE 2027-Weekly Quiz Test-80 (DBMS-16 | Transaction and Concurrency)",
+          "question_type": null,
+          "text": "Question No. 3\nBookmark\n\nConsider the following two transactions: \n𝑇\n1\n:\n𝑟\n1\n(\n𝐴\n)\n;\n𝑤\n1\n(\n𝐴\n)\n;\n𝑟\n1\n(\n𝐵\n)\n;\n𝑤\n1\n(\n𝐵\n)\n ; \n𝑇\n2\n:\n𝑟\n2\n(\n𝐵\n)\n;\n𝑤\n2\n(\n𝐵\n)\n;\n𝑟\n2\n(\n𝐴\n)\n;\n𝑤\n2\n(\n𝐴\n)\n ; Among the possible schedules of the eight actions above, how many are conflict-equivalent to the serial order ( \n𝑇\n1\n,\n𝑇\n2\n)?\n\nYour Answer: Not Attempted\nCorrect Answer Range: 1 to 1\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 1 to 1",
+          "html_file": "question_003.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-dbms16/3.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-dbms16/3.png": "eacbe26c3f62.png"
+          }
+        },
+        {
+          "number": 4,
+          "section": "CSE 2027-Weekly Quiz Test-80 (DBMS-16 | Transaction and Concurrency)",
+          "question_type": null,
+          "text": "Question No. 4\nBookmark\n\nThis ACID property is something that an application builder has to be at least partly concerned with when writing their application code in order for the other ACID properties to ensure correctness despite other things that might go wrong when running in a multi-user and potentially failure-prone environment.\n\nAtomicity\n \nConsistency\n \nCORRECT ANSWER\nIsolation\n \nDurability\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B",
+          "html_file": "question_004.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-dbms16/4.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-dbms16/4.png": "6ed999739a1f.png"
+          }
+        },
+        {
+          "number": 5,
+          "section": "CSE 2027-Weekly Quiz Test-80 (DBMS-16 | Transaction and Concurrency)",
+          "question_type": null,
+          "text": "Question No. 5\nBookmark\n\nSuppose that \n5\n concurrent transactions are concurrently attempting to read the same record in a table holding bank account information. How many of these transactions will be able to read the record at one time under \n2\n PL?\n\nYour Answer: Not Attempted\nCorrect Answer Range: 5 to 5\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 5 to 5",
+          "html_file": "question_005.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-dbms16/5.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-dbms16/5.png": "404334d8cab1.png"
+          }
+        },
+        {
+          "number": 6,
+          "section": "CSE 2027-Weekly Quiz Test-80 (DBMS-16 | Transaction and Concurrency)",
+          "question_type": null,
+          "text": "Question No. 6\nBookmark\n\nWhich of the following schedules is/are conflict serializable and also recoverable?\n \n\n𝑇\n1\n:\n𝑅\n(\n𝑋\n)\n,\n𝑇\n2\n:\n𝑅\n(\n𝑋\n)\n,\n𝑇\n1\n:\n𝑊\n(\n𝑋\n)\n,\n𝑇\n1\n:\nCommit\n,\n𝑇\n2\n:\n𝑊\n(\n𝑋\n)\n,\n𝑇\n2\n:\nCommit\n\n \n𝑇\n1\n:\n𝑊\n(\n𝑋\n)\n,\n𝑇\n2\n:\n𝑅\n(\n𝑋\n)\n,\n𝑇\n1\n:\n𝑊\n(\n𝑋\n)\n,\n𝑇\n2\n:\nCommit\n,\n𝑇\n1\n:\nAbort\n\n \n𝑇\n1\n:\n𝑊\n(\n𝑋\n)\n,\n𝑇\n2\n:\n𝑅\n(\n𝑌\n)\n,\n𝑇\n1\n:\n𝑅\n(\n𝑌\n)\n,\n𝑇\n2\n:\n𝑅\n(\n𝑋\n)\n,\n𝑇\n1\n:\nCommit\n,\n𝑇\n2\n:\nCommit\n\n \nCORRECT ANSWER\n𝑇\n1\n:\n𝑅\n(\n𝑋\n)\n,\n𝑇\n2\n:\n𝑅\n(\n𝑋\n)\n,\n𝑇\n1\n:\nCommit\n,\n𝑇\n2\n:\n𝑊\n(\n𝑋\n)\n,\n𝑇\n2\n:\nCommit\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C, D",
+          "html_file": "question_006.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-dbms16/6.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/quiz/wqt-dbms16/6.png": "67f63abff689.png",
+            "/images/quiz/wqt-dbms16/6.png": "67f63abff689.png"
+          }
+        },
+        {
+          "number": 7,
+          "section": "CSE 2027-Weekly Quiz Test-80 (DBMS-16 | Transaction and Concurrency)",
+          "question_type": null,
+          "text": "Question No. 7\nBookmark\n\nConsider the following schedule \n𝑆\n of transactions \n𝑇\n1\n and \n𝑇\n2\n:\n\n$$ {\nT1\n\t\nT2\n\n\nRead(A)\n\n\nA = A – 10\n\n\t\nRead(A) \n\n\t\nTemp = A\n\n\t\nWrite(A)\n\n\t\nRead(B)\n\n\nWrite(A)\n\n\nRead(B)\n\n\nB = B + 10\n\n\nWrite(B)\n\n\t\nB = B + Temp\n\n\t\nWrite(B)\n} $$\n\nWhich of the following is TRUE about the schedule \n𝑆\n ?\n\n𝑆\n is serializable only as \n𝑇\n1\n,\n𝑇\n2\n\n \nCORRECT ANSWER\n𝑆\n is serializable only as \n𝑇\n2\n,\n𝑇\n1\n\n \n𝑆\n is serializable both as \n𝑇\n1\n,\n𝑇\n2\n and \n𝑇\n2\n,\n𝑇\n1\n\n \n𝑆\n is neither serializable as \n𝑇\n1\n,\n𝑇\n2\n nor as \n𝑇\n2\n,\n𝑇\n1\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A",
+          "html_file": "question_007.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-dbms16/7.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-dbms16/7.png": "d125202b34ce.png"
+          }
+        },
+        {
+          "number": 8,
+          "section": "CSE 2027-Weekly Quiz Test-80 (DBMS-16 | Transaction and Concurrency)",
+          "question_type": null,
+          "text": "Question No. 8\nBookmark\n\nConsider the following schedule \n𝑆\n of transactions \n𝑇\n1\n and \n𝑇\n2\n: $$\n𝑇\n1\n\t\n𝑇\n2\n\n\nRead\n(\n𝐴\n)\n\t\n\n𝐴\n=\n𝐴\n−\n10\n\t\n\t\nRead\n(\n𝐴\n)\n\n\t\nTemp\n=\n0.2\n∗\n𝐴\n\n\t\nWrite\n(\n𝐴\n)\n\n\t\nRead\n(\n𝐵\n)\n\n\nWrite\n(\n𝐴\n)\n\t\n\nRead\n(\n𝐵\n)\n\t\n\n𝐵\n=\n𝐵\n+\n10\n\t\n\nWrite\n(\n𝐵\n)\n\t\n\t\n𝐵\n=\n𝐵\n+\nTemp\n\n\t\nWrite\n(\n𝐵\n)\n$$ Assume that the initial values of \n𝐴\n=\n100\n and \n𝐵\n=\n200\n before the schedule starts executing. What will be the value of \n𝐴\n+\n𝐵\n after the schedule executes successfully?\n\nYour Answer: Not Attempted\nCorrect Answer Range: 310 to 310\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 310 to 310",
+          "html_file": "question_008.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-dbms16/8.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/quiz/wqt-dbms16/8.png": "ac25634078cd.png",
+            "/images/quiz/wqt-dbms16/8.png": "ac25634078cd.png"
+          }
+        },
+        {
+          "number": 9,
+          "section": "CSE 2027-Weekly Quiz Test-80 (DBMS-16 | Transaction and Concurrency)",
+          "question_type": null,
+          "text": "Question No. 9\nBookmark\n\nConsider the following schedule. Assume both A and B have a value of \n100\n before \n𝑇\n1\n begins.\n$$\n𝑇\n1\n\t\n𝑅\n(\n𝐵\n)\n\t\n𝑅\n(\n𝐴\n)\n\t\n𝐴\n=\n𝐴\n+\n100\n\t\n𝐵\n=\n𝐵\n+\n𝐴\n\t\n𝑊\n(\n𝐴\n)\n\t\n𝐵\n=\n𝐵\n+\n100\n\t\n𝑊\n(\n𝐵\n)\n\t\n𝐴\n=\n𝐴\n+\n𝐵\n\t\n𝑊\n(\n𝐴\n)\n\t\nCOM\n$$\nSuppose \n𝑇\n1\n starts and its execution is not atomic.\nWhich of the following are possible final states of \n𝐵\n?\n\n100\n\n \nCORRECT ANSWER\n200\n\n \n300\n\n \n400\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, D",
+          "html_file": "question_009.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-dbms16/9.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/quiz/wqt-dbms16/9.png": "a674317eaa3c.png",
+            "/images/quiz/wqt-dbms16/9.png": "a674317eaa3c.png"
+          }
+        },
+        {
+          "number": 10,
+          "section": "CSE 2027-Weekly Quiz Test-80 (DBMS-16 | Transaction and Concurrency)",
+          "question_type": null,
+          "text": "Question No. 10\nBookmark\n\nConsider the database for a web application being created to serve lower income patients in a new medical network, DontCare, being proposed by the recently elected leaders of a certain country. The primary keys for the two tables, Patient and Doctor, are pid and did, respectively.\n\n$$\npid\n\t\nlastname\n\t\nfirstname\n\t\nage\n\t\nspouse\n\t\nsymptoms\n\t\ndoc\n\n\n1\n\t\n𝐷\n𝑜\n𝑒\n\t\n𝐽\n𝑎\n𝑛\n𝑒\n\t\n30\n\t\nnull\n\t\n𝑛\n𝑜\n𝑛\n𝑒\n\t\n1002\n\n\n2\n\t\n𝑆\n𝑚\n𝑖\n𝑡\nℎ\n\t\n𝐿\n𝑎\n𝑢\n𝑟\n𝑎\n\t\n25\n\t\n3\n\t\n𝑐\nℎ\n𝑖\n𝑙\n𝑙\n𝑠\n\t\n1000\n\n\n3\n\t\n𝑆\n𝑚\n𝑖\n𝑡\nℎ\n\t\n𝐷\n𝑎\n𝑣\n𝑖\n𝑑\n\t\n24\n\t\n2\n\t\n𝑓\n𝑒\n𝑣\n𝑒\n𝑟\n\t\n1001\n\n\n4\n\t\n𝐿\n𝑒\n𝑒\n\t\n𝑅\n𝑖\n𝑐\nℎ\n𝑎\n𝑟\n𝑑\n\t\n40\n\t\nnull\n\t\n𝑛\n𝑜\n𝑛\n𝑒\n\t\n1000\n$$\n$$\ndid\n\t\nname\n\t\nspecialty\n\t\ncertyear\n\n\n1000\n\t\n𝐹\n𝑟\n𝑎\n𝑛\n𝑘\n𝑒\n𝑛\n𝑠\n𝑡\n𝑒\n𝑖\n𝑛\n\t\n𝑠\n𝑢\n𝑟\n𝑔\n𝑒\n𝑟\n𝑦\n\t\n1950\n\n\n1001\n\t\n𝐽\n𝑒\n𝑘\n𝑦\n𝑙\n𝑙\n\t\n𝑑\n𝑒\n𝑟\n𝑚\n𝑎\n𝑡\n𝑜\n𝑙\n𝑜\n𝑔\n𝑦\n\t\n1994\n\n\n1002\n\t\n𝐷\n𝑟\n𝑒\n\t\n𝑎\n𝑢\n𝑑\n𝑖\n𝑜\n𝑙\n𝑜\n𝑔\n𝑦\n\t\n2000\n$$\n\nNow consider the following SQL transactions that users might wish to run against this table:\n\n\\[\n\\begin{array}{l}\n\\textbf{\\underline{Transaction T1:}} \\[4pt]\n\n\\textbf{BEGIN TRANSACTION;} \\\n\n\\qquad \\textbf{INSERT INTO} \\ \\text{Patient} \\ \\textbf{VALUES} \\\n\\qquad\\qquad (5,\\ \\text{'Deere'},\\ \\text{'John'},\\ 52,\\ \\text{null},\\ \\text{'aches'},\\ 1000); \\\n\n\\qquad \\textbf{INSERT INTO} \\ \\text{Patient} \\ \\textbf{VALUES} \\\n\\qquad\\qquad (6,\\ \\text{'Doe'},\\ \\text{'John'},\\ 33,\\ 1,\\ \\text{'pains'},\\ 1000); \\\n\n\\qquad \\textbf{UPDATE} \\ \\text{Patient} \\\n\\qquad\\qquad \\textbf{SET} \\ \\text{spouse} = 6 \\ \\textbf{WHERE} \\ \\text{pid} = 1; \\\n\n\\textbf{END TRANSACTION;}\n\\end{array}\n\\]\n\\begin{array}{l}\n\\textbf{\\underline{Transaction T2:}} \\[8pt]\n\n\\textbf{BEGIN TRANSACTION} \\\n\n\\qquad \\textbf{SELECT} \\ \\text{COUNT}(*) \\\n\\qquad \\textbf{FROM} \\ \\text{Doctor d, Patient p} \\\n\\qquad \\textbf{WHERE} \\ d.did = p.doc \\\n\\qquad\\qquad \\textbf{AND} \\ d.name = \\text{'Frankenstein'}; \\\n\n\\textbf{END TRANSACTION;}\n\\end{array}\nSuppose that you were to run transactions \n𝑇\n1\n and \n𝑇\n2\n concurrently in different windows on your laptop, and further suppose that you wisely configured your database system's consistency level to be SERIALIZABLE. Select all of the possible numerical outcomes from \n𝑇\n2\n's query (depending on how it interleaves with \n𝑇\n1\n).\n\n1\n\n \nCORRECT ANSWER\n2\n\n \nCORRECT ANSWER\n3\n\n \nCORRECT ANSWER\n4\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, B, C",
+          "html_file": "question_010.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-dbms16/10.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/quiz/wqt-dbms16/10.png": "d75650382b47.png",
+            "/images/quiz/wqt-dbms16/10.png": "d75650382b47.png"
+          }
+        },
+        {
+          "number": 11,
+          "section": "CSE 2027-Weekly Quiz Test-80 (DBMS-16 | Transaction and Concurrency)",
+          "question_type": null,
+          "text": "Question No. 11\nBookmark\n\nWhich of the following options is/are false?\n\nDepending on what they are doing, it is possible for concurrent transactions to become involved in a deadlock under strict two-phase locking. If this happens, it can lead to an inconsistent database state.\n \nCORRECT ANSWER\nWound-wait always outperforms wait-die.\n \nCORRECT ANSWER\nWait-die always outperforms wound-wait.\n \nCORRECT ANSWER\nIf we know all records that each transaction will access, we can prevent deadlocks by imposing a total order on lock acquisitions.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, B, C",
+          "html_file": "question_011.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-dbms16/11.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-dbms16/11.png": "4263a90ec51d.png"
+          }
+        },
+        {
+          "number": 12,
+          "section": "CSE 2027-Weekly Quiz Test-80 (DBMS-16 | Transaction and Concurrency)",
+          "question_type": null,
+          "text": "Question No. 12\nBookmark\n\nWhich of the following options is/are false?\n\nFor any schedule, there is only one acceptable schedule. (An acceptable schedule is one that has the same outcome as some serial schedule.)\n \nCORRECT ANSWER\nWhen using locking for concurrency control, using two phase locking guarantees serializability.\n \nDeadlocks are an indication that the \"isolation\" property has been violated.\n \nCORRECT ANSWER\nUsing \n2\nPL protocol guarantees that there will be no deadlocks during a concurrent execution of transactions.\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, C, D",
+          "html_file": "question_012.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-dbms16/12.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-dbms16/12.png": "10fae3302eb4.png"
+          }
+        },
+        {
+          "number": 13,
+          "section": "CSE 2027-Weekly Quiz Test-80 (DBMS-16 | Transaction and Concurrency)",
+          "question_type": null,
+          "text": "Question No. 13\nBookmark\n\nIs the following schedule allowed by the \n2\nPL scheduler? Answer \n1\n if yes, otherwise \n0\n. $$\n𝑇\n1\n\t\n𝑋\n(\n𝐴\n)\n\t\t\t\t\t\t\t\t\t\n𝑆\n(\n𝐷\n)\n\n\n𝑇\n2\n\t\t\n𝑆\n(\n𝐴\n)\n\t\t\t\t\t\t\t\t\n\n𝑇\n3\n\t\t\t\n𝑋\n(\n𝐵\n)\n\t\t\t\t\t\n𝑆\n(\n𝐶\n)\n\t\n𝑋\n(\n𝐴\n)\n\t\n\n𝑇\n4\n\t\t\t\t\n𝑆\n(\n𝐶\n)\n\t\t\t\n𝑋\n(\n𝐴\n)\n\t\t\t\n\n𝑇\n5\n\t\t\t\t\t\n𝑆\n(\n𝐷\n)\n\t\n𝑋\n(\n𝐵\n)\n\t\t\t\t\n$$\n\nYour Answer: Not Attempted\nCorrect Answer Range: 1 to 1\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 1 to 1",
+          "html_file": "question_013.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-dbms16/13.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-dbms16/13.png": "4295107d192d.png"
+          }
+        },
+        {
+          "number": 14,
+          "section": "CSE 2027-Weekly Quiz Test-80 (DBMS-16 | Transaction and Concurrency)",
+          "question_type": null,
+          "text": "Question No. 14\nBookmark\n\nWhich of the following transactions preserves the consistency of the database that has the constraint \" \n𝐴\n must be less than \n𝐵\n\"? (Assume \n𝐴\n and \n𝐵\n are integers but not necessarily positive.)\n\nA\n:=\nA\n+\n2\n;\nB\n:=\nB\n+\n3\n\n \nCORRECT ANSWER\nA\n:=\n2\n∗\n \nA\n;\nB\n:=\n3\n∗\n \nB\n\n \nA\n:=\nB\n−\n1\n;\nB\n:=\nA\n+\nB\n\n \n𝐴\n:=\n𝐴\n−\n1\n;\n𝐵\n:=\n𝐴\n+\n𝐵\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A",
+          "html_file": "question_014.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-dbms16/14.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-dbms16/14.png": "58420ef931c7.png"
+          }
+        },
+        {
+          "number": 15,
+          "section": "CSE 2027-Weekly Quiz Test-80 (DBMS-16 | Transaction and Concurrency)",
+          "question_type": null,
+          "text": "Question No. 15\nBookmark\n\nWhich transactions are involved in a deadlock ?\n\n$$\n𝑇\n1\n\t\n𝑋\n(\n𝐴\n)\n\t\t\t\t\t\t\t\t\t\n𝑆\n(\n𝐷\n)\n\n\n𝑇\n2\n\t\t\n𝑆\n(\n𝐴\n)\n\t\t\t\t\t\t\t\t\n\n𝑇\n3\n\t\t\t\n𝑋\n(\n𝐵\n)\n\t\t\t\t\t\n𝑆\n(\n𝐶\n)\n\t\n𝑋\n(\n𝐴\n)\n\t\n\n𝑇\n4\n\t\t\t\t\n𝑆\n(\n𝐶\n)\n\t\t\t\n𝑋\n(\n𝐴\n)\n\t\t\t\n\n𝑇\n5\n\t\t\t\t\t\n𝑆\n(\n𝐷\n)\n\t\n𝑋\n(\n𝐵\n)\n\t\t\t\t\n$$\n\n𝑇\n1\n and \n𝑇\n2\n\n \n𝑇\n3\n and \n𝑇\n4\n\n \n𝑇\n5\n\n \nThere is no deadlock\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: D",
+          "html_file": "question_015.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-dbms16/15.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-dbms16/15.png": "7b84aebb18f0.png"
+          }
+        }
+      ]
+    }
+  ]
+}

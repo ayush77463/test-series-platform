@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technical - Question 38</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="player-qbody">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <div class="player-qnum" id="playerQNum" style="margin-bottom: 0;">Question No. 38</div>
+            <div style="display: flex; gap: 10px;">
+
+              <button id="playerBookmarkBtn" onclick="togglePlayerBookmark()" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid rgb(203, 213, 225); border-radius: 4px; background: transparent; cursor: pointer; color: rgb(71, 85, 105); font-weight: 500; transition: 0.2s; box-shadow: none;">
+                <svg viewBox="0 0 24 24" style="width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2;" id="playerBookmarkSvg"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+                <span id="playerBookmarkText" style="color: rgb(100, 116, 139);">Bookmark</span>
+              </button>
+            </div>
+          </div>
+          <div class="player-qtext" id="playerQText"><p></p> <pre class="prettyprint linenums lang-c_cpp prettyprinted" data-pbcklang="c_cpp" data-pbcktabsize="4" style=""><ol class="linenums"><li class="L0"><span class="com">#include</span><span class="pln"> </span><span class="str">&lt;stdio.h&gt;</span></li><li class="L1"><span class="kwd">int</span><span class="pln"> main</span><span class="pun">()</span></li><li class="L2"><span class="pun">{</span></li><li class="L3"><span class="pln">    </span><span class="kwd">int</span><span class="pln"> i</span><span class="pun">=</span><span class="pln"> </span><span class="lit">255</span><span class="pun">;</span></li><li class="L4"><span class="pln">    </span><span class="kwd">short</span><span class="pln"> </span><span class="kwd">int</span><span class="pln"> </span><span class="pun">*</span><span class="pln">s</span><span class="pun">=</span><span class="pln"> </span><span class="pun">(</span><span class="kwd">short</span><span class="pln"> </span><span class="kwd">int</span><span class="pln"> </span><span class="pun">*)&amp;</span><span class="pln">i</span><span class="pun">;</span></li><li class="L5"><span class="pln">    printf</span><span class="pun">(</span><span class="str">"%d\n"</span><span class="pun">,</span><span class="pln"> </span><span class="pun">*</span><span class="pln">s</span><span class="pun">);</span></li><li class="L6"><span class="pun">}</span></li></ol></pre> <p>What will be the output of the above program in little-endian and big-endian, respectively? </p> <p> <mjx-container class="MathJax CtxtMenu_Attached_0" jax="SVG" tabindex="0" ctxtmenu_counter="9135" style="position: relative;"><svg xmlns="http://www.w3.org/2000/svg" width="18.346ex" height="2.452ex" role="img" focusable="false" viewBox="0 -833.9 8109 1083.9" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.566ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mo"><use data-c="28" xlink:href="#MJX-TEX-N-28"></use></g><g data-mml-node="mn" transform="translate(389,0)"><use data-c="36" xlink:href="#MJX-TEX-N-36"></use><use data-c="35" xlink:href="#MJX-TEX-N-35" transform="translate(500,0)"></use><use data-c="32" xlink:href="#MJX-TEX-N-32" transform="translate(1000,0)"></use><use data-c="38" xlink:href="#MJX-TEX-N-38" transform="translate(1500,0)"></use><use data-c="30" xlink:href="#MJX-TEX-N-30" transform="translate(2000,0)"></use></g><g data-mml-node="mtext" transform="translate(2889,0)"><use data-c="A0" xlink:href="#MJX-TEX-N-A0"></use><use data-c="69" xlink:href="#MJX-TEX-N-69" transform="translate(250,0)"></use><use data-c="73" xlink:href="#MJX-TEX-N-73" transform="translate(528,0)"></use><use data-c="A0" xlink:href="#MJX-TEX-N-A0" transform="translate(922,0)"></use></g><g data-mml-node="mn" transform="translate(4061,0)"><use data-c="32" xlink:href="#MJX-TEX-N-32"></use><use data-c="35" xlink:href="#MJX-TEX-N-35" transform="translate(500,0)"></use><use data-c="35" xlink:href="#MJX-TEX-N-35" transform="translate(1000,0)"></use></g><g data-mml-node="mo" transform="translate(5783.2,0)"><use data-c="D7" xlink:href="#MJX-TEX-N-D7"></use></g><g data-mml-node="msup" transform="translate(6783.4,0)"><g data-mml-node="mn"><use data-c="32" xlink:href="#MJX-TEX-N-32"></use></g><g data-mml-node="mn" transform="translate(533,363) scale(0.707)"><use data-c="38" xlink:href="#MJX-TEX-N-38"></use></g></g><g data-mml-node="mo" transform="translate(7720,0)"><use data-c="29" xlink:href="#MJX-TEX-N-29"></use></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">(</mo><mn>65280</mn><mtext>&nbsp;is&nbsp;</mtext><mn>255</mn><mo>×</mo><msup><mn>2</mn><mn>8</mn></msup><mo stretchy="false">)</mo></math></mjx-assistive-mml></mjx-container> </p> <p></p></div>
+          <div id="playerQImageSlot"></div>
+          <div class="player-options" id="playerOptions">
+          <label class="player-opt correct-bg">
+            <input type="radio" name="playerOpt" value="0" disabled="" onchange="playerSelectOption(0)">
+            <span><mjx-container class="MathJax CtxtMenu_Attached_0" jax="SVG" tabindex="0" ctxtmenu_counter="9131" style="position: relative;"><svg xmlns="http://www.w3.org/2000/svg" width="6.16ex" height="1.946ex" role="img" focusable="false" viewBox="0 -666 2722.7 860" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.439ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mn"><use data-c="32" xlink:href="#MJX-TEX-N-32"></use><use data-c="35" xlink:href="#MJX-TEX-N-35" transform="translate(500,0)"></use><use data-c="35" xlink:href="#MJX-TEX-N-35" transform="translate(1000,0)"></use></g><g data-mml-node="mo" transform="translate(1500,0)"><use data-c="2C" xlink:href="#MJX-TEX-N-2C"></use></g><g data-mml-node="mstyle" transform="translate(1778,0)"><g data-mml-node="mspace"></g></g><g data-mml-node="mn" transform="translate(2222.7,0)"><use data-c="30" xlink:href="#MJX-TEX-N-30"></use></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>255</mn><mo>,</mo><mstyle scriptlevel="0"><mspace width="0.278em"></mspace></mstyle><mn>0</mn></math></mjx-assistive-mml></mjx-container></span>
+            <div class="solution-tag correct">Correct Answer</div>
+          </label>
+          <label class="player-opt ">
+            <input type="radio" name="playerOpt" value="1" disabled="" onchange="playerSelectOption(1)">
+            <span><mjx-container class="MathJax CtxtMenu_Attached_0" jax="SVG" tabindex="0" ctxtmenu_counter="9132" style="position: relative;"><svg xmlns="http://www.w3.org/2000/svg" width="8.422ex" height="1.946ex" role="img" focusable="false" viewBox="0 -666 3722.7 860" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.439ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mn"><use data-c="36" xlink:href="#MJX-TEX-N-36"></use><use data-c="35" xlink:href="#MJX-TEX-N-35" transform="translate(500,0)"></use><use data-c="32" xlink:href="#MJX-TEX-N-32" transform="translate(1000,0)"></use><use data-c="38" xlink:href="#MJX-TEX-N-38" transform="translate(1500,0)"></use><use data-c="30" xlink:href="#MJX-TEX-N-30" transform="translate(2000,0)"></use></g><g data-mml-node="mo" transform="translate(2500,0)"><use data-c="2C" xlink:href="#MJX-TEX-N-2C"></use></g><g data-mml-node="mstyle" transform="translate(2778,0)"><g data-mml-node="mspace"></g></g><g data-mml-node="mn" transform="translate(3222.7,0)"><use data-c="30" xlink:href="#MJX-TEX-N-30"></use></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>65280</mn><mo>,</mo><mstyle scriptlevel="0"><mspace width="0.278em"></mspace></mstyle><mn>0</mn></math></mjx-assistive-mml></mjx-container></span>
+            
+          </label>
+          <label class="player-opt ">
+            <input type="radio" name="playerOpt" value="2" disabled="" onchange="playerSelectOption(2)">
+            <span><mjx-container class="MathJax CtxtMenu_Attached_0" jax="SVG" tabindex="0" ctxtmenu_counter="9133" style="position: relative;"><svg xmlns="http://www.w3.org/2000/svg" width="3.897ex" height="1.946ex" role="img" focusable="false" viewBox="0 -666 1722.7 860" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.439ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mn"><use data-c="30" xlink:href="#MJX-TEX-N-30"></use></g><g data-mml-node="mo" transform="translate(500,0)"><use data-c="2C" xlink:href="#MJX-TEX-N-2C"></use></g><g data-mml-node="mstyle" transform="translate(778,0)"><g data-mml-node="mspace"></g></g><g data-mml-node="mn" transform="translate(1222.7,0)"><use data-c="30" xlink:href="#MJX-TEX-N-30"></use></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0</mn><mo>,</mo><mstyle scriptlevel="0"><mspace width="0.278em"></mspace></mstyle><mn>0</mn></math></mjx-assistive-mml></mjx-container></span>
+            
+          </label>
+          <label class="player-opt ">
+            <input type="radio" name="playerOpt" value="3" disabled="" onchange="playerSelectOption(3)">
+            <span><mjx-container class="MathJax CtxtMenu_Attached_0" jax="SVG" tabindex="0" ctxtmenu_counter="9134" style="position: relative;"><svg xmlns="http://www.w3.org/2000/svg" width="8.422ex" height="1.946ex" role="img" focusable="false" viewBox="0 -666 3722.7 860" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.439ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mn"><use data-c="30" xlink:href="#MJX-TEX-N-30"></use></g><g data-mml-node="mo" transform="translate(500,0)"><use data-c="2C" xlink:href="#MJX-TEX-N-2C"></use></g><g data-mml-node="mstyle" transform="translate(778,0)"><g data-mml-node="mspace"></g></g><g data-mml-node="mn" transform="translate(1222.7,0)"><use data-c="36" xlink:href="#MJX-TEX-N-36"></use><use data-c="35" xlink:href="#MJX-TEX-N-35" transform="translate(500,0)"></use><use data-c="32" xlink:href="#MJX-TEX-N-32" transform="translate(1000,0)"></use><use data-c="38" xlink:href="#MJX-TEX-N-38" transform="translate(1500,0)"></use><use data-c="30" xlink:href="#MJX-TEX-N-30" transform="translate(2000,0)"></use></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0</mn><mo>,</mo><mstyle scriptlevel="0"><mspace width="0.278em"></mspace></mstyle><mn>65280</mn></math></mjx-assistive-mml></mjx-container></span>
+            
+          </label></div>
+          <div class="player-solution-box" id="playerSolutionBox" style="display: block;">
+            <div class="psb-stats">
+              <div class="psb-stat-line">
+                <b>Most Popular Choice <span class="psb-icon">i</span> :</b> <span id="psbPopular">Data not available</span>
+              </div>
+              <div class="psb-stat-line">
+                <b>Avg Attempt Rate:</b> <span id="psbAttemptRate">0%</span>
+                <b style="margin-left: 20px;">Avg Time Taken:</b> <span id="psbAvgTime">0s</span> <span class="psb-icon">i</span>
+              </div>
+            </div>
+
+            <div class="psb-content">
+              <h3 class="psb-heading">Solution</h3>
+              <div class="psb-correct-label" id="psbCorrectLabel">Correct Answer: A</div>
+              <div class="psb-details" id="psbDetails"><i>Detailed solution not provided for this question.</i></div>
+            </div>
+          </div>
+        </div>
+</body>
+</html>

@@ -1,0 +1,2297 @@
+{
+  "test_name": "CSE 2027-Weekly Quiz Test-64 (Compiler Design-5 | Intermediate Code Generation and Optimization)",
+  "source_url": "https://test.mohitwithglasses.art/",
+  "rendering": {
+    "external_stylesheets": [
+      "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css",
+      "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.css",
+      "https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap",
+      "https://test.mohitwithglasses.art/css/style.css?v=5",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/skins/moono-lisa/editor.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/scayt/skins/moono-lisa/scayt.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/scayt/dialogs/dialog.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/tableselection/styles/tableselection.css?t=N5UC",
+      "https://cdn.ckeditor.com/4.22.1/standard-all/plugins/dialog/styles/dialog.css?t=N5UC"
+    ],
+    "downloaded_stylesheets": [
+      "@import url(\"styles/source_001.css\");",
+      "@import url(\"styles/source_002.css\");",
+      "@import url(\"styles/source_003.css\");",
+      "@import url(\"styles/source_004.css\");",
+      "@import url(\"styles/source_005.css\");",
+      "@import url(\"styles/source_006.css\");",
+      "@import url(\"styles/source_007.css\");",
+      "@import url(\"styles/source_008.css\");",
+      "@import url(\"styles/source_009.css\");",
+      "@import url(\"styles/inline.css\");"
+    ],
+    "inline_style_blocks": 7
+  },
+  "sections": [
+    {
+      "name": "CSE 2027-Weekly Quiz Test-64 (Compiler Design-5 | Intermediate Code Generation and Optimization)",
+      "question_count": 15,
+      "questions": [
+        {
+          "number": 1,
+          "section": "CSE 2027-Weekly Quiz Test-64 (Compiler Design-5 | Intermediate Code Generation and Optimization)",
+          "question_type": null,
+          "text": "Question No. 1\nBookmark\n\nConsider the following high-level code snippet:\n \n\nif \n(\n𝑎\n<\n𝑏\n+\n𝑐\n)\n\n  \n𝑎\n=\n𝑎\n−\n𝑐\n;\n\n\n𝑐\n=\n𝑏\n×\n𝑐\n;\n\nWhich of the following represents the correct and valid Three-Address Code (TAC) translation for the given snippet?\n\n \n\n−\n𝑡\n1\n=\n𝑏\n+\n𝑐\n;\n\n\n−\n𝑡\n2\n=\n𝑎\n<\n−\n𝑡\n1\n;\n\n\n𝐼\n𝐹\n𝑍\n \n−\n𝑡\n2\n \n𝐺\n𝑜\n𝑡\n𝑜\n \n𝐿\n0\n;\n\n\n−\n𝑡\n3\n=\n𝑎\n−\n𝑐\n;\n\n\n𝑎\n=\n−\n𝑡\n3\n;\n\n\n𝐿\n0\n:\n \n−\n𝑡\n4\n=\n𝑏\n∗\n𝑐\n;\n\n\n𝑐\n=\n−\n𝑡\n4\n;\n\n \nCORRECT ANSWER\n−\n𝑡\n1\n=\n𝑏\n+\n𝑐\n;\n\n\n−\n𝑡\n2\n=\n𝑎\n<\n−\n𝑡\n1\n;\n\n\n𝐼\n𝐹\n𝑁\n𝑍\n \n−\n𝑡\n2\n \n𝐺\n𝑜\n𝑡\n𝑜\n \n𝐿\n0\n;\n\n\n−\n𝑡\n3\n=\n𝑎\n−\n𝑐\n;\n\n\n𝑎\n=\n−\n𝑡\n3\n;\n\n\n𝐿\n0\n:\n \n−\n𝑡\n4\n=\n𝑏\n∗\n𝑐\n;\n\n\n𝑐\n=\n−\n𝑡\n4\n;\n\n \n−\n𝑡\n1\n=\n𝑏\n+\n𝑐\n;\n\n\n−\n𝑡\n2\n=\n𝑎\n<\n−\n𝑡\n1\n;\n\n\n𝐼\n𝐹\n𝑍\n \n−\n𝑡\n2\n \n𝐺\n𝑜\n𝑡\n𝑜\n \n𝐿\n0\n;\n\n\n−\n𝑡\n3\n=\n𝑎\n−\n𝑐\n;\n\n\n𝑎\n=\n−\n𝑡\n3\n;\n\n\n−\n𝑡\n4\n=\n𝑏\n∗\n𝑐\n;\n\n\n𝑐\n=\n−\n𝑡\n4\n;\n\n\n𝐿\n0\n:\n\n \n\n_\n𝑡\n1\n=\n𝑎\n<\n𝑏\n+\n𝑐\n;\n\nIfZ \n_\n𝑡\n1\n Goto \n_\n𝐿\n0\n;\n\n\n_\n𝑡\n2\n=\n𝑎\n−\n𝑐\n;\n\n\n𝑎\n=\n_\n𝑡\n2\n;\n\n\n_\n𝐿\n0\n:\n \n_\n𝑡\n3\n=\n𝑏\n×\n𝑐\n;\n\n\n𝑐\n=\n_\n𝑡\n3\n;\n\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A",
+          "html_file": "question_001.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cd5/1.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/quiz/wqt-cd5/1.png": "5cb97774ed6b.png",
+            "/images/quiz/wqt-cd5/1.png": "5cb97774ed6b.png"
+          }
+        },
+        {
+          "number": 2,
+          "section": "CSE 2027-Weekly Quiz Test-64 (Compiler Design-5 | Intermediate Code Generation and Optimization)",
+          "question_type": null,
+          "text": "Question No. 2\nBookmark\n\nIn the context of compiler design, an Intermediate Representation ( \n𝐼\n𝑅\n) acts as a bridge between the source language and the target machine architecture. Based on the fundamental principles of compiler architecture, which of the following statements correctly describe the advantages and implications of using a common Intermediate Representation? (Select all that apply)\n\nPortability is significantly improved because adding support for a new target machine architecture only requires developing a new back-end, leaving the existing front-ends completely unchanged.\n \nCORRECT ANSWER\nIn a compiler ecosystem designed to support \n𝑀\n different source languages and \n𝑁\n different target architectures, utilizing a universal IR reduces the total number of required translation modules (front-ends and back-ends) from \n𝑀\n×\n𝑁\n to \n𝑀\n+\n𝑁\n.\n \nCORRECT ANSWER\nTo achieve maximum execution efficiency, machine-independent code optimization passes must be independently rewritten for every distinct source language supported by the compiler.\n \nThe intermediate representation can serve as a directly interpretable format, allowing the program to be executed in a virtual machine environment without requiring full compilation to native machine code.\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, B, D",
+          "html_file": "question_002.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cd5/2.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cd5/2.png": "6532da68136b.png"
+          }
+        },
+        {
+          "number": 3,
+          "section": "CSE 2027-Weekly Quiz Test-64 (Compiler Design-5 | Intermediate Code Generation and Optimization)",
+          "question_type": null,
+          "text": "Question No. 3\nBookmark\n\nConsider the following sequence of \nThree-Address Code (TAC)\n generated by a compiler for a high-level repeat-until loop construct:\n\n1   A = 4\n2   t1 = A * B\n3   L1: t2 = t1 / C\n4   if t2 < W goto L2\n5   M = t1 * k\n6   t3 = M + I\n7   L2: H = I\n8   M = t3 - H\n9   if t3 >= 0 goto L3\n10  goto L1\n11  L3: halt\n\n\nA Control Flow Graph ( \n𝐶\n𝐹\n𝐺\n) is constructed from this \n𝑇\n𝐴\n𝐶\n using standard leader-finding algorithms. How many strictly defined \nBasic Blocks\n are formed in this \n𝐶\n𝐹\n𝐺\n?\n\n(Note: Exclude any dummy ENTRY and EXIT blocks from your count.)\n\nYour Answer: Not Attempted\nCorrect Answer Range: 6 to 6\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 6 to 6",
+          "html_file": "question_003.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cd5/3.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/quiz/wqt-cd5/3.png": "fb621afe9c6f.png",
+            "/images/quiz/wqt-cd5/3.png": "fb621afe9c6f.png"
+          }
+        },
+        {
+          "number": 4,
+          "section": "CSE 2027-Weekly Quiz Test-64 (Compiler Design-5 | Intermediate Code Generation and Optimization)",
+          "question_type": null,
+          "text": "Question No. 4\nBookmark\n\nConsider the following high-level code snippet:\n\t\n𝑥\n:=\n0\n;\n\n\t\n𝑦\n:=\n0\n;\n\n\t\n𝑤\nℎ\n𝑖\n𝑙\n𝑒\n \n(\n𝑛\n>\n0\n)\n \n{\n\n\t\n𝑖\n𝑓\n \n(\n𝑛\n%\n2\n==\n0\n)\n \n{\n\n\t\n𝑥\n:=\n𝑥\n+\n𝑛\n;\n\n\t\n𝑦\n:=\n𝑦\n+\n1\n;\n\n\t\n}\n\n\t\n𝑒\n𝑙\n𝑠\n𝑒\n \n{\n\n\t\n𝑦\n:=\n𝑦\n+\n𝑛\n;\n\n\t\n𝑥\n:=\n𝑥\n+\n1\n;\n\n\t\n}\n\n\t\n𝑛\n:=\n𝑛\n−\n1\n;\n\n\t\n}\n\n\t\n𝑝\n𝑟\n𝑖\n𝑛\n𝑡\n(\n𝑥\n)\n;\nWhen this code is translated into standard Three-Address Code (TAC) with explicit jump instructions for the control flow structures (while and if-else), the compiler groups the instructions into Basic Blocks. Using the standard algorithm for partitioning three-address code, what is the total number of \nLeaders\n identified in the intermediate code?\n\nYour Answer: Not Attempted\nCorrect Answer Range: 7 to 7\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 7 to 7",
+          "html_file": "question_004.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cd5/4.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cd5/4.png": "3c2e816312d3.png"
+          }
+        },
+        {
+          "number": 5,
+          "section": "CSE 2027-Weekly Quiz Test-64 (Compiler Design-5 | Intermediate Code Generation and Optimization)",
+          "question_type": null,
+          "text": "Question No. 5\nBookmark\n\nDuring the compilation process, the compiler performs various transformations across different phases. Consider the following list of compiler design techniques:\n\n\n1\n. Common Subexpression Elimination\n\n\n2\n. Left Factoring\n\n\n3\n. Register Allocation\n\n\n4\n. Constant Folding\n\n\n5\n. Peephole Optimization\n\n\n6\n. Strength Reduction\n\nWhich of the techniques listed above specifically belong to the machineindependent intermediate code optimization phase?\nOptions:\n\n1\n,\n4\n, and \n6\n\n \nCORRECT ANSWER\n3\n,\n4\n, and \n5\n\n \n2\n,\n4\n, and  \n5\n\n \n1\n,\n2\n,\n5\n, and \n6\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A",
+          "html_file": "question_005.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cd5/5.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cd5/5.png": "c594cd7b2594.png"
+          }
+        },
+        {
+          "number": 6,
+          "section": "CSE 2027-Weekly Quiz Test-64 (Compiler Design-5 | Intermediate Code Generation and Optimization)",
+          "question_type": null,
+          "text": "Question No. 6\nBookmark\n\nConsider the arithmetic expression \n𝑎\n+\n−\n(\n𝑏\n+\n𝑐\n)\n. The corresponding syntax tree for this expression is provided below:\n \n\n\n\nYou are tasked with analyzing this syntax tree and the translation of the expression into quadruples. Which of the following statements are \nCORRECT\n? (Select all that apply)\n\nIn the provided syntax tree, the internal nodes correctly represent the operators, and the leaf nodes represent the operands (variables \n𝑎\n,\n𝑏\n, and \n𝑐\n).\n \nCORRECT ANSWER\nWhen representing this expression using standard quadruples, the instruction responsible for the unary minus operator ( \nu\n \nminus\n) will only utilize the \nop\n, \narg\n1\n, and \nresult\n fields, leaving the \narg\n2\n field empty (or null).\n \nCORRECT ANSWER\nA post-order traversal of the provided syntax tree yields the postfix expression (Reverse Polish Notation): \na\nb\n+\nc\n uminus +.\n \nA standard translation into quadruples (without applying any aggressive register allocation or optimization) requires a minimum of four distinct temporary variables to evaluate the entire tree.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, B",
+          "html_file": "question_006.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cd5/q_img1.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            },
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cd5/6.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cd5/q_img1.png": "705aecef6439.png",
+            "/images/quiz/wqt-cd5/6.png": "1e2fb03f6440.png"
+          }
+        },
+        {
+          "number": 7,
+          "section": "CSE 2027-Weekly Quiz Test-64 (Compiler Design-5 | Intermediate Code Generation and Optimization)",
+          "question_type": null,
+          "text": "Question No. 7\nBookmark\n\nConsider the following assignment statements commonly analyzed during intermediate code generation:\n\n\nI.\n \n𝑎\n[\n𝑖\n]\n=\n𝑏\n∗\n𝑐\n−\n𝑏\n∗\n𝑑\n\n\n\nII.\n \n𝑥\n=\n𝑓\n(\n𝑦\n+\n1\n)\n+\n2\n\n\nMatch the target intermediate code formats in List \nI\n with their corresponding correct sequence of instructions in List \nII\n.\n\n\nList I (Target Format)\n\t\nList II (Instruction Sequence)\n\n\nP.\nTriples representation for statement I\n\t\n1.\n\n\na[i] = b*c - b*d\n\t\n(\n0\n)\n\t\n+\n𝑖\n1\n\n\n(\n1\n)\n\t\nparam\n(\n0\n)\n\n\n(\n2\n)\n\t\ncall\n𝑓\n1\n\n\n(\n3\n)\n\t\n+\n(\n2\n)\n2\n\n\n(\n4\n)\n\t\n−\n𝑥\n(\n3\n)\n\n\nQ.\nTriples representation for statement II\n\t\n2.\nInstruction Array + Triples Array\n\n\nx = f(y+1) + 2\n\t\n(\n11\n)\n\t\n→\n(\n0\n)\n+\n𝑦\n1\n\n\n(\n12\n)\n\t\n→\n(\n1\n)\nparam\n(\n0\n)\n\n\n(\n13\n)\n\t\n→\n(\n2\n)\ncall\n𝑓\n1\n\n\n(\n14\n)\n\t\n→\n(\n3\n)\n+\n(\n2\n)\n2\n\n\n(\n15\n)\n\t\n→\n(\n4\n)\n=\n𝑥\n(\n3\n)\n\n\nR.\nIndirect Triples representation\n\t\n3.\n\n\nfor statement II\n\t\n(\n0\n)\n\t\n∗\n𝑏\n𝑐\n\n\n(\n1\n)\n\t\n∗\n𝑏\n𝑑\n\n\n(\n2\n)\n\t\n−\n(\n0\n)\n(\n1\n)\n\n\n(\n3\n)\n\t\n[\n]\n=\n𝑎\n𝑖\n\n\n(\n4\n)\n\t\n−\n(\n3\n)\n(\n2\n)\n\n\nx = f(y+1) + 2\n\t\n\n𝑃\n−\n3\n,\n𝑄\n−\n1\n,\n𝑅\n−\n2\n\n \nCORRECT ANSWER\n𝑃\n−\n1\n,\n𝑄\n−\n3\n,\n𝑅\n−\n2\n\n \n𝑃\n−\n3\n,\n𝑄\n−\n2\n,\n𝑅\n−\n1\n\n \n𝑃\n−\n2\n,\n𝑄\n−\n1\n,\n𝑅\n−\n3\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A",
+          "html_file": "question_007.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cd5/7.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cd5/7.png": "46df64c7d5e3.png"
+          }
+        },
+        {
+          "number": 8,
+          "section": "CSE 2027-Weekly Quiz Test-64 (Compiler Design-5 | Intermediate Code Generation and Optimization)",
+          "question_type": null,
+          "text": "Question No. 8\nBookmark\n\nConsider the following original code segment:\n\n𝑥\n=\n5\n\n\n𝑥\n=\n𝑥\n−\n3\n\n\nif \n𝑥\n<\n3\n\n\n𝑦\n=\n𝑥\n∗\n2\n\n\n𝑤\n=\n𝑦\n\n\nelse\n\n\n𝑦\n=\n𝑥\n−\n3\n\n\n𝑤\n=\n𝑥\n−\n𝑦\n\n\n𝑧\n=\n𝑥\n+\n𝑦\n\nWhich of the following represents the correct translation of the original code into SSA form?\n\n[\n\begin{array}{l}\n\texttt{x_1 = 5}\\\n\texttt{x_2 = x_1 - 3}\\\n\texttt{if x_2 < 3}\\\nqquad \texttt{y_1 = x_2 * 2}\\\nqquad \texttt{w_1 = y_1}\\\n\texttt{else}\\\nqquad \texttt{y_1 = x_2 - 3}\\\n\texttt{w_2 = x_2 - y_1}\\\n\texttt{z_1 = x_2 + y_1}\nend{array}\n]\n[\n\begin{array}{l}\n\texttt{x_1 = 5}\\\n\texttt{x_2 = x_1 - 3}\\\n\texttt{if x_2 < 3}\\\nqquad \texttt{y_1 = x_2 * 2}\\\nqquad \texttt{w_1 = y_1}\\\n\texttt{else}\\\nqquad \texttt{y_2 = x_2 - 3}\\\n\texttt{w_2 = x_2 - y_1}\\\n\texttt{z_1 = x_2 + y_2}\nend{array}\n]\n[\n\begin{array}{l}\n\texttt{x_1 = 5}\\\n\texttt{x_2 = x_1 - 3}\\\n\texttt{if x_2 < 3}\\\nqquad \texttt{y_1 = x_2 * 2}\\\nqquad \texttt{w_1 = y_1}\\\n\texttt{else}\\\nqquad \texttt{y_2 = x_2 - 3}\\\n\texttt{y_3 = }Phi\texttt{(y_1, y_2)}\\\n\texttt{w_2 = x_2 - y_3}\\\n\texttt{z_1 = x_2 + y_3}\nend{array}\n]\nCORRECT ANSWER\n[\n\begin{array}{l}\n\texttt{x_1 = 5}\\\n\texttt{x_2 = x_1 - 3}\\\n\texttt{if x_2 < 3}\\\nqquad \texttt{y_1 = x_2 * 2}\\\nqquad \texttt{w_1 = y_1}\\\n\texttt{else}\\\nqquad \texttt{y_2 = x_2 - 3}\\\n\texttt{w_2 = }Phi\texttt{(w_1, 0)}\\\n\texttt{y_3 = }Phi\texttt{(y_1, y_2)}\\\n\texttt{w_3 = x_2 - y_3}\\\n\texttt{z_1 = x_2 + y_3}\nend{array}\n]\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: C",
+          "html_file": "question_008.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cd5/8.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cd5/8.png": "2ef30adeadc1.png"
+          }
+        },
+        {
+          "number": 9,
+          "section": "CSE 2027-Weekly Quiz Test-64 (Compiler Design-5 | Intermediate Code Generation and Optimization)",
+          "question_type": null,
+          "text": "Question No. 9\nBookmark\n\nConsider the following high-level code segment:\n\nfor i from 1 to 10 do\n            for j from 1 to 10 do\n                        a[i, j] = 0.0;\nfor i from 1 to 10 do\n            a[i, i] = 1.0;\n\n\nWhen this code is translated into intermediate \nThree-Address Code (TAC)\n and subsequently partitioned into a \nControl Flow Graph (CFG)\n how many standard basic blocks are formed?\n\n(Note: Exclude the dummy \n𝐸\n𝑁\n𝑇\n𝑅\n𝑌\n and \n𝐸\n𝑋\n𝐼\n𝑇\n blocks from your final count.)\n\nYour Answer: Not Attempted\nCorrect Answer Range: 6 to 6\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 6 to 6",
+          "html_file": "question_009.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cd5/9.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cd5/9.png": "1b320933a693.png"
+          }
+        },
+        {
+          "number": 10,
+          "section": "CSE 2027-Weekly Quiz Test-64 (Compiler Design-5 | Intermediate Code Generation and Optimization)",
+          "question_type": null,
+          "text": "Question No. 10\nBookmark\n\nConsider the following high-level code snippet containing a conditional statement within a repeat-until loop:\n\n\t\n𝐴\n=\n4\n\n\t\n𝑡\n1\n=\n𝐴\n∗\n𝐵\n\n\t\n𝑟\n𝑒\n𝑝\n𝑒\n𝑎\n𝑡\n \n{\n\n\t\n𝑡\n2\n=\n𝑡\n1\n/\n𝐶\n\n\t\n𝑖\n𝑓\n \n(\n𝑡\n2\n>=\n𝑊\n)\n \n{\n\n\t\n𝑀\n=\n𝑡\n1\n∗\n𝑘\n\n\t\n𝑡\n3\n=\n𝑀\n+\n𝐼\n\n\t\n}\n\n\t\n𝐻\n=\n𝐼\n\n\t\n𝑀\n=\n𝑡\n3\n−\n𝐻\n\n\t\n}\n \n𝑢\n𝑛\n𝑡\n𝑖\n𝑙\n \n(\n𝑡\n3\n>=\n0\n)\n\nWhich of the following represents the correct and valid translation of this code into Three-Address Code (TAC) using standard short-circuit conditional branching?\n\n1\n𝐴\n=\n4\n\n2\n𝑡\n1\n=\n𝐴\n∗\n𝐵\n\n3\n𝐿\n1\n:\n \n𝑡\n2\n=\n𝑡\n1\n/\n𝐶\n\n4\n𝑖\n𝑓\n \n𝑡\n2\n<\n𝑊\n \n𝑔\n𝑜\n𝑡\n𝑜\n \n𝐿\n2\n\n5\n𝑀\n=\n𝑡\n1\n∗\n𝑘\n\n6\n𝑡\n3\n=\n𝑀\n+\n𝐼\n\n7\n𝐿\n2\n:\n \n𝐻\n=\n𝐼\n\n8\n𝑀\n=\n𝑡\n3\n−\n𝐻\n\n9\n𝑖\n𝑓\n \n𝑡\n3\n>=\n0\n \n𝑔\n𝑜\n𝑡\n𝑜\n \n𝐿\n3\n\n10\n𝑔\n𝑜\n𝑡\n𝑜\n \n𝐿\n1\n\n11\n𝐿\n3\n:\n \nℎ\n𝑎\n𝑙\n𝑡\n\n \n\nCORRECT ANSWER\n1\n𝐴\n=\n4\n\n\n\n2\n𝑡\n1\n=\n𝐴\n∗\n𝐵\n\n\n\n3\n𝐿\n1\n:\n \n𝑡\n2\n=\n𝑡\n1\n/\n𝐶\n\n\n\n4\n𝑖\n𝑓\n \n𝑡\n2\n>=\n𝑊\n \n𝑔\n𝑜\n𝑡\n𝑜\n \n𝐿\n2\n\n\n\n5\n𝑀\n=\n𝑡\n1\n∗\n𝑘\n\n\n\n6\n𝑡\n3\n=\n𝑀\n+\n𝐼\n\n\n\n7\n𝐿\n2\n:\n \n𝐻\n=\n𝐼\n\n\n\n8\n𝑀\n=\n𝑡\n3\n−\n𝐻\n\n\n\n9\n𝑖\n𝑓\n \n𝑡\n3\n<\n0\n \n𝑔\n𝑜\n𝑡\n𝑜\n \n𝐿\n1\n\n\n\n10\n𝐿\n3\n:\n \nℎ\n𝑎\n𝑙\n𝑡\n\n\n \n1\n𝐴\n=\n4\n\n\n\n2\n𝑡\n1\n=\n𝐴\n∗\n𝐵\n\n\n\n3\n𝐿\n1\n:\n \n𝑡\n2\n=\n𝑡\n1\n/\n𝐶\n\n\n\n4\n𝑖\n𝑓\n \n𝑡\n2\n<\n𝑊\n \n𝑔\n𝑜\n𝑡\n𝑜\n \n𝐿\n2\n\n\n\n5\n𝑀\n=\n𝑡\n1\n∗\n𝑘\n\n\n\n6\n𝑡\n3\n=\n𝑀\n+\n𝐼\n\n\n\n7\n𝐿\n2\n:\n \n𝐻\n=\n𝐼\n\n\n\n8\n𝑀\n=\n𝑡\n3\n−\n𝐻\n\n\n\n9\n𝑖\n𝑓\n \n𝑡\n3\n>=\n0\n \n𝑔\n𝑜\n𝑡\n𝑜\n \n𝐿\n1\n\n\n\n10\nℎ\n𝑎\n𝑙\n𝑡\n\n\n \n1\n𝐴\n=\n4\n\n\n\n2\n𝑡\n1\n=\n𝐴\n∗\n𝐵\n\n\n\n3\n𝐿\n1\n:\n \n𝑡\n2\n=\n𝑡\n1\n/\n𝐶\n\n\n\n4\n𝑖\n𝑓\n \n𝑡\n2\n<\n𝑊\n \n𝑔\n𝑜\n𝑡\n𝑜\n \n𝐿\n2\n\n\n\n5\n𝑀\n=\n𝑡\n1\n∗\n𝑘\n\n\n\n6\n𝑡\n3\n=\n𝑀\n+\n𝐼\n\n\n\n7\n𝐿\n2\n:\n \n𝐻\n=\n𝐼\n\n\n\n8\n𝑀\n=\n𝑡\n3\n−\n𝐻\n\n\n\n9\n𝑖\n𝑓\n \n𝑡\n3\n<\n0\n \n𝑔\n𝑜\n𝑡\n𝑜\n \n𝐿\n3\n\n\n\n10\n𝑔\n𝑜\n𝑡\n𝑜\n \n𝐿\n1\n\n\n\n11\n𝐿\n3\n:\n \nℎ\n𝑎\n𝑙\n𝑡\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A",
+          "html_file": "question_010.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cd5/10.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "radio",
+              "name": "playerOpt",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/quiz/wqt-cd5/10.png": "7628ae80b979.png",
+            "/images/quiz/wqt-cd5/10.png": "7628ae80b979.png"
+          }
+        },
+        {
+          "number": 11,
+          "section": "CSE 2027-Weekly Quiz Test-64 (Compiler Design-5 | Intermediate Code Generation and Optimization)",
+          "question_type": null,
+          "text": "Question No. 11\nBookmark\n\nConsider the following assignment statement involving arithmetic expressions:\n\n𝑎\n=\n𝑏\n∗\n−\n𝑐\n+\n𝑏\n∗\n−\n𝑐\nAssuming a standard, unoptimized intermediate code generation process where unary minus binds tighter than multiplication and is treated as a distinct operator (uminus), which of the following intermediate representations CORRECTLY model the unoptimized evaluation of this expression? (Select all that apply)\n\nThree-Address Code\n\n𝑡\n1\n\t\n=\nminus \n𝑐\n\n\n𝑡\n2\n\t\n=\n𝑏\n∗\n𝑡\n1\n\n\n𝑡\n3\n\t\n=\nminus \n𝑐\n\n\n𝑡\n4\n\t\n=\n𝑏\n∗\n𝑡\n3\n\n\n𝑡\n5\n\t\n=\n𝑡\n2\n+\n𝑡\n4\n\n\n𝑎\n\t\n=\n𝑡\n5\nCORRECT ANSWER\n\nQuadruples\n\n\t\n𝑜\n𝑝\n\t\n𝑎\n𝑟\n𝑔\n1\n\t\n𝑎\n𝑟\n𝑔\n2\n\t\n𝑟\n𝑒\n𝑠\n𝑢\n𝑙\n𝑡\n\n\n0\n\t\nminus\n\t\n𝑐\n\t\t\n𝑡\n1\n\n\n1\n\t\n∗\n\t\n𝑏\n\t\n𝑡\n1\n\t\n𝑡\n2\n\n\n2\n\t\nminus\n\t\n𝑐\n\t\t\n𝑡\n3\n\n\n3\n\t\n∗\n\t\n𝑏\n\t\n𝑡\n3\n\t\n𝑡\n4\n\n\n4\n\t\n+\n\t\n𝑡\n2\n\t\n𝑡\n4\n\t\n𝑡\n5\n\n\n5\n\t\n=\n\t\n𝑡\n5\n\t\t\n𝑎\nCORRECT ANSWER\n\nSyntax Tree\n \n\nCORRECT ANSWER\n\nTriples\n\n\t\n𝑜\n𝑝\n\t\n𝑎\n𝑟\n𝑔\n1\n\t\n𝑎\n𝑟\n𝑔\n2\n\n\n0\n\t\n∗\n\t\n𝑏\n\t\n𝑐\n\n\n1\n\t\nminus\n\t\n(\n0\n)\n\t\n\n2\n\t\n∗\n\t\n𝑏\n\t\n𝑐\n\n\n3\n\t\nminus\n\t\n(\n2\n)\n\t\n\n4\n\t\n+\n\t\n(\n1\n)\n\t\n(\n3\n)\n\n\n5\n\t\n=\n\t\n𝑎\n\t\n(\n4\n)\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, B, C",
+          "html_file": "question_011.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cd5/q_img2.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            },
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cd5/11.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/quiz/wqt-cd5/11.png": "6be2d0053f2b.png",
+            "/images/quiz/wqt-cd5/11.png": "6be2d0053f2b.png"
+          }
+        },
+        {
+          "number": 12,
+          "section": "CSE 2027-Weekly Quiz Test-64 (Compiler Design-5 | Intermediate Code Generation and Optimization)",
+          "question_type": null,
+          "text": "Question No. 12\nBookmark\n\nConsider the following intermediate code segment for which Liveness Analysis (Live Variable Analysis) needs to be performed.\n\n\n\t\n𝑒\n=\n1\n;\n\n\t\n𝐿\n1\n:\n \n𝑖\n𝑓\n \n(\n𝑥\n≤\n0\n)\n \n𝑔\n𝑜\n𝑡\n𝑜\n \n𝐿\n_\n𝐸\n𝑁\n𝐷\n;\n\n\t\n𝑧\n=\n𝑒\n∗\n𝑒\n;\n\n\t\n𝑦\n=\n𝑒\n∗\n𝑥\n;\n\n\t\n𝑥\n=\n𝑥\n−\n1\n;\n\n\t\n𝑖\n𝑓\n \n(\n𝑥\n \n&\n \n1\n)\n \n𝑔\n𝑜\n𝑡\n𝑜\n \n𝐿\n2\n;\n\n\t\n𝑒\n=\n𝑦\n;\n\n\t\n𝑔\n𝑜\n𝑡\n𝑜\n \n𝐿\n1\n;\n\n\t\n𝐿\n2\n:\n \n𝑒\n=\n𝑧\n;\n\n\t\n𝑔\n𝑜\n𝑡\n𝑜\n \n𝐿\n1\n;\n\n\t\n𝐿\n_\n𝐸\n𝑁\n𝐷\n:\n\n\t\n𝑟\n𝑒\n𝑡\n𝑢\n𝑟\n𝑛\n \n𝑥\n;\n\nFirst, the code is partitioned into proper Basic Blocks \n(\n𝐵\n1\n \n𝑡\n𝑜\n \n𝐵\n6\n)\n according to standard compiler design algorithms, ending each block at a branch or jump. Let \n𝐵\n3\n be the block containing the core loop body instructions:\n\n𝑧\n=\n𝑒\n∗\n𝑒\n;\n \n𝑦\n=\n𝑒\n∗\n𝑥\n;\n \n𝑥\n=\n𝑥\n−\n1\n;\n \n𝑖\n𝑓\n \n(\n𝑥\n≠\n1\n)\n\nAfter performing Live Variable Analysis until convergence, what is the set of live variables at the end of Basic Block \n𝐵\n3\n (i.e., \n𝑂\n𝑈\n𝑇\n[\n𝐵\n3\n]\n)?\n\n{\n𝑒\n,\n𝑥\n}\n\n \n  \n{\n𝑥\n,\n𝑦\n,\n𝑧\n}\n\n \nCORRECT ANSWER\n  \n{\n𝑒\n,\n𝑥\n,\n𝑧\n}\n\n \n{\n𝑥\n,\n𝑦\n}\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: B",
+          "html_file": "question_012.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cd5/12.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cd5/12.png": "d170bd3cfb53.png"
+          }
+        },
+        {
+          "number": 13,
+          "section": "CSE 2027-Weekly Quiz Test-64 (Compiler Design-5 | Intermediate Code Generation and Optimization)",
+          "question_type": null,
+          "text": "Question No. 13\nBookmark\n\nConsider the following Control Flow Graph (CFG) where each node represents a basic block containing a single instruction or control flow operation. We want to perform an Available Expressions Analysis to identify common subexpressions for redundancy elimination.\n \n\n\n\nBased on the rigorous computation of \n𝐼\n𝑁\n and \n𝑂\n𝑈\n𝑇\n sets for the Available Expressions Analysis, which of the following statements are \nCORRECT?\n (Select all that apply)\n\nIn block \n7\n, the expression \n𝑎\n+\n𝑏\n is a redundant common subexpression.\n \nCORRECT ANSWER\nIn block \n8\n, the expression \n𝑑\n+\n𝑒\n is a redundant common subexpression.\n \nIn block \n9\n, the expression \n𝑔\n+\nℎ\n is a redundant common subexpression.\n \nAt the entry of block \n7\n (i.e., \n𝐼\n𝑁\n[\n7\n]\n), the set of strictly available expressions is exactly \n{\n𝑎\n+\n𝑏\n,\n𝑥\n∗\n2\n}\n.\nCORRECT ANSWER\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, D",
+          "html_file": "question_013.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cd5/q_img3.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            },
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cd5/13.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/quiz/wqt-cd5/q_img3.png": "f9eca89332b3.png",
+            "/images/quiz/wqt-cd5/q_img3.png": "f9eca89332b3.png",
+            "/images/quiz/wqt-cd5/13.png": "e6e92a6851ce.png"
+          }
+        },
+        {
+          "number": 14,
+          "section": "CSE 2027-Weekly Quiz Test-64 (Compiler Design-5 | Intermediate Code Generation and Optimization)",
+          "question_type": null,
+          "text": "Question No. 14\nBookmark\n\nConsider the following intermediate code from Exercise \n9.1\n.4\n, designed to compute the dot product of two vectors \n𝐴\n and \n𝐵\n:\n\n𝑑\n𝑝\n \n=\n \n0.\n\n\n𝑖\n \n=\n \n0\n\n\n𝐿\n:\n \n𝑡\n1\n \n=\n \n𝑖\n∗\n8\n\n\n𝑡\n2\n \n=\n \n𝐴\n[\n𝑡\n1\n]\n\n\n𝑡\n3\n \n=\n \n𝑖\n∗\n8\n\n\n𝑡\n4\n \n=\n \n𝐵\n[\n𝑡\n3\n]\n\n\n𝑡\n5\n \n=\n \n𝑡\n2\n∗\n𝑡\n4\n\n\n𝑑\n𝑝\n \n=\n \n𝑑\n𝑝\n+\n𝑡\n5\n\n\n𝑖\n \n=\n \n𝑖\n+\n1\n\n\n𝑖\n𝑓\n \n𝑖\n<\n𝑛\n \n𝑔\n𝑜\n𝑡\n𝑜\n \n𝐿\n\n\n\nFirst, we partition this code into two standard Basic Blocks: \n𝐵\n1\n (the initialization block) and \n𝐵\n2\n (the loop body). We then perform an Available Expressions Analysis to identify redundant common subexpressions for optimization.\n\n\n\nBased on the strict computation of \n𝐼\n𝑁\n and \n𝑂\n𝑈\n𝑇\n sets, and intra-block evaluation for Available Expressions Analysis, which of the following statements are \nCORRECT?\n (Select all that apply)\n\n \n\nIn block \n𝐵\n2\n, the expression \n𝑖\n∗\n8\n computed at \n𝑡\n3\n=\n𝑖\n∗\n8\n is a locally redundant common subexpression.\n \nCORRECT ANSWER\nThe expression \n𝑖\n∗\n8\n is globally available at the entry of block \n𝐵\n2\n \n(\n𝐼\n𝑁\n[\n𝐵\n2\n]\n)\n because it is computed in the previous loop iteration.\n \nAt the end of block \n𝐵\n2\n \n(\n𝑂\n𝑈\n𝑇\n[\n𝐵\n2\n]\n)\n, the expression \n𝑖\n∗\n8\n is \nNOT\n available because it is killed by a subsequent instruction in the same block.\n \nCORRECT ANSWER\nThe expression \n𝑑\n𝑝\n+\n𝑡\n5\n is available at \n𝐼\n𝑁\n[\n𝐵\n2\n]\n across loop iterations.\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: A, C",
+          "html_file": "question_014.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cd5/q_img4.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            },
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cd5/14.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "0",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "1",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "2",
+              "ariaLabel": null,
+              "placeholder": null
+            },
+            {
+              "tag": "input",
+              "type": "checkbox",
+              "name": "playerOptMsq",
+              "value": "3",
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "/images/quiz/wqt-cd5/q_img4.png": "3490c90c6c8f.png",
+            "/images/quiz/wqt-cd5/14.png": "1841c58f158e.png"
+          }
+        },
+        {
+          "number": 15,
+          "section": "CSE 2027-Weekly Quiz Test-64 (Compiler Design-5 | Intermediate Code Generation and Optimization)",
+          "question_type": null,
+          "text": "Question No. 15\nBookmark\n\nConsider the following Control Flow Graph (CFG) consisting of 6 basic blocks ( \n𝐵\n1\n to \n𝐵\n6\n ) with the given intermediate Three-Address Code instructions.\n \n\n\n\nPerform \nLive Variable Analysis\n on this CFG.\n\nWhat is the \nminimum number of registers\n required to execute this code without spilling variables to memory?\n\nYour Answer: Not Attempted\nCorrect Answer Range: 5 to 5\nMost Popular Choice i : Data not available\nAvg Attempt Rate: 0% Avg Time Taken: 0s i\nSolution\nCorrect Answer: 5 to 5",
+          "html_file": "question_015.html",
+          "images": [
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cd5/q_img5.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            },
+            {
+              "src": "https://test.mohitwithglasses.art/images/quiz/wqt-cd5/15.png",
+              "alt": "",
+              "width": null,
+              "height": null
+            }
+          ],
+          "math": [
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            },
+            {
+              "tag": "mjx-container",
+              "className": "MathJax CtxtMenu_Attached_0"
+            },
+            {
+              "tag": "math",
+              "className": ""
+            }
+          ],
+          "interactive_elements": [
+            {
+              "tag": "button",
+              "type": null,
+              "name": null,
+              "value": null,
+              "ariaLabel": null,
+              "placeholder": null
+            }
+          ],
+          "assets": {
+            "https://test.mohitwithglasses.art/images/quiz/wqt-cd5/q_img5.png": "ba261ced2752.png",
+            "/images/quiz/wqt-cd5/q_img5.png": "ba261ced2752.png",
+            "https://test.mohitwithglasses.art/images/quiz/wqt-cd5/15.png": "15a6033d5e7e.png",
+            "/images/quiz/wqt-cd5/15.png": "15a6033d5e7e.png"
+          }
+        }
+      ]
+    }
+  ]
+}

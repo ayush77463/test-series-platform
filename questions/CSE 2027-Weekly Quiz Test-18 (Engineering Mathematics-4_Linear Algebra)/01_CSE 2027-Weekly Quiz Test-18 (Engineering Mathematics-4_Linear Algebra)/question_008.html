@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE 2027-Weekly Quiz Test-18 (Engineering Mathematics-4|Linear Algebra) - Question 8</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="player-qbody">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <div class="player-qnum" id="playerQNum" style="margin-bottom: 0;">Question No. 8</div>
+            <div style="display: flex; gap: 10px;">
+
+              <button id="playerBookmarkBtn" onclick="togglePlayerBookmark()" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid rgb(203, 213, 225); border-radius: 4px; background: transparent; cursor: pointer; color: rgb(71, 85, 105); font-weight: 500; transition: 0.2s; box-shadow: none;">
+                <svg viewBox="0 0 24 24" style="width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2;" id="playerBookmarkSvg"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+                <span id="playerBookmarkText" style="color: rgb(100, 116, 139);">Bookmark</span>
+              </button>
+            </div>
+          </div>
+          <div class="player-qtext" id="playerQText"><p></p> <p>Suppose a <mjx-container class="MathJax CtxtMenu_Attached_0" jax="SVG" tabindex="0" ctxtmenu_counter="2067" style="position: relative;"><svg xmlns="http://www.w3.org/2000/svg" width="5.028ex" height="1.557ex" role="img" focusable="false" viewBox="0 -666 2222.4 688" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.05ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mn"><use data-c="33" xlink:href="#MJX-TEX-N-33"></use></g><g data-mml-node="mo" transform="translate(722.2,0)"><use data-c="D7" xlink:href="#MJX-TEX-N-D7"></use></g><g data-mml-node="mn" transform="translate(1722.4,0)"><use data-c="35" xlink:href="#MJX-TEX-N-35"></use></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>3</mn><mo>×</mo><mn>5</mn></math></mjx-assistive-mml></mjx-container> matrix <mjx-container class="MathJax CtxtMenu_Attached_0" jax="SVG" tabindex="0" ctxtmenu_counter="2068" style="position: relative;"><svg xmlns="http://www.w3.org/2000/svg" width="1.697ex" height="1.62ex" role="img" focusable="false" viewBox="0 -716 750 716" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: 0px;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="1D434" xlink:href="#MJX-TEX-I-1D434"></use></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math></mjx-assistive-mml></mjx-container> has rank <mjx-container class="MathJax CtxtMenu_Attached_0" jax="SVG" tabindex="0" ctxtmenu_counter="2069" style="position: relative;"><svg xmlns="http://www.w3.org/2000/svg" width="5.169ex" height="1.69ex" role="img" focusable="false" viewBox="0 -665 2284.6 747" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.186ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="1D45F" xlink:href="#MJX-TEX-I-1D45F"></use></g><g data-mml-node="mo" transform="translate(728.8,0)"><use data-c="3D" xlink:href="#MJX-TEX-N-3D"></use></g><g data-mml-node="mn" transform="translate(1784.6,0)"><use data-c="33" xlink:href="#MJX-TEX-N-33"></use></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>r</mi><mo>=</mo><mn>3</mn></math></mjx-assistive-mml></mjx-container>. Then the equation <mjx-container class="MathJax CtxtMenu_Attached_0" jax="SVG" tabindex="0" ctxtmenu_counter="2070" style="position: relative;"><svg xmlns="http://www.w3.org/2000/svg" width="6.979ex" height="1.805ex" role="img" focusable="false" viewBox="0 -716 3084.6 798" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.186ex;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="1D434" xlink:href="#MJX-TEX-I-1D434"></use></g><g data-mml-node="mi" transform="translate(750,0)"><use data-c="1D465" xlink:href="#MJX-TEX-I-1D465"></use></g><g data-mml-node="mo" transform="translate(1599.8,0)"><use data-c="3D" xlink:href="#MJX-TEX-N-3D"></use></g><g data-mml-node="mi" transform="translate(2655.6,0)"><use data-c="1D44F" xlink:href="#MJX-TEX-I-1D44F"></use></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi><mi>x</mi><mo>=</mo><mi>b</mi></math></mjx-assistive-mml></mjx-container> <mjx-container class="MathJax CtxtMenu_Attached_0" jax="SVG" tabindex="0" ctxtmenu_counter="2071" style="position: relative;"><svg xmlns="http://www.w3.org/2000/svg" width="11.324ex" height="1.579ex" role="img" focusable="false" viewBox="0 -698 5005 698" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: 0px;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mtext"><use data-c="1D401" xlink:href="#MJX-TEX-B-1D401"></use><use data-c="1D40B" xlink:href="#MJX-TEX-B-1D40B" transform="translate(818,0)"></use><use data-c="1D400" xlink:href="#MJX-TEX-B-1D400" transform="translate(1510,0)"></use><use data-c="1D40D" xlink:href="#MJX-TEX-B-1D40D" transform="translate(2379,0)"></use><use data-c="1D40A" xlink:href="#MJX-TEX-B-1D40A" transform="translate(3279,0)"></use><use data-c="20" xlink:href="#MJX-TEX-B-20" transform="translate(4180,0)"></use><use data-c="1D7CF" xlink:href="#MJX-TEX-B-1D7CF" transform="translate(4430,0)"></use></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mtext mathvariant="bold">BLANK 1</mtext></math></mjx-assistive-mml></mjx-container> &nbsp;has &nbsp; <mjx-container class="MathJax CtxtMenu_Attached_0" jax="SVG" tabindex="0" ctxtmenu_counter="2072" style="position: relative;"><svg xmlns="http://www.w3.org/2000/svg" width="11.324ex" height="1.579ex" role="img" focusable="false" viewBox="0 -698 5005 698" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: 0px;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mtext"><use data-c="1D401" xlink:href="#MJX-TEX-B-1D401"></use><use data-c="1D40B" xlink:href="#MJX-TEX-B-1D40B" transform="translate(818,0)"></use><use data-c="1D400" xlink:href="#MJX-TEX-B-1D400" transform="translate(1510,0)"></use><use data-c="1D40D" xlink:href="#MJX-TEX-B-1D40D" transform="translate(2379,0)"></use><use data-c="1D40A" xlink:href="#MJX-TEX-B-1D40A" transform="translate(3279,0)"></use><use data-c="20" xlink:href="#MJX-TEX-B-20" transform="translate(4180,0)"></use><use data-c="1D7D0" xlink:href="#MJX-TEX-B-1D7D0" transform="translate(4430,0)"></use></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mtext mathvariant="bold">BLANK 2</mtext></math></mjx-assistive-mml></mjx-container>.<br>Which of the following are appropriate words that can be filled in <mjx-container class="MathJax CtxtMenu_Attached_0" jax="SVG" tabindex="0" ctxtmenu_counter="2073" style="position: relative;"><svg xmlns="http://www.w3.org/2000/svg" width="11.324ex" height="1.579ex" role="img" focusable="false" viewBox="0 -698 5005 698" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: 0px;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mtext"><use data-c="1D401" xlink:href="#MJX-TEX-B-1D401"></use><use data-c="1D40B" xlink:href="#MJX-TEX-B-1D40B" transform="translate(818,0)"></use><use data-c="1D400" xlink:href="#MJX-TEX-B-1D400" transform="translate(1510,0)"></use><use data-c="1D40D" xlink:href="#MJX-TEX-B-1D40D" transform="translate(2379,0)"></use><use data-c="1D40A" xlink:href="#MJX-TEX-B-1D40A" transform="translate(3279,0)"></use><use data-c="20" xlink:href="#MJX-TEX-B-20" transform="translate(4180,0)"></use><use data-c="1D7CF" xlink:href="#MJX-TEX-B-1D7CF" transform="translate(4430,0)"></use></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mtext mathvariant="bold">BLANK 1</mtext></math></mjx-assistive-mml></mjx-container> &nbsp;has &nbsp; <mjx-container class="MathJax CtxtMenu_Attached_0" jax="SVG" tabindex="0" ctxtmenu_counter="2074" style="position: relative;"><svg xmlns="http://www.w3.org/2000/svg" width="11.324ex" height="1.579ex" role="img" focusable="false" viewBox="0 -698 5005 698" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: 0px;"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mtext"><use data-c="1D401" xlink:href="#MJX-TEX-B-1D401"></use><use data-c="1D40B" xlink:href="#MJX-TEX-B-1D40B" transform="translate(818,0)"></use><use data-c="1D400" xlink:href="#MJX-TEX-B-1D400" transform="translate(1510,0)"></use><use data-c="1D40D" xlink:href="#MJX-TEX-B-1D40D" transform="translate(2379,0)"></use><use data-c="1D40A" xlink:href="#MJX-TEX-B-1D40A" transform="translate(3279,0)"></use><use data-c="20" xlink:href="#MJX-TEX-B-20" transform="translate(4180,0)"></use><use data-c="1D7D0" xlink:href="#MJX-TEX-B-1D7D0" transform="translate(4430,0)"></use></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mtext mathvariant="bold">BLANK 2</mtext></math></mjx-assistive-mml></mjx-container>.? </p> <p></p></div>
+          <div id="playerQImageSlot"></div>
+          <div class="player-options" id="playerOptions">
+          <label class="player-opt ">
+            <input type="radio" name="playerOpt" value="0" disabled="" onchange="playerSelectOption(0)">
+            <span>BLANK 1: Always, BLANK 2: Unique solution</span>
+            
+          </label>
+          <label class="player-opt correct-bg">
+            <input type="radio" name="playerOpt" value="1" disabled="" onchange="playerSelectOption(1)">
+            <span>BLANK 1: Always, BLANK 2: Infinitely many solutions</span>
+            <div class="solution-tag correct">Correct Answer</div>
+          </label>
+          <label class="player-opt ">
+            <input type="radio" name="playerOpt" value="2" disabled="" onchange="playerSelectOption(2)">
+            <span>BLANK 1: Sometimes, BLANK 2: Unique solution</span>
+            
+          </label>
+          <label class="player-opt ">
+            <input type="radio" name="playerOpt" value="3" disabled="" onchange="playerSelectOption(3)">
+            <span>BLANK 1: Sometimes, BLANK 2: Infinitely many solutions</span>
+            
+          </label></div>
+          <div class="player-solution-box" id="playerSolutionBox" style="display: block;">
+            <div class="psb-stats">
+              <div class="psb-stat-line">
+                <b>Most Popular Choice <span class="psb-icon">i</span> :</b> <span id="psbPopular">Data not available</span>
+              </div>
+              <div class="psb-stat-line">
+                <b>Avg Attempt Rate:</b> <span id="psbAttemptRate">0%</span>
+                <b style="margin-left: 20px;">Avg Time Taken:</b> <span id="psbAvgTime">0s</span> <span class="psb-icon">i</span>
+              </div>
+            </div>
+
+            <div class="psb-content">
+              <h3 class="psb-heading">Solution</h3>
+              <div class="psb-correct-label" id="psbCorrectLabel">Correct Answer: B</div>
+              <div class="psb-details" id="psbDetails"><img src="assets/d3a9a49f0102.png" style="max-width: 100%;"></div>
+            </div>
+          </div>
+        </div>
+</body>
+</html>
