@@ -208,11 +208,14 @@ def calculate_result(test, submitted_answers, time_taken_seconds=None):
         else:
             sections[sec_key]['unattempted'] += 1
 
+        has_sections = len(test.get('sections', [])) > 1
+        display_number = (q['global_index'] + 1) if has_sections else q['local_number']
+
         result_questions.append({
             'index': q['global_index'],
             'section': sec_key,
             'section_name': q['section_name'],
-            'question_number': q['local_number'],
+            'question_number': display_number,
             'type': qtype,
             'marks': marks,
             'negative_marks': negative_marks,

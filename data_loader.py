@@ -259,6 +259,9 @@ def get_questions_for_client(test):
                 sec_total = s['question_count']
                 break
 
+        has_sections = len(test.get('sections', [])) > 1
+        display_number = (q['global_index'] + 1) if has_sections else q['local_number']
+
         client_q = {
             'index': q['global_index'],
             'type': q['type'],
@@ -266,10 +269,10 @@ def get_questions_for_client(test):
             'options': clean_options,
             'marks': q['marks'],
             'negative_marks': q['negative_marks'],
-            'section': q['section_name'] if len(test['sections']) > 1 else None,
-            'section_name': q['section_name'] if len(test['sections']) > 1 else None,
-            'question_number': q['local_number'],
-            'section_total': sec_total if len(test['sections']) > 1 else test['total_questions'],
+            'section': q['section_name'] if has_sections else None,
+            'section_name': q['section_name'] if has_sections else None,
+            'question_number': display_number,
+            'section_total': sec_total if has_sections else test['total_questions'],
             'render_status': q.get('render_status', 'good')
         }
         client_questions.append(client_q)
