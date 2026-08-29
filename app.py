@@ -698,30 +698,6 @@ def serve_snapshot(test_id):
 def admin_redirect():
     return redirect(url_for('master_controls_dashboard'))
 
-@app.route('/master-controls/user/<user_id>/grant_all', methods=['POST'])
-@auth.admin_required
-def admin_grant_all(user_id):
-    users = auth.load_users()
-    if user_id in users and user_id != 'admin':
-        users[user_id]['allowed_all_tests'] = True
-        auth.save_users(users)
-    return redirect(url_for('master_controls_dashboard'))
-
-@app.route('/master-controls/user/<user_id>/revoke_all', methods=['POST'])
-@auth.admin_required
-def admin_revoke_all(user_id):
-    users = auth.load_users()
-    if user_id in users and user_id != 'admin':
-        users[user_id]['allowed_all_tests'] = False
-        users[user_id]['allowed_tests'] = []
-        auth.save_users(users)
-        
-        conn = db.get_db()
-        conn.execute("INSERT INTO audit_log (admin_user, action, target_user, details) VALUES (?, ?, ?, ?)",
-                     (auth.get_current_user()['id'], 'Revoke All Tests', user_id, 'Revoked all test access'))
-        conn.commit()
-        conn.close()
-    return redirect(url_for('master_controls_dashboard'))
 
 
 @app.route('/master-controls')
@@ -894,16 +870,21 @@ def master_clear_user_data(user_id):
         abort(404, description="User not found")
         
     conn = db.get_db()
-    # Delete attempts and sessions
-    conn.execute('DELETE FROM attempts WHERE user_id = ?', (user_id,))
-    conn.execute('DELETE FROM active_sessions WHERE user_id = ?', (user_id,))
-    
-    # Audit log
-    admin_id = auth.get_current_user()['id']
-    conn.execute('INSERT INTO audit_log (admin_id, action, target_user, details, timestamp) VALUES (?, ?, ?, ?, ?)',
-                 (admin_id, 'USER_DATA_CLEARED', user_id, f'Cleared all test data for {user_id}', int(time.time())))
-    conn.commit()
-    conn.close()
+    try:
+        # Delete attempts and sessions
+        conn.execute('DELETE FROM attempts WHERE user_id = ?', (user_id,))
+        conn.execute('DELETE FROM active_sessions WHERE user_id = ?', (user_id,))
+        
+        # Audit log
+        admin_id = auth.get_current_user()['id']
+        conn.execute('INSERT INTO audit_log (admin_id, action, target_user, details, timestamp) VALUES (?, ?, ?, ?, ?)',
+                     (admin_id, 'USER_DATA_CLEARED', user_id, f'Cleared all test data for {user_id}', int(time.time())))
+        conn.commit()
+    except Exception as e:
+        conn.rollback()
+        raise e
+    finally:
+        conn.close()
     
     return jsonify({"status": "success"})
 

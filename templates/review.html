@@ -93,7 +93,7 @@
                 </button>
                 {% endif %}
                 
-                <a href="/snapshot/{{ test_id }}#page={{ q.question_number }}" target="_blank" class="snapshot-btn">
+                <a href="/snapshot/{{ test_id }}#page={{ q.index + 1 }}" target="_blank" class="snapshot-btn">
                     📄 View Original Snapshot (Q{{ q.question_number }})
                 </a>
             </div>

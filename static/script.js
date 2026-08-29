@@ -441,7 +441,7 @@ function updateMarkReviewButton(index) {
 
 function viewSnapshot() {
     const q = EXAM_DATA.questions[currentIndex];
-    const url = `/snapshot/${EXAM_DATA.testId}#page=${q.question_number}`;
+    const url = `/snapshot/${EXAM_DATA.testId}#page=${q.index + 1}`;
     window.open(url, '_blank');
 }
 
