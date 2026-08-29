@@ -1,39 +1,109 @@
 import sqlite3
 import os
 import json
+import urllib.parse
+from dotenv import load_dotenv
 
-DB_PATH = os.path.join(os.path.dirname(__file__), 'data', 'app.db')
+load_dotenv()  # Load environment variables if .env exists
+
+DATABASE_URL = os.environ.get("DATABASE_URL", "")
+if not DATABASE_URL:
+    # Default to sqlite
+    DB_PATH = os.path.join(os.path.dirname(__file__), 'data', 'app.db')
+    DATABASE_URL = f"sqlite:///{DB_PATH}"
+
+def convert_placeholders(query):
+    """
+    Safely converts SQLite '?' placeholders to PostgreSQL '%s' placeholders,
+    ignoring any '?' characters inside string literals.
+    """
+    out = []
+    in_single = False
+    in_double = False
+    i = 0
+    n = len(query)
+    while i < n:
+        c = query[i]
+        if c == "'" and not in_double:
+            in_single = not in_single
+            out.append(c)
+        elif c == '"' and not in_single:
+            in_double = not in_double
+            out.append(c)
+        elif c == '?' and not in_single and not in_double:
+            out.append('%s')
+        else:
+            out.append(c)
+        i += 1
+    return "".join(out)
+
+class PostgresWrapper:
+    def __init__(self, conn):
+        self.conn = conn
+
+    def execute(self, query, params=()):
+        import psycopg2.extras
+        cur = self.conn.cursor(cursor_factory=psycopg2.extras.DictCursor)
+        converted_query = convert_placeholders(query)
+        cur.execute(converted_query, params)
+        return cur
+        
+    def cursor(self):
+        import psycopg2.extras
+        return self.conn.cursor(cursor_factory=psycopg2.extras.DictCursor)
+
+    def commit(self):
+        self.conn.commit()
+
+    def rollback(self):
+        self.conn.rollback()
+
+    def close(self):
+        self.conn.close()
 
 def get_db():
-    conn = sqlite3.connect(DB_PATH, timeout=10)
-    conn.row_factory = sqlite3.Row
-    return conn
+    if DATABASE_URL.startswith("postgresql://") or DATABASE_URL.startswith("postgres://"):
+        import psycopg2
+        import psycopg2.extras
+        conn = psycopg2.connect(DATABASE_URL)
+        return PostgresWrapper(conn)
+    else:
+        # SQLite
+        path = DATABASE_URL.replace("sqlite:///", "")
+        conn = sqlite3.connect(path, timeout=10)
+        conn.row_factory = sqlite3.Row
+        return conn
 
 def init_db():
     conn = get_db()
-    c = conn.cursor()
+    
+    is_postgres = DATABASE_URL.startswith("postgres")
+    
+    # In Postgres, we use SERIAL or BIGSERIAL for auto-increment
+    # In SQLite we use INTEGER PRIMARY KEY AUTOINCREMENT
+    autoincrement_sql = "SERIAL PRIMARY KEY" if is_postgres else "INTEGER PRIMARY KEY AUTOINCREMENT"
     
     # Active Sessions
-    c.execute('''
+    conn.execute(f'''
         CREATE TABLE IF NOT EXISTS active_sessions (
             session_id TEXT PRIMARY KEY,
             user_id TEXT NOT NULL,
             test_id TEXT,
-            started_at INTEGER NOT NULL,
-            last_activity INTEGER NOT NULL,
+            started_at {"BIGINT" if is_postgres else "INTEGER"} NOT NULL,
+            last_activity {"BIGINT" if is_postgres else "INTEGER"} NOT NULL,
             ip_address TEXT,
             user_agent TEXT
         )
     ''')
     
     # Attempts
-    c.execute('''
+    conn.execute(f'''
         CREATE TABLE IF NOT EXISTS attempts (
             attempt_id TEXT PRIMARY KEY,
             user_id TEXT NOT NULL,
             test_id TEXT NOT NULL,
-            started_at INTEGER NOT NULL,
-            submitted_at INTEGER,
+            started_at {"BIGINT" if is_postgres else "INTEGER"} NOT NULL,
+            submitted_at {"BIGINT" if is_postgres else "INTEGER"},
             status TEXT NOT NULL,
             score REAL DEFAULT 0,
             max_score REAL DEFAULT 0,
@@ -44,10 +114,10 @@ def init_db():
     ''')
     
     # Audit Log
-    c.execute('''
+    conn.execute(f'''
         CREATE TABLE IF NOT EXISTS audit_log (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            timestamp INTEGER NOT NULL,
+            id {autoincrement_sql},
+            timestamp {"BIGINT" if is_postgres else "INTEGER"} NOT NULL,
             admin_id TEXT NOT NULL,
             action TEXT NOT NULL,
             target_user TEXT,

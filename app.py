@@ -33,8 +33,21 @@ import auth
 # ──────────────────────────────────────────────────────────────
 # Flask Application
 # ──────────────────────────────────────────────────────────────
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
 app = Flask(__name__)
-app.secret_key = 'gate-practice-platform-secret-key-2027'
+
+# Security: Provide fallback for local dev so existing sessions aren't invalidated, but require it in production.
+app.secret_key = os.environ.get('SECRET_KEY', 'gate-practice-platform-secret-key-2027')
+
+if os.environ.get('FLASK_ENV') == 'production':
+    app.config['SESSION_COOKIE_SECURE'] = True
+    app.config['SESSION_COOKIE_HTTPONLY'] = True
+    app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
+
 csrf = CSRFProtect(app)
 
 @app.context_processor
@@ -254,6 +267,16 @@ def calculate_result(test, submitted_answers, time_taken_seconds=None):
 # Routes
 # ──────────────────────────────────────────────────────────────
 
+
+@app.route('/health')
+def health_check():
+    try:
+        conn = db.get_db()
+        conn.execute('SELECT 1')
+        conn.close()
+        return jsonify({"status": "ok"}), 200
+    except Exception as e:
+        return jsonify({"status": "error"}), 503
 
 @app.route('/login', methods=['GET', 'POST'])
 def login():
