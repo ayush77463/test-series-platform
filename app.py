@@ -336,12 +336,23 @@ def home():
     global_history = []
     
     conn = db.get_db()
+    
+    # Bulk query to eliminate N+1 problem on homepage
+    all_rows = conn.execute('SELECT * FROM attempts WHERE user_id = ? AND status = ? ORDER BY submitted_at ASC', (user['id'], 'submitted')).fetchall()
+    
+    attempts_by_test = {}
+    for r in all_rows:
+        tid = r['test_id']
+        if tid not in attempts_by_test:
+            attempts_by_test[tid] = []
+        attempts_by_test[tid].append(r)
+
     for t in tests:
         test_id = t['test_id']
         t['allowed'] = auth.can_access_test(user, test_id)
         
-        # Load all results for this test to show history (from DB)
-        rows = conn.execute('SELECT * FROM attempts WHERE user_id = ? AND test_id = ? AND status = ? ORDER BY submitted_at ASC', (user['id'], test_id, 'submitted')).fetchall()
+        # Use pre-fetched results from memory instead of hitting the DB
+        rows = attempts_by_test.get(test_id, [])
         
         history = []
         for r in rows:
