@@ -824,7 +824,7 @@ def attempt_history():
         return redirect(url_for('login'))
         
     conn = db.get_db()
-    rows = conn.execute('SELECT attempt_id, test_id, started_at, score, max_score, completed_at FROM attempts WHERE user_id = ? ORDER BY started_at DESC', (user['id'],)).fetchall()
+    rows = conn.execute('SELECT attempt_id, test_id, started_at, score, max_score, submitted_at FROM attempts WHERE user_id = ? ORDER BY started_at DESC', (user['id'],)).fetchall()
     
     # We need test titles. Let's load data loader test index briefly or just pass test_ids.
     # Actually, we can just load the test metadata.
@@ -854,7 +854,7 @@ def attempt_history():
             'max_score': r['max_score'],
             'accuracy': acc,
             'date': r['started_at'],
-            'completed': bool(r['completed_at'])
+            'completed': bool(r['submitted_at'])
         })
         
     history_data.reverse()
