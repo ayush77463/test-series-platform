@@ -281,48 +281,104 @@ def health_check():
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':
-        username = request.form.get('username')
-        password = request.form.get('password')
-        users = auth.load_users()
-        user = users.get(username)
+        raw_username = request.form.get('username', '')
+        password = request.form.get('password', '')
         
-        if user and user.get('is_active') and check_password_hash(user.get('password_hash'), password):
-            session['user_id'] = username
-            session.permanent = True
+        # Consistent normalization: lowercase and strip whitespace
+        username = raw_username.strip().lower()
+        
+        conn = db.get_db()
+        try:
+            # Query the user using case-insensitive match
+            row = conn.execute('SELECT * FROM users WHERE LOWER(username) = ?', (username,)).fetchone()
             
-            # create active session
-            session_id = str(uuid.uuid4())
-            session['session_id'] = session_id
-            conn = db.get_db()
-            
-            if db.DATABASE_URL.startswith("postgres"):
-                conn.execute('SELECT 1 FROM users WHERE username = ? FOR UPDATE', (username,))
+            if row and bool(row['is_active']) and check_password_hash(row['password_hash'], password):
+                # Use the exact DB username case for session
+                actual_username = row['username']
+                session['user_id'] = actual_username
+                session.permanent = True
                 
-            conn.execute(
-                'INSERT INTO active_sessions (session_id, user_id, started_at, last_activity, ip_address, user_agent) VALUES (?, ?, ?, ?, ?, ?)',
-                (session_id, username, int(time.time()), int(time.time()), request.remote_addr, request.user_agent.string)
-            )
-            
-            conn.execute(
-                '''DELETE FROM active_sessions 
-                   WHERE user_id = ? 
-                     AND session_id NOT IN (
-                         SELECT session_id FROM active_sessions 
-                         WHERE user_id = ? 
-                         ORDER BY started_at DESC 
-                         LIMIT 2
-                     )''',
-                (username, username)
-            )
-            
-            conn.commit()
+                # create active session
+                session_id = str(uuid.uuid4())
+                session['session_id'] = session_id
+                
+                if db.DATABASE_URL.startswith("postgres"):
+                    conn.execute('SELECT 1 FROM users WHERE username = ? FOR UPDATE', (actual_username,))
+                    
+                conn.execute(
+                    'INSERT INTO active_sessions (session_id, user_id, started_at, last_activity, ip_address, user_agent) VALUES (?, ?, ?, ?, ?, ?)',
+                    (session_id, actual_username, int(time.time()), int(time.time()), request.remote_addr, request.user_agent.string)
+                )
+                
+                conn.execute(
+                    '''DELETE FROM active_sessions 
+                       WHERE user_id = ? 
+                         AND session_id NOT IN (
+                             SELECT session_id FROM active_sessions 
+                             WHERE user_id = ? 
+                             ORDER BY started_at DESC 
+                             LIMIT 2
+                         )''',
+                    (actual_username, actual_username)
+                )
+                
+                conn.commit()
+                next_page = request.args.get('next')
+                return redirect(next_page or url_for('home'))
+        except Exception as e:
+            conn.rollback()
+            raise e
+        finally:
             conn.close()
             
-            next_page = request.args.get('next')
-            return redirect(next_page or url_for('home'))
-        
         return render_template('login.html', error="Invalid username or password.")
     return render_template('login.html')
+
+@app.route('/signup', methods=['POST'])
+def signup():
+    raw_username = request.form.get('username', '')
+    raw_name = request.form.get('name', '')
+    password = request.form.get('password', '')
+    confirm_password = request.form.get('confirm_password', '')
+
+    username = raw_username.strip().lower()
+    name = raw_name.strip()
+
+    if not username or not password or not name:
+        return render_template('login.html', signup_error="All fields are required.", show_signup=True, signup_name=raw_name, signup_username=raw_username)
+
+    if password != confirm_password:
+        return render_template('login.html', signup_error="Passwords do not match.", show_signup=True, signup_name=raw_name, signup_username=raw_username)
+
+    conn = db.get_db()
+    try:
+        # Check duplicate
+        exists = conn.execute('SELECT 1 FROM users WHERE LOWER(username) = ?', (username,)).fetchone()
+        if exists:
+            return render_template('login.html', signup_error="An account with this username already exists. Please log in instead.", show_signup=True, signup_name=raw_name, signup_username=raw_username)
+
+        # Hash password securely
+        from werkzeug.security import generate_password_hash
+        hashed = generate_password_hash(password)
+        
+        # Insert relying on database constraints to prevent race conditions
+        try:
+            conn.execute(
+                'INSERT INTO users (username, name, email, password_hash, is_active, is_admin, allowed_tests, allowed_all_tests) VALUES (?, ?, ?, ?, 1, 0, ?, 0)',
+                (username, name, f"{username}@example.com", hashed, '[]')
+            )
+            conn.commit()
+        except Exception as e:
+            conn.rollback()
+            # If it's a unique violation (IntegrityError), catch it
+            return render_template('login.html', signup_error="An account with this username already exists. Please log in instead.", show_signup=True, signup_name=raw_name, signup_username=raw_username)
+
+        return render_template('login.html', success="Account created successfully! Please log in.")
+    except Exception as e:
+        conn.rollback()
+        raise e
+    finally:
+        conn.close()
 
 @app.route('/logout', methods=['POST'])
 @auth.login_required

@@ -1,94 +1,132 @@
-{% extends "base.html" %}
-{% block title %}Login — GATE Practice Platform{% endblock %}
-
-{% block head %}
-<style>
-    .login-container {
-        max-width: 400px;
-        margin: 100px auto;
-        padding: 30px;
-        background: var(--bg-card);
-        border: 1px solid var(--border-color);
-        border-radius: 12px;
-        box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
-    }
-    .login-title {
-        text-align: center;
-        margin-bottom: 24px;
-        font-size: 24px;
-        color: var(--text-primary);
-    }
-    .form-group {
-        margin-bottom: 16px;
-    }
-    .form-group label {
-        display: block;
-        margin-bottom: 8px;
-        color: var(--text-secondary);
-        font-size: 14px;
-    }
-    .form-group input {
-        width: 100%;
-        padding: 10px;
-        border: 1px solid var(--border-color);
-        border-radius: 6px;
-        background: var(--bg-main);
-        color: var(--text-primary);
-        font-size: 16px;
-    }
-    .form-group input:focus {
-        outline: none;
-        border-color: #3b82f6;
-    }
-    .btn-login {
-        width: 100%;
-        padding: 12px;
-        background: #3b82f6;
-        color: white;
-        border: none;
-        border-radius: 6px;
-        font-size: 16px;
-        font-weight: 600;
-        cursor: pointer;
-        transition: background 0.2s;
-    }
-    .btn-login:hover {
-        background: #2563eb;
-    }
-    .error-msg {
-        color: #ef4444;
-        background: rgba(239, 68, 68, 0.1);
-        padding: 10px;
-        border-radius: 6px;
-        margin-bottom: 16px;
-        text-align: center;
-        font-size: 14px;
-    }
-</style>
-{% endblock %}
-
-{% block body %}
-<div class="login-container">
-    <h2 class="login-title">Sign In</h2>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GATE CS Practice Test Platform - Authentication">
     
-    {% if error %}
-    <div class="error-msg">{{ error }}</div>
+    {% if csrf_token %}
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     {% endif %}
     
-    <form method="POST" action="{{ url_for('login', next=request.args.get('next', '')) }}">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
-        
-        <div class="form-group">
-            <label for="username">Username</label>
-            <input type="text" id="username" name="username" required autofocus>
+    <title>Authentication - Phoenix Test Series</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='auth.css') }}?v=1">
+</head>
+<body>
+    <div class="auth-wrapper">
+        <!-- Authentication Panel -->
+        <div class="auth-panel">
+            <div class="auth-brand">
+                <h1 class="auth-logo-text">PHOENIX</h1>
+                <h1 class="auth-logo-text" style="font-size: 1.5rem; opacity: 0.9;">TEST SERIES</h1>
+                <p class="auth-tagline">Prepare. Practice. Perform.</p>
+            </div>
+            <div class="auth-card">
+                
+                <!-- Toggle -->
+                <div class="auth-toggle-wrapper">
+                    <button class="auth-toggle-btn {% if not show_signup %}active{% endif %}" onclick="switchAuth('login')">Login</button>
+                    <button class="auth-toggle-btn {% if show_signup %}active{% endif %}" onclick="switchAuth('signup')">Create Account</button>
+                </div>
+
+                <!-- Global Alerts -->
+                {% if success %}
+                <div class="auth-alert success">{{ success }}</div>
+                {% endif %}
+
+                <!-- Login Form -->
+                <div id="loginSection" class="auth-form-section {% if not show_signup %}active{% endif %}">
+                    <h2 class="auth-title">Welcome back 👋</h2>
+                    <p class="auth-subtitle">Continue your preparation journey.</p>
+
+                    {% if error %}
+                    <div class="auth-alert error">{{ error }}</div>
+                    {% endif %}
+
+                    <form method="POST" action="{{ url_for('login') }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                        
+                        <div class="auth-group">
+                            <label for="login-username">Username</label>
+                            <input type="text" id="login-username" name="username" class="auth-input" required autofocus autocomplete="username" autocorrect="off" autocapitalize="none">
+                        </div>
+                        
+                        <div class="auth-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" name="password" class="auth-input" required autocomplete="current-password">
+                        </div>
+                        
+                        <button type="submit" class="auth-btn">Login</button>
+                    </form>
+                </div>
+
+                <!-- Signup Form -->
+                <div id="signupSection" class="auth-form-section {% if show_signup %}active{% endif %}">
+                    <h2 class="auth-title">Create your account 🚀</h2>
+                    <p class="auth-subtitle">Start your Phoenix journey.</p>
+
+                    {% if signup_error %}
+                    <div class="auth-alert error">{{ signup_error }}</div>
+                    {% endif %}
+
+                    <form method="POST" action="{{ url_for('signup') }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                        
+                        <div class="auth-group">
+                            <label for="signup-name">Display Name</label>
+                            <input type="text" id="signup-name" name="name" class="auth-input" required value="{{ signup_name or '' }}" autocomplete="name">
+                        </div>
+
+                        <div class="auth-group">
+                            <label for="signup-username">Username</label>
+                            <input type="text" id="signup-username" name="username" class="auth-input" required value="{{ signup_username or '' }}" autocomplete="username" autocorrect="off" autocapitalize="none">
+                        </div>
+                        
+                        <div class="auth-group">
+                            <label for="signup-password">Password</label>
+                            <input type="password" id="signup-password" name="password" class="auth-input" required autocomplete="new-password">
+                        </div>
+
+                        <div class="auth-group">
+                            <label for="signup-confirm-password">Confirm Password</label>
+                            <input type="password" id="signup-confirm-password" name="confirm_password" class="auth-input" required autocomplete="new-password">
+                        </div>
+                        
+                        <button type="submit" class="auth-btn">Create Account</button>
+                    </form>
+                </div>
+
+            </div>
         </div>
-        
-        <div class="form-group">
-            <label for="password">Password</label>
-            <input type="password" id="password" name="password" required>
-        </div>
-        
-        <button type="submit" class="btn-login">Login</button>
-    </form>
-</div>
-{% endblock %}
+    </div>
+
+    <script>
+        function switchAuth(mode) {
+            const loginBtn = document.querySelectorAll('.auth-toggle-btn')[0];
+            const signupBtn = document.querySelectorAll('.auth-toggle-btn')[1];
+            const loginSec = document.getElementById('loginSection');
+            const signupSec = document.getElementById('signupSection');
+
+            if (mode === 'login') {
+                loginBtn.classList.add('active');
+                signupBtn.classList.remove('active');
+                loginSec.classList.add('active');
+                signupSec.classList.remove('active');
+            } else {
+                signupBtn.classList.add('active');
+                loginBtn.classList.remove('active');
+                signupSec.classList.add('active');
+                loginSec.classList.remove('active');
+            }
+            
+            // Clear alerts on switch if they are not relevant
+            const alerts = document.querySelectorAll('.auth-alert');
+            alerts.forEach(a => a.style.display = 'none');
+        }
+    </script>
+</body>
+</html>
