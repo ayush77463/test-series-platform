@@ -61,11 +61,16 @@ class PostgresWrapper:
     def close(self):
         global _pg_pool
         if '_pg_pool' in globals() and _pg_pool:
+            is_broken = False
             try:
                 self.conn.rollback()
             except Exception:
-                pass
-            _pg_pool.putconn(self.conn)
+                is_broken = True
+            
+            if is_broken or getattr(self.conn, 'closed', 0) != 0:
+                _pg_pool.putconn(self.conn, close=True)
+            else:
+                _pg_pool.putconn(self.conn)
         else:
             self.conn.close()
 
@@ -75,11 +80,30 @@ def get_db():
     if DATABASE_URL.startswith("postgresql://") or DATABASE_URL.startswith("postgres://"):
         import psycopg2.pool
         import psycopg2.extras
+        import psycopg2
         global _pg_pool
         if _pg_pool is None:
             _pg_pool = psycopg2.pool.ThreadedConnectionPool(1, 20, DATABASE_URL)
-        conn = _pg_pool.getconn()
-        return PostgresWrapper(conn)
+            
+        last_exception = None
+        for _ in range(3):
+            conn = _pg_pool.getconn()
+            if getattr(conn, 'closed', 0) != 0:
+                _pg_pool.putconn(conn, close=True)
+                last_exception = psycopg2.OperationalError("Connection natively closed")
+                continue
+            try:
+                cur = conn.cursor()
+                try:
+                    cur.execute('SELECT 1')
+                finally:
+                    cur.close()
+                return PostgresWrapper(conn)
+            except (psycopg2.OperationalError, psycopg2.InterfaceError) as e:
+                _pg_pool.putconn(conn, close=True)
+                last_exception = e
+                
+        raise last_exception or psycopg2.OperationalError("Failed to acquire a healthy connection from the pool")
     else:
         # SQLite
         path = DATABASE_URL.replace("sqlite:///", "")
