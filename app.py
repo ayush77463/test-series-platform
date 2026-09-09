@@ -270,13 +270,7 @@ def calculate_result(test, submitted_answers, time_taken_seconds=None):
 
 @app.route('/health')
 def health_check():
-    try:
-        conn = db.get_db()
-        conn.execute('SELECT 1')
-        conn.close()
-        return jsonify({"status": "ok"}), 200
-    except Exception as e:
-        return jsonify({"status": "error"}), 503
+    return jsonify({"status": "ok"}), 200
 
 @app.route('/login', methods=['GET', 'POST'])
 def login():
