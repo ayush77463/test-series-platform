@@ -103,11 +103,17 @@
             <div class="exam-section-label" id="sectionLabel"></div>
             <div class="exam-question-label" id="questionLabel"></div>
         </div>
-        <div class="exam-header-right">
+        <div class="exam-header-right" style="display: flex; gap: 10px; align-items: center;">
+            <a href="/snapshot/{{ test_id }}" target="_blank" class="btn-action" style="background: rgba(129, 140, 248, 0.1); color: #818cf8; border: 1px solid rgba(129, 140, 248, 0.3); text-decoration: none; padding: 6px 12px; border-radius: 6px; font-size: 0.85rem; display: flex; align-items: center; white-space: nowrap;">
+                📄 View PDF
+            </a>
             <div class="exam-timer" id="examTimer">
-                <span class="timer-icon">⏱️</span>
+                <span class="timer-icon">⏱</span>
                 <span class="timer-display" id="timerDisplay">00:00:00</span>
             </div>
+            <button class="header-palette-toggle" id="mobilePaletteToggle" onclick="togglePalette()">
+                📑 <span class="hide-mobile">Palette</span>
+            </button>
         </div>
     </header>
 
@@ -127,11 +133,8 @@
                     <span class="q-health-badge" id="qHealthBadge" style="display: none;"></span>
                 </div>
                 <div class="question-actions-top">
-                    <button class="btn-action btn-snapshot" id="btnSnapshot" onclick="viewSnapshot()" title="View original PDF page for this question" style="background: rgba(129, 140, 248, 0.1); color: #818cf8; border: 1px solid rgba(129, 140, 248, 0.3);">
-                        👁️ View Original
-                    </button>
                     <button class="btn-action btn-bookmark" id="btnBookmark" onclick="toggleBookmark()">
-                        <span id="bookmarkIcon">☆</span> Bookmark
+                        <span id="bookmarkIcon">🔖</span> Bookmark
                     </button>
                     <button class="btn-action btn-review" id="btnMarkReview" onclick="toggleMarkForReview()">
                         🔖 Mark for Review
@@ -173,9 +176,9 @@
         <aside class="exam-palette" id="examPalette">
             <div class="palette-header">
                 <h3>Question Palette</h3>
-                <button class="palette-toggle" id="paletteToggle" onclick="togglePalette()">◀</button>
             </div>
-
+            <button class="palette-close-mobile" onclick="togglePalette()" aria-label="Close Palette">&times;</button>
+            
             <!-- Legend -->
             <div class="palette-legend">
                 <div class="legend-item"><span class="legend-dot dot-not-visited"></span> Not Visited</div>
@@ -229,6 +232,7 @@
         duration: {{ duration }},
         hasSections: {{ has_sections|tojson }},
         title: {{ test.title|tojson }},
+        bookmarks: {{ bookmarks_json|safe if bookmarks_json else '{}' }},
         submitUrl: {{ url_for('submit_test', test_id=test_id)|tojson }},
         saveUrl: {{ url_for('save_answers', test_id=test_id)|tojson }},
         timeUrl: {{ url_for('time_remaining', test_id=test_id)|tojson }},

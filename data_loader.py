@@ -422,11 +422,16 @@ def _parse_question_html(html_path, test_folder, section_folder):
 
     # ── Solution HTML ──
     solution_html = ''
-    solution_box = soup.select_one('.player-solution-box')
-    if solution_box:
-        # Fix asset paths in solution HTML
-        solution_raw = _clean_mathjax_svgs(solution_box.decode_contents())
-        solution_html = _fix_asset_paths(solution_raw, test_folder, section_folder)
+    psb_details = soup.select_one('.psb-details')
+    if psb_details:
+        inner_html = psb_details.decode_contents().strip()
+        # Skip the useless placeholder text
+        if 'Detailed solution not provided' not in inner_html and inner_html:
+            # Style any solution images for proper display
+            for img_tag in psb_details.select('img'):
+                img_tag['style'] = "max-width: 100%; height: auto; object-fit: contain; border-radius: 8px; background: #fff;"
+            solution_raw = psb_details.decode_contents().strip()
+            solution_html = _fix_asset_paths(solution_raw, test_folder, section_folder)
 
     return {
         'type': qtype,

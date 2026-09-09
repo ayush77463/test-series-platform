@@ -467,7 +467,14 @@
         grid-template-columns: repeat(2, 1fr);
     }
     .phoenix-home .tabs-container {
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none; /* Firefox */
+    }
+    .phoenix-home .tabs-container::-webkit-scrollbar {
+        display: none; /* Safari and Chrome */
     }
     .phoenix-home .filters-search-row {
         flex-direction: column;
@@ -481,5 +488,13 @@
         flex-direction: column;
         gap: 0.5rem;
         text-align: center;
+    }
+    .phoenix-home .test-card {
+        padding: 1rem;
+    }
+    .phoenix-home .btn-primary, 
+    .phoenix-home .btn-secondary {
+        min-height: 44px;
+        padding: 0.75rem;
     }
 }

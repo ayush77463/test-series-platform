@@ -140,6 +140,16 @@ def init_db():
         )
     ''')
     
+    # Bookmarks
+    conn.execute(f'''
+        CREATE TABLE IF NOT EXISTS bookmarks (
+            user_id TEXT NOT NULL,
+            test_id TEXT NOT NULL,
+            question_index INTEGER NOT NULL,
+            PRIMARY KEY (user_id, test_id, question_index)
+        )
+    ''')
+    
     # Audit Log
     conn.execute(f'''
         CREATE TABLE IF NOT EXISTS audit_log (

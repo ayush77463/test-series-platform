@@ -355,21 +355,25 @@ body {
     text-align: center;
 }
 
-.overview-label {
-    display: block;
-    color: #64748b;
-    font-size: 0.8rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    margin-bottom: 0.3rem;
-}
-
 .overview-value {
     display: block;
     color: #e2e8f0;
-    font-size: 1.2rem;
+    font-size: 1.25rem;
     font-weight: 700;
+}
+
+.instructions-qtypes {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    color: #94a3b8;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+.qtypes-label {
+    color: #c4b5fd;
+    font-weight: 600;
+    margin-right: 0.5rem;
 }
 
 /* Sections table */
@@ -417,7 +421,7 @@ body {
 /* Marking scheme */
 .marking-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(3, 1fr);
     gap: 1rem;
     margin-bottom: 2rem;
 }
@@ -1152,7 +1156,7 @@ body {
 
 .result-stats {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    grid-template-columns: repeat(5, 1fr);
     gap: 1rem;
     margin-bottom: 2rem;
 }
@@ -1716,35 +1720,108 @@ body {
     .exam-header {
         flex-wrap: wrap;
         gap: 0.5rem;
+        padding: 0.5rem 1rem;
     }
 
     .exam-title {
-        font-size: 0.8rem;
+        font-size: 0.85rem;
     }
 
     .exam-body {
         flex-direction: column;
     }
 
+    /* Mobile Drawer for Palette */
     .exam-palette {
         width: 100%;
-        max-height: 200px;
-        border-left: none;
-        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        height: 100vh;
+        max-height: 100vh;
+        border: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        background: #ffffff;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+        transform: translateY(100%);
+        transition: transform 0.3s ease, visibility 0.3s ease;
+        visibility: hidden;
+        pointer-events: none;
+    }
+    
+    .exam-palette.mobile-open {
+        transform: translateY(0);
+        visibility: visible;
+        pointer-events: auto;
     }
 
+    .palette-close-mobile {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        background: none;
+        border: none;
+        font-size: 2rem;
+        line-height: 1;
+        color: #475569;
+        cursor: pointer;
+    }
+
+
+
     .exam-question-area {
-        padding: 1rem;
+        padding: 1rem 0.75rem;
+    }
+
+    .question-info-bar {
+        gap: 0.5rem;
+    }
+
+    .btn-action {
+        min-height: 38px;
+        font-size: 0.8rem;
+    }
+
+    .option-item {
+        padding: 1rem !important;
+    }
+
+    /* Keep math structured, text wraps normally */
+    .option-content {
+        word-break: normal; 
+        overflow-wrap: break-word;
     }
 
     .question-nav {
-        flex-direction: column;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        padding: 0.75rem;
     }
 
-    .nav-left,
+    .nav-left {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+    }
+
     .nav-right {
         width: 100%;
-        justify-content: center;
+        margin-top: 0.5rem;
+    }
+
+    .btn-save-next {
+        width: 100%;
+        min-height: 44px;
+    }
+    
+    .btn-prev, .btn-clear {
+        min-height: 44px;
+        flex: 1;
+        margin: 0 0.25rem;
     }
 
     .instructions-card {
@@ -1753,6 +1830,27 @@ body {
 
     .result-stats {
         grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .result-card {
+        padding: 1.5rem;
+    }
+    
+    .score-circle {
+        width: 140px;
+        height: 140px;
+    }
+    .score-number {
+        font-size: 2.5rem;
+    }
+    
+    .marking-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .instructions-qtypes {
+        flex-direction: column;
+        gap: 0.5rem;
     }
 }
 
@@ -2051,6 +2149,38 @@ body.exam-page .exam-question-area {
     overflow-y: visible;
 }
 
+/* Header Palette Toggle styling */
+.header-palette-toggle {
+    display: none;
+}
+
+.palette-close-mobile {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .header-palette-toggle {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        background: #f1f5f9;
+        border: 1px solid #cbd5e1;
+        color: #1e293b;
+        font-size: 0.85rem;
+        font-weight: 600;
+        padding: 0.4rem 0.75rem;
+        border-radius: 6px;
+        cursor: pointer;
+        margin-left: 0.5rem;
+    }
+    
+    @media (max-width: 400px) {
+        .header-palette-toggle .hide-mobile {
+            display: none;
+        }
+    }
+}
+
 /* Remove old internal scrolls */
 body.exam-page .exam-body {
     height: auto;
@@ -2100,6 +2230,7 @@ body.exam-page .btn-action {
     border-color: #cbd5e1;
 }
 body.exam-page .btn-action:hover {
+
     background: #e2e8f0;
     color: #1e293b;
 }
@@ -2110,9 +2241,14 @@ body.exam-page .exam-palette {
     border: 1px solid #e2e8f0;
     border-radius: 8px;
     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-    position: sticky;
-    top: 1rem;
-    height: calc(100vh - 100px);
+}
+
+@media (min-width: 769px) {
+    body.exam-page .exam-palette {
+        position: sticky;
+        top: 1rem;
+        height: calc(100vh - 100px);
+    }
 }
 
 body.exam-page .palette-header {
@@ -2175,3 +2311,12 @@ body.exam-page .question-nav {
     border-top: 1px solid #e2e8f0;
     background: #f8fafc;
 }
+
+/* Review Solution Styling */
+.solution-content { margin-top: 1rem; }
+.psb-content { background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem; }
+.psb-heading { font-size: 1.2rem; font-weight: 600; margin-bottom: 1rem; color: var(--accent-color); }
+.psb-correct-label { display: inline-block; background: rgba(16, 185, 129, 0.1); color: #10b981; padding: 0.25rem 0.75rem; border-radius: 4px; font-weight: 500; margin-bottom: 1rem; }
+.psb-details img { background: #ffffff; padding: 1rem; border-radius: 6px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+.psb-stats { display: flex; gap: 1.5rem; font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem; background: rgba(0,0,0,0.2); padding: 0.75rem 1rem; border-radius: 6px; }
+.psb-stat-line { display: flex; align-items: center; gap: 0.5rem; }

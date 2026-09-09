@@ -19,6 +19,9 @@
         <button class="filter-btn" onclick="filterReview('correct', this)" id="filterCorrect">✓ Correct ({{ result.correct }})</button>
         <button class="filter-btn" onclick="filterReview('incorrect', this)" id="filterIncorrect">✗ Incorrect ({{ result.incorrect }})</button>
         <button class="filter-btn" onclick="filterReview('unattempted', this)" id="filterUnattempted">— Unattempted ({{ result.unattempted }})</button>
+        <a href="/snapshot/{{ test_id }}#page=1" target="_blank" class="filter-btn" style="margin-left: auto; color: #a5b4fc; border-color: #a5b4fc;">
+            📄 View Original PDF
+        </a>
     </div>
 
     <main class="container review-container">
@@ -34,7 +37,7 @@
                     <span class="review-q-type badge-{{ q.type }}">{{ q.type|upper }}</span>
                     <span class="review-q-marks">{{ q.marks }} mark{{ 's' if q.marks > 1 else '' }}</span>
                 </div>
-                <div class="review-q-status">
+                <div class="review-q-status" style="display: flex; gap: 1rem; align-items: center;">
                     {% if q.status == 'correct' %}
                     <span class="status-correct">✓ Correct <span class="awarded">+{{ q.awarded_marks }}</span></span>
                     {% elif q.status == 'incorrect' %}
@@ -42,6 +45,17 @@
                     {% else %}
                     <span class="status-unattempted">— Unattempted</span>
                     {% endif %}
+                    
+                    <!-- Bookmark Toggle -->
+                    <button class="bookmark-btn {% if q.index in bookmarked_indices %}saved{% endif %}" 
+                            onclick="toggleReviewBookmark('{{ test_id }}', {{ q.index }}, this)"
+                            title="Save Question for Practice">
+                        {% if q.index in bookmarked_indices %}
+                            ⭐ Saved
+                        {% else %}
+                            🔖 Bookmark
+                        {% endif %}
+                    </button>
                 </div>
             </div>
 
@@ -86,25 +100,24 @@
             </div>
 
             <!-- Solution and Snapshot Actions -->
-            <div class="review-solution-actions" style="display: flex; gap: 1rem; align-items: center; margin-top: 1.5rem;">
-                {% if q.solution_html %}
-                <button class="solution-toggle" onclick="toggleSolution(this)" style="margin: 0;">
+            <div class="review-solution-actions" style="margin-top: 1.5rem;">
+                <button class="solution-toggle" onclick="toggleInlineSolution({{ q.index }})" id="btn-solution-{{ q.index }}">
                     📝 View Solution
                 </button>
-                {% endif %}
-                
-                <a href="/snapshot/{{ test_id }}#page={{ q.index + 1 }}" target="_blank" class="snapshot-btn">
-                    📄 View Original Snapshot (Q{{ q.question_number }})
-                </a>
             </div>
 
-            {% if q.solution_html %}
-            <div class="review-solution" style="margin-top: 1rem; border: none; padding: 0;">
-                <div class="solution-content" style="display:none">
-                    {{ q.solution_html|safe }}
+            <div class="inline-solution-container" id="solution-container-{{ q.index }}" style="display: none; margin-top: 1rem; padding: 1rem; background: var(--bg-color); border: 1px solid var(--border-color); border-radius: 8px;">
+                <template id="solution-tpl-{{ q.index }}">
+                    {% if q.solution_html %}
+                        {{ q.solution_html|safe }}
+                    {% else %}
+                        <div class="solution-unavailable">Solution image unavailable.</div>
+                    {% endif %}
+                </template>
+                <div class="solution-content" id="solution-content-{{ q.index }}">
+                    <!-- Content injected via JS -->
                 </div>
             </div>
-            {% endif %}
         </div>
         {% endfor %}
     </main>
@@ -114,26 +127,89 @@
     </footer>
 
     <script>
-        function filterReview(status, btn) {
+        function filterReview(status, btnElement) {
             document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            document.querySelectorAll('.review-question').forEach(el => {
-                if (status === 'all' || el.dataset.status === status) {
-                    el.style.display = '';
+            if(btnElement) btnElement.classList.add('active');
+
+            const questions = document.querySelectorAll('.review-question');
+            questions.forEach(q => {
+                if (status === 'all' || q.getAttribute('data-status') === status) {
+                    q.style.display = 'block';
                 } else {
-                    el.style.display = 'none';
+                    q.style.display = 'none';
                 }
             });
         }
-        function toggleSolution(btn) {
-            const content = btn.nextElementSibling;
-            if (content.style.display === 'none') {
-                content.style.display = 'block';
-                btn.textContent = '📝 Hide Solution';
+
+        function toggleInlineSolution(index) {
+            const container = document.getElementById('solution-container-' + index);
+            const content = document.getElementById('solution-content-' + index);
+            const template = document.getElementById('solution-tpl-' + index);
+            const btn = document.getElementById('btn-solution-' + index);
+
+            if (container.style.display === 'none') {
+                // Expand
+                if (content.children.length === 0) {
+                    if (template) {
+                        content.appendChild(template.content.cloneNode(true));
+                    }
+                }
+                container.style.display = 'block';
+                btn.innerHTML = '📝 Hide Solution';
             } else {
-                content.style.display = 'none';
-                btn.textContent = '📝 View Solution';
+                // Collapse
+                container.style.display = 'none';
+                btn.innerHTML = '📝 View Solution';
             }
+        }
+
+        function toggleReviewBookmark(testId, qIndex, btnEl) {
+            // Optimistic UI update
+            const isSaved = btnEl.classList.contains('saved');
+            
+            if (isSaved) {
+                btnEl.classList.remove('saved');
+                btnEl.innerHTML = '🔖 Bookmark';
+            } else {
+                btnEl.classList.add('saved');
+                btnEl.innerHTML = '⭐ Saved';
+            }
+
+            const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
+            fetch(`/test/${testId}/bookmark/${qIndex}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': csrfToken
+                },
+                body: JSON.stringify({ bookmarked: !isSaved })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.status !== 'ok') {
+                    console.error('Bookmark toggle failed', data);
+                    // Revert UI on failure
+                    if (isSaved) {
+                        btnEl.classList.add('saved');
+                        btnEl.innerHTML = '⭐ Saved';
+                    } else {
+                        btnEl.classList.remove('saved');
+                        btnEl.innerHTML = '🔖 Bookmark';
+                    }
+                }
+            })
+            .catch(err => {
+                console.error('Error toggling bookmark:', err);
+                // Revert UI on error
+                if (isSaved) {
+                    btnEl.classList.add('saved');
+                    btnEl.innerHTML = '⭐ Saved';
+                } else {
+                    btnEl.classList.remove('saved');
+                    btnEl.innerHTML = '🔖 Bookmark';
+                }
+            });
         }
     </script>
 {% endblock %}

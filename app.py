@@ -474,6 +474,67 @@ def home():
     return render_template('index.html', categories=ordered_cats, total_tests=len(tests), total_attempted=total_tests_attempted, overall_accuracy=overall_accuracy, total_minutes_spent=total_minutes_spent, chart_labels=chart_labels, chart_data=chart_data, user=user)
 
 
+@app.route('/saved')
+@auth.login_required
+def saved_questions():
+    """Display all saved/bookmarked questions for the user."""
+    user = auth.get_current_user()
+    conn = db.get_db()
+    bookmarks = conn.execute('SELECT test_id, question_index FROM bookmarks WHERE user_id = ? ORDER BY test_id, question_index', (user['id'],)).fetchall()
+    conn.close()
+    
+    saved_questions = []
+    from collections import defaultdict
+    by_test = defaultdict(list)
+    for b in bookmarks:
+        by_test[b['test_id']].append(b['question_index'])
+        
+    global_idx = 0
+    bookmarks_dict = {}
+    for test_id, q_indices in by_test.items():
+        if auth.can_access_test(user, test_id):
+            test = data_loader.load_test(QUESTIONS_DIR, test_id)
+            if test:
+                for q_idx in q_indices:
+                    if q_idx < len(test.get('questions', [])):
+                        q = test['questions'][q_idx]
+                        
+                        clean_options = []
+                        for opt in q.get('options', []):
+                            clean_options.append({
+                                'index': opt['index'],
+                                'label': opt['label'],
+                                'html': opt['html'],
+                                'text': opt['text']
+                            })
+                            
+                        saved_q = {
+                            'index': global_idx,          # Remapped index for the saved engine
+                            'real_test_id': test_id,      # For API calls
+                            'real_q_index': q_idx,
+                            'type': q.get('type', ''),
+                            'question_html': q.get('question_html', ''),
+                            'options': clean_options,
+                            'marks': q.get('marks', 1),
+                            'negative_marks': q.get('negative_marks', 0),
+                            'section': test.get('title', 'Saved'),
+                            'section_name': test.get('title', 'Saved'),
+                            'question_number': q.get('question_number', q_idx + 1),
+                            'render_status': 'good',
+                            'solution_html': q.get('solution_html', ''),
+                            'correct_answer': q.get('answer', {}).get('raw_answer', '') or q.get('answer', {}).get('value', '')
+                        }
+                        saved_questions.append(saved_q)
+                        bookmarks_dict[global_idx] = True
+                        global_idx += 1
+    
+    return render_template('saved_questions.html',
+                           test_id='saved',
+                           title='Saved Questions',
+                           questions_json=json.dumps(saved_questions, ensure_ascii=False),
+                           bookmarks_json=json.dumps(bookmarks_dict))
+
+
 @app.route('/test/<test_id>/instructions')
 @auth.login_required
 def instructions(test_id):
@@ -513,13 +574,22 @@ def start_test(test_id):
         
     conn = db.get_db()
     # Check if there's already an active attempt for this user on this test
-    active = conn.execute('SELECT attempt_id FROM attempts WHERE user_id = ? AND test_id = ? AND status = ?', (user['id'], test_id, 'active')).fetchone()
+    active = conn.execute('SELECT attempt_id, started_at FROM attempts WHERE user_id = ? AND test_id = ? AND status = ?', (user['id'], test_id, 'active')).fetchone()
+    
+    duration = test.get('duration_minutes', 180) * 60
     
     if active:
-        attempt_id = active['attempt_id']
-    else:
+        # Check if the active attempt has expired
+        if int(time.time()) - active['started_at'] > duration:
+            # It's expired, abandon it and create a new attempt
+            conn.execute('UPDATE attempts SET status = ? WHERE attempt_id = ?', ('abandoned', active['attempt_id']))
+            conn.commit()
+            active = None # proceed to create new
+        else:
+            attempt_id = active['attempt_id']
+            
+    if not active:
         attempt_id = str(uuid.uuid4())
-        duration = test.get('duration_minutes', 180) * 60
         conn.execute(
             'INSERT INTO attempts (attempt_id, user_id, test_id, started_at, status, answers_json) VALUES (?, ?, ?, ?, ?, ?)',
             (attempt_id, user['id'], test_id, int(time.time()), 'active', '{}')
@@ -575,11 +645,18 @@ def take_test(test_id):
     
     answers = attempt['answers_json'] or '{}'
 
+    # Get user bookmarks
+    conn = db.get_db()
+    user_bookmarks = conn.execute('SELECT question_index FROM bookmarks WHERE user_id = ? AND test_id = ?', (user['id'], test_id)).fetchall()
+    conn.close()
+    bookmarks_dict = {row['question_index']: True for row in user_bookmarks}
+
     return render_template('test.html',
                            test=test,
                            test_id=test_id,
                            questions_json=json.dumps(client_questions, ensure_ascii=False),
                            saved_answers_json=answers,
+                           bookmarks_json=json.dumps(bookmarks_dict),
                            remaining_seconds=int(remaining),
                            start_time=start_time,
                            duration=duration,
@@ -613,7 +690,8 @@ def submit_test(test_id):
         return redirect(url_for('result', test_id=test_id))
 
     start_time = attempt['started_at']
-    time_taken = int(time.time() - start_time)
+    duration = test.get('duration_minutes', 180) * 60
+    time_taken = min(int(time.time() - start_time), duration)
 
     if request.method == 'POST':
         try:
@@ -689,13 +767,29 @@ def review(test_id):
         attempt = conn.execute('SELECT * FROM attempts WHERE attempt_id = ? AND user_id = ?', (attempt_id, user['id'])).fetchone()
     else:
         attempt = conn.execute('SELECT * FROM attempts WHERE test_id = ? AND user_id = ? AND status = ? ORDER BY submitted_at DESC LIMIT 1', (test_id, user['id'], 'submitted')).fetchone()
+    
+    # Get bookmarks for this test
+    bookmarks = conn.execute('SELECT question_index FROM bookmarks WHERE user_id = ? AND test_id = ?', (user['id'], test_id)).fetchall()
+    bookmarked_indices = [b['question_index'] for b in bookmarks]
     conn.close()
     
     if not attempt:
         return redirect(url_for('home'))
 
     result_data = json.loads(attempt['result_json'])
-    return render_template('review.html', result=result_data, test_id=test_id)
+
+    # Re-fetch fresh solution_html from data_loader to override stale stored values
+    test = data_loader.load_test(QUESTIONS_DIR, test_id)
+    if test:
+        test_questions = test.get('questions', [])
+        for rq in result_data.get('questions', []):
+            q_idx = rq.get('index', -1)
+            if 0 <= q_idx < len(test_questions):
+                fresh_solution = test_questions[q_idx].get('solution_html', '')
+                if fresh_solution:
+                    rq['solution_html'] = fresh_solution
+
+    return render_template('review.html', result=result_data, test_id=test_id, bookmarked_indices=bookmarked_indices)
 
 
 @app.route('/test/<test_id>/save-answers', methods=['POST'])
@@ -715,6 +809,28 @@ def save_answers(test_id):
         conn.close()
         
         return jsonify({'status': 'ok'})
+    except Exception as e:
+        return jsonify({'status': 'error', 'message': str(e)}), 500
+
+
+@app.route('/test/<test_id>/bookmark/<int:q_index>', methods=['POST'])
+@auth.login_required
+def toggle_bookmark(test_id, q_index):
+    """Toggle a bookmark for a specific question."""
+    try:
+        user = auth.get_current_user()
+        data = request.get_json() or {}
+        is_bookmarked = data.get('bookmarked', False)
+        
+        conn = db.get_db()
+        if is_bookmarked:
+            conn.execute('DELETE FROM bookmarks WHERE user_id = ? AND test_id = ? AND question_index = ?', (user['id'], test_id, q_index))
+            conn.execute('INSERT INTO bookmarks (user_id, test_id, question_index) VALUES (?, ?, ?)', (user['id'], test_id, q_index))
+        else:
+            conn.execute('DELETE FROM bookmarks WHERE user_id = ? AND test_id = ? AND question_index = ?', (user['id'], test_id, q_index))
+        conn.commit()
+        conn.close()
+        return jsonify({'status': 'ok', 'bookmarked': is_bookmarked})
     except Exception as e:
         return jsonify({'status': 'error', 'message': str(e)}), 500
 

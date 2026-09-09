@@ -16,25 +16,21 @@
             <!-- Test Overview -->
             <div class="instructions-overview">
                 <div class="overview-item">
-                    <span class="overview-label">Total Questions</span>
-                    <span class="overview-value">{{ test.total_questions }}</span>
+                    <span class="overview-value">{{ test.total_questions }} Questions</span>
                 </div>
                 <div class="overview-item">
-                    <span class="overview-label">Duration</span>
-                    <span class="overview-value">{{ test.duration_minutes }} minutes</span>
+                    <span class="overview-value">{{ test.duration_minutes }} Minutes</span>
                 </div>
                 <div class="overview-item">
-                    <span class="overview-label">Total Marks</span>
-                    <span class="overview-value">{{ total_marks }}</span>
+                    <span class="overview-value">{{ total_marks }} Marks</span>
                 </div>
-                <div class="overview-item">
-                    <span class="overview-label">Question Types</span>
-                    <span class="overview-value">
-                        {% for t, c in type_counts.items() %}
-                        {{ t|upper }}: {{ c }}{% if not loop.last %}, {% endif %}
-                        {% endfor %}
-                    </span>
-                </div>
+            </div>
+            
+            <div class="instructions-qtypes">
+                <span class="qtypes-label">Question Types:</span> 
+                {% for t, c in type_counts.items() %}
+                {{ t|upper }} {{ c }}{% if not loop.last %} &bull; {% endif %}
+                {% endfor %}
             </div>
 
             {% if test.sections|length > 1 %}

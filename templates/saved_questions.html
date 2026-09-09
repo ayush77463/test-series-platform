@@ -1,0 +1,361 @@
+{% extends "base.html" %}
+{% block title %}Saved Questions - Practice{% endblock %}
+{% block body_class %}exam-page{% endblock %}
+
+{% block head %}
+<style>
+    /* Prevent horizontal scroll on exam page, allow natural vertical scroll */
+    body.exam-page { overflow-x: hidden; min-height: 100vh; background-color: #f8fafc !important; color: #0f172a !important; }
+    
+    /* Phase 7 Force Light Mode */
+    body.exam-page .exam-wrapper,
+    body.exam-page .exam-body,
+    body.exam-page .exam-question-area,
+    body.exam-page .question-nav {
+        background: #ffffff !important;
+    }
+    body.exam-page .exam-header {
+        background: #ffffff !important;
+        border-bottom: 1px solid #e2e8f0 !important;
+    }
+    
+    /* Input and text colors */
+    body.exam-page .question-content * {
+        color: #1e293b !important;
+    }
+    body.exam-page .option-item {
+        background: #f1f5f9 !important;
+        border: 1px solid #cbd5e1 !important;
+        color: #1e293b !important;
+        border-radius: 8px !important;
+    }
+    body.exam-page .option-item:hover {
+        background: #e2e8f0 !important;
+    }
+    body.exam-page .option-item.option-selected {
+        background: #eff6ff !important;
+        border-color: #3b82f6 !important;
+        color: #1e3a8a !important;
+    }
+    body.exam-page .option-content,
+    body.exam-page .option-content * {
+        color: #1e293b !important;
+    }
+    
+    /* Palette Buttons correctly matching JS states */
+    body.exam-page .palette-btn.state-not-visited {
+        background: #f1f5f9 !important;
+        color: #64748b !important;
+        border-color: #e2e8f0 !important;
+    }
+    body.exam-page .palette-btn.state-not-answered {
+        background: #f1f5f9 !important; /* In practice mode, we just show gray */
+        color: #64748b !important;
+        border-color: #e2e8f0 !important;
+    }
+    body.exam-page .palette-btn.state-answered {
+        background: #dcfce7 !important;
+        color: #15803d !important;
+        border-color: #86efac !important;
+    }
+    body.exam-page .palette-btn.state-marked {
+        background: #f1f5f9 !important;
+        color: #64748b !important;
+        border-color: #e2e8f0 !important;
+    }
+    body.exam-page .palette-btn.state-answered_marked {
+        background: #dcfce7 !important;
+        color: #15803d !important;
+        border-color: #86efac !important;
+    }
+
+    .empty-state {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 50vh;
+        text-align: center;
+        color: #64748b;
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+<!-- Practice Mode View -->
+<div class="exam-wrapper" id="examWrapper" style="display: none;">
+    <!-- HEADER BAR -->
+    <header class="exam-header">
+        <div class="exam-header-left">
+            <a href="{{ url_for('home') }}" class="btn-action" style="margin-right: 15px; text-decoration: none;">← Dashboard</a>
+            <h1 class="exam-title">{{ title }}</h1>
+        </div>
+        <div class="exam-header-center">
+            <div class="exam-section-label" id="sectionLabel" style="display: none;"></div>
+            <div class="exam-question-label" id="questionLabel"></div>
+        </div>
+        <div class="exam-header-right" style="display: flex; gap: 10px; align-items: center;">
+            <button class="header-palette-toggle" id="mobilePaletteToggle" onclick="togglePalette()">
+                ☰ <span class="hide-mobile">Palette</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT AREA -->
+    <div class="exam-body">
+        <!-- Question Area -->
+        <div class="exam-question-area" id="questionArea">
+
+            <!-- Question Info Bar -->
+            <div class="question-info-bar">
+                <div class="question-meta">
+                    <span class="q-type-badge" id="qTypeBadge"></span>
+                    <span class="q-marks-badge" id="qMarksBadge"></span>
+                    <span class="q-health-badge" id="qHealthBadge" style="display: none;"></span>
+                </div>
+                <div class="question-actions-top">
+                    <!-- Overridden toggleBookmark -->
+                    <button class="btn-action btn-bookmark active" id="btnBookmark" onclick="practiceRemoveBookmark()">
+                        <span id="bookmarkIcon">🔖</span> Saved
+                    </button>
+                    <!-- Hide mark for review in practice mode -->
+                    <button class="btn-action btn-review" id="btnMarkReview" onclick="toggleMarkForReview()" style="display:none;">
+                        ☆ Mark for Review
+                    </button>
+                </div>
+            </div>
+
+            <!-- Question Content -->
+            <div class="question-content" id="questionContent">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Answer Area -->
+            <div class="answer-area" id="answerArea">
+                <!-- Populated by JS: radio/checkbox/input -->
+            </div>
+
+            <div class="review-solution-actions" style="margin: 1.5rem 2rem;">
+                <button class="solution-toggle btn-action" onclick="toggleSolution()" id="btn-solution">
+                    💡 View Solution
+                </button>
+            </div>
+            
+            <div class="inline-solution-container" id="solution-container" style="display: none; margin: 0 2rem 1.5rem 2rem; padding: 1rem; background: var(--bg-color); border: 1px solid var(--border-color); border-radius: 8px;">
+                <div class="solution-content" id="solution-content"></div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="question-nav">
+                <div class="nav-left">
+                    <button class="btn-nav btn-prev" id="btnPrev" onclick="prevQuestion()">
+                        Previous
+                    </button>
+                    <button class="btn-nav btn-clear" id="btnClear" onclick="clearResponse()">
+                        ↺ Clear Response
+                    </button>
+                </div>
+                <div class="nav-right">
+                    <button class="btn-nav btn-save-next" id="btnSaveNext" onclick="saveAndNext()">
+                        Next ❯
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUESTION PALETTE (Sidebar) -->
+        <aside class="exam-palette" id="examPalette">
+            <div class="palette-header">
+                <h3>Saved Questions</h3>
+            </div>
+            <button class="palette-close-mobile" onclick="togglePalette()" aria-label="Close Palette">&times;</button>
+            
+            <!-- Palette Grid -->
+            <div class="palette-grid" id="paletteGrid">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Section Summary -->
+            <div class="palette-summary" id="paletteSummary" style="display:none;">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Submit Button (Hidden) -->
+            <div class="palette-submit" style="display: none;">
+                <button class="btn-submit" id="btnSubmit" onclick="confirmSubmit()">
+                    Submit Test
+                </button>
+            </div>
+        </aside>
+    </div>
+</div>
+
+<!-- Empty State View -->
+<div id="emptyState" class="empty-state" style="display: none;">
+    <h2>No saved questions!</h2>
+    <p>You can bookmark questions during tests or review.</p>
+    <a href="{{ url_for('home') }}" class="btn-primary" style="margin-top: 1rem; text-decoration: none;">Go to Dashboard</a>
+</div>
+
+<!-- Scripts -->
+<script>
+    const EXAM_DATA = {
+        isPracticeMode: true,
+        testId: {{ test_id|tojson }},
+        questions: {{ questions_json|safe }},
+        bookmarks: {{ bookmarks_json|safe if bookmarks_json else '{}' }},
+        // Mock required variables for script.js
+        remainingSeconds: 0,
+        startTime: 0,
+        duration: 0,
+        hasSections: false,
+        title: {{ title|tojson }},
+        submitUrl: '',
+        saveUrl: '',
+        timeUrl: '',
+        resultUrl: ''
+    };
+
+    function showToast(message, isError = false) {
+        let toast = document.getElementById('practice-toast');
+        if (!toast) {
+            toast = document.createElement('div');
+            toast.id = 'practice-toast';
+            toast.style.position = 'fixed';
+            toast.style.bottom = '24px';
+            toast.style.left = '50%';
+            toast.style.transform = 'translateX(-50%)';
+            toast.style.padding = '12px 24px';
+            toast.style.borderRadius = '8px';
+            toast.style.color = 'white';
+            toast.style.fontWeight = '500';
+            toast.style.fontSize = '14px';
+            toast.style.zIndex = '10000';
+            toast.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)';
+            toast.style.transition = 'opacity 0.3s ease';
+            toast.style.pointerEvents = 'none';
+            document.body.appendChild(toast);
+        }
+        
+        // Reset animation state
+        toast.style.opacity = '0';
+        
+        setTimeout(() => {
+            toast.style.backgroundColor = isError ? '#ef4444' : '#10b981';
+            toast.textContent = message;
+            toast.style.opacity = '1';
+        }, 10);
+        
+        if (toast.hideTimeout) clearTimeout(toast.hideTimeout);
+        toast.hideTimeout = setTimeout(() => {
+            toast.style.opacity = '0';
+        }, 3000);
+    }
+
+    async function practiceRemoveBookmark() {
+        const q = EXAM_DATA.questions[currentIndex];
+        
+        try {
+            const res = await fetch(`/test/${q.real_test_id}/bookmark/${q.real_q_index}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCsrfToken() },
+                body: JSON.stringify({ bookmarked: false })
+            });
+            
+            if (!res.ok) throw new Error("Server returned " + res.status);
+            
+            const data = await res.json();
+            if (data.status !== 'ok') {
+                showToast("Failed to remove bookmark.", true);
+                return;
+            }
+        } catch (err) {
+            console.error(err);
+            showToast("Error removing bookmark.", true);
+            return;
+        }
+
+        // Show success toast
+        showToast("✓ Removed from Saved Questions");
+
+        // Update UI only after successful response (outside try-catch to avoid false alerts)
+        q.deleted = true; // Mark as deleted so script.js skips it
+        updatePalette();
+        
+        // Check if any remain
+        let hasRemaining = false;
+        for (let i = 0; i < EXAM_DATA.questions.length; i++) {
+            if (!EXAM_DATA.questions[i].deleted) {
+                hasRemaining = true;
+                break;
+            }
+        }
+        
+        if (!hasRemaining) {
+            document.getElementById('examWrapper').style.display = 'none';
+            document.getElementById('emptyState').style.display = 'flex';
+        } else {
+            // Try to go next, if not possible go prev
+            const oldIndex = currentIndex;
+            nextQuestion();
+            if (currentIndex === oldIndex) { // Failed to go next
+                prevQuestion();
+            }
+        }
+    }
+
+    function toggleSolution() {
+        const container = document.getElementById('solution-container');
+        const btn = document.getElementById('btn-solution');
+        if (container.style.display === 'none') {
+            container.style.display = 'block';
+            btn.innerHTML = '💡 Hide Solution';
+        } else {
+            container.style.display = 'none';
+            btn.innerHTML = '💡 View Solution';
+        }
+    }
+
+    // Override the normal loadQuestion behavior to inject solution content
+    document.addEventListener('DOMContentLoaded', () => {
+        if (EXAM_DATA.questions.length === 0) {
+            document.getElementById('emptyState').style.display = 'flex';
+        } else {
+            document.getElementById('examWrapper').style.display = 'block';
+        }
+
+        // Intercept loadQuestion updates
+        const targetNode = document.getElementById('questionContent');
+        if (targetNode) {
+            const observer = new MutationObserver(() => {
+                const q = EXAM_DATA.questions[currentIndex];
+                if (q) {
+                    const solContainer = document.getElementById('solution-container');
+                    const solContent = document.getElementById('solution-content');
+                    const btn = document.getElementById('btn-solution');
+                    
+                    solContainer.style.display = 'none';
+                    btn.innerHTML = '💡 View Solution';
+                    
+                    if (q.solution_html && q.solution_html.trim() !== '') {
+                        solContent.innerHTML = q.solution_html;
+                        btn.style.display = 'inline-block';
+                    } else {
+                        solContent.innerHTML = '<p style="color: var(--text-secondary);">Solution image unavailable.</p>';
+                        // For practice mode, it's nice to show what the correct answer is if no solution HTML
+                        if (q.correct_answer) {
+                            solContent.innerHTML += `<div style="margin-top: 1rem; padding: 1rem; background: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34, 197, 94, 0.3); border-radius: 8px; color: #166534;"><strong>Correct Answer:</strong> ${q.correct_answer}</div>`;
+                        }
+                        btn.style.display = 'inline-block';
+                    }
+                }
+            });
+            observer.observe(targetNode, { childList: true });
+        }
+    });
+</script>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='script.js') }}?v=8"></script>
+{% endblock %}

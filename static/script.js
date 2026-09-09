@@ -50,6 +50,11 @@ document.addEventListener('DOMContentLoaded', function () {
 function initExam() {
     const questions = EXAM_DATA.questions;
     remainingSeconds = EXAM_DATA.remainingSeconds;
+    
+    // Load initial bookmarks
+    if (EXAM_DATA.bookmarks) {
+        bookmarks = Object.assign({}, EXAM_DATA.bookmarks);
+    }
 
     // Initialize all questions as not_visited
     for (let i = 0; i < questions.length; i++) {
@@ -59,17 +64,20 @@ function initExam() {
     // Build palette
     buildPalette();
 
+    // Initialize palette mobile state
+    if (window.innerWidth <= 768) {
+        document.getElementById('examPalette').classList.remove('mobile-open');
+    }
+
     // Load first question
     loadQuestion(0);
 
-    // Start timer
-    startTimer();
-
-    // Auto-save every 30 seconds
-    autoSaveInterval = setInterval(autoSave, 30000);
-
-    // Sync timer with server every 60 seconds
-    setInterval(syncTimer, 60000);
+    // Start timer and autosave only if not in practice mode
+    if (!EXAM_DATA.isPracticeMode) {
+        startTimer();
+        autoSaveInterval = setInterval(autoSave, 30000);
+        setInterval(syncTimer, 60000);
+    }
 }
 
 
@@ -130,10 +138,20 @@ function loadQuestion(index) {
 
     // Save & Next text
     const btnSaveNext = document.getElementById('btnSaveNext');
-    if (index === questions.length - 1) {
-        btnSaveNext.textContent = 'Save';
+    if (EXAM_DATA.isPracticeMode) {
+        if (index === questions.length - 1) {
+            btnSaveNext.textContent = 'Finish';
+            btnSaveNext.style.display = 'none';
+        } else {
+            btnSaveNext.innerHTML = 'Next ❯';
+            btnSaveNext.style.display = 'inline-block';
+        }
     } else {
-        btnSaveNext.innerHTML = 'Save & Next →';
+        if (index === questions.length - 1) {
+            btnSaveNext.textContent = 'Save';
+        } else {
+            btnSaveNext.innerHTML = 'Save & Next →';
+        }
     }
 
     // Update palette
@@ -336,22 +354,33 @@ function hasAnswer(index) {
 // ──────────────────────────────────────────────────────────
 
 function prevQuestion() {
-    if (currentIndex > 0) {
-        loadQuestion(currentIndex - 1);
+    let nextIdx = currentIndex - 1;
+    while (nextIdx >= 0 && EXAM_DATA.questions[nextIdx].deleted) {
+        nextIdx--;
+    }
+    if (nextIdx >= 0) {
+        loadQuestion(nextIdx);
     }
 }
 
 
 function saveAndNext() {
     const questions = EXAM_DATA.questions;
-    if (currentIndex < questions.length - 1) {
-        loadQuestion(currentIndex + 1);
+    let nextIdx = currentIndex + 1;
+    while (nextIdx < questions.length && questions[nextIdx].deleted) {
+        nextIdx++;
+    }
+    if (nextIdx < questions.length) {
+        loadQuestion(nextIdx);
     }
 }
 
 
 function goToQuestion(index) {
     loadQuestion(index);
+    if (window.innerWidth <= 768) {
+        document.getElementById('examPalette').classList.remove('mobile-open');
+    }
 }
 
 
@@ -394,6 +423,18 @@ function toggleBookmark() {
     bookmarks[currentIndex] = !bookmarks[currentIndex];
     updateBookmarkButton(currentIndex);
     updatePalette();
+    
+    // Save to server
+    fetch(`/test/${EXAM_DATA.testId}/bookmark/${currentIndex}`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': getCsrfToken()
+        },
+        body: JSON.stringify({ bookmarked: bookmarks[currentIndex] })
+    }).catch(() => {
+        // Silently fail or revert
+    });
 }
 
 
@@ -464,7 +505,11 @@ function buildPalette() {
             if (lastSection !== null) {
                 html += '</div>'; // close previous section group
             }
-            html += `<div class="palette-section-label">${q.section} — ${q.section_name}</div>`;
+            if (q.section === q.section_name) {
+                html += `<div class="palette-section-label">${q.section}</div>`;
+            } else {
+                html += `<div class="palette-section-label">${q.section} - ${q.section_name}</div>`;
+            }
             html += '<div class="palette-section-group">';
             lastSection = q.section;
         } else if (!q.section && lastSection === null && i === 0) {
@@ -499,6 +544,11 @@ function updatePalette() {
     for (let i = 0; i < questions.length; i++) {
         const btn = document.getElementById(`palette-${i}`);
         if (!btn) continue;
+        
+        if (questions[i].deleted) {
+            btn.style.display = 'none';
+            continue;
+        }
 
         const state = questionStates[i] || 'not_visited';
         counts[state] = (counts[state] || 0) + 1;
@@ -530,9 +580,15 @@ function updatePalette() {
 
 function togglePalette() {
     const palette = document.getElementById('examPalette');
-    palette.classList.toggle('collapsed');
     const toggle = document.getElementById('paletteToggle');
-    toggle.textContent = palette.classList.contains('collapsed') ? '▶' : '◀';
+    
+    if (window.innerWidth <= 768) {
+        palette.classList.toggle('mobile-open');
+        toggle.textContent = palette.classList.contains('mobile-open') ? '▲' : '▼';
+    } else {
+        palette.classList.toggle('collapsed');
+        toggle.textContent = palette.classList.contains('collapsed') ? '▶' : '◀';
+    }
 }
 
 

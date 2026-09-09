@@ -34,9 +34,12 @@
         <!-- Hero Section -->
         <section class="hero">
             <div class="hero-content">
-                <h1 class="hero-greeting">Hii, <span class="highlight-cyan">{{ user.get('name', user.get('id', 'User')).split(' ')[0] }}!</span> 👋</h1>
-                <p class="hero-subtitle">Ready to crack it today?</p>
-                <p class="hero-text" style="margin-bottom: 2rem; font-size: 1rem; color: var(--text-secondary);"><span style="color:var(--accent-cyan);">Phoenix Test Series</span> — Your Journey, Your Success</p>
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem;">
+                    <div>
+                        <h1 class="hero-greeting" style="margin-bottom: 0.5rem;">Hii, <span class="highlight-cyan">{{ user.get('name', user.get('id', 'User')).split(' ')[0] }}!</span> 👋</h1>
+                    </div>
+                    <a href="{{ url_for('saved_questions') }}" class="btn-outline" style="background: var(--surface-color); border-color: var(--primary-color); display: flex; align-items: center; gap: 0.5rem;">🔖 Saved Questions</a>
+                </div>
                 
                 <div class="stats-grid">
                     <div class="stat-card">
