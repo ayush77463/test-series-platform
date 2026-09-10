@@ -1,0 +1,13 @@
+<div><div id="playerQText"><p>Consider the following :</p>
+<p>Consider the instruction $\textsf{Load R5, X(R7)}$ which uses the Index addressing mode to load a word of data from memory location $\textsf{X + [R7]}$ into register $\textsf{R5}.$</p>
+<p>Execution of this instruction involves the following actions:</p>
+<ul>
+<li>$\text{(I1)}$ Fetch the instruction from the memory.</li>
+<li>$\text{(I2)}$ Decode the instruction to determine the operation to be performed.</li>
+<li>$\text{(I3)}$ Add the immediate value $\textsf{X}$ to the contents of $\textsf{R7}.$</li>
+<li>$\text{(I4)}$ Read register $\textsf{R7}.$</li>
+<li>$\text{(I5)}$ Use the sum $\textsf{X + [R7]}$ as the effective address of the source operand, and read the contents of that location in the memory.</li>
+<li>$\text{(I6)}$ Increment the program counter.</li>
+<li>$\text{(I7)}$ Load the data received from the memory into the destination register, $\textsf{R5}$.</li>
+</ul>
+<p>Which of the following is the most preferred order of execution of the above instruction?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$\text{I1} \rightarrow \text{I2} \rightarrow \text{I3} \rightarrow \text{I4} \rightarrow \text{I5} \rightarrow \text{I6} \rightarrow \text{I7}$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\text{I1} \rightarrow \text{I2} \rightarrow \text{I6} \rightarrow \text{I3} \rightarrow \text{I4} \rightarrow \text{I5} \rightarrow \text{I7}$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$\text{I1} \rightarrow \text{I6} \rightarrow \text{I2} \rightarrow \text{I4} \rightarrow \text{I3} \rightarrow \text{I5} \rightarrow \text{I7}$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$ \text{I1} \rightarrow \text{I6} \rightarrow \text{I2} \rightarrow \text{I5} \rightarrow \text{I4} \rightarrow \text{I3} \rightarrow \text{I7}$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C</p><p><a href="https://gateoverflow.in/380494" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

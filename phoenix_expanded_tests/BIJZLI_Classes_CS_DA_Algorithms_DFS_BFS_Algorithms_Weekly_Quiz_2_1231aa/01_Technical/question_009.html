@@ -1,0 +1,14 @@
+<div><div id="playerQText"><p>We perform a DFS on a connected undirected graph $G$.</p><ul><li>The global time starts at 0 and is incremented by 1 whenever a vertex is discovered or finished.</li><li>For each vertex $v$, let $d(v)$ denote its discovery time and $f(v)$ its finish time.</li><li>Let $T$ be the DFS tree obtained.</li></ul><p><br/>Now consider a vertex $u$ that is a leaf in $T$.<br/>Which of the following statements are always correct?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$f(u)=d(u)+1$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$f(u)&lt;f(\operatorname{parent}(u))$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$d(u)&gt;d(\operatorname{parent}(u))$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>For any two leaves $u$ and $v$, if $d(u)&lt;d(v)$, then $f(u)&lt;f(v)$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 2)</small></h4><a name="489447"></a><div itemprop="text">A: True<br/>
+For a leaf $u$, no new vertices are discovered after $d(u)$. The very next increment of time is when $u$ is finished. Hence $f(u)=d(u)+1$.<br/>
+<br/>
+<br/>
+B: True<br/>
+In DFS, a parent always finishes after all its descendants. Therefore, $f(u)&lt;f(\operatorname{parent}(u))$.<br/>
+<br/>
+<br/>
+C: True<br/>
+A vertex is discovered only after its parent, so $d(u)&gt;d(\operatorname{parent}(u))$.<br/>
+<br/>
+<br/>
+D: True<br/>
+For any two leaves $u$ and $v$, we have $f(u)=d(u)+1$. Thus if $d(u)&lt;d(v)$, then $f(u)&lt;f(v)$.</div></section></div><p><a href="https://gateoverflow.in/489446" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

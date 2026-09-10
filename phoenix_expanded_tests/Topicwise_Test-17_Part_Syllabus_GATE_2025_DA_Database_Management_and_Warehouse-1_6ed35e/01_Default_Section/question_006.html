@@ -1,0 +1,9 @@
+<div><div id="playerQText"><p>
+	Table GATEDA2024 has 16 records. It has a non-null ‘Marks’ column which is also unique consider the following SQL query.<br/>
+	SELECT COUNT(∗)<br/>
+	FROM GATEDA2024<br/>
+	WHERE MARKS &gt; ANY (SELECT MARKS FROM<br/>
+	GATEDA2024)<br/>
+	The value printed by above query is ________.</p></div><div id="playerOptions"></div><div class="psb-details"><p>
+	15<br/>
+	This query Counts the number of tuples with marks &gt; minimum mark. All the tuples will have unique marks. Hence only one tuple with minimum mark. Therefore 15 will be the result of the query (15 records will have marks greater than minimum mark)</p></div></div>

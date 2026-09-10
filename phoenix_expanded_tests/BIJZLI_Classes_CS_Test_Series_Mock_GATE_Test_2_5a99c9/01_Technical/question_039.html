@@ -1,0 +1,20 @@
+<div><div id="playerQText"><p>Consider the following $8$ statements. $(\textsf{p and q}$ have type $\textsf{char*}.)$</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+a. free(p);
+b. free(q);
+c. p = q;
+d. q = NULL;
+e. p = (char*) malloc(12);
+f. q = (char*) malloc(8);
+g. p[8] = 0;
+h. q[4] = 0;
+</pre>
+<p><br/>
+Also, consider the following types of errors -</p>
+<ul>
+<li>Memory leak:  Allocated piece of memory from the heap is not freed</li>
+<li>Double-free:  Freeing up already freed memory</li>
+<li>Out of bounds write: Writing on the memory which is not allocated</li>
+</ul>
+<p>We need to put the statements in an order that would execute with or without error.</p>
+<p>Which of the following is/are true?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$\textsf{efghadbc}$ will produce memory leak.</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$\textsf{efghbcad}$  will produce memory leak.</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$\textsf{cdefghab}$ will not produce any error.</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$\textsf{eafhcgbd}$ will produce Out of bounds write.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A, B, C, D</p><p><a href="https://gateoverflow.in/394551" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

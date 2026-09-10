@@ -1,0 +1,16 @@
+<div><div id="playerQText"><p>Which of the following statements is/are correct?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><b>A.</b> LDA minimizes the distance between the means of different classes.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>B.</b> LDA minimizes the variance within each class.</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>C.</b> LDA can be applied always when only one class is present in the dataset.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>D.</b> LDA may not perform well when the number of features exceeds the number of samples.</span></label></div><div class="psb-details"><p>(b, d)<br/>
+• LDA aims to maximize the between-class scatter, which involves increasing the distance between<br/>
+the class means to enhance class separability. So, option (a) is incorrect.<br/>
+• Minimizing the distance between class means would reduce class separability, which goes<br/>
+against the fundamental purpose of LDA.<br/>
+• One of the objectives of LDA is to minimize the within-class scatter (i.e., variance within the<br/>
+same class), so that samples from the same class are grouped closely together after projection.<br/>
+• This helps in achieving better class separation in the transformed space. So, option (b) is<br/>
+correct.<br/>
+• LDA is a supervised classification method that relies on comparing multiple classes.<br/>
+• When only one class is present, there is no between-class information to learn from, so LDA<br/>
+cannot be applied in such cases. So, option (c) is incorrect.<br/>
+• When the number of features (dimensions) is greater than the number of training samples,<br/>
+the within-class scatter matrix becomes singular (non-invertible).<br/>
+• This causes numerical instability and can degrade LDA's performance unless modifications or<br/>
+regularization techniques are applied. So, option (d) is correct.</p></div></div>

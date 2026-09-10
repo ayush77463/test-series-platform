@@ -1,0 +1,6 @@
+<div><div id="playerQText"><p>Consider the following C function:</p><pre class="prettyprint linenums lang-" data-pbcklang="" data-pbcktabsize="">char* func(char* str) {
+    char* ret = (char*) ((long*) ((int*) str + 2) + 1) + 3;
+    return ret;
+}</pre><p>Assume the following:</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">sizeof(char) = 1 byte
+sizeof(int) = 4 bytes
+sizeof(long) = 8 bytes</pre><p>Which of the following expressions is/are equivalent to the "ret" variable?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>str + $6$<br/></p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>str + $19$<br/></p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>&amp;(str[$19$])<br/></p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>str[$19$]</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B, C</p><p><a href="https://gateoverflow.in/476687" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

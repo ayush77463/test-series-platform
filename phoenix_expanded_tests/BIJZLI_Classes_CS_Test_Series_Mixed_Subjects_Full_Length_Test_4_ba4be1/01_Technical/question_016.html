@@ -1,0 +1,12 @@
+<div><div id="playerQText"><p>Suppose we want to iteratively evaluate the following recurrence:<br/>
+$$<br/>
+\text { What }(i, j)=\left\{\begin{array}{cl}<br/>
+0 &amp; \text { if } i&gt;n \text { or } j&lt;0 \\<br/>
+\max \left\{\begin{array}{c}<br/>
+\text { What }(i, j-1) \\<br/>
+\text { What }(i+1, j) \\<br/>
+A[i] \cdot A[j]+\text { What }(i+1, j-1) <br/>
+\end{array}\right\} &amp; \text { otherwise }<br/>
+\end{array}\right.  <br/>
+$$<br/>
+Which of the following is/are true about filling table What $[0 \ldots n, 0 \ldots n]$ in a bottom-up fashion?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>We can fill the table in $O\left(n^2\right)$ time</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>We can fill the table by decreasing $i$ in the outer loop and decreasing $j$ in the inner loop.</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>We can fill the table by increasing $i$ in the outer loop and increasing $j$ in the inner loop.</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>We can fill the table by decreasing $i$ in the outer loop and increasing $j$ in the inner loop.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A, D</p><p><a href="https://gateoverflow.in/383582" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

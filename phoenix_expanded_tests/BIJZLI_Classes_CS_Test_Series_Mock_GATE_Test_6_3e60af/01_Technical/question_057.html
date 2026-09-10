@@ -1,0 +1,14 @@
+<div><div id="playerQText"><p>Consider the following database relations :</p>
+<ul>
+<li>$\textsf{Enrolled(Student*, Course):}$ It contains the courses that each student has enrolled into and</li>
+<li>$\textsf{Mandatory(Course*):}$ It contains the courses that are necessary to enroll into, to graduate.</li>
+</ul>
+<p>Assume there are No null values in any relation. Primary keys of relations are shown by “*”.</p>
+<p>Consider the following query :</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+SELECT Student
+From Enrolled
+GROUP BY Student
+HAVING COUNT(*) = (SELECT COUNT(*) FROM Mandatory);
+</pre>
+<p>What is the output of this query?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>Finds all students who have enrolled into some of the courses that are necessary to graduate.</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Finds all students who have enrolled into all the courses that are necessary to graduate.</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Finds all students who haven’t enrolled into some of the courses that are necessary to graduate.</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>None of these</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><p><a href="https://gateoverflow.in/396668" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

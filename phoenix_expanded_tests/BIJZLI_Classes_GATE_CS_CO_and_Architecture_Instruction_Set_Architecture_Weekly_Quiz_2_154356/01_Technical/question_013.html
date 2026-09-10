@@ -1,0 +1,29 @@
+<div><div id="playerQText">Two $8$ -bit registers $R_{1}$ and $R_{2}$ hold the initial binary values $01011011_{2}$ and $10101010_{2}$, respectively. The following sequence of operations is performed: 1. Logical Shift Left (LSL) on $R_{1}$ by 3 bits. 2. Bitwise XOR $(\oplus)$ the new value of $R_{1}$ with $R_{2}$, storing the result back in $R_{1}$.<br/>
+<br/>
+What is the unsigned decimal value of the final result in $R_{1}$ ?</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 0)</small></h4><a name="531673"></a><div itemprop="text">Step $1$: LSL on $R_{1}$ by $3$ bits. Logical shift left shifts in zeros from the right. The top $3$ bits are discarded.<br/>
+<br/>
+$$<br/>
+\begin{gathered}<br/>
+R_{1}=01011011_{2} \\<br/>
+R_{1} \xrightarrow{\text { LSL } 3} 11011000_{2}<br/>
+\end{gathered}<br/>
+$$<br/>
+<br/>
+Step $2$: Bitwise XOR.<br/>
+<br/>
+$$<br/>
+\begin{gathered}<br/>
+R_{1}=11011000_{2} \\<br/>
+R_{2}=10101010_{2} \\<br/>
+R_{1} \oplus R_{2}=01110010_{2}<br/>
+\end{gathered}<br/>
+$$<br/>
+<br/>
+Convert $01110010_{2}$ to unsigned decimal:<br/>
+<br/>
+$$<br/>
+\begin{gathered}<br/>
+=0(128)+1(64)+1(32)+1(16)+0(8)+0(4)+1(2)+0(1) \\<br/>
+=64+32+16+2=114_{10}<br/>
+\end{gathered}<br/>
+$$</div></section></div><p><a href="https://gateoverflow.in/531672" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

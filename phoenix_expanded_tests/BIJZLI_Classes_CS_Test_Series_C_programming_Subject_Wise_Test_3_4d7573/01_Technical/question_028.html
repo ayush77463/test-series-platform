@@ -1,0 +1,21 @@
+<div><div id="playerQText"><p>Which of the following loops produces the same value for the variable x as the loop shown below?<br/> </p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">int i, x = 0;
+for(i = 0; i &lt;= 100; ++i)
+    x += i;
+printf("x = %d \n", x); /* prints x = 5050 */
+</pre></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><pre class="prettyprint linenums lang-" data-pbcklang="" data-pbcktabsize="">int i = 0, x = 0;
+while (i &lt;= 100)
+    x += i;
+printf("x = %d\n", x);</pre></span></label><label class="player-opt"><input name="opt" type="radio"/><span><pre class="prettyprint linenums lang-" data-pbcklang="" data-pbcktabsize="">int i = 0, x = 0;
+do {
+    x += i;
+} while (i &lt;= 100);
+++i;
+printf("x = %d\n", x);</pre></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><pre class="prettyprint linenums lang-" data-pbcklang="" data-pbcktabsize="">int i = 0, x = 0;
+while (i &lt;= 100) {
+    x += i++;
+}
+printf("x = %d\n", x);</pre></span></label><label class="player-opt"><input name="opt" type="radio"/><span><pre class="prettyprint linenums lang-" data-pbcklang="" data-pbcktabsize="">int i = 0, x = 0;
+while (i &lt;= 100) {
+    x += ++i;
+}
+printf("x = %d\n", x);</pre></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C</p><p><a href="https://gateoverflow.in/476657" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,55 @@
+<div><div id="playerQText"><p>Suppose we want to implement a stack data structure using just one queue. push() and pop() are two functions on stack that may use enqueue() and dequeue() functions of queue Q.</p>
+<p>Which of the following pair(s) of implementations for push() and pop() work?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p> 
+	&lt;pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4"&gt;void push(x) {
+    Q.enqueue(x);
+}
+pop() {
+    for (k = 1; k &lt; Q.size(); k++)
+        Q.enqueue(Q.dequeue());
+        return Q.dequeue();
+}
+&lt;/pre&gt;</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p> 
+	&lt;pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4"&gt;void push(x) {
+    Q.enqueue(x);
+    for (k = 1; k &lt; Q.size(); k++)
+        Q.enqueue(Q.dequeue());
+}
+pop() {
+    return Q.dequeue();
+}
+&lt;/pre&gt;</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p> 
+	&lt;pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4"&gt;void push(x) {
+    Q.enqueue(x);
+    for (k = 1; k &lt; Q.size(); k++)
+        Q.enqueue(Q.dequeue());
+}
+pop() {
+    for (k = 1; k &lt; Q.size(); k++)
+        Q.enqueue(Q.dequeue());
+        return Q.dequeue();
+}
+&lt;/pre&gt;</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p> 
+	&lt;pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4"&gt;void push(x) {
+    Q.enqueue(x);
+}
+pop() {
+    return Q.dequeue();
+}
+&lt;/pre&gt;</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A, B</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 15)</small></h4><a name="375898"></a><div itemprop="text"><p><strong>Queue is FIFO and Stack is LIFO.</strong></p>
+<p>To implement a stack using one queue – </p>
+<p>We can have 2 different approaches viz make pop() efficient and push() costly or pop() costly and push() efficient.</p>
+<p><strong>1. pop() efficient and push() costly – </strong></p>
+<p>To <strong>pop() </strong>we can directly dequeue().</p>
+<p>*** We’re directly dequeing to pop() from stack. So, we’ve to maintain most recently pushed element in the front and least recently pushed element in the rear of queue. To achieve this ie to push(x), we simply enqueue(x). This will make most recently added element in the rear. And to bring this element to the front, we’ve to do (n-1) enqueue( dequeue() ). ***</p>
+<p>To <strong>push(x)</strong> we’ve to first enqueue(x) and then perform (n-1) times enqueue( dequeue() ). (considering, n is the size of queue after enqueue())</p>
+<p><strong>2. pop() costly and push() efficient – </strong></p>
+<p>To <strong>push(x) </strong>we can directly enqueue(x).</p>
+<p><strong>***</strong> Most recently pushed element is in the rear and least recently pushed element is in the front of the queue. If we directly do dequeue() then we’ll get least recently pushed element, but according to stack LIFO property we should be getting most recently pushed element. So, to achieve this, we do (n-1) enqueue( dequeue() ) this will bring most recently pushed element to the front of the queue. Now, one dequeue() will give required element. ***</p>
+<p>To <strong>pop()</strong> we’ve to first perform (n-1) times enqueue( dequeue() ) and then dequeue(). (considering, n is the size of queue)</p>
+<hr/>
+<p><strong>Option A :</strong> This is implementation of approach 2.</p>
+<p><strong>Option B : </strong>This is implementation of approach 1.</p>
+<p><strong>Option C : </strong>This is working as a Queue. (I’m not explaining this, but you can think about this, good exercise)</p>
+<p><strong>Option D : </strong>This is working as a Queue.</p>
+<hr/>
+<p><strong>Answer :- A, B.</strong></p></div></section></div><p><a href="https://gateoverflow.in/375812" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

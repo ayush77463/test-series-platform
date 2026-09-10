@@ -1,0 +1,24 @@
+<div><div id="playerQText"><p>What will be the output of the following program?</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+#include&lt;stdio.h&gt;
+#include&lt;string.h&gt;
+
+struct _info {
+    char **strs;
+};
+typedef struct _info info;
+main(){
+    info arr_str[2];
+    char *strs1[] = {"GO", "Classes"};
+    char *strs2[] = {"GATE", "2023"};
+    arr_str[0].strs =strs1;
+    arr_str[1].strs =strs2;
+    info **da, *a;
+    a =arr_str;
+    da = &amp;a;
+    for (int i = 0; i&lt;2; i++)
+        for (int j = 0; j&lt; 2; j++){
+            printf("%s ", (((*da)+i)-&gt;strs)[j]);
+        }
+}
+</pre></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>GO GATE Classes $2023$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>BIJZLI Classes GATE $2023$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>GATE GO $2023$ Classes</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>GATE $2023$ BIJZLI Classes</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><p><a href="https://gateoverflow.in/374726" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

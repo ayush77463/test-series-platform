@@ -1,0 +1,19 @@
+<div><div id="playerQText"><p>Consider the following C program:-</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+#include &lt;stdio.h&gt;
+void ubswap(int **a, int **b) {
+    int* temp = *a;
+    *a = *b;
+    *b = temp;
+}
+int main() {
+    int x = 1, y = 9;
+    int* u = &amp;x;
+    int* v = &amp;y;
+    int** a = &amp;u;
+    int** b = &amp;v;
+    
+    ubswap(a, b);
+    return 0;
+}</pre>
+<p>Which pair of variables in the main function are swapped immediately after the function call  $\textsf{“ubswap(a, b)”}$ and before $\text{“return 0”}?$</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$x$ and $y$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$u$ and $v$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$a$ and $b$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>None of the above</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><p><a href="https://gateoverflow.in/420237" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

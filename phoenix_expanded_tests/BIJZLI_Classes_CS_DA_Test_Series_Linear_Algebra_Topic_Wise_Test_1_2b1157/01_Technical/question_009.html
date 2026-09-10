@@ -1,0 +1,38 @@
+<div><div id="playerQText"><p>Let $A$ be a $4 \times 4$  matrix with determinant $7$. Which of the following is/are TRUE ?<br/> </p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>For some vector $\mathbf{b}$ the equation $A \mathbf{x}=\mathbf{b}$ has exactly one solution.</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>For some vector $\mathbf{b}$ the equation $A \mathbf{x}=\mathbf{b}$ has infinitely many solutions.</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>For some vector $\mathbf{b}$ the equation $A \mathbf{x}=\mathbf{b}$ has no solution.</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>For all vectors $\mathbf{b}$ the equation $A \mathbf{x}=\mathbf{b}$ has at least one solution.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> D</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 31)</small></h4><a name="426626"></a><div itemprop="text">Since Determinant of $A$ is $7$, that is, not $0$. Therefore, $A$ has all non-zero eigenvalue.<br/>
+<br/>
+Since $A$ has all non-zero eigenvalues. Therefore, $A$ is a full rank Matrix.<br/>
+<br/>
+Since $A$ is a matrix of $4$x$4$. Therefore $b$ will be in $R4$ and the columns of $A$ will span the complete space of $R4$.<br/>
+<br/>
+So, $Ax = b$ must have a unique solution for all vectors in $R4$. It means that all $b$ can be derived from the linear combinations of the $4$ columns of $A$.<br/>
+<br/>
+A) True. For all $b$, $Ax = b$ have exactly one solution. Therefore, for some $b$, it is also valid.<br/>
+<br/>
+B) False. Since, nullity = $0$. Therefore, $Ax = b$ cannot have more than $1$ solution.<br/>
+<br/>
+C) False. No solution not possible<br/>
+<br/>
+D) True. Exactly one solution comes under Atleast one solution.</div></section><section><h4>Source solution 2 <small>(score: 4)</small></h4><a name="425232"></a><div itemprop="text">(a) True - since $\operatorname{det} A=7, A$ is invertible so the solution of $A \mathbf{x}=\mathbf{b}$ is $\mathbf{x}=A^{-1} \mathbf{b}$.<br/>
+<br/>
+(b) False - Because $A$ is invertible the kernel of $A$ consists only of the zero vector, so $A \mathbf{x}=\mathbf{b}$ has a unique solution.<br/>
+<br/>
+(c) False - see part (a)<br/>
+<br/>
+(d) True - see part (a)</div></section><section><h4>Source solution 3 <small>(score: 2)</small></h4><a name="425886"></a><div itemprop="text">Hint: Prinicpal Diagonal Values of a triangular Matrix consists of eigenvalues of the matrix<br/>
+<br/>
+Let Ar be the echelon form of matrix A<br/>
+<br/>
+Determinant of A = 7 = product of eigenvalues of A<br/>
+<br/>
+Therefore, All the 4 pivot elements in Ar will be the eigenvalues whose product will be 7, that is, {7, 1, 1, 1}<br/>
+<br/>
+It also means that none of the eigenvalues are 0, So, A is a full rank square matrix.<br/>
+<br/>
+Ax = b for a full rank square matrix A will always yield a unique solution<br/>
+<br/>
+Hence, A and D</div></section><section><h4>Source solution 4 <small>(score: 0)</small></h4><a name="492525"></a><div itemprop="text"><p>As det(A) is non zero,we can say 4 LI vectors,and it will fill R^4 space,so solution always exists and further the vectors of A are LI,so unique solution exists.</p><p>so <strong>A,D</strong> are true</p></div></section><section><h4>Source solution 5 <small>(score: 0)</small></h4><a name="517744"></a><div itemprop="text">I have answered A, B, D<br/>
+A, D options are obvious<br/>
+<br/>
+The reason I have marked option B we can have infinite solutions but we can have only one L.I. solution<br/>
+As they didn't mention anything about L.I. solution so we have infinite solutions.<br/>
+Am I right or I overthinked??</div></section></div><p><a href="https://gateoverflow.in/425231" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

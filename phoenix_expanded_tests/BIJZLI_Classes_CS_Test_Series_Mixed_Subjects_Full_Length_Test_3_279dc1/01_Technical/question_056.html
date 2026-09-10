@@ -1,0 +1,22 @@
+<div><div id="playerQText"><p>Consider the following solution to a problem known as the "Too much milk" problem which says that there shouldn't be more than one milk packet in the fridge. $\text{Thread A}$ and $\text{Thread B}$ buy the milk packet. If there is no milk packet in the fridge then either $\text{Thread A}$ or $\text{Thread B}$ can buy the milk and put it into the fridge.</p>
+<p>We have a milk variable which is initialized to $0$ and it indicates the number of milk packets in the fridge. For synchronization and for achieving the goal of "never making milk $\geq 2$ ", we present the following solution where $\text{noteA}$ and $\text{noteB}$ are two shared variables for the purpose of synchronization.</p>
+<p>Note that the buyMilk function will increment the milk variable.</p>
+<p class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">$\textbf{Thread A}$</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+noteA = 1;
+if (noteB == 0) {
+    if (milk == 0) {
+        buymilk();
+    }
+}
+noteA = 0;</pre>
+<p>$\textbf{Thread B}$</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+noteB = 1;
+if (noteA == 0) {
+    if (milk == 0) {
+        buymilk ();
+    }
+}
+noteB = 0;</pre>
+<p>Which of the following is true for the above attempt/solution to solve the Too much milk problem?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p> This approach suffers from starvation.</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p> This approach suffers from deadlock.</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>The goal is Not achieved by this approach i.e. milk variable can have value more than $1.$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>The progress is Not satisfied.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A, D</p><p><a href="https://gateoverflow.in/391645" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

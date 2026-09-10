@@ -1,0 +1,11 @@
+<div><div id="playerQText"><p>A doubly linked list is declared as:</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">struct Node {
+    int Value;
+    struct Node *prev;
+    struct Node *next;
+};
+</pre>
+<p>Which of the following segment of code deletes the node pointed to by $\text{X}$ from the doubly linked list, if it is assumed that $\text{X}$ points to neither the first nor the last node of the list?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$\text{X} \rightarrow$ prev $\rightarrow $ next $= \text{X} \rightarrow$ next $; \text{X} \rightarrow$ next $\rightarrow$ prev $= \text{X} \rightarrow$ prev; free(X);</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\text{X} \rightarrow$ prev.next $ = \text{X} \rightarrow$ next $; X.$ next $\rightarrow$ prev $ = \text{X} \rightarrow$ prev; free(X);</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\text{X} \rightarrow.$ prev $\rightarrow$ next $= \text{X}.$prev $; \text{X} \rightarrow$ next.prev $= \text{X}.$prev; free(X);</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\text{X} \rightarrow$ prev $\rightarrow$ next $= \text{X} \rightarrow$ prev $; \text{X} \rightarrow$ next $\rightarrow$ prev $= \text{X} \rightarrow$ next; free(X);</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 21)</small></h4><a name="375032"></a><div itemprop="text"><p>Answer is option A and we will see why other options are not correct</p>
+<p> </p>
+<p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=1992734879255211706"/></p></div></section><section><h4>Source solution 2 <small>(score: 9)</small></h4><a name="375021"></a><div itemprop="text"><p><strong>Answer to the question is Option A</strong></p>
+<p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=10874310175781126572"/></p></div></section></div><p><a href="https://gateoverflow.in/374984" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

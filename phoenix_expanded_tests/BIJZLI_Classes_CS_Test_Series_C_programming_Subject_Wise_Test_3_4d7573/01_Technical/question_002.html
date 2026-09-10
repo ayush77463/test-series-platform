@@ -1,0 +1,5 @@
+<div><div id="playerQText"><p>Consider the following C program:</p><p><strong>Code </strong></p><pre class="prettyprint linenums lang-" data-pbcklang="" data-pbcktabsize="">void recurse(int n) {
+    if (n != 0)
+        recurse(n--);
+    printf("%d ", n);
+}</pre><p>What will be the output or behaviour of the function if called as such <code>recurse(5);</code>?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>It prints the numbers from $5$ to $1$ in reverse order<br/></p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>It prints nothing and causes a stack overflow<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>It prints the numbers from $1$ to $5$ in same order<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>It will lead to infinite recursion but no stack overflow</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><p><a href="https://gateoverflow.in/476681" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

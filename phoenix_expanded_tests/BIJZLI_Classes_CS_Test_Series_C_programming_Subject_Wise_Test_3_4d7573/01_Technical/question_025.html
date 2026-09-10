@@ -1,0 +1,17 @@
+<div><div id="playerQText"><p>The following <code>C</code>program compiles and runs without error. What is the output?</p><pre class="prettyprint linenums lang-" data-pbcklang="" data-pbcktabsize="">#include &lt;stdio.h&gt;
+int main(void)
+{
+    int x = 10, y = 5;
+    switch(x + y)
+    {
+        case 10: x += 5;
+                 y += 5;
+        case 15: x -= 5;
+                 y += 5;
+        case 5:  x += 5;
+                 y += 5;
+        default: x = 5;
+                 y = 10;
+    }
+    printf("%d %d", x, y);
+}</pre></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$10$   $15$<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$10$   $5$<br/></p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$5$   $10$<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$15$   $20$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C</p><p><a href="https://gateoverflow.in/476664" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

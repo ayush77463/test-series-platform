@@ -1,0 +1,13 @@
+<div><div id="playerQText"><p>The Euclidean algorithm is used to find the greatest common divisor $(\mathrm{gcd})$ of two positive integers $\mathrm{a}$ and $\mathrm{b}$.</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+input(a)
+input(b)
+while b&gt;0
+    begin
+        r:= a mod b
+        a:= b
+        b:= r
+    end
+gcd:= a
+output(gcd)</pre>
+<p>When the algorithm is used to find the greatest common divisor of $a=273$ and $b=110$, which of the following is the sequence of computed values for $r?$ </p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$2,53,1,0$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$53,2,1,0$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$53,4,1,0$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$53,5,1,0$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C</p><p><a href="https://gateoverflow.in/420272" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

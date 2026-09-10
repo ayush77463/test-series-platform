@@ -1,0 +1,67 @@
+<div><div id="playerQText"><p>Assume starting addresses of array arrop and twoD are $1000$ and $2000$ respectively. Also, assume that addresses are of $8$ bytes and integers are of $4$ bytes.</p><p>What will be the value of $\textsf{*pp[1]}$ after the last line $\textsf{(pp++)}$ of the following program?</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">int main()
+{
+    int **pp;
+    int *arrop[3];
+    int twoD[3][3] = {{1,2,3}, {7,8,9}, {4,5,6}};
+    pp = arrop;
+    arrop[0] = (int *)(twoD+2);
+    arrop[1] = (int *)(twoD+1);
+    arrop[2] = (int *)(twoD);
+    pp++;
+}
+</pre></div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> 1</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Selected solution <small>(score: 23)</small></h4><a name="373532"></a><div itemprop="text"><table border="1" cellpadding="1" style="width:500px; border-spacing: 1px;">
+<tbody>
+<tr>
+<td><em>2000</em></td>
+<td><em>2004</em></td>
+<td><em>2008</em></td>
+</tr>
+<tr>
+<td><strong>1</strong></td>
+<td><strong>2</strong></td>
+<td><strong>3</strong></td>
+</tr>
+<tr>
+<td><em>2012</em></td>
+<td><em>2016</em></td>
+<td><em>2020</em></td>
+</tr>
+<tr>
+<td><strong>7</strong></td>
+<td><strong>8</strong></td>
+<td><strong>9</strong></td>
+</tr>
+<tr>
+<td><em>2024</em></td>
+<td><em>2028</em></td>
+<td><em>2032</em></td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td><strong>5</strong></td>
+<td><strong>6</strong></td>
+</tr>
+</tbody>
+</table>
+<p>This is 3x3 array, <strong>twoD</strong> with respective addresses of each element.</p>
+<p><strong>twoD</strong> when used in expression works as if it was a pointer to int array of 3 elements. Therefore, <strong>twoD = 2000, twoD+1 = 2012 and twoD+2 = 2024.</strong></p>
+<p><strong>arrop</strong> is a array of 3 elements storing integer pointer. <strong>arrop</strong> when used in expression works as if it was a pointer to an integer. Therefore, <strong>arrop = 1000.</strong></p>
+<table border="1" cellpadding="1" style="width:500px; border-spacing: 1px;">
+<tbody>
+<tr>
+<td><em>1000</em></td>
+<td><em>1008</em></td>
+<td><em>1016</em></td>
+</tr>
+<tr>
+<td><strong>2024</strong></td>
+<td><strong>2012</strong></td>
+<td><strong>2000</strong></td>
+</tr>
+</tbody>
+</table>
+<p>This is 1x3 array, <strong>arrop </strong>with respective addresses of each element.</p>
+<p><strong>pp </strong>is a pointer to an integer pointer having value (pointing to) <strong>1000.</strong></p>
+<p>when we do <strong>pp++ </strong>the value of pp becomes 1000 + 1 * sizeof(int *) = <strong>1008.</strong></p>
+<p>Now, <strong>*pp[1]</strong> will be **(pp+1) = **(1008+8) = **(1016) = *(2000) = <strong>1.</strong></p>
+<p>(Refer to above tables)</p></div></section><section><h4>Source solution 2 <small>(score: 2)</small></h4><a name="499256"></a><div itemprop="text"><p><img alt="" height="600" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=17315892343695459876" width="655"/></p><p><strong>Answer is 1</strong></p></div></section><section><h4>Source solution 3 <small>(score: 0)</small></h4><a name="506682"></a><div itemprop="text"><p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=7560905651902493450"/>Answer should be 7 </p></div></section><section><h4>Source solution 4 <small>(score: 0)</small></h4><a name="533045"></a><div itemprop="text"><p style="text-align:center"><img alt="" height="910" src="https://cdn.mathpix.com/snip/images/QXWF5P90rGPpKj4Sj6IbblY98w3Jyhsoe1-HBQa0fP8.original.fullsize.png" width="1199"/></p><p data-end="81" data-start="30">The array $\texttt{twoD}$ starts at address $2000$.</p><p data-end="163" data-start="83">Since each row has $3$ integers and each integer takes $4$ bytes, one row takes:</p><p data-end="188" data-start="165">$3 \times 4 = 12$ bytes</p><p data-end="215" data-start="190">So the row addresses are:</p><p data-end="249" data-start="217">$\texttt{twoD}$ starts at $2000$</p><p data-end="293" data-start="251">$\texttt{twoD+1}$ starts at $2000+12=2012$</p><p data-end="337" data-start="295">$\texttt{twoD+2}$ starts at $2000+24=2024$</p><p data-end="363" data-start="339">Now the assignments are:</p><p data-end="440" data-start="365">$\texttt{arrop[0]=(int\ *)(twoD+2);}$, so $\texttt{arrop[0]}$ stores $2024$</p><p data-end="517" data-start="442">$\texttt{arrop[1]=(int\ *)(twoD+1);}$, so $\texttt{arrop[1]}$ stores $2012$</p><p data-end="592" data-start="519">$\texttt{arrop[2]=(int\ *)(twoD);}$, so $\texttt{arrop[2]}$ stores $2000$</p><p data-end="676" data-start="594">Initially, $\texttt{pp=arrop;}$ means $\texttt{pp}$ points to $\texttt{arrop[0]}$.</p><p data-end="746" data-start="678">After $\texttt{pp++;}$, $\texttt{pp}$ points to $\texttt{arrop[1]}$.</p><p data-end="843" data-start="748">So $\texttt{pp[1]}$ means one position after $\texttt{arrop[1]}$, which is $\texttt{arrop[2]}$.</p><p data-end="855" data-start="845">Therefore,</p><p data-end="882" data-start="857">$\texttt{pp[1]=arrop[2]}$</p><p data-end="960" data-start="884">And $\texttt{arrop[2]}$ points to $\texttt{twoD[0][0]}$, whose value is $1$.</p><p data-end="965" data-start="962">So,</p><p data-end="986" data-start="967">$\boxed{\texttt{*pp[1]=1}}$</p></div></section></div><p><a href="https://gateoverflow.in/373503" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

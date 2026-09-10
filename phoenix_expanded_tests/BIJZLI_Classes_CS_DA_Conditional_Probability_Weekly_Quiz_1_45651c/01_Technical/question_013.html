@@ -1,0 +1,23 @@
+<div><div id="playerQText"><p>A box contains three coins: two regular coins and one fake two-headed coin $(P(H)=1),$ You pick a coin at random and toss it.</p><p>What is the probability that it lands heads up?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$1 / 2$<br/> </p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$2 / 3$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$4 / 5$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>None of these</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Selected solution <small>(score: 25)</small></h4><a name="401925"></a><div itemprop="text"><p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=5274309532163615200"/></p>
+<p>$Box$ contains $3$ coins; So, choosing randomly one coin will be equally likely.</p>
+<p>$\therefore$ Probability of choosing $1$ coin = $P(C_{1}) = P(C_{2}) = P(C_{3}) = \frac{1}{3}$</p>
+<p>Given that, there are $2$ regular coins &amp; $1$ fake two-headed coin $(P(H) = 1)$.</p>
+<p>So, for $2$ regular coins the occurrence of $Head$ and $Tail$ will be equal individually.</p>
+<p>$\therefore$ $P(H|C_{1}) = P(T|C_{1}) = \frac{1}{2}$ &amp; $P(H|C_{2}) = P(T|C_{2}) = \frac{1}{2}$</p>
+<p>$\therefore$ Probability that it lands up heads = $P(H|C_{1}).P(C_{1}) + P(H|C_{2}).P(C_{2}) + P(C_{3}).P(H|C_{3})$</p>
+<p> = $\frac{1}{2} \times \frac{1}{3} + \frac{1}{2} \times \frac{1}{3} + \frac{1}{3} \times 1 = \frac{1}{6} + \frac{1}{6} + \frac{1}{3} = \frac{2}{3}$</p>
+<p><strong><span class="marker">$Ans: B. 2/3$   </span></strong></p></div></section><section><h4>Source solution 2 <small>(score: 11)</small></h4><a name="401865"></a><div itemprop="text">This is another typical problem for which the law of total probability is useful. Let $\mathrm{C}_1$ be the event that you choose a regular coin, and let $\mathrm{C}_2$ be the event that you choose the two-headed coin. Note that $\mathrm{C}_1$ and $\mathrm{C}_2$ form a partition of the sample space. We already know that<br/>
+$$<br/>
+\begin{gathered}<br/>
+\mathrm{P}\left(\mathrm{H} \mid \mathrm{C}_1\right)=0.5, \\<br/>
+\mathrm{P}\left(\mathrm{H} \mid \mathrm{C}_2\right)=1 .<br/>
+\end{gathered}<br/>
+$$<br/>
+Thus, we can use the law of total probability to write<br/>
+$$<br/>
+\begin{aligned}<br/>
+\mathrm{P}(\mathrm{H}) &amp; =\mathrm{P}\left(\mathrm{H} \mid \mathrm{C}_1\right) \mathrm{P}\left(\mathrm{C}_1\right)+\mathrm{P}\left(\mathrm{H} \mid \mathrm{C}_2\right) \mathrm{P}\left(\mathrm{C}_2\right) \\<br/>
+&amp; =\frac{1}{2} \cdot \frac{2}{3}+1 \cdot \frac{1}{3} \\<br/>
+&amp; =\frac{2}{3}.<br/>
+\end{aligned}<br/>
+$$</div></section><section><h4>Source solution 3 <small>(score: 8)</small></h4><a name="401911"></a><div itemprop="text"><p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=7615766758188913504"/>$P(H) = 1/3 + 1/2*1/3 + 1/2*1/3 = 1/3 +1/3 = 2/3$</p></div></section><section><h4>Source solution 4 <small>(score: 0)</small></h4><a name="528841"></a><div itemprop="text"><p><img alt="" height="230" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=10207925883949141490" width="777"/><br/>Answer: B</p></div></section><section><h4>Source solution 5 <small>(score: 0)</small></h4><a name="530611"></a><div itemprop="text"><p><img alt="" height="622" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=204838222787064605" width="595"/></p><p> </p><p>Option B</p></div></section></div><p><a href="https://gateoverflow.in/401864" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

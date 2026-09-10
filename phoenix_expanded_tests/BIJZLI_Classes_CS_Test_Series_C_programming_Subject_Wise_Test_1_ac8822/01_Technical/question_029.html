@@ -1,0 +1,8 @@
+<div><div id="playerQText"><p>How many times is foo activated (called), including the first "$\text{foo}(3,12)$"</p><p>$\text{max()}$ and $\text{min()}$ are functions that return maximum and minimum respectively.<br/> </p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">int foo(int a, int b) {
+    if (a==b) {
+        return b;
+    }
+    int mn =min(a,b), mx =max(a,b);
+        return foo(mn,mn) + foo( mx - mn , mn);
+}
+</pre></div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> 7</p><p><a href="https://gateoverflow.in/373087" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

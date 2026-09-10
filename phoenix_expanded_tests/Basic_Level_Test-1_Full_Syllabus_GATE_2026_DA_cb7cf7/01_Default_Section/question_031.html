@@ -1,0 +1,9 @@
+<div><div id="playerQText"><p>Which of the following statements is/are correct?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>A.</b> Sigmoid activation suffers more from the vanishing gradient problem than ReLU.</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>B.</b> ReLU may lead to the dying ReLU problem, where neurons output zero for all inputs.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>C.</b> The chaining effect occurs because merging is based on the minimum distance between clusters.</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>D.</b> ReLU can saturate for large negative values, leading to inactive neurons.</span></label></div><div class="psb-details"><p>(a, c)<br/>
+• Sigmoid activation compresses inputs into (0, 1), making gradients very small for large values<br/>
+→ vanishing gradient problem. ReLU avoids this. So, option (a) is correct.<br/>
+• Dying ReLU means some neurons output zero permanently, not all. The statement exaggerates,<br/>
+so it is false. So, option (b) is incorrect.<br/>
+• In single linkage clustering, merging is based on minimum distance → leads to the chaining<br/>
+effect. So, option (c) is correct.<br/>
+• ReLU does not saturate like sigmoid/tanh. For negative inputs, it just outputs 0 by design,<br/>
+not due to saturation. So, option (d) is incorrect.</p></div></div>

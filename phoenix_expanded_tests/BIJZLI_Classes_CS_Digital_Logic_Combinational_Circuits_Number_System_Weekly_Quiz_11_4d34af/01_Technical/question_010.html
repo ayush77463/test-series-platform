@@ -1,0 +1,15 @@
+<div><div id="playerQText"><p>A MUX circuit shown in the figure below implements a logic function $F_1$.</p><p style="text-align:center"><img alt="" height="350" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=10970294515656908866" width="441"/></p><p>The correct expression for $F_1$ is _____.</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$(\overline{X \oplus Y}) \oplus Z$<br/> </p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$\overline{(\overline{X \oplus Y)} \oplus Z}$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$(X \oplus Y) \oplus \overline{Z}$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$(X \oplus Y)+Z$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Selected solution <small>(score: 8)</small></h4><a name="413778"></a><div itemprop="text">From the given circuit, <br/>
+<br/>
+$F_{0} = S =  \overline{X} . \overline{Y} + X.Y =  X \odot Y$<br/>
+<br/>
+$F_{1} =  \overline{S} . \overline{Z} + S.Z =  S \odot Z$<br/>
+<br/>
+      $= (X \odot Y) \odot Z $<br/>
+<br/>
+      $ = \overline{(X \odot Y) \oplus Z}$<br/>
+<br/>
+     $=\overline {\overline {(X \oplus Y)} \oplus Z}$<br/>
+<br/>
+ <br/>
+<br/>
+$\text{Answer:}$  $\color{Yellow}\text{Option B}$</div></section><section><h4>Source solution 2 <small>(score: 1)</small></h4><a name="445264"></a><div itemprop="text"><p>Hope this helps :)</p><p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=6285877630218502820"/></p></div></section></div><p><a href="https://gateoverflow.in/413722" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

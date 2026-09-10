@@ -1,0 +1,27 @@
+<div><div id="playerQText"><p>The following statement is known as "the pumping lemma for regular language":</p>
+<p>If $\mathrm{A}$ is a regular language, then there is a number $p$ (the pumping length) where, if $s$ is any string in $\text{A}$ of length at least $p$, then $s$ can be divided into $3$ pieces, $s = xyz$, satisfying the following conditions:</p>
+<ol>
+<li>For each $i \geq 0, x y^{i} z \in \text{A},$</li>
+<li>$|y|&gt;0$, and</li>
+<li>$|x y| \leq p$</li>
+</ol>
+<p>Your friend John is trying to prove that the language $w w^{R}$, the language of even length palindromes over $\{0,1\}$, is not regular.<br/>
+For pumping length $p$ he chooses the string $\mathrm{S}$. Which of the following strings, can he use for the pumping lemma for regular languages to prove that this language is not regular?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\mathrm{S}=01^{p} 1^{p} 0$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\mathrm{S}=1^{p} 01^{p}$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$\mathrm{S}=0^{p} 1^{p} 1^{p} 0^{p}$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\mathrm{S}=0^{p} 1^{p} 0^{p} 1^{p}$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 20)</small></h4><a name="376551"></a><div itemprop="text"><p><strong>Detailed Video Solution:</strong> <a href="https://youtu.be/1MiJGnZluLs " rel="nofollow" target="_blank">https://youtu.be/1MiJGnZluLs </a></p>
+<p><strong><a href="https://youtube.com/playlist?list=PLIPZ2_p3RNHjGbysj9OvLTfL2qhsTdsbr&amp;feature=shared" rel="nofollow" target="_blank">Pumping Lemma Complete Playlist:</a></strong>  <a href="https://youtube.com/playlist?list=PLIPZ2_p3RNHjGbysj9OvLTfL2qhsTdsbr&amp;feature=shared" rel="nofollow" target="_blank">https://youtube.com/playlist?list=PLIPZ2_p3RNHjGbysj9OvLTfL2qhsTdsbr&amp;feature=shared</a> </p>
+<p>String in option B,D doesn't belong to the language $w w^{R}$.<br/>
+Option A:<br/>
+Although the language is not regular, you can find an assignment of xyz that can be pumped. Try the<br/>
+following:<br/>
+$$<br/>
+\mathrm{x}=0, \mathrm{y}=11, \mathrm{z}=1^{p-2} 1^{p} 0<br/>
+$$<br/>
+When we pump it, we get something of the form $01^{i} 0$, where $i\geq 2 p -2$ and $i$ is even. This is always a even length palindrome.<br/>
+Note that if you choose $1^{p} 01^{p}$ then you cannot pump it.</p>
+<p>The answer is Only Option C.</p>
+<hr/>
+<p>$\color{Red}{\text{Understand Complete Pumping Lemma, Crystal Clear:}}$</p>
+<p>Here is  <strong><a href="https://youtube.com/playlist?list=PLIPZ2_p3RNHjGbysj9OvLTfL2qhsTdsbr&amp;feature=shared" rel="nofollow" target="_blank">Pumping Lemma Complete Playlist:</a></strong>  <a href="https://youtube.com/playlist?list=PLIPZ2_p3RNHjGbysj9OvLTfL2qhsTdsbr&amp;feature=shared" rel="nofollow" target="_blank">https://youtube.com/playlist?list=PLIPZ2_p3RNHjGbysj9OvLTfL2qhsTdsbr&amp;feature=shared</a> </p>
+<p>This Pumping Lemma playlist contains <strong>EVERYTHING about Pumping Lemma</strong> of Regular Languages, i.e. Proof, Examples, Variations, GATE PYQs, Finding minimum pumping length etc. Watch this playlist for Complete, Correct &amp; Clear Understanding.</p></div></section><section><h4>Source solution 2 <small>(score: 0)</small></h4><a name="506483"></a><div itemprop="text">Eveyone Knows C option is correct.<br/>
+So let's comes to confusion why option A is not correct.<br/>
+let's suppose p =2 then 011110<br/>
+So, those who only seen the first or second lect. of Deepak sir they will think it is correct but it is not ,because y can exists any where in the string.</div></section></div><p><a href="https://gateoverflow.in/376550" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

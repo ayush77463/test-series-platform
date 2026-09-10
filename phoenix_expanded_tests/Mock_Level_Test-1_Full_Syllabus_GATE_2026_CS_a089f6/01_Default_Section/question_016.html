@@ -1,0 +1,6 @@
+<div><div id="playerQText"><p>Consider a system that supports both user-level and Kernel-level threads using a many-to-many (M : N) mapping model.<br/>
+Which of the following statements is TRUE for such a system?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><b>A.</b> Each user-level thread is always bound to a unique Kernel thread.</span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>B.</b> The OS scheduler schedules user-level threads directly.</span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><b>C.</b> Blocking of one user-level thread does not necessarily block the entire process.</span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>D.</b> All user-level threads in the same process share one Kernel thread.</span></label></div><div class="psb-details"><p>(c)<br/>
+In an M : N mapping model, multiple user-level threads are multiplexed over multiple Kernel threads.<br/>
+Hence, even if one user-level thread performs a blocking system call, other user threads can<br/>
+continue execution via another Kernel thread thus, the M : N model improving concurrency and<br/>
+enhances overall throughput of the process.</p></div></div>

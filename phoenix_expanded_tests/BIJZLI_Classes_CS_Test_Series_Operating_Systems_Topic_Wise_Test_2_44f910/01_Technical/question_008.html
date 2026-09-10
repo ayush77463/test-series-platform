@@ -1,0 +1,12 @@
+<div><div id="playerQText"><p>Consider the following concurrent tasks, in which each assignment statement executes atomically. Initially, the shared variables $x$ and $y$ are set to $0.$<br/>
+$$\underline{\text{Task 1}}$$$$\begin{array}{ll}x=1 \\<br/>
+a=y \end{array}$$$$\underline{\text{Task 2}}$$$$\begin{array}{ll}y=1 \\<br/>
+b=x\end{array}$$<br/>
+<br/>
+At the end of the concurrent tasks, the values of a and b are examined. Which of the following must be true?</p>
+<ol style="list-style-type:upper-roman">
+<li>$(a==0) \rightarrow(b==1)$</li>
+<li>$(b==0) \rightarrow(a==1)$</li>
+<li>$(a==1) \rightarrow(b==1)$</li>
+</ol>
+<p> </p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>I only</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>II only</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>III only</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>I and II only</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> D</p><p><a href="https://gateoverflow.in/384378" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

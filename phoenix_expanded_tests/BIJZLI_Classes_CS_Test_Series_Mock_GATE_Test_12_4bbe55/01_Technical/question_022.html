@@ -1,0 +1,12 @@
+<div><div id="playerQText"><p>What will the following print:</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+int a, b, c, *d;
+a = 0;
+b = 1 ;
+c = 2 ;
+d = &amp; a;
+(*d) += b+c;
+d = &amp; b;
+(*d) += a+b+c ;
+printf("a= %i b=%i\n", a, b);
+</pre></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$a=0, b=3$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$a=3, b=3$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$a=3, b=4$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$a=3, b=7$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> D</p><p><a href="https://gateoverflow.in/419252" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

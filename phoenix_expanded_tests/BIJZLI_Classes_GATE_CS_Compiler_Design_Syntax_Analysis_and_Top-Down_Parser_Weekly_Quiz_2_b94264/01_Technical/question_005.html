@@ -1,0 +1,17 @@
+<div><div id="playerQText"><p>Consider the following Context-Free Grammar (CFG) from the provided parsing table example:<br/>$$<br/>\begin{aligned}<br/>&amp; S \rightarrow A B \mid e D a \\<br/>&amp; A \rightarrow a b \mid c \\<br/>&amp; B \rightarrow d C \\<br/>&amp; C \rightarrow e C \mid \epsilon \\<br/>&amp; D \rightarrow f D \mid \epsilon<br/>\end{aligned}<br/>$$<br/><br/><br/>Based on the properties of the grammar and the construction of its predictive parsing table, which of the following statements is TRUE?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>The grammar is not LL(1) because there is a FIRST-FIRST conflict for the non-terminal $S$.<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>The grammar is not LL(1) because the nullable non-terminal $D$ creates a FIRST-FOLLOW conflict on the terminal $a$.<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>The grammar is not $\mathrm{LL}(1)$ because the nullable non-terminal $C$ creates a FIRST-FOLLOW conflict on the terminal $e$.<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>The grammar is LL(1) because there are no FIRST-FIRST or FIRST-FOLLOW conflicts, resulting in at most one production per parsing table entry.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 1)</small></h4><a name="532234"></a><div itemprop="text">$$<br/>
+\begin{array}{|c|c|c|c|c|c|c|c|}<br/>
+\hline<br/>
+ &amp; a &amp; b &amp; c &amp; d &amp; e &amp; f &amp; \$ \\<br/>
+\hline<br/>
+S &amp; S\to Ab &amp; &amp; S\to AB &amp; &amp; S\to eDa &amp; &amp; \\<br/>
+\hline<br/>
+A &amp; A\to ab &amp; &amp; A\to c &amp; &amp; &amp; &amp; \\<br/>
+\hline<br/>
+B &amp; &amp; B\to dC &amp; &amp; &amp; &amp; &amp; \\<br/>
+\hline<br/>
+C &amp; &amp; &amp; &amp; &amp; C\to eC &amp; &amp; C\to \epsilon \\<br/>
+\hline<br/>
+D &amp; D\to \epsilon &amp; &amp; &amp; &amp; &amp; D\to fD &amp; \\<br/>
+\hline<br/>
+\end{array}<br/>
+$$</div></section></div><p><a href="https://gateoverflow.in/532233" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

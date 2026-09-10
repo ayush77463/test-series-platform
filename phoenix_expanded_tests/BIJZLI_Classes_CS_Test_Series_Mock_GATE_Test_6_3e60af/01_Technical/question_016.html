@@ -1,0 +1,17 @@
+<div><div id="playerQText"><p>Consider the following code fragment:</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+int global_v=0;
+int main( )
+{
+    int child;
+    int local_v = 0;
+    child = fork();
+    if(child == 0)
+        printf("%d %d", global_v, local_v);
+    else {
+            global_v = 1;
+            local_v = 1;
+        }
+    return 0;   
+}</pre>
+<p>What numbers will be printed upon execution of the above code?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$0  \; 0$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$0\;  1$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$1 \; 1$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Depend on the scheduling i.e. parent gets schedule first to completion or child gets schedule first.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><p><a href="https://gateoverflow.in/396738" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

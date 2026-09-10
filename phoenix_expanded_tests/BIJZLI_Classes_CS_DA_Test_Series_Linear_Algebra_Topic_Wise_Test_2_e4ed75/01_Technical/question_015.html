@@ -1,0 +1,33 @@
+<div><div id="playerQText"><p>Let $A$ be $n\times n$ matrix with real coefficients. Which of the following is/are true?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>A must have an even number of non-real eigenvalues.</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>If $v_{1}, v_{2} \in \mathbb{R}^{n}$ are eigenvectors of $A$ with different eigenvalues $\lambda_{1} \neq \lambda_{2}$, then $v_{1}$ and $v_{2}$ are linearly independent.</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>If $v_{1}, v_{2} \in \mathbb{R}^{n}$ are eigenvectors of $A$ with different eigenvalues $\lambda_{1} \neq \lambda_{2}$, then $v_{1}$ and $v_{2}$ are orthogonal.</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>The eigenvalues of $A B$ are the product of the eigenvalues of $A$ and $B$.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A, B</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 22)</small></h4><a name="380400"></a><div itemprop="text">A. A must have an even number of non-real eigenvalues.<br/>
+Solution: True, either with or without multiplicity. It's easier to explain why the answer is yes without multiplicity: if $\lambda=a+b i$ is an eigenvalue with $b \neq 0$ and complex eigenvector $v \in \mathbb{C}^{n}$, then its complex conjugate $\bar{\lambda}=a-b i$ must also be an eigenvalue, with eigenvector $\bar{v}$ (this means we take the complex conjugate of every entry of $v$ ). So the non-real eigenvalues come in conjugate pairs.<br/>
+<br/>
+B. If $v_{1}, v_{2} \in \mathbb{R}^{n}$ are eigenvectors of $A$ with different eigenvalues $\lambda_{1} \neq \lambda_{2}$, then $v_{1}$ and $v_{2}$ are linearly independent.<br/>
+Solution: True. If $c_{1} v_{1}+c_{2} v_{2}=0$, then applying $A$ gives<br/>
+$$<br/>
+\begin{aligned}<br/>
+A\left(c_{1} v_{1}+c_{2} v_{2}\right) &amp;=c_{1} A v_{1}+c_{2} A v_{2} \\<br/>
+&amp;=c_{1} \lambda_{1} v_{1}+c_{2} \lambda_{2} v_{2} \\<br/>
+&amp;=0 .<br/>
+\end{aligned}<br/>
+$$<br/>
+Subtracting $\lambda_{1}\left(c_{1} v_{1}+c_{2} v_{2}\right)=0$ gives $c_{2}\left(\lambda_{2}-\lambda_{1}\right) v_{2}=0$, and since $v_{2} \neq 0$ (being an eigenvector) and $\lambda_{1}-\lambda_{2} \neq 0$ (by assumption), we get $c_{2}=0$. This gives $c_{1} v_{1}=0$, and since $v_{1} \neq 0$ this gives $c_{1}=0$.<br/>
+<br/>
+C. If $v_{1}, v_{2} \in \mathbb{R}^{n}$ are eigenvectors of $A$ with different eigenvalues $\lambda_{1} \neq \lambda_{2}$, then $v_{1}$ and $v_{2}$ are orthogonal.<br/>
+Solution: False. For example, $A=\left[\begin{array}{ll}1 &amp; 1 \\ 0 &amp; 0\end{array}\right]$ has two eigenvalues $1,0$ with eigenvectors $\left[\begin{array}{l}1 \\ 0\end{array}\right]$ and $\left[\begin{array}{c}1 \\ -1\end{array}\right]$ which are not orthogonal, although they are linearly independent. More generally, specifying a pair of linearly independent vectors $v_{1}, v_{2}$ in $\mathbb{R}^{2}$ and a pair of distinct eigenvalues $\lambda_{1} \neq \lambda_{2}$ for them uniquely specifies a matrix $A=P D P^{-1}$, where $D$ is the diagonal matrix with entries $\lambda_{1}, \lambda_{2}$ and $P$ is the matrix whose columns are $v_{1}$ and $v_{2}$. In this construction there's no reason for $v_{1}$ and $v_{2}$ to be orthogonal.<br/>
+However, this is true if $A$ is symmetric $\left(A=A^{T}\right)$.<br/>
+<br/>
+D. The eigenvalues of $A B$ are the product of the eigenvalues of $A$ and $B$.<br/>
+Solution: False. This statement should seem quite suspicious because the eigenvalues of a matrix don't come in any distinguished order, so there's no distinguished way to match up an eigenvalue of $A$ with an eigenvalue of $B$ to multiply them and get an eigenvalue of $A B$. For an explicit counterexample, take<br/>
+$$<br/>
+A=\left[\begin{array}{ll}<br/>
+0 &amp; 1 \\<br/>
+0 &amp; 0<br/>
+\end{array}\right], B=\left[\begin{array}{ll}<br/>
+0 &amp; 0 \\<br/>
+1 &amp; 0<br/>
+\end{array}\right], A B=\left[\begin{array}{ll}<br/>
+1 &amp; 0 \\<br/>
+0 &amp; 0<br/>
+\end{array}\right] .<br/>
+$$<br/>
+The eigenvalues of $A$ and $B$ are both just $0,$ but $A B$ has eigenvalues both $0$ and $1 .$</div></section></div><p><a href="https://gateoverflow.in/380399" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

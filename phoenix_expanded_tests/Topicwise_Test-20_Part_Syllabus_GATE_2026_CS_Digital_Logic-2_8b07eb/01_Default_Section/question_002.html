@@ -1,0 +1,7 @@
+<div><div id="playerQText"><p>A 4 bit (<em>Q</em><sub>3</sub> <em>Q</em><sub>2</sub> <em>Q</em><sub>1</sub> <em>Q</em><sub>0</sub>) binary down ripple counter is designed. The clock cycles are negative edge triggered and J-K-Flip-Flops (FF’s) are used during the design process. Both the inputs J and K of FF’s are connected to logic 1. What will be the input to clocks of next MSB FF’s</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><b>A.</b> Complemented output of previous LSB FF.</span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>B.</b> Output of previous LSB FF.</span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>C.</b> Flip-Flops clock should always be 1.</span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>D.</b> None of the above</span></label></div><div class="psb-details"><p>(a)<br/>
+The count of four bit countdown counter starts from binary 15 and continuous to binary counts<br/>
+14, 13, 12 ....., 0 and then back to 15.<br/>
+LSB bit is complemented with every count pulse. Any other bit in the sequence is complemented<br/>
+if its previous LSB bit goes from 1 to 0 because –ve edge triggered clocks are used.<br/>
+Hence complemented output of previous LSB Flip-Flip will be the input to the next MSB FF to<br/>
+make binary down counter.</p></div></div>

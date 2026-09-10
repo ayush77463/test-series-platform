@@ -1,0 +1,8 @@
+<div><div id="playerQText"><p>A retail data warehouse stores sales information using a snowflake schema.<br/>
+The Product dimension is normalized into Product, Category, and Department tables.<br/>
+Which of the following is the MOST appropriate reason for choosing this schema?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>A.</b> To speed up OLAP cube computations.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>B.</b> To reduce redundancy in large dimension tables.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>C.</b> To allow faster join operations during query execution.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>D.</b> To increase the number of measures stored in the fact table.</span></label></div><div class="psb-details"><p>(b)<br/>
+Snowflake schema normalizes dimension tables into multiple related tables (e.g., Product →<br/>
+Category → Department). The primary purpose of normalization in dimensions is to reduce<br/>
+redundancy and storage for large, hierarchical dimension attributes.<br/>
+Query performance may degrade due to additional joins, so (a) and (c) are incorrect. Option (d)<br/>
+is unrelated.</p></div></div>

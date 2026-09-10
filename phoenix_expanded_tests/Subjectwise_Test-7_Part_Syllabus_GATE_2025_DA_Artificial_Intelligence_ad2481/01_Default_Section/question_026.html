@@ -1,0 +1,6 @@
+<div><div id="playerQText"><p>
+	Consider the following scenario in α-β pruning:<br/>
+	During the search, if a node for the MAX player is found where its α value is 7 and a node for the<br/>
+	MIN player is found with a β value of 5, what happens next in the pruning process?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><b>A.</b> The subtree under the MIN node will be pruned.</span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>B.</b> The subtree under the MAX node will be pruned.</span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>C.</b> No pruning will occur as a is not greater than β.</span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>D.</b> Both subtrees will be pruned.</span></label></div><div class="psb-details"><p>
+	(a)<br/>
+	Since α (7) is greater than β (5), the subtree under the MIN node will be pruned because it’s guaranteed that MIN cannot find a value less than or equal to 5, which is worse for MAX.</p></div></div>

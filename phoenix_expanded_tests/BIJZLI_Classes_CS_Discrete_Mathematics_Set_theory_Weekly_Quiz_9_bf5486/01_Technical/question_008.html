@@ -1,0 +1,98 @@
+<div><div id="playerQText"><p>Let $A=\{0,1\} \times\{0,1\}$ and $B=\{a, b, c\}$. Suppose $A$ is listed in lexicographic order based on $0&lt;1$ and $B$ is in alphabetic order. If $A \times B \times A$ is listed in lexicographic order, then the next element after $((1,0), c,(1,1))$ is</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$((1,0), a,(0,0))$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$((1,1), c,(0,0))$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$((1,1), a,(0,0))$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$((1,1), a,(1,1))$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 8)</small></h4><a name="425000"></a><div itemprop="text">We can quickly find by eliminate the incorrect ones.<br/>
+<br/>
+Option A) is incorrect as it is lexicographically smaller than ((1,0),c,(1,1)) so can't come next<br/>
+<br/>
+Now, all remaining are lexicographically greater than ((1,0),c,(1,1)) and so are possible candidates for next element. Here the thing to realize is that the next element must be smallest of all possible next candidates because if it wasn't then it cannot create the lexicographic order.<br/>
+<br/>
+So we find the smallest of candidates from option b,c,d is option C) ((1,1),a,(0,0))</div></section><section><h4>Source solution 2 <small>(score: 0)</small></h4><a name="510871"></a><div itemprop="text">Given,<br/>
+<br/>
+$A = \{0,1\} \times \{0,1\}$ with lexicographic order ($0&lt;1$):<br/>
+\[<br/>
+A = \big[(0,0),(0,1),(1,0),(1,1)\big]<br/>
+\]<br/>
+<br/>
+$B = \{a,b,c\}$ in alphabetical order:<br/>
+\[<br/>
+B = [a,b,c]<br/>
+\]<br/>
+<br/>
+Elements of $A \times B \times A$ are ordered lexicographically.<br/>
+<br/>
+---<br/>
+<br/>
+Given element:<br/>
+\[<br/>
+((1,0),\,c,\,(1,1))<br/>
+\]<br/>
+<br/>
+We find the next element by changing exactly one symbol at a time.<br/>
+<br/>
+The third component $(1,1)$ is the last element of $A$.<br/>
+First, reset its second coordinate:<br/>
+\[<br/>
+((1,0),\,c,\,(1,1))<br/>
+\;\to\;<br/>
+((1,0),\,c,\,(1,0))<br/>
+\]<br/>
+<br/>
+Now reset its first coordinate:<br/>
+\[<br/>
+((1,0),\,c,\,(1,0))<br/>
+\;\to\;<br/>
+((1,0),\,c,\,(0,0))<br/>
+\]<br/>
+<br/>
+The third component is now reset.  <br/>
+Next, reset the second component $c$:<br/>
+\[<br/>
+((1,0),\,c,\,(0,0))<br/>
+\;\to\;<br/>
+((1,0),\,b,\,(0,0))<br/>
+\]<br/>
+<br/>
+\[<br/>
+((1,0),\,b,\,(0,0))<br/>
+\;\to\;<br/>
+((1,0),\,a,\,(0,0))<br/>
+\]<br/>
+<br/>
+Now increment the first component $(1,0)$.<br/>
+First change its second coordinate:<br/>
+\[<br/>
+((1,0),\,a,\,(0,0))<br/>
+\;\to\;<br/>
+((1,1),\,a,\,(0,0))<br/>
+\]<br/>
+<br/>
+Hence, the next element is:<br/>
+\[<br/>
+\boxed{((1,1),\,a,\,(0,0))}<br/>
+\]<br/>
+<br/>
+Therefore, the correct option is C.<br/>
+ </div></section><section><h4>Source solution 3 <small>(score: 0)</small></h4><a name="530648"></a><div itemprop="text">Given:<br/>
+<br/>
+\[<br/>
+A = \{0,1\} \times \{0,1\} = \{(0,0),(0,1),(1,0),(1,1)\}<br/>
+\]<br/>
+\[<br/>
+B = \{a,b,c\}<br/>
+\]<br/>
+<br/>
+Lexicographic on \( A \times B \times A \)<br/>
+<br/>
+{Given element:}<br/>
+\[<br/>
+((1,0),\, c,\, (1,1))<br/>
+\]<br/>
+<br/>
+Step 1: The last element \( (1,1) \) is the maximum in \( A \), so reset it to \( (0,0) \) and move to the second component.<br/>
+<br/>
+Step 2: The second element \( c \) is the maximum in \( B \), so reset it to \( a \) and move to the first component.<br/>
+<br/>
+Step 3: The first element \( (1,0) \) increments to \( (1,1) \).<br/>
+<br/>
+Therefore, the next element is:<br/>
+\[<br/>
+\boxed{((1,1),\, a,\, (0,0))}<br/>
+\]</div></section></div><p><a href="https://gateoverflow.in/424984" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,61 @@
+<div><div id="playerQText"><p>Let $f : X \to Y$ and $g : Y \to Z$. Let $h = g \circ f : X \to Z$. Suppose $g$ is one-to-one and onto. Which of the following is FALSE?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>If $f$ is one-to-one then $h$ is one-to-one and onto.<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>If $f$ is not onto then $h$ is not onto.<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>If $f$ is not one-to-one then $h$ is not one-to-one.<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>If $f$ is one-to-one then $h$ is one-to-one.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Selected solution <small>(score: 9)</small></h4><a name="425547"></a><div itemprop="text">$\text{A)}$ $\text{f:}$  $\mathbb{R}^+\cup \set{0} \mapsto \mathbb{R}$ such that $\text{f(x)} = x^2$, $\text{f}$ is one-one.<br/>
+<br/>
+$\text{g:}$  $\mathbb{R} \mapsto \mathbb{R}$ such that $\text{g(x)} = x^3$, $\text{g}$ is bijective.<br/>
+<br/>
+$\text{g}\circ \text{f:} $  $\mathbb{R}^+\cup \set{0} \mapsto \mathbb{R}$ such that $\text{gof(x)} = x^6$, $\text{g}\circ \text{f}$ is one-one and its not onto.<br/>
+<br/>
+so Option A is false.<br/>
+<br/>
+ <br/>
+<br/>
+$\text{B) if  f is not onto then g }\circ \text{f is not onto}.$<br/>
+<br/>
+$\text{Proof}$:- Assume $\text{f}$ is not onto.<br/>
+<br/>
+$\text{(implies)} \mapsto \exists\text{y}_1\in\text{Y}$ $\forall \text{x}\in\text{X ( f(x)}\neq\text{y )}.$<br/>
+<br/>
+Since $\text{g}$ is bijective there exists a unique $\text{z}_1 \in \text{Z such that } \mathrm{g}\text{(y}_1\text{)} = \text{z}_1.$<br/>
+<br/>
+$\text{(implies)} \mapsto \text{for such z}_1 \text{ there is no x}_1 \in \text{X such that g(f(x}_1\text{)) = z}_1 $.<br/>
+<br/>
+$\text{(implies)} \mapsto \exists\text{z}_1\in\text{Z}$ $\forall \text{x}\in\text{X ( g(f(x))}\neq\text{z}_1 ).$<br/>
+<br/>
+$\text{(implies)} \mapsto \text{g} \circ \text{f is not onto.} $<br/>
+<br/>
+$\text{so if  f is not onto then g }\circ \text{f is not onto}.$<br/>
+<br/>
+$ $<br/>
+<br/>
+$\text{C) if  f is not one-one then g }\circ \text{f is not one-one}.$<br/>
+<br/>
+$\text{Proof}$:- Assume $\text{f}$ is not one-one..<br/>
+<br/>
+$\text{(implies)} \mapsto \exists\text{x}_1\in\text{X}$ $\exists\text{x}_2\in\text{X} \text{(x}_1\neq\text{x}_2 \wedge\text{ f(x}_1\text{)} = \text{ f(x}_2\text{)} \text{)}$<br/>
+<br/>
+Since the range of function $\text{f}$ is subset of domain of function $\text{g}$, for such an $\text{x}_1 \text{ and x}_2,$ $\text{ g(f(x}_1\text{))} = \text{ g(f(x}_2\text{)} \text{))}$<br/>
+<br/>
+$\text{(implies)} \mapsto \text{g} \circ \text{f is not one-one.} $<br/>
+<br/>
+$\text{so if  f is not one-one then g }\circ \text{f is not one-one}.$<br/>
+<br/>
+$ $<br/>
+<br/>
+$\text{D) if  f is one-one then g }\circ \text{f is one-one}.$<br/>
+<br/>
+$\text{Proof}$:- Assume $\text{f}$ is one-one and $\text{g} \circ \text{f}$ is not one-one.<br/>
+<br/>
+$\text{(implies)} \mapsto \exists\text{x}_1\in\text{X}$ $\exists\text{x}_2\in\text{X} \text{(x}_1\neq\text{x}_2 \wedge\text{ g(f(x}_1\text{))} = \text{ g(f(x}_2\text{))} \text{)}$<br/>
+<br/>
+Since g is a bijective function $\text{f(x}_1\text{)} = \text{f(x}_2\text{)}$ $\text{(otherwise g is not one-one)}$<br/>
+<br/>
+$\text{(implies)} \mapsto \exists\text{x}_1\in\text{X}$ $\exists\text{x}_2\in\text{X} \text{(x}_1\neq\text{x}_2 \wedge\text{ f(x}_1\text{)} = \text{ f(x}_2\text{)} \text{)}$<br/>
+<br/>
+$\text{(implies)} \mapsto \text{f is not one-one}$.<br/>
+<br/>
+which is a $\text{CONTRADICTION}$.<br/>
+<br/>
+so by proof by contradiction,  $\text{if  f is one-one then g }\circ \text{f is one-one}.$<br/>
+<br/>
+ <br/>
+<br/>
+So Option A is the answer.</div></section><section><h4>Source solution 2 <small>(score: 0)</small></h4><a name="539749"></a><div itemprop="text"><p>The statement</p><p>$$<br/>\text{If } f \text{ is one-to-one, then } h \text{ is one-to-one and onto.}<br/>$$</p><p>is <strong>false</strong>.</p><p>Since $g$ is injective and $f$ is injective, $h=g\circ f$ is one-to-one.</p><p>However, $h$ need not be onto unless $f$ is also onto.</p><p><strong>Counterexample:</strong></p><p>Let</p><p>$$<br/>X=\{1\},\qquad<br/>Y=\{a,b\},\qquad<br/>Z=\{0,1\}.<br/>$$</p><p>Let $g:Y\to Z$ be the bijection</p><p>$$<br/>g(a)=0,\qquad g(b)=1.<br/>$$</p><p>Let</p><p>$$<br/>f(1)=a.<br/>$$</p><p>Then $f$ is one-to-one.</p><p>$g$ is bijective.</p><p>$h(1)=0$, so $h$ is not onto (it misses $1$).</p><p>Therefore, the statement is <strong>false</strong>.<br/>Some observations: </p><p>If $g$ is bijective and $h=g\circ f$ is onto, then $f$ is onto.</p><p>If $g$ is bijective and $h=g\circ f$ is one-to-one, then $f$ is one-to-one.</p><p>If $g$ is bijective and $h=g\circ f$ is bijective, then $f$ is bijective.</p><p>If $g$ is bijective and $f$ is onto, then $h=g\circ f$ is onto.</p><p>If $g$ is bijective and $f$ is one-to-one, then $h=g\circ f$ is one-to-one.</p><p>If $g$ is bijective and $f$ is bijective, then $h=g\circ f$ is bijective.<br/><br/>A compact summary: If \(g\) is bijective, then composition with \(g\) preserves injectivity, surjectivity, and bijectivity. In other words, \[ \begin{aligned} g\circ f \text{ is onto} &amp;\iff f \text{ is onto},\\ g\circ f \text{ is one-to-one} &amp;\iff f \text{ is one-to-one},\\ g\circ f \text{ is bijective} &amp;\iff f \text{ is bijective}. \end{aligned} \]</p></div></section></div><p><a href="https://gateoverflow.in/425521" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

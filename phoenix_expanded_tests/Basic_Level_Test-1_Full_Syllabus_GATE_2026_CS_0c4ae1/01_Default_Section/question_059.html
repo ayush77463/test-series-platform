@@ -1,0 +1,9 @@
+<div><div id="playerQText"><p>Which of the following statements is/are correct?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>A.</b> In write-through with no-write-allocate, a cache write miss results in data being written directly to main memory without loading the block into the cache.</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>B.</b> In write-back, modified cache blocks are written to secondary memory only when they are replaced.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>C.</b> Write-allocate loads the block into cache on a write miss before performing the write.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>D.</b> A cache that uses a write-back policy with write-allocate will load the block into cache on a write miss and defer writing to main memory until the block is replaced.</span></label></div><div class="psb-details"><p>(a, c, d)<br/>
+• In write-through + no-write-allocate, a write miss writes directly to main memory without<br/>
+caching the block. So, option (a) is correct.<br/>
+• In write-back, dirty blocks are written to main memory, not to secondary storage, when<br/>
+replaced. So, option (b) is incorrect.<br/>
+• Write-allocate fetches the block into the cache on a write miss before updating it. So, option<br/>
+(c) is correct.<br/>
+• Write-back + write-allocate loads the block on a write miss and delays main memory update<br/>
+until block replacement. So, option (d) is correct.</p></div></div>

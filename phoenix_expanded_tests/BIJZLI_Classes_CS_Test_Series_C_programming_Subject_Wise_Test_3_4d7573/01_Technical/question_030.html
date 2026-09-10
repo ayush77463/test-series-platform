@@ -1,0 +1,10 @@
+<div><div id="playerQText"><p>The following <code>C</code>program compiles and runs without errors. What is the output produced by this program?<br/> </p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">#include&lt;stdio.h&gt;
+int main(void)
+{
+    int a[] = {10, 20, 30, 40, 50};
+    int *c;
+    int *b = a;
+    printf("%d ", *(b++));
+    c = b;
+    printf("%d ", ++(*c));
+}</pre></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$10\quad21$<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$20\quad21$<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$10\quad20$<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$11\quad20$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><p><a href="https://gateoverflow.in/476653" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

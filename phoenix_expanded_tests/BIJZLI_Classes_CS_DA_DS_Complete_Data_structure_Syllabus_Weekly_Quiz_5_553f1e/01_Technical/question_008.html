@@ -1,0 +1,29 @@
+<div><div id="playerQText"><p>Let $f(n)=\Omega(n), g(n)=O(n)$ and $h(n)=\Theta(n)$. Then $[f(n) . g(n)]+h(n)$ is:</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$\Omega(\mathrm{n})$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$O(n)$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\theta(n)$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>None of these</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 10)</small></h4><a name="375855"></a><div itemprop="text">$f(n).g(n)$ :<br/>
+$$g(n) = \frac{1}{n}, f(n) = n \Rightarrow f(n).g(n) = \Theta(1)$$<br/>
+$$g(n) = 1, f(n) = n \Rightarrow f(n).g(n) = \Theta(n)$$<br/>
+$$g(n) = \frac{1}{n^2}, f(n) = n \Rightarrow f(n).g(n) = o(1) (\text{little-o})$$<br/>
+$$g(n) = n, f(n) = n \Rightarrow f(n).g(n) = \Theta(n^2)$$<br/>
+<br/>
+As we don't know about $f(n).g(n)$. However, we can say $f(n).g(n) + h(n) = \Omega(n)$ as $h(n) = \Theta(n)$ and $f(n).g(n) \geq 0$.</div></section><section><h4>Source solution 2 <small>(score: 2)</small></h4><a name="375742"></a><div itemprop="text">Counter for B: <br/>
+<br/>
+If $f(n) = n^{10} $ and $g(n) = logn$ then $f(n)*g(n)$ will be $O(n^{10})$ so we cannot guarantee upper bound of $O(n)$<br/>
+<br/>
+If upper bound of $n$ isn’t guaranteed then then $\theta(n)$ isn’t possible. <br/>
+<br/>
+Now, $ [f(n) * g(n) + h(n)] $ cannot be lesser than $n$ because $h(n)$ has a linear time complexity of $n$. <br/>
+<br/>
+Example: <br/>
+<br/>
+$f(n) = n^2 \quad g(n) = \frac {1}{n^5} \quad h(n) = 5n$<br/>
+<br/>
+$f(n) * g(n) = \frac{1}{n^3}$<br/>
+<br/>
+$[f(n) * g(n) + h(n)] = \frac{1}{n^3} + 5n$ <br/>
+<br/>
+$= \theta(n)$<br/>
+<br/>
+$c_1\cdot n\le [f(n) * g(n) + h(n)] \le c_2 \cdot n $<br/>
+<br/>
+$2 \cdot n \le (\frac{1}{n^3} + 5n) \le 10 \cdot n$<br/>
+<br/>
+By this we can say that the combined function is $\theta(n)$</div></section></div><p><a href="https://gateoverflow.in/375455" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

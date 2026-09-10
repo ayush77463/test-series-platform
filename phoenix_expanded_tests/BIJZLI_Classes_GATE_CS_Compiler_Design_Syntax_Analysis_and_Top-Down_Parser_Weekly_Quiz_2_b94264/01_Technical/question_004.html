@@ -1,0 +1,73 @@
+<div><div id="playerQText"><p>Consider the following Context-Free Grammar (CFG), which includes an $\epsilon$ (epsilon) production for the non-terminal $A$ :<br/>$$<br/>\begin{aligned}<br/>&amp; S \rightarrow A B \$ \\<br/>&amp; A \rightarrow x A|B| \epsilon \\<br/>&amp; B \rightarrow y z B \mid z<br/>\end{aligned}<br/>$$<br/>With the addition of the rule $A \rightarrow \epsilon$, is the grammar still an LL(1) grammar? Choose the correct classification and justification.<br/> </p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>Yes, the grammar remains $\operatorname{LL}(1)$ because $\operatorname{FIRST}(\epsilon)=\{\epsilon\}$, which is disjoint from $\operatorname{First}(x A)$ and $\operatorname{FiRST}(B)$.<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>No, the grammar is no longer $\mathrm{LL}(1)$ because adding $A \rightarrow \epsilon$ creates a FIRST-FIRST conflict between $A \rightarrow x A$ and $A \rightarrow B$.<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>No, the grammar is no longer $\mathrm{LL}(1)$ because the addition of $A \rightarrow \epsilon$ introduces a FIRST-FOLLOW conflict for non-terminal $A$ on lookaheads $y$ and $z$.<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Yes, the grammar remains $\mathrm{LL}(1)$ because $\operatorname{FOLLOW}(A)=\{\$\}$, which does not intersect with the FIRST sets of $A$ 's other productions.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 1)</small></h4><a name="532238"></a><div itemprop="text">To determine if the grammar is LL$(1)$, we must calculate the FIRST and FOLLOW sets to check for conflicts.<br/>
+<br/>
+$\textbf{Step\ 1:\ Calculate\ FIRST\ sets}$<br/>
+<br/>
+\[<br/>
+First(B)=\{y,z\}<br/>
+\]<br/>
+<br/>
+\[<br/>
+First(A)=\{x\}\cup First(B)\cup \{\epsilon\}=\{x,y,z,\epsilon\}<br/>
+\]<br/>
+<br/>
+\[<br/>
+First(S)=First(A)\setminus\{\epsilon\}\cup First(B)=\{x,y,z\}<br/>
+\]<br/>
+<br/>
+$\textbf{Step\ 2:\ Calculate\ FOLLOW\ sets}$<br/>
+<br/>
+\[<br/>
+Follow(S)=\{\$\}<br/>
+\]<br/>
+<br/>
+\[<br/>
+Follow(A)=First(B)=\{y,z\}<br/>
+\qquad<br/>
+(\text{from the production } S\to AB\$)<br/>
+\]<br/>
+<br/>
+\[<br/>
+Follow(B)=\{\$\}\cup Follow(A)=\{y,z,\$\}<br/>
+\qquad<br/>
+(\text{from } S\to AB\$ \text{ and } A\to B)<br/>
+\]<br/>
+<br/>
+Let us number the productions to populate the table:<br/>
+<br/>
+$1)\ S\to AB$<br/>
+<br/>
+$2)\ A\to xA$<br/>
+<br/>
+$3)\ A\to B$<br/>
+<br/>
+$4)\ B\to yzB$<br/>
+<br/>
+$5)\ B\to z$<br/>
+<br/>
+$6)\ A\to \epsilon$<br/>
+<br/>
+We place the productions into the table $M[N,T]$ based on the FIRST sets. If a non-terminal has an $\epsilon$-production, we place that $\epsilon$-production in the columns corresponding to its FOLLOW set.<br/>
+<br/>
+\[<br/>
+\begin{array}{|c|c|c|c|c|}<br/>
+\hline<br/>
+ &amp; x &amp; y &amp; z &amp; \$ \\<br/>
+\hline<br/>
+S &amp; 1 &amp; 1 &amp; 1 &amp; \\<br/>
+\hline<br/>
+A &amp; 2 &amp; 3,6 &amp; 3,6 &amp; \\<br/>
+\hline<br/>
+B &amp; &amp; 4 &amp; 5 &amp; \\<br/>
+\hline<br/>
+\end{array}<br/>
+\]<br/>
+<br/>
+$\textbf{Conclusion:}$<br/>
+<br/>
+As seen in the parsing table, there are multiple entries for $M[A,y]$ and $M[A,z]$.<br/>
+<br/>
+$\bullet$ The production $A\to B$ (Rule $3$) is placed under $y$ and $z$ because they are in $FIRST(B)$.<br/>
+<br/>
+$\bullet$ The production $A\to \epsilon$ (Rule $6$) is also placed under $y$ and $z$ because they are in $FOLLOW(A)$.<br/>
+<br/>
+If the parser is expanding $A$ and sees a $y$ or $z$, it does not know whether to substitute $B$ or to remove $A$. This is a classic FIRST-FOLLOW conflict, meaning the grammar is not LL$(1)$.</div></section></div><p><a href="https://gateoverflow.in/532237" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

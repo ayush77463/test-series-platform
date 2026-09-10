@@ -1,0 +1,27 @@
+<div><div id="playerQText"><p>Consider the case: $f(n)=O(g(n))$. Then, following two statements are claimed to be inferred from the above case.</p><ul><li>$\text{S1}: 2^{f(n)}=O\left(2^{g(n)}\right)$</li><li>$\text{S2}: 2^{g(n)}=O\left(2^{f(n)}\right)$</li></ul><p>Choose the correct option from the given.</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>Both correct.</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>Both incorrect</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\text{S1}$ correct, $\text{S2}$ false</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\text{S2}$ false, $\text{S1}$ correct</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Selected solution <small>(score: 34)</small></h4><a name="375515"></a><div itemprop="text"><p>Let us analyse each statements one by one :-</p>
+<p><strong>Statement I :-</strong></p>
+<p>Lets take $f(n)$ = n   and lets take  $g(n)$ = n/2</p>
+<p>so $f(n)$ and $g(n)$ asymptotically holds the relations as :-</p>
+<h3>                                                      <strong>  </strong>$\textbf{f(n) = O (g(n))}$</h3>
+<p>now ,</p>
+<p>$2^{f(n)}=2^{n}$    and     $2^{g(n)}=2^{n/2}= (\sqrt{2})^{n}$</p>
+<p>therefore the given statement    $2^{f(n)}=O(2^{g(n)})$   <strong>Does not hold</strong></p>
+<p><strong>Statement II :-</strong></p>
+<p>Lets take $f(n)$ = n   and lets take  $g(n)$ = $n^{2}$</p>
+<p>so $f(n)$ and $g(n)$ asymptotically holds the relations as :-</p>
+<h3>                                                      <strong>  </strong>$\textbf{f(n) = O (g(n))}$</h3>
+<p>now , </p>
+<p>$2^{f(n)}=2^{n}$    and     $2^{g(n)}=2^{n^{2}}$</p>
+<p>therefore the given statement    $2^{g(n)}=O(2^{f(n)})$   <strong>Does not hold</strong></p>
+<p> </p>
+<h3><strong>Therefore both the statements are incorrect. Hence option B is the answer.</strong></h3>
+<h3> </h3></div></section><section><h4>Source solution 2 <small>(score: 1)</small></h4><a name="379177"></a><div itemprop="text"><p>Let me tell you how I understand this : </p>
+<p>f(n) &lt;= c * g(n)</p>
+<p>what if I take f(n) = n &amp; g(n) = n/2</p>
+<p>Now Statement 1: 2^f(n) &lt;= c * 2^(g(n))  = 2^n &lt;= c * 2^(n/2) = 2^n &lt;= c * (sqrt(2))^n : WRONG STATEMENT </p>
+<hr/>
+<p>take f(n) = n &amp; g(n) = 5n</p>
+<p>Now Statement 2: 2^g(n) &lt;= c * 2^(f(n))  = 32^n &lt;= c * 2^n : WRONG STATEMENT </p>
+<hr/>
+<p>So, we can say that <strong>BOTH ARE NOT CORRECT.</strong></p></div></section><section><h4>Source solution 3 <small>(score: 0)</small></h4><a name="407594"></a><div itemprop="text"><p style="text-align:center"><img alt="" height="700" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=7987531832459079531" width="500"/></p>
+<p>ans B</p></div></section></div><p><a href="https://gateoverflow.in/375448" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

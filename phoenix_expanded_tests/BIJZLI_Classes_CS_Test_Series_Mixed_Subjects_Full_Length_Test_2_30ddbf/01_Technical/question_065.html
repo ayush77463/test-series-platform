@@ -1,0 +1,18 @@
+<div><div id="playerQText"><p>Consider the original grammar, now with numbered productions:<br/>
+$$<br/>
+\begin{array}{l|l}<br/>
+1 &amp; \text{S} \rightarrow \text{CC} \\<br/>
+2 &amp; \text{C} \rightarrow \text{Cc} \\<br/>
+3 &amp; \text{C} \rightarrow \text{d}<br/>
+\end{array}<br/>
+$$<br/>
+Here is its $\text{LR(1)}$ parse table:<br/>
+\begin{array}{l|lll|l|} <br/>
+&amp; c &amp; d &amp; \$ &amp; \text{C} \\<br/>
+\hline 0 &amp; &amp; s 4 &amp; &amp; 1 \\<br/>
+1 &amp; s 3 &amp; s 4 &amp; &amp; 2 \\<br/>
+2 &amp; s 3 &amp; &amp; \mathrm{acc} &amp; \\<br/>
+3 &amp; r 2 &amp; r 2 &amp; r 2 &amp; \\<br/>
+4 &amp; r 3 &amp; r 3 &amp; r 3 &amp;<br/>
+\end{array}<br/>
+Suppose we want to parse string $\text{“dcd"}$ then what will be state of $\text{LR}$ parser just before consuming last symbol?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$1$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$2$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$3$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$4$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><p><a href="https://gateoverflow.in/394126" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

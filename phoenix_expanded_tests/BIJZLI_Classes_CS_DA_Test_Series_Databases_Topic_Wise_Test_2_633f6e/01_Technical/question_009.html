@@ -1,0 +1,9 @@
+<div><div id="playerQText"><p>Consider the following schema.</p><pre class="prettyprint linenums lang-sql" data-pbcklang="sql" data-pbcktabsize="4">create table T ( 
+    c integer primary key, 
+    d integer); 
+</pre><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">create table S ( 
+    b integer primary key, 
+    c integer references t(c) on delete cascade); 
+</pre><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">create table R ( 
+    a integer primary key, 
+    b integer references s(b) on delete set null); </pre><p><br/>Suppose the current contents of $\text{R, S},$ and $\text{T}$ are as follows.</p><p style="text-align:center"><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=10850441782029342893"/></p><p><br/>After executing the command:</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4"> delete from T; </pre><p>What tuples will $\text{R}$ contain? (By the above command, all records in the table $\text{T}$ will be deleted!)</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$\text{R}$ will not be changed.</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$(1, \mathrm{NULL})$ and $(2,2)$.</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$(1, \mathrm{NULL})$ and $(2, \mathrm{NULL})$.</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$(2,2)$ only.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C</p><p><a href="https://gateoverflow.in/383262" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

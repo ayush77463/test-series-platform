@@ -1,0 +1,35 @@
+<div><div id="playerQText"><p>Consider the following two programs. $\texttt{waitpid()}$ makes a parent process wait for a specific child process (given by $\text{PID}$) to finish execution.</p><pre class="prettyprint linenums lang-c_cpp" data-linenums="true" data-pbcklang="c_cpp" data-pbcktabsize="4" data-rawcode='// Program A  int x = 5;  int main() {      int pid = fork();      if (pid == 0) {         x = 2;         execv("B", "2");     }     else {         waitpid(pid);         printf("%d", x);     } }'>// Program A
+
+int x = 5;
+
+int main() {
+
+    int pid = fork();
+
+    if (pid == 0) {
+        x = 2;
+        execv("B", "2");
+    }
+    else {
+        waitpid(pid);
+        printf("%d", x);
+    }
+}
+</pre><pre class="prettyprint linenums lang-c_cpp" data-linenums="true" data-pbcklang="c_cpp" data-pbcktabsize="4" data-rawcode='// Program B  int x = 0;  int main(int argv, char **argc) {      int pid = fork();      if (pid == 0) {         execv("B", "1");     }     else {         waitpid(pid);         printf("%d", x);     }          return 1; }'>// Program B
+
+int x = 0;
+
+int main(int argv, char **argc) {
+
+    int pid = fork();
+
+    if (pid == 0) {
+        execv("B", "1");
+    }
+    else {
+        waitpid(pid);
+        printf("%d", x);
+    }
+    
+    return 1;
+}</pre><p><br/>Which of the following is the output when Program $\text{A}$ is executed?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$0000...$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$50000...$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$05$<br/> </p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>No output is produced</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> D</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 0)</small></h4><a name="540327"></a><div itemprop="text"><p data-path-to-node="0">When Program A starts executing, a global variable x is initialized to 5.</p><p data-path-to-node="1">The main function calls fork, which clones the process into a parent process and a child process.</p><p data-path-to-node="2">For the parent process, fork returns the child's PID, moving execution directly into the else block.</p><p data-path-to-node="3">Inside the else block, the parent hits waitpid(pid), forcing it to block and wait until that specific child process fully finishes execution.</p><p data-path-to-node="4">Meanwhile, the child process enters the if block because its pid value is 0.</p><p data-path-to-node="5">The child updates its own local copy of x to 2, which does not affect the parent's copy of x due to separate process address spaces.</p><p data-path-to-node="6">The child then calls execv("B", "2"), which completely overwrites the child process image with the executable Program B.</p><p data-path-to-node="7">Program B starts executing from its own main function, which initializes its own global variable x to 0.</p><p data-path-to-node="8">Inside Program B, fork is called again, splitting this child process into a nested sub-parent and a nested sub-child.</p><p data-path-to-node="9">The nested sub-child enters the if block and calls execv("B", "1"), loading a new instance of Program B that forks yet again.</p><p data-path-to-node="10">This creates an infinite chain of forks and exec calls because the child branch of Program B always invokes execv("B", "1"), meaning the execution path inside the child processes never terminates.</p><p data-path-to-node="11">Because this sequence of child processes continues to fork infinitely without ever exiting, the original child process of Program A never terminates.</p><p data-path-to-node="12">Since the original child never terminates, the parent process of Program A remains blocked inside the waitpid(pid) system call.</p><p data-path-to-node="13">As a result, the parent process never proceeds to the next line to execute printf("%d", x).</p><p data-path-to-node="14">Because the parent is stuck indefinitely and the child processes only perform forks and execs without any print statements, no output is ever written to the console.</p><p data-path-to-node="15">Therefore, option D is the correct choice..</p></div></section><section><h4>Source solution 2 <small>(score: 0)</small></h4><a name="543954"></a><div itemprop="text"><p data-end="46" data-start="0"><span data-end="46" data-start="2"> </span><strong data-end="46" data-start="2">Correct answer: D. No output is produced</strong></p><p data-end="59" data-start="48">Here's why:</p><h3 data-end="74" data-section-id="fjvk8j" data-start="61">Program A</h3><p data-end="90" data-start="75">After <code data-end="89" data-start="81">fork()</code>:</p><ul data-end="209" data-start="92"><li data-end="157" data-section-id="19leyo5" data-start="92">The <strong data-end="108" data-start="98">parent</strong> calls <code data-end="129" data-start="115">waitpid(pid)</code>, so it waits for the child.</li><li data-end="209" data-section-id="1xjgzs5" data-start="158">The <strong data-end="173" data-start="164">child</strong> executes Program B using <code data-end="208" data-start="199">execv()</code>.</li></ul><h3 data-end="224" data-section-id="fjvk8g" data-start="211">Program B</h3><p data-end="253" data-start="225"><code data-end="228" data-start="225">x</code> is initialized to <strong data-end="252" data-start="247">0</strong>.</p><p data-end="284" data-start="255">Then B does another <code data-end="283" data-start="275">fork()</code>:</p><ul data-end="382" data-start="286"><li data-end="327" data-section-id="1hm0jsf" data-start="286">The child again executes <strong data-end="326" data-start="313">Program B</strong>.</li><li data-end="382" data-section-id="thrsfn" data-start="328">The parent waits for that child before printing <code data-end="381" data-start="378">x</code>.</li></ul><p data-end="410" data-start="384">This repeats indefinitely:</p><p>B→B→B→⋯</p><p data-end="553" data-start="468">Since every parent waits for its child, <strong data-end="552" data-start="508">none of them ever reaches the <code data-end="550" data-start="540">printf()</code></strong>.</p><p data-end="565" data-start="555">Therefore:</p><p>D. No output is produced​</p></div></section></div><p><a href="https://gateoverflow.in/537852" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

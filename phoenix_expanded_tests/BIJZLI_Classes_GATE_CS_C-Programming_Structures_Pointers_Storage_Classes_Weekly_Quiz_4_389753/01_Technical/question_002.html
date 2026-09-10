@@ -1,0 +1,48 @@
+<div><div id="playerQText"><p>What will be printed by the following program?</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">#include&lt;stdio.h&gt; 
+struct card
+{
+    int face ;
+};
+typedef struct card Card ;
+Card c ;
+void pass(Card c);
+int main()
+{
+    c.face = 1;
+    printf("%d ", c.face);
+    pass(c);
+    printf("%d",c.face);
+}
+
+void pass(Card c)
+{
+    c.face = 5;
+    printf("%d ",c.face);
+}
+</pre></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$1\; 1\; 1$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$1\; 5\; 1$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$1\; 5\; 5$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>None of these</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 6)</small></h4><a name="374763"></a><div itemprop="text"><p><strong>Answer: B</strong></p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">1. #include&lt;stdio.h&gt; 
+2. int c;
+3. void pass(int x);
+4. int main()
+5. {
+6.     c = 1;
+7.     printf("%d ", c);
+8.     pass(c);
+9.     printf("%d", c);
+10. }
+11.  
+12. void pass(int x)
+13. {
+14.    x = 5;
+15.    printf("%d ",x);
+16. }</pre>
+<p>I just changed the user defined datatype “Card” to int for easy to understand line-by-line analysis.</p>
+<p>line 2: ‘c’ is a global integer variable with default initial value 0. Similarly line 7 in question, ‘c’ is a global ‘Card’ variable with default int member (face) initial value 0.</p>
+<p>line 6: ‘c’ is not declared in this scope so the ‘c’ from outer (global) scope is used since C (the language) has static scoping. Similarly line 11 in question.</p>
+<p>line 7: value of global ‘c’ is printed: <strong>1.</strong></p>
+<p>line 8: value of ‘c’ is passed into the function, <strong>not the address of ‘c’. </strong>Similarly line 13 in question</p>
+<blockquote>
+<p>The general misconception around structures is that just as in array “int a[2] = {1, 2};” ‘a’ is the alias for memory location, and when it (a) is passed in the function the changes are persistent, same must happen with structures also. But this is not the case, using structure we define a “type”. it may look like an array as it has various data inside of it (‘face’ in this case) but it is not.</p>
+</blockquote>
+<p>Coming back to pass(), a quick way to avoid confusion is to rename all the local variables, now you see ‘x’ is local to pass() and anything that happens to it here, remains here.</p>
+<p>line 9: ‘c’ still is 1.</p></div></section><section><h4>Source solution 2 <small>(score: 3)</small></h4><a name="532956"></a><div itemprop="text"><p data-path-to-node="5,0,0"><strong>Global Declaration </strong>$:$<br/>$\texttt{Card\ c;}$ declares a <strong data-end="310" data-start="300">global</strong> variable named $\texttt{c}$ of type $\texttt{Card}$.<br/> </p><p data-path-to-node="5,1,0"><strong>Inside</strong> $\texttt{main()}:$</p><ul data-path-to-node="5,1,1"><li><p data-path-to-node="5,1,1,0,0">$\texttt{c.face\ =\ 1;}$: The global variable $\texttt{c}$ is updated so its $\texttt{face}$ value is $1$.</p></li><li><p data-path-to-node="5,1,1,1,0">$\texttt{printf("\%d\ ",\ c.face);}$: This prints the current value of the global $\texttt{c.face}$, outputting our first number: <strong data-end="657" data-start="639">$\texttt{1\ }$</strong>.<br/> </p></li></ul><p data-path-to-node="5,2,0"><strong>Function Call - </strong>$\texttt{pass(c);}:$</p><ul data-path-to-node="5,2,1"><li><p data-path-to-node="5,2,1,0,0">The program calls the $\texttt{pass}$ function and passes the global variable $\texttt{c}$ to it.</p></li><li><p data-path-to-node="5,2,1,1,0"><strong data-end="842" data-start="806">Crucial Concept (Pass by Value):</strong> In C, when you pass a $\texttt{struct}$ to a function, it is passed by value. This means a complete, independent <strong data-end="964" data-start="956">copy</strong> of the struct is created for the function to use.<br/> </p></li></ul><p data-path-to-node="5,3,0"><strong>Inside</strong> $\texttt{pass(Card\ c)}:$</p><ul data-path-to-node="5,3,1"><li><p data-path-to-node="5,3,1,0,0">The parameter here is also named $\texttt{c}$. Because it is a local parameter, it <strong data-end="1152" data-start="1141">shadows</strong> (hides) the global variable $\texttt{c}$ for the duration of this function.</p></li><li><p data-path-to-node="5,3,1,1,0">$\texttt{c.face\ =\ 5;}$: This updates the <em data-end="1288" data-start="1274">local copy's</em> $\texttt{face}$ value to $5$. The global variable back in $\texttt{main}$ is completely untouched and remains $1$.</p></li><li><p data-path-to-node="5,3,1,2,0">$\texttt{printf("\%d\ ",\ c.face);}$: This prints the local copy's value, outputting the second number: <strong data-end="1528" data-start="1510">$\texttt{5\ }$</strong>.<br/> </p></li></ul><p data-path-to-node="5,4,0"><strong>Back in</strong> $\texttt{main()}:$</p><ul data-path-to-node="5,4,1"><li><p data-path-to-node="5,4,1,0,0">$\texttt{printf("\%d",\ c.face);}$: The function returns, and the local copy from $\texttt{pass}$ is destroyed. We are back to looking at the global variable $\texttt{c}$. Since it was never changed by the function, its $\texttt{face}$ is still $1$. It outputs the final number: <strong data-end="1862" data-start="1846">$\texttt{1}$</strong>.<br/> </p></li></ul><p data-path-to-node="6"><strong data-end="1882" data-start="1865">Final Output:</strong> $\texttt{1\ 5\ 1}$</p></div></section></div><p><a href="https://gateoverflow.in/374737" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

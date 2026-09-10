@@ -1,0 +1,13 @@
+<div><div id="playerQText"><p>The following program compiles and runs without errors. What is the output of the program?<br/> </p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">#include&lt;stdio.h&gt;
+void rec(char str[], int n)
+{
+    if(n &lt; 1)
+        return;
+    printf("%c", str[n - 1]);
+    rec(str, n - 1);
+}
+int main(void)
+{
+    char str[] = "0123456789";
+    rec(str, 5);
+}</pre></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$01234$<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$56789$<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$98765$<br/></p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$43210$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> D</p><p><a href="https://gateoverflow.in/476654" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

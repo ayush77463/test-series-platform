@@ -1,0 +1,12 @@
+<div><div id="playerQText"><p>Consider the following grammar for generating binary fractions.<br/>
+$$<br/>
+\begin{aligned}<br/>
+&amp; \text{F} \rightarrow 0 . \text{B} \qquad\{\text{F.val = B.val}\} \\<br/>
+&amp; \text{B}_0 \rightarrow 0 \text{B}_1 \qquad\{\text{X}\} \\<br/>
+&amp; \text{B}_0 \rightarrow 1 \text{B}_1 \qquad\{\text{Y}\} \\<br/>
+&amp; \text{B} \rightarrow 0 \qquad  \{\text {B.val }=0\} \\<br/>
+&amp; \text{B} \rightarrow 1 \qquad \{\text{B.val}=1 / 2\} \\<br/>
+\end{aligned}<br/>
+$$<br/>
+What should be the missing semantic actions $\text{X}$ and $\text{Y}$ to calculate the decimal value of an input string?</p>
+<p>Recall that the numeric value of a binary fraction $0. \text{b}_1 b_2 \ldots b_n$ is calculated as $\sum_{i=1}^n b_i 2^{-i}$. Each non-terminal has a synthesized attribute $\text{val}$ that is used to store its value. The final value should be returned in $\text{F.val.}$</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$\mathrm{X}$ is $\text{B}_0 \cdot \text{val}=\text{B}_1 \cdot \text{val} / 2$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$\mathrm{Y}$ is $\text{B}_0 \cdot \mathrm{val}=\text{B}_1 \cdot \mathrm{val} / 2+1 / 2$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\mathrm{X}$ is $\text{B}_0 \cdot \text{val}=\text{B}_1 \cdot \text{val} / 4$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\mathrm{Y}$ is $\text{B}_0 \cdot \mathrm{val}=\text{B}_1 \cdot \mathrm{val} / 4+1 / 2$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A, B</p><p><a href="https://gateoverflow.in/398150" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,175 @@
+<div><div id="playerQText"><p>Consider the following Control Flow Graph (CFG) where each node represents a basic block containing a single instruction or control flow operation. We want to perform an Available Expressions Analysis to identify common subexpressions for redundancy elimination.<br/> </p><p style="text-align:center"><img alt="" height="558" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=16215905199976380766" width="500"/></p><p><br/><br/>Based on the rigorous computation of $IN$ and $OUT$ sets for the Available Expressions Analysis, which of the following statements are $\textbf{CORRECT?}$ (Select all that apply)</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>In block $7$, the expression $a+b$ is a redundant common subexpression.<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>In block $8$, the expression $d+e$ is a redundant common subexpression.<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>In block $9$, the expression $g+h$ is a redundant common subexpression.<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>At the entry of block $7$ (i.e., $IN[7]$), the set of strictly available expressions is exactly $\{a+b,x*2\}$.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 0)</small></h4><a name="532368"></a><div itemprop="text">Available Expressions Analysis is a $\textbf{forward}$ data-flow analysis used to find redundant expressions. An expression $E$ evaluated in block $N$ is considered redundant if $E$ is already available at the entry of $N$ (i.e., $E\in IN[N]$).<br/>
+<br/>
+$\textbf{1.\ Formal\ Data\text{-}Flow\ Equations}$<br/>
+<br/>
+Let $U$ be the universal set of expressions appearing on the right-hand side in the program:<br/>
+<br/>
+$$<br/>
+U=\{a+b,\ d+e,\ g+h,\ x*2\}<br/>
+$$<br/>
+<br/>
+Local Sets for each block $N$:<br/>
+<br/>
+$\bullet\ \ Eval[N]\ (or\ Gen[N]):$ Set of expressions generated (evaluated) in $N$ and not subsequently killed in $N$.<br/>
+<br/>
+$\bullet\ \ Kill[N]:$ Set of expressions in $U$ that are killed in $N$. An expression is killed if any of its operand variables are assigned a new value in $N$.<br/>
+<br/>
+Global Equations:<br/>
+<br/>
+$$<br/>
+IN[N]=\bigcap_{P\in pred(N)}OUT[P]<br/>
+\qquad<br/>
+(For\ N\neq entry.\ If\ N=entry,\ IN[N]=\emptyset)<br/>
+$$<br/>
+<br/>
+$$<br/>
+OUT[N]=Eval[N]\cup(IN[N]-Kill[N])<br/>
+$$<br/>
+<br/>
+$\textbf{2.\ Initialization\ and\ Local\ Variables\ Computation}$<br/>
+<br/>
+We initialize $OUT[N]=U$ for all $N\neq entry$, and $OUT[entry]=\emptyset$.<br/>
+<br/>
+$$<br/>
+\begin{array}{|c|c|c|c|}<br/>
+\hline<br/>
+Node\ (N) &amp; Instruction &amp; Eval[N] &amp; Kill[N] \\<br/>
+\hline<br/>
+0 &amp; entry &amp; \emptyset &amp; \emptyset \\<br/>
+\hline<br/>
+1 &amp; c=a+b &amp; \{a+b\} &amp; \emptyset \\<br/>
+\hline<br/>
+2 &amp; f=d+e &amp; \{d+e\} &amp; \emptyset \\<br/>
+\hline<br/>
+3 &amp; i=g+h &amp; \{g+h\} &amp; \emptyset \\<br/>
+\hline<br/>
+4 &amp; branch &amp; \emptyset &amp; \emptyset \\<br/>
+\hline<br/>
+5 &amp; d=x*2 &amp; \{x*2\} &amp; \{d+e\}\ (\text{because}\ d\ \text{is redefined}) \\<br/>
+\hline<br/>
+6 &amp; g=x*2 &amp; \{x*2\} &amp; \{g+h\}\ (\text{because}\ g\ \text{is redefined}) \\<br/>
+\hline<br/>
+7 &amp; j=a+b &amp; \{a+b\} &amp; \emptyset \\<br/>
+\hline<br/>
+8 &amp; k=d+e &amp; \{d+e\} &amp; \emptyset \\<br/>
+\hline<br/>
+9 &amp; m=g+h &amp; \{g+h\} &amp; \emptyset \\<br/>
+\hline<br/>
+10 &amp; exit &amp; \emptyset &amp; \emptyset \\<br/>
+\hline<br/>
+\end{array}<br/>
+$$<br/>
+<br/>
+$\textbf{3.\ Data\text{-}Flow\ Iteration\ (Forward\ Pass)}$<br/>
+<br/>
+Since this CFG is a Directed Acyclic Graph (DAG) with no back-edges, the algorithm converges in a single pass over the topological order.<br/>
+<br/>
+$\bullet\ \ Node\ 1:$<br/>
+<br/>
+$$<br/>
+IN[1]=OUT[0]=\emptyset<br/>
+$$<br/>
+<br/>
+$$<br/>
+OUT[1]=\{a+b\}\cup(\emptyset-\emptyset)=\{a+b\}<br/>
+$$<br/>
+<br/>
+$\bullet\ \ Node\ 2:$<br/>
+<br/>
+$$<br/>
+IN[2]=OUT[1]=\{a+b\}<br/>
+$$<br/>
+<br/>
+$$<br/>
+OUT[2]=\{d+e\}\cup(\{a+b\}-\emptyset)=\{a+b,d+e\}<br/>
+$$<br/>
+<br/>
+$\bullet\ \ Node\ 3:$<br/>
+<br/>
+$$<br/>
+IN[3]=OUT[2]=\{a+b,d+e\}<br/>
+$$<br/>
+<br/>
+$$<br/>
+OUT[3]=\{g+h\}\cup(\{a+b,d+e\}-\emptyset)=\{a+b,d+e,g+h\}<br/>
+$$<br/>
+<br/>
+$\bullet\ \ Node\ 4:$<br/>
+<br/>
+$$<br/>
+IN[4]=OUT[3]<br/>
+\Rightarrow<br/>
+OUT[4]=\{a+b,d+e,g+h\}<br/>
+$$<br/>
+<br/>
+$\bullet\ \ Node\ 5\ (Left\ Branch):$<br/>
+<br/>
+$$<br/>
+IN[5]=OUT[4]=\{a+b,d+e,g+h\}<br/>
+$$<br/>
+<br/>
+$$<br/>
+OUT[5]=\{x*2\}\cup(\{a+b,d+e,g+h\}-\{d+e\})<br/>
+=\{a+b,g+h,x*2\}<br/>
+$$<br/>
+<br/>
+$\bullet\ \ Node\ 6\ (Right\ Branch):$<br/>
+<br/>
+$$<br/>
+IN[6]=OUT[4]=\{a+b,d+e,g+h\}<br/>
+$$<br/>
+<br/>
+$$<br/>
+OUT[6]=\{x*2\}\cup(\{a+b,d+e,g+h\}-\{g+h\})<br/>
+=\{a+b,d+e,x*2\}<br/>
+$$<br/>
+<br/>
+$\bullet\ \ Node\ 7\ (Merge\ Point):$<br/>
+<br/>
+$$<br/>
+IN[7]=OUT[5]\cap OUT[6]<br/>
+$$<br/>
+<br/>
+$$<br/>
+=\{a+b,g+h,x*2\}\cap\{a+b,d+e,x*2\}<br/>
+=\{a+b,x*2\}<br/>
+$$<br/>
+<br/>
+$$<br/>
+OUT[7]=\{a+b\}\cup(\{a+b,x*2\}-\emptyset)<br/>
+=\{a+b,x*2\}<br/>
+$$<br/>
+<br/>
+$\bullet\ \ Node\ 8:$<br/>
+<br/>
+$$<br/>
+IN[8]=OUT[7]=\{a+b,x*2\}<br/>
+$$<br/>
+<br/>
+$$<br/>
+OUT[8]=\{d+e\}\cup(\{a+b,x*2\}-\emptyset)<br/>
+=\{a+b,d+e,x*2\}<br/>
+$$<br/>
+<br/>
+$\bullet\ \ Node\ 9:$<br/>
+<br/>
+$$<br/>
+IN[9]=OUT[8]=\{a+b,d+e,x*2\}<br/>
+$$<br/>
+<br/>
+$$<br/>
+OUT[9]=\{g+h\}\cup(\{a+b,d+e,x*2\}-\emptyset)<br/>
+=\{a+b,d+e,g+h,x*2\}<br/>
+$$<br/>
+<br/>
+$\textbf{4.\ Evaluating\ the\ Options}$<br/>
+<br/>
+To check if an expression evaluated at a node $N$ is redundant, we check if it is present in $IN[N]$:<br/>
+<br/>
+$\bullet\ \textbf{Option\ A\ (Node\ 7):}$ Evaluates $a+b$. Since $a+b\in IN[7]\ (\{a+b,x*2\})$, the expression is redundant. $(\textbf{Correct})$<br/>
+<br/>
+$\bullet\ \textbf{Option\ B\ (Node\ 8):}$ Evaluates $d+e$. Since $d+e\notin IN[8]\ (\{a+b,x*2\})$, it must be re-evaluated. It is not redundant because the path through Node $5$ killed it. $(\textbf{Incorrect})$<br/>
+<br/>
+$\bullet\ \textbf{Option\ C\ (Node\ 9):}$ Evaluates $g+h$. Since $g+h\notin IN[9]\ (\{a+b,d+e,x*2\})$, it must be re-evaluated. It is not redundant because the path through Node $6$ killed it. $(\textbf{Incorrect})$<br/>
+<br/>
+$\bullet\ \textbf{Option\ D:}$ Directly matches our computed set $IN[7]=\{a+b,x*2\}$. $(\textbf{Correct})$</div></section></div><p><a href="https://gateoverflow.in/532367" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

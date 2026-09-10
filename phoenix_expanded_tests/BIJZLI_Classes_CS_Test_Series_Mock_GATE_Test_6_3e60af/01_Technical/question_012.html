@@ -1,0 +1,16 @@
+<div><div id="playerQText"><p>Consider the following declaration of variables $\text{pp}$ and $\text{pt}$ in $\text{C Program}$.</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+struct point { int x;
+int y;
+char *name;
+} pt[] = {{200,40,"begin"},{300,100,"end"}}, *pp = pt;
+</pre>
+<p>How many of the following lines output the letter 'g'?</p>
+<p> </p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+    1. printf("%c",  *((*pp).name+2) );
+    
+    2. printf("%c",  **pp.name+2 );
+
+    3. printf("%c",  *(pp-&gt;name+2) );</pre>
+<p> </p></div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> 2</p><p><a href="https://gateoverflow.in/396742" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

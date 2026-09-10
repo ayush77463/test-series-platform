@@ -1,0 +1,10 @@
+<div><div id="playerQText"><p>
+	Given relations <em>A</em>(<em>a</em>, <em>b</em>) and <em>B</em>(<em>c</em>, <em>d</em>), the result of <strong>SELECT DISTINCT</strong> <em>a</em>, <em>b</em> from <em>A</em>, <em>B</em> is guaranteed to be same as <em>A</em> if</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><b>A.</b> <p>
+<em>A</em> has no duplicates and <em>B</em> is non-empty</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>B.</b> <p>
+<em>A</em> and <em>B</em> have no duplicates</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>C.</b> <p>
+<em>A</em> is non-empty and B has no duplicates</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>D.</b> <p>
+<em>A</em> and <em>B</em> have same number of duplicates</p></span></label></div><div class="psb-details"><p>
+	(a)<br/>
+	For the output to be same as relation <em>A</em> two conditions must be satisfied.<br/>
+	(i) <em>A</em> has no duplicates: If A has duplicates then output will not contain duplicates because of DISTINCT keyword (output will not be same as <em>A</em>(<em>a</em>, <em>b</em>)).<br/>
+	(ii) B is non-empty: If <em>B</em>(<em>c</em>, <em>d</em>) is empty then cross product of <em>A</em> and <em>B</em> will result empty rows, so is the output (output will not be same as <em>A</em>(<em>a</em>, <em>b</em>)).</p></div></div>

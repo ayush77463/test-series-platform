@@ -1,0 +1,20 @@
+<div><div id="playerQText"><div style="font-family:Segoe UI, sans-serif; font-size:1.05em; line-height:1.7; color:#222; max-width:900px;"><p>A singly linked list of integers is represented using the following structure. Consider the recursive function shown below.</p><table style="width:100%; border-collapse:collapse; margin-top:10px;"><tbody><tr><td style="width:48%; vertical-align:top; padding-right:2%;"><p> </p><pre data-pbcklang="c" data-pbcktabsize="4">struct node {
+    int data;
+    struct node* next;
+};
+
+typedef struct node Node;
+</pre></td><td style="width:48%; vertical-align:top; padding-left:2%;"><p> </p><pre data-pbcklang="c" data-pbcktabsize="4">void fun_list(Node* head)
+{
+    if (head == NULL) {
+        return;
+    }
+
+    printf("%d ", head-&gt;data);
+
+    if (head-&gt;next != NULL)
+        fun_list(head-&gt;next);
+
+    printf("%d ", head-&gt;data);
+}
+</pre></td></tr></tbody></table><p>The function <code>fun_list</code> is called with the head pointer of the linked list:</p><p style="margin-left:20px;">\( 1 \rightarrow 2 \rightarrow 3 \rightarrow 4 \rightarrow 5 \)</p><p>What will be printed on the output?</p></div></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>1 2 3 4 5</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>1 2 3 4 5 4 3 2</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>1 2 3 4 5 5 4 3 2 1</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>5 4 3 2 1 1 2 3 4 5</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C</p><p><a href="https://gateoverflow.in/504719" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

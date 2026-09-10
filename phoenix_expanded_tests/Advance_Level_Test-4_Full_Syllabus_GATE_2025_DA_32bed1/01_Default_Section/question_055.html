@@ -1,0 +1,14 @@
+<div><div id="playerQText"><p>
+	Consider the following statements:<br/>
+	(a) The Mini-Max algorithm uses recursion to explore the game-tree for optimal moves.<br/>
+	(b) The Mini-Max algorithm assumes both players play optimally, alternating between maximizing and minimizing scores.<br/>
+	(c) A* maintains a priority order based on <em>h</em>(<em>n</em>).<br/>
+	(d) A* stores only a limited number of nodes in the priority queue, making it memory-efficient.<br/>
+	Which of the above statements is correct?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>A.</b> a</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>B.</b> b</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>C.</b> c</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>D.</b> d</span></label></div><div class="psb-details"><p>
+	(a, b)<br/>
+	• The Mini-Max algorithm indeed uses recursion to traverse the game-tree and evaluate the possible moves to find the optimal one. So, option (a) is correct.<br/>
+	• The Mini-Max algorithm operates under the assumption that both players are playing<br/>
+	optimally, maximizing and minimizing their scores alternately. So, option (b) is correct.<br/>
+	• A* maintains a priority order based on both the cost g(n) (cost to reach node n) and the heuristic h(n) (estimated cost from n to the goal), usually expressed as <em>f</em>(<em>n</em>) = <em>g</em>(<em>n</em>) + h(n).<br/>
+	So, option (c) is incorrect.<br/>
+	• A* can store many nodes in its priority queue depending on the state space. It is not necessarily memory-efficient, especially in large search spaces. So, option (d) is incorrect.</p></div></div>

@@ -1,0 +1,21 @@
+<div><div id="playerQText">Assume a hard drive that has a $6{,}000$ rpm rotational speed, a $3$ ms average seek time, and that overhead is negligible. Each disk track has $64$ sectors, and each sector holds $1$ KB of data. The drive can read or write data as fast as it rotates. Compute the time (in ms) to read a $1$ GB file if the file is written sequentially onto sequential tracks. You can assume it takes only $1$ ms to seek to a neighboring track. Assume that rotational delay is required only once. (Here, $1$ KB $= 1{,}000$ bytes, $1$ MB $= 1{,}000$ KB and $1$ GB $= 1,000$ MB.)</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 1)</small></h4><a name="535756"></a><div itemprop="text">To move across a whole track. Total time required = 60000 / (given RPM speed) =&gt; 60000/6000 =&gt; 10msec<br/>
+<br/>
+Now, as given, 1 track has 64 sectors; now 1 sector holds 1KB =&gt; 1 track holds 64KB data!!<br/>
+<br/>
+Now, since data is organized sequentially!<br/>
+<br/>
+To store 1GB, we need (1GB/64KB) tracks=&gt; 15625 tracks.<br/>
+<br/>
+Now calculating total time!!<br/>
+<br/>
+1.) 3 ms is required to reach the starting track, let's say track no. 0<br/>
+<br/>
+2.) Avg rotational latency = 10/2 msec =&gt; 5 msec (to find the start location from where data had been stored)<br/>
+<br/>
+Now from here we have to read everything till the end of track no. 15624.<br/>
+<br/>
+3.) 10 ms to move across the whole track + 1 ms to move to the next track<br/>
+<br/>
+so in between, we need to read whole total 15625 tracks, and we need to move across 15624 tracks in between<br/>
+<br/>
+So total time = {3 + 5 + (10 + 1) * 15624 [reached the last track] + 10} msec =&gt; 3 + 5 + 171864 + 10 =&gt; 171882 msec</div></section></div><p><a href="https://gateoverflow.in/534962" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

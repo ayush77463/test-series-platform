@@ -1,0 +1,18 @@
+<div><div id="playerQText"><p>Consider the following function that takes reference to head of a Doubly Linked List as parameter. Assume that a node of doubly linked list has previous pointer as $\textit{prev}$ and next pointer as $\textit{next}$.</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">void fun(struct node **head_ref) 
+{ 
+    struct node *temp=NULL; 
+    struct node *current=*head_ref; 
+    while(current!=NULL) 
+    { 
+        temp=current-&gt;prev; 
+        current-&gt;prev=current-&gt;next; 
+        current-&gt;next=temp; 
+        current=current-&gt;prev; 
+    } 
+    if(temp!=NULL) 
+        *head_ref=temp-&gt;prev; 
+} </pre>
+<p>Assume that reference of head of following doubly linked list is passed to above function</p>
+<p>$1 \leftrightarrow 2 \leftrightarrow 3 \leftrightarrow 4 \leftrightarrow 5 \leftrightarrow 6$. What should be the modified linked list after the function call? </p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$2 \leftrightarrow 1 \leftrightarrow 4 \leftrightarrow 3 \leftrightarrow 6 \leftrightarrow 5$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$5 \leftrightarrow 4 \leftrightarrow 3 \leftrightarrow 2 \leftrightarrow 1 \leftrightarrow 6$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$6  \leftrightarrow 5 \leftrightarrow 4 \leftrightarrow 3 \leftrightarrow 2 \leftrightarrow 1$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$6 \leftrightarrow 5 \leftrightarrow 4 \leftrightarrow 3 \leftrightarrow 1 \leftrightarrow 2$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 36)</small></h4><a name="375010"></a><div itemprop="text"><p>First let us see how this code works for small Linked List </p>
+<p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=648512468592093458"/><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=13378986981945549252"/></p></div></section><section><h4>Source solution 2 <small>(score: 4)</small></h4><a name="375556"></a><div itemprop="text">It is simply reversing the elements.</div></section></div><p><a href="https://gateoverflow.in/374994" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

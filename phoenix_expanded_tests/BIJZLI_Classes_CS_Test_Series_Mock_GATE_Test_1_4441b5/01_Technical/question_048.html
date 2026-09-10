@@ -1,0 +1,18 @@
+<div><div id="playerQText"><div style="font-family:Segoe UI, sans-serif; font-size:1.05em; line-height:1.7; color:#222; max-width:900px;"><p>Which of the following code snippets correctly creates a \(3 \times 5\) two-dimensional array on the heap using dynamic memory allocation in C?<br/>(Here, \(3 \times 5\) means <b>3 rows</b> and <b>5 columns</b>.)</p></div></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><pre><code>
+int **a = malloc(sizeof(int *) * 3);
+for (int i = 0; i &lt; 3; i++) {
+    a[i] = malloc(sizeof(int) * 5);
+}
+</code></pre></span></label><label class="player-opt"><input name="opt" type="radio"/><span><pre><code>
+int **a = malloc(sizeof(int *) * 5);
+for (int i = 0; i &lt; 5; i++) {
+    a[i] = malloc(sizeof(int) * 3);
+}
+</code></pre></span></label><label class="player-opt"><input name="opt" type="radio"/><span><pre><code>
+int *a = malloc(sizeof(int) * 15);
+</code></pre></span></label><label class="player-opt"><input name="opt" type="radio"/><span><pre><code>
+int *a = malloc(sizeof(int) * 3);
+for (int i = 0; i &lt; 3; i++) {
+    a[i] = malloc(sizeof(int) * 5);
+}
+</code></pre></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><p><a href="https://gateoverflow.in/504718" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

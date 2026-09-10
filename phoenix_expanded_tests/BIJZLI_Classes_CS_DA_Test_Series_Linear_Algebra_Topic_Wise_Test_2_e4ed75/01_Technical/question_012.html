@@ -1,0 +1,49 @@
+<div><div id="playerQText"><p>If the characteristic polynomial of $A$ is $=\lambda^{2}(\lambda-3)^{4}$, then the $\operatorname{rank}(A)$ could be</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$3$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$4$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$5$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$6$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 30)</small></h4><a name="380405"></a><div itemprop="text">This question will clear many things.<br/>
+<br/>
+Dimension of the matrix could easily be calculated by the degree of characteristics polynomial = $6$.<br/>
+<br/>
+One short answer for those who are from a maths background and understand vector spaces well.<br/>
+<br/>
+The null space of $A$, which coincide with the eigenspace corresponding to $0 ,$ could have dimension $1$ or $2.$ Thus $\operatorname{rank}(A)$ could be $4$ or $5.$<br/>
+<br/>
+ <br/>
+<br/>
+Detailed answer:<br/>
+<br/>
+$\lambda = 0,0$. It means, corresponding to $\lambda = 0$ we can have at most $2$ linearly independent eigenvectors. (This is because geometric multiplicity is less or equal to arithmetic multiplicity)<br/>
+<br/>
+We do have $Ax=\lambda x$ and if $\lambda$ is zero then $Ax=0$ where $x$ is eigen vector corresponding to $\lambda = 0$.<br/>
+as we stated before, there are ATMOST two possible linearly independent $x’s$ are possible. And obviously, there will be at least one eigenvector.<br/>
+So LI eigevectors corresponding to $\lambda = 0$ are $1$ or $2$.<br/>
+<br/>
+ <br/>
+<br/>
+$Ax=0$ has just $2$ solutions, it means free variables ATMOST are $2$. Hence nullity = free variables = ATMOST $2$ = $1$ or $2$.<br/>
+<br/>
+Rank  = $6$ – nullity = $4$ or $5$.</div></section><section><h4>Source solution 2 <small>(score: 12)</small></h4><a name="389122"></a><div itemprop="text">I am trying to give my answer in very layman language, hope you all will understand. if there is a matrix of size nxn then ,  rank= n-nullity.<br/>
+<br/>
+nullity= number of zero rows in echelon form .<br/>
+<br/>
+let assume an upper triangular matrix with principal diagonal elements= 3,3,3,3,0,0. in this case we can have at most two zero rows because other rows will have atleast 3 as an element. so, number of zero rows can be =0 or 1 or 2.<br/>
+<br/>
+therefore, rank can be =6-0 or 6-1 or 6-2 = 6 or 5 or 4</div></section><section><h4>Source solution 3 <small>(score: 5)</small></h4><a name="383324"></a><div itemprop="text"><p>We can imagine it like this : </p>
+<p>for $\lambda$ = 0,0</p>
+<p>we can have <strong>at most 2</strong> LI eigenvectors, which means b can be represented as a linear combination of at most 2 LI eigenvectors.</p>
+<p>Now for #LI = 1 = <strong>nullity → rank = 6 – 1 = 5</strong></p>
+<p>Now for #LI = 2 = <strong>nullity → rank = 6 – 2 = 4</strong></p>
+<p><strong>why 6 right? </strong></p>
+<p><strong>→ because the number of Eigenvalues is 6(0,0,3,3,3,3), which indicates we are having a polynomial with the highest degree as 6. So, n = 6.</strong></p></div></section><section><h4>Source solution 4 <small>(score: 2)</small></h4><a name="436256"></a><div itemprop="text"><p>In characteristic equation the sum of the powers of the factors of the equation must be equal to the order of the square matrix a . Which is 6 in this case. Now matrix Ax=0 has a relation with lambda =0 . Since only if lambda =0 then we can say that the rank of the matrix is less than the order of the matrix . Because lambda is 0 means the product of the eigen values = determinant of matrix is 0 . This means matrix has atleast one linearly dependent column . As lambda has power 2 here we can say that Ax=0 has atleast 1 linearly independent eigen vector ( since lamda has repeated value 0) because characteristic equation is ax=0 if you put lambda =0 . We can say that rank of matrix can be &lt;6 and at max 6-2 =4 if lamda =0 can produce two linearly independent eigen vectors . Only <strong>OPTION B , C </strong>are <strong>CORRECT</strong></p></div></section><section><h4>Source solution 5 <small>(score: 1)</small></h4><a name="435457"></a><div itemprop="text">Lets read some observation .<br/>
+<br/>
+1. if lambda 1 != lambda 2   implies that corresponding eigen vectors are L.I<br/>
+<br/>
+2. if Lambda1 = Lambda 2 implies that  if lambda is repeating two times we can get either ONE or TWO  Linearly independent eigenvectors<br/>
+<br/>
+from the given equation at least TWO  Linearnly independennt eigen vectors and at most 6 Linearly independent eigen vectors possible.<br/>
+<br/>
+if we take Lambda = 0 , 0  there could be at least one or at most Two Linearly independent eigen vectors  as a solution possible. so number of free varibale could be 1 or 2<br/>
+<br/>
+so  required Rank(A) = 6 - nullity = 6 - 1 = 5  or Rank(A) = 6 - 2 = 4<br/>
+<br/>
+ <br/>
+<br/>
+Option . B , C    correct.</div></section></div><p><a href="https://gateoverflow.in/380404" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

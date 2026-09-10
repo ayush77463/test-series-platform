@@ -1,0 +1,30 @@
+<div><div id="playerQText"><p>Consider two programs given below. Consider a non-empty linked list which is either a circular or singly linked list. $\text{P1}$ and $\text{P2}$ are two programs which try to check if it is circular or not. Let $\text{head}$ point to the first node of the linked list.</p><p>$\text{P1}$ takes the head of the linked list as its argument and $\text{P2}$ takes head as the first argument and head-&gt;next as the second argument at the first call.</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">int P1(struct node* head)
+{
+    if (head==null)
+        return 1;
+
+    struct node* next = head-&gt;next;
+
+    while(next!=null &amp;&amp; next !=head)
+    next = next-&gt;next;
+    return (next == head);
+
+}
+</pre><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">int P2(struct node* head, struct node* cur)
+{
+    if (head==null)
+        return 1;
+
+    if(cur==null)
+        return 0;
+
+    if(head==cur)
+        return 1;
+
+    return P2(head, cur-&gt;next);
+}</pre><p>Which of the following is/are true?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$\text{P1}$ returns $1$ if given linked list is circular</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$\text{P2}$ returns $1$ if given linked list is circular</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\text{P1}$ returns $1$ if given linked list is having even number of nodes</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\text{P2}$ returns $1$ if given linked list is having even number of nodes</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A, B</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 6)</small></h4><a name="375169"></a><div itemprop="text"><p>Answer to the question is Options : <strong>A , B</strong></p>
+<p><strong>Option A</strong> <strong>:</strong> If given a circular linked list in P1 at some point of time <strong>next</strong> will become equal to <strong>head </strong>and returns <strong>head==next i.e,1</strong></p>
+<p><strong>Option B :</strong> If given a circular linked list in P2 at some point of time <strong>cur</strong> will become equal to <strong>head</strong> and returns <strong>1</strong></p>
+<p><strong>Option C : </strong>If given a <strong>circular linked list</strong> in P1 whether it has even or odd length  returns <strong>1</strong>. But if the given is a <strong>singly linked list</strong> the <strong>final value</strong> of <strong>next</strong> will be <strong>NULL</strong> and returns <strong>0</strong> whether it has even or odd length. </p>
+<p><strong>Option D : </strong>If given a <strong>circular linked list</strong> in P2  whether it has even or odd length  returns <strong>1</strong>.But if the given is a <strong>singly linked list</strong> the <strong>final value</strong> of <strong>cur</strong> will be <strong>NULL</strong> and returns <strong>0</strong> whether it has even or odd length</p>
+<p> </p></div></section></div><p><a href="https://gateoverflow.in/375093" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

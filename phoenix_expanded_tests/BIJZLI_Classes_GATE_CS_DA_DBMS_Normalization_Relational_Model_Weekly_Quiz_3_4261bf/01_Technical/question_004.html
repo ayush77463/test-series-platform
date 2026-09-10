@@ -1,0 +1,42 @@
+<div><div id="playerQText"><p>Consider the relational scheme $\mathrm{R}(\mathrm{A}, \mathrm{B}, \mathrm{C}, \mathrm{D}, \mathrm{E}, \mathrm{F}, \mathrm{G}, \mathrm{H})$ and the following functional dependencies over $$\mathrm{R} : \mathrm{A} \rightarrow \mathrm{BCD} ; \mathrm{AD} \rightarrow \mathrm{E} ; \mathrm{EFG} \rightarrow \mathrm{H} ; \mathrm{F} \rightarrow \mathrm{GH}$$</p><p>Based on these functional dependencies, there is one key for $\mathrm{R}$. One of these four functional dependencies can be removed without altering the key. Which one?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$\mathrm{A} \rightarrow \mathrm{BCD}$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\mathrm{AD} \rightarrow \mathrm{E}$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$\mathrm{EFG} \rightarrow \mathrm{H}$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\mathrm{F} \rightarrow \mathrm{GH}$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Selected solution <small>(score: 1)</small></h4><a name="523482"></a><div itemprop="text">Answer is option $\boxed{\text{C. EFG} \to H}$<br/>
+<br/>
+R(A,B,C,D,E,F,G,H)<br/>
+<br/>
+FD: <br/>
+$$<br/>
+\{ A \rightarrow BCD,\; AD \rightarrow E,\; EFG \rightarrow H,\; F \rightarrow GH \}<br/>
+$$<br/>
+<br/>
+Candidate key: $AF^+ = ABCDEFGH \;\checkmark$<br/>
+<br/>
+1) Lets remove $\{A \rightarrow BCD\}$ and check if $AF$ is still CK.<br/>
+<br/>
+$$<br/>
+AF^+ = AFGH \;\times<br/>
+$$<br/>
+<br/>
+We cant remove this FD.<br/>
+<br/>
+2) Lets remove $\{AD \rightarrow E\}$<br/>
+<br/>
+$$<br/>
+AF^+ = AFBCDGH \;\times<br/>
+$$<br/>
+<br/>
+We can't remove this functional dependency.<br/>
+<br/>
+3) Lets remove $\{EFG \rightarrow H\}$<br/>
+<br/>
+$$<br/>
+AF^+ = AFBCDEGH \;\checkmark<br/>
+$$<br/>
+<br/>
+We can remove this FD.<br/>
+<br/>
+4) Lets remove $\{F \rightarrow GH\}$<br/>
+<br/>
+$$<br/>
+AF^+ = AFBCDE \;\times<br/>
+$$<br/>
+<br/>
+We can't remove this FD.</div></section></div><p><a href="https://gateoverflow.in/414612" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

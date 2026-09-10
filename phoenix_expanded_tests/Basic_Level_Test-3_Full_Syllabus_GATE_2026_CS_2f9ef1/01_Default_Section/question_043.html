@@ -1,0 +1,9 @@
+<div><div id="playerQText"><p>Consider the partially ordered set (P(S), ⊇) where S = {1, 2, 3, 4, ....., 256}. Let A, B, C and D be subsets of S such that A contains all multiples of 8, and B contains multiples of 12, C consists of multiples of 18 and D consists of all perfect squares respectively.<br/>
+Then the cardinality of LUB(LUB(A, B), LUB(B, C)) is equal to ________.</p></div><div id="playerOptions"></div><div class="psb-details"><p>3<br/>
+In case of the superset relation, the LUB and GLB of any 2 sets equals the intersection and the<br/>
+union of those 2 sets respectively.<br/>
+We need to find LUB(A, B) which is the intersection of A and B - therefore the LUB(A, B) will<br/>
+contain all the multiples of 24 (as LCM(8, 12) = 24) upto 256. Similarly LUB(B, C) will contain all<br/>
+the multiples of 36 which are less than or equal to 256. Finally the LUB of these two will contain<br/>
+all multiples of 72 which are less than or equal to 256. Hence we get the set {72, 144, 216}. Therefore<br/>
+the answer will be equal to 3.</p></div></div>

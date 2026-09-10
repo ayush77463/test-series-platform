@@ -1,0 +1,57 @@
+<div><div id="playerQText"><p>Consider the following statements :</p><ol><li>Suppose $\text{G}$ is a group and $a,x \in \text{G}.$ If order of $x=2,$ Then $(a x a^{-1})$ has order $2.$</li><li>A finite group is never the union of two of its proper subgroups.</li></ol><p>Which of the above statements is/are true?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>Only $1$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Only $2$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Both</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>None</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 18)</small></h4><a name="374578"></a><div itemprop="text"><p><strong>Statement 1:</strong></p>
+<p><strong><img alt="" height="124" src="https://lh3.googleusercontent.com/hrl7M-Gesa7UsaNsF8LcvRqbVYr257Z8P2SvAMmuvI2LYAHxRaw7T6D8YHnoQupUuX9tfu98evMwJt-YRCpQ6v6ckps0tadUFdJc20CBwKwM0HqfLpMent2BjHY2gENbULcxx2Fy" width="761"/></strong></p>
+<p><strong>Statement 2:</strong><br/>
+<strong><img alt="" height="140" src="https://lh5.googleusercontent.com/xC08Tav6QfrfWW8jPrlSsUhGOYailqwxLYh-gJtS74GiqasoV0w7SnbjqMEeEOKBX-Jh1ZugSctnYUj92Ip5DKLV7nNfqXwm9lthM_6kGVnWybYf2oi0sdG098ZgMExJOJjjHyYR" width="732"/></strong><br/>
+<br/>
+the identity element , we have $|\text{A} \cup \text{B}| \leq |\text{G}| - 1.]$<br/>
+<br/>
+Actually, A group (finite or infinite) is never the union of two of its proper subgroups. But proof for infinite groups is not easy and can be skipped.</p></div></section><section><h4>Source solution 2 <small>(score: 7)</small></h4><a name="436200"></a><div itemprop="text"><pre>ii)According to Lagrange's Theorem,if H is a subgroup of G then order of H must be a factor of order of G.
+Case 1:Order of G is odd i.e. |G|=n.
+
+We have to take maximum possible order to get union order of two subgroups becomes n.
+Let order of two proper subgroup of G be (n-1)/2 and (n+1)/2.
+Since identity element should belong to both subgroups.So no. of remaining elements in both subgroups are (n-3)/2 and (n-1)/2.
+Now for order of union to be n,we have to take all the elements in two subgroups be distinct(except for identity).
+So order of union of two subgroups becomes (n-3)/2+(n-1)/2+1(1 is for identity)=n-1
+Case 2:Similarly when n=even
+Order of subgroups be n/2 and n/2
+Number of elements in both subgroups without identity=n/2-1 ,n/2-1
+So union =(n/2-1)+(n/2-1)+1=n-1
+Therefore ii)statement is never possible.</pre></div></section><section><h4>Source solution 3 <small>(score: 5)</small></h4><a name="470424"></a><div itemprop="text"><p><strong>Statement-1:</strong></p><p>If order of x = 2, which means x² = e.</p><p>we need to prove (axa⁻¹)² = e</p><p>= a x a⁻¹ a x a⁻¹</p><p>= a x² a ⁻¹</p><p>= a e a ⁻¹ (Given)</p><p>= e (Hence, Proved)</p><p> </p><p><strong>Statement-2:</strong> (Not a proof, but a simple intuition with an example)</p><p>Any two proper subgroups of G will never be the union = G.</p><p>Because, Let's take a group G of order 14.</p><p>It's proper subgroups order can be (1, 2, 7), Take any two out of it and sum it you will never get the G's order.</p></div></section><section><h4>Source solution 4 <small>(score: 4)</small></h4><a name="437628"></a><div itemprop="text"><blockquote><h3><span style=""><span style="">No group $G$ can be the union of two proper subgroups.</span></span></h3></blockquote><p><strong>Proof:</strong></p><ul><li>Suppose, for the sake of contradiction, that \( G = H \cup K \), where \( H \) and \( K \) are proper subgroups of \( G \) (i.e., \( H \neq G \) and \( K \neq G \)).</li></ul><p> </p><p><strong>Step 1</strong>: \( H \not\subseteq K \) and \( K \not\subseteq H \)</p><ul><li>If \( H \subseteq K \), then \( G = H \cup K = K \), which contradicts the assumption that \( K \) is a proper subgroup of \( G \).</li><li>Similarly, if \( K \subseteq H \), then \( G = H \cup K = H \), which contradicts the assumption that \( H \) is a proper subgroup of \( G \).</li></ul><p>Thus, neither \( H \) is a subset of \( K \) nor \( K \) is a subset of \( H \).</p><p> </p><p> </p><p><strong>Step 2:</strong> Existence of elements \( x \in G \setminus H \) and \( y \in G \setminus K \)</p><ul><li>Since \( H \not\subseteq K \), there exists some element \( x \in G \) such that \( x \notin H \). Similarly, since \( K \not\subseteq H \), there exists some element \( y \in G \) such that \( y \notin K \).</li></ul><div> </div><p> </p><div> </div><p><strong>Step 3</strong>: Consider the product \( xy \in G \)</p><ul><li>Now consider the element \( xy \in G \). Since \( G = H \cup K \), we must have \( xy \in H \) or \( xy \in K \).</li><li><strong>Case 1:</strong> \( xy \in H \)<ul><li>If \( xy \in H \), then since \( y \in K \) (as \( y \notin H \), it must belong to \( K \) because \( G = H \cup K \)), we know that \( y^{-1} \in K \) because subgroups are closed under inverses.</li><li>Now, consider the element:\[(xy) y^{-1} = x.\]</li><li>Since \( xy \in H \) and \( y^{-1} \in K \), and subgroups are closed under multiplication, \( (xy) y^{-1} = x \in H \). But this contradicts the fact that \( x \notin H \).</li></ul></li><li><strong>Case 2:</strong> \( xy \in K \)<ul><li>If \( xy \in K \), then since \( x \in H \) (as \( x \notin K \), it must belong to \( H \) because \( G = H \cup K \)), we know that \( x^{-1} \in H \).</li><li>Now, consider the element:</li><li>\[ x^{-1}(xy) = y.\]</li><li>Since \( xy \in K \) and \( x^{-1} \in H \), we have \( x^{-1}(xy) = y \in K \). But this contradicts the fact that \( y \notin K \).</li></ul></li></ul><p>Therefore, a finite group \( G \) cannot be the union of two proper subgroups.</p></div></section><section><h4>Source solution 5 <small>(score: 4)</small></h4><a name="490672"></a><div itemprop="text"><p>Proof for statement-2:</p><p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=11501216340660953821"/></p></div></section><section><h4>Source solution 6 <small>(score: 0)</small></h4><a name="533206"></a><div itemprop="text">Why a group can't be the union of 2 proper subgroups (An intuitive counting proof)<br/>
+<br/>
+We know the textbook proof using $hk \in H$ or $K$ can feel a bit abstract. Here is a much more intuitive way to think about it using Lagrange's theorem and basic element counting.<br/>
+Let's start with a simple example:<br/>
+<br/>
+Take $G = \mathbb{Z}_4 = \{0, 1, 2, 3\}$. The order of the group is $4$.<br/>
+<br/>
+By Lagrange's theorem, any proper subgroup must have an order that divides 4. So the largest possible size for a proper subgroup here is $4/2 = 2$.<br/>
+<br/>
+Let's pick two subgroups of size 2, say $H = \{0, 2\}$ and try to see if we can cover the whole group with another one. If we try to take their union:<br/>
+$$|H \cup K| = |H| + |K| - |H \cap K|$$<br/>
+<br/>
+Since every single subgroup must contain the identity element ($0$), they are guaranteed to overlap at least at $\{0\}$.<br/>
+<br/>
+Plugging in the max sizes:<br/>
+$$\text{Max elements in } H \cup K = 2 + 2 - 1 = 3$$<br/>
+<br/>
+Since the union can only hold at most 3 elements, it will always leave exactly 1 unique element stranded outside the union (in this case, elements 1 and 3 are left out). So $\mathbb{Z}_4 \neq H \cup K$.<br/>
+General Formal Proof:<br/>
+<br/>
+Let $G$ be a finite group of order $n$, and let $H$ and $K$ be proper subgroups.<br/>
+<br/>
+    Max Subgroup Size: By Lagrange's, since $H$ and $K$ are proper, their maximum possible size is $\frac{n}{2}$.<br/>
+<br/>
+    The Identity Overlap: Since both are valid subgroups, the identity element $e$ must be in both. Therefore, $|H \cap K| \ge 1$.<br/>
+<br/>
+    Using Inclusion-Exclusion:<br/>
+    $$|H \cup K| = |H| + |K| - |H \cap K|$$<br/>
+<br/>
+    Substituting our maximum bounds:<br/>
+    $$|H \cup K| \le \frac{n}{2} + \frac{n}{2} - 1$$<br/>
+    $$|H \cup K| \le n - 1$$<br/>
+<br/>
+Since the maximum number of elements the union can possibly hold is $n - 1$, it is mathematically impossible for $H \cup K$ to equal the full group $G$ (which has $n$ elements). $\blacksquare$<br/>
+<br/>
+(Note: This counting trick is why 3 proper subgroups can successfully mask a group—like in the Klein 4-group—because the extra subgroups give you enough extra unique elements to get past the $n-1$ ceiling constraint).<br/>
+<br/>
+ </div></section></div><p><a href="https://gateoverflow.in/374577" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

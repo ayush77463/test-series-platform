@@ -1,0 +1,9 @@
+<div><div id="playerQText"><p>In $\text{B}^+\text{-tree},$ each node stores up to $d$ references to children and up to $d - 1$ keys.<br/>Consider the following $\text{B}^+\text{- tree}$ for which $d = 4.$</p><p style="text-align:center"><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=6042404163547621398"/></p><p><br/>If we insert value $\text{“12”}$ in this $\text{B}^+\;\text{tree},$ then how many Node Splits will occur?</p></div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 7)</small></h4><a name="385226"></a><div itemprop="text"><p><strong>Insertion algorithm :</strong><br/>
+Descend to the leaf where the key fits.<br/>
+If the node has an empty space, insert the key/reference pair into the node.<br/>
+If the node is already full, split it into two nodes, distributing the keys evenly between the two nodes. If the node is a leaf, take a copy of the minimum value in the second of these two nodes and repeat this insertion algorithm to insert it into the parent node. If the node is a non-leaf, exclude the middle value during the split and repeat this insertion algorithm to insert this excluded value into the parent node.<br/>
+<br/>
+Inserting $12$ into this $\text{B}^+\;\text{tree}$ will give the following tree :<br/>
+ </p>
+<p style="text-align:center"><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=3286963270165656037"/></p>
+<p>So, $2$ node splits.</p></div></section></div><p><a href="https://gateoverflow.in/385225" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

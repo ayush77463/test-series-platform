@@ -1,0 +1,23 @@
+<div><div id="playerQText">The rank of the matrix<br/>$$<br/>\left(\begin{array}{lllll}<br/>0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 \\<br/>0 &amp; 1 &amp; 2 &amp; 0 &amp; 0 \\<br/>0 &amp; 0 &amp; 0 &amp; 3 &amp; 0 \\<br/>0 &amp; 1 &amp; 0 &amp; a &amp; 0 \\<br/>1 &amp; 0 &amp; 0 &amp; 0 &amp; b<br/>\end{array}\right) .<br/>$$<br/></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>depends on the values of both $a$ and $b$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>is independent of the values of both $a$ and $b$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>depends on the value of $a$ but not on the value of $b$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>depends on the value of $b$ but not on the value of $a$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 33)</small></h4><a name="426631"></a><div itemprop="text"><p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=5598278687518460487"/></p><p>So, B is the answer</p></div></section><section><h4>Source solution 2 <small>(score: 3)</small></h4><a name="457994"></a><div itemprop="text">If we arrange the rows in a staircase order for rref we will see that R5 can be followed by either R1 or R2 or R4b then R3. Now a of R4 will nowhere be the pivot element so a will not affect the rank . R1 has b but it cannot be a pivot already it's pivot has been selected in its row which is 1</div></section><section><h4>Source solution 3 <small>(score: 1)</small></h4><a name="426133"></a><div itemprop="text"><p><img alt="" height="1280" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=12432366532830706920" width="960"/>  ..</p></div></section><section><h4>Source solution 4 <small>(score: 1)</small></h4><a name="471770"></a><div itemprop="text">We can simply answer this question based on the intuition :<br/>
+<br/>
+We anyway knows R1,R2,R3 are linear independent because R1 contains 1 at last but R2,R3 doesn't similarly  by checking all the combinations we can know R1,R2,R3 are independent.<br/>
+<br/>
+Now R4 : a can be zero or non zero but R4 also will be linearly independent (same as previous analogy).<br/>
+<br/>
+R5 : i) if b=0 then linear dependent ,rank=4<br/>
+<br/>
+        ii)if b is not 0 ,but constant like 1,2,... it is dependent on R1,so rank=4<br/>
+<br/>
+Finally we neither depend on a nor b.......<br/>
+ <br/>
+<br/>
+ </div></section><section><h4>Source solution 5 <small>(score: 0)</small></h4><a name="482550"></a><div itemprop="text">Last 2 rows..<br/>
+<br/>
+0  0  0  3  0<br/>
+0  0  0  a  0<br/>
+<br/>
+Or rearranging... <br/>
+0  0  0  a  0<br/>
+0  0  0  3  0<br/>
+<br/>
+So, here, no matter, if a is 0, then also we need to keep the row with "3" into consideration , and hence, also for a=0, the final rank will be 4, and if a!=0, then we can eliminate the row with "3" and make it 0, so, the final answer will always remain 4 as the rank of A. Else everything is confusion-less...</div></section><section><h4>Source solution 6 <small>(score: 0)</small></h4><a name="507317"></a><div itemprop="text">c</div></section></div><p><a href="https://gateoverflow.in/425239" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,28 @@
+<div><div id="playerQText"><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+#include&lt;stdio.h&gt;
+#include&lt;string.h&gt;
+char upstr[50];
+
+void putStar (int n,char str[]){
+    upstr[n] = str[n];
+    if(n == strlen(str))
+        return;
+    else upstr[n+1] = '*';
+    putStar(n+1,str);
+}
+
+int main()
+{
+    char str[] = "hello";
+    putStar (0, str);
+    printf("%s", upstr); 
+}</pre>
+<p>What will be the output of the given program?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+h*e*l*l*o
+</pre></span></label><label class="player-opt"><input name="opt" type="radio"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+h*e*l*l*o*
+</pre></span></label><label class="player-opt"><input name="opt" type="radio"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+h*e*l*l*
+</pre></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+hello
+</pre></span></label></div><div class="psb-details"><p><strong>Answer:</strong> D</p><p><a href="https://gateoverflow.in/421149" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

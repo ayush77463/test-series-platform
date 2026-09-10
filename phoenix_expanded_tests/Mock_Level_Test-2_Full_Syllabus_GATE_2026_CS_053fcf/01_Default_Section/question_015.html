@@ -1,0 +1,11 @@
+<div><div id="playerQText"><p>A process on Host C has a UDP socket bound to port 6789. Hosts A and B each send a UDP segment to Host C with destination port = 6789.<br/>
+Which of the following statements are correct?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>A.</b> Both UDP segments will be delivered to the same socket at Host C.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>B.</b> UDP demultiplexing uses only the destination port number (and destination IP).</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>C.</b> Host C can identify the sender of each segment using the source IP address and source port.</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>D.</b> Host C will create separate sockets for segments from Host A and Host B.</span></label></div><div class="psb-details"><p>(a, b, c)<br/>
+• Both UDP segments from Host A and Host B go to the same socket at Host C because UDP<br/>
+demultiplexing is based solely on the destination port number. So, option (a) is correct.<br/>
+• UDP does not consider the source port or source IP when delivering to a socket. Only the<br/>
+destination port (6789) matters. So, option (b) is correct.<br/>
+• The application at Host C can see:<br/>
+(i) Source IP address (different for Host A and Host B)<br/>
+(ii) Source port number<br/>
+These values let Host C identify which host sent the packet. So, option (c) is correct.<br/>
+• UDP does not auto-create separate sockets based on. So, option (d) is incorrect.</p></div></div>

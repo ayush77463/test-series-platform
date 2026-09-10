@@ -1,0 +1,61 @@
+<div><div id="playerQText"><p>Let $\mathrm{X}_1, \mathrm{X}_2$ be independent. Bernoulli random variables with parameter $p$ (i.e., they are independent and satisfy $P(X_i=1)=p, P(X_i=0)=1-p)$ Find $E\left[X_1^2 X_2\right]?$</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$p^3$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$p^2$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$p$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$1-p^2$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 36)</small></h4><a name="403211"></a><div itemprop="text"><p>$X_{1}, X_{2}$ are independent.<br/>
+<br/>
+Now,<br/>
+<br/>
+$$X_{1} = \begin{cases} 1, &amp; w.p.\; \color{Blue}\text{p} \\ 0, &amp; w.p.\; \color{Blue}\text{1-p}\end{cases}$$<br/>
+<br/>
+$$X_{2} = \begin{cases} 1, &amp; w.p.\; \color{Blue}\text{p} \\ 0, &amp; w.p.\; \color{Blue}\text{1-p}\end{cases}$$<br/>
+<br/>
+So, $E[X_{1}^{2}] = 1^{2}.p + 0^{2}.(1-p) = \color{Magenta}p$$\;\;  \&amp;\;\; E[X_{2}] = 1.p + 0.(1-p)  = \color{Magenta}p$<br/>
+<br/>
+$\therefore E[X_{1}^{2} X_{2}] = E[X_{1}^{2}].E[X_{2}] = p.p=\color{DarkGreen}p^2$</p>
+<p>${\color{Red}\text{Another way to solve:}}$</p>
+<p>Let $Y = X_{1}^{2}X_{2}$</p>
+<table border="1" cellpadding="1" style="width:500px; border-spacing: 1px;">
+<tbody>
+<tr>
+<td>$X_{1}$</td>
+<td>$P(X_{1}=k)$</td>
+<td>$X_{2}$</td>
+<td>$P(X_{2}=k)$</td>
+<td>$Y=X_{1}^{2}X_{2}$</td>
+<td>$P(Y=k)$</td>
+</tr>
+<tr>
+<td>$0$</td>
+<td>$1-p$</td>
+<td>$0$</td>
+<td>$1-p$</td>
+<td>$0$</td>
+<td>$(1-p)^{2}$</td>
+</tr>
+<tr>
+<td>$0$</td>
+<td>$1-p$</td>
+<td>$1$</td>
+<td>$p$</td>
+<td>$0$</td>
+<td>$(1-p)p$</td>
+</tr>
+<tr>
+<td>$1$</td>
+<td>$p$</td>
+<td>$0$</td>
+<td>$1-p$</td>
+<td>$0$</td>
+<td>$p(1-p)$</td>
+</tr>
+<tr>
+<td>$1$</td>
+<td>$p$</td>
+<td>$1$</td>
+<td>$p$</td>
+<td>$1$</td>
+<td>$p^{2}$</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<p>$\therefore E[Y] = 0 \times (1-p)^{2} + 0 \times (p-p^{2}) + 0 \times (p-p^{2}) + 1 \times p^{2} = \color{DarkGreen} p^{2}$<br/>
+<br/>
+${\color{Green}\text{Ans: B}}$</p></div></section><section><h4>Source solution 2 <small>(score: 1)</small></h4><a name="493534"></a><div itemprop="text"><p>Let Y = X1^2 X2</p><table><thead><tr><th align="center">(X1)</th><th align="center">(X2)</th><th align="center">(Y = X1^2 X2)</th><th align="center">Probability</th></tr></thead><tbody><tr><td align="center">0</td><td align="center">0</td><td align="center">0</td><td align="center">(1-p)^2</td></tr><tr><td align="center">0</td><td align="center">1</td><td align="center">0</td><td align="center">(1-p)p</td></tr><tr><td align="center">1</td><td align="center">0</td><td align="center">0</td><td align="center">p(1-p)</td></tr><tr><td align="center">1</td><td align="center">1</td><td align="center">1</td><td align="center">p^2</td></tr></tbody></table><p>E[Y]=0(1−p^2)+1(p^2) = p^2</p><p> </p></div></section></div><p><a href="https://gateoverflow.in/403103" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

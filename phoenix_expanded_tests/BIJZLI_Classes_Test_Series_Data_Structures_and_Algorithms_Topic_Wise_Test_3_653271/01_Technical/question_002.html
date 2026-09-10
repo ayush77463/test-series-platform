@@ -1,0 +1,35 @@
+<div><div id="playerQText"><p>A $\textit{double}$ stack is a variation of a stack that allows access to the top and to the bottom of the stack. A double stack ADT provides operations $\textsf{pushTop} (\text{T}\; x)$ that adds $x$ to the top of the stack, $\textsf{pushBottom} (\mathrm{T}\; x)$ that adds $x$ to the bottom of the stack, $\textsf{popTop()}$ that removes the element at the top of the stack, and $\textsf{popBottom()}$ that removes the element at the bottom of the stack.</p>
+<p>Consider a double-stack ds implemented using an array as shown in the following figure.</p>
+<p style="text-align:center"><img alt="" height="106" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=8964072913138431231" width="360"/></p>
+<p>When $\textsf{pushTop} (\text{T}\; x)\; \textsf{(popTop ())}$ is executed the value of $\textsf{top}$ is increased (decreased); similarly when $\textsf{pushBottom} (\text{T}\; x )\; \textsf{(popBottom ( ))}$ is executed the value of $\textsf{bottom}$ is decreased (increased). Consider the following code fragment.</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">for (int i=0 ; i&lt;3 ;++i) ds.pushTop(ds.popBottom());
+for (int i=0 ; i&lt;2 ;++i) x= ds. popTop();
+ds.pushBottom(x)
+</pre>
+<p><br/>
+After this code fragment is executed on the double stack $\textsf{ds}$ represented by the above figure which are the final values for $\text{top}$ and $\textsf{bottom}?$</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>top $=8,$ bottom $=4$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>top $=9,$ bottom $=5$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>top $=7,$ bottom $=3$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>top $=10,$ bottom $=3$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 15)</small></h4><a name="377466"></a><div itemprop="text"><p>When we push at the top, the top increases, and when we pop at the top, then the top decreases.<br/>
+When we push at the bottom, the bottom decreases and when we pop at the bottom then, the bottom increases.<br/>
+First loop→</p>
+<p>In this we are first popping the value from bottom and adding it to top</p>
+<ul>
+<li>At i=0  bottom=3  top=8</li>
+<li>At i=1 bottom=4    top=9</li>
+<li>At i=2  bottom=5   top=10</li>
+</ul>
+<p>Second loop-&gt;</p>
+<ul>
+<li>At  i=0  top=9</li>
+<li>At  i=1   top=8</li>
+</ul>
+<p>ds.pushBottom(x)<br/>
+It will add value at the bottom so the bottom decreases and the bottom will become  4<br/>
+So after complete execution of the code fragment<br/>
+ </p>
+<p><strong>Option A   top=8  bottom=4 </strong></p></div></section><section><h4>Source solution 2 <small>(score: 0)</small></h4><a name="504358"></a><div itemprop="text"><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">for (int i=0 ; i&lt;3 ;++i) ds.pushTop(ds.popBottom());
+for (int i=0 ; i&lt;2 ;++i) x= ds. popTop();
+ds.pushBottom(x)
+</pre><p>i am sure the mistake you did was not noticing that the 2nd loop is actually this</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">for (int i=0 ; i&lt;2 ;++i){
+    x= ds. popTop();
+}
+ds.pushBottom(x)
+</pre><p>i.e $ds.pushBottom(x)$ happens only once hence, $Bottom = 4$</p></div></section><section><h4>Source solution 3 <small>(score: 0)</small></h4><a name="543669"></a><div itemprop="text"><p>We know queue follows <strong>FIFO</strong> and a stack follows<strong> LIFO</strong> operation.</p><p>To fake a stack using only a queue, whenever you dequeue you would naturally get the oldest element the opposite of what stack wants . So the trick is to rotate the queue so that the newest element ends up at the front either right after you push it or right before you pop.</p><p>Rotating means for k=1 to size - 1:enqueue(dequeue()). This takes the front element and moves it to the back, repeated size -1 times which shifts everything so that whatever was at the back(the newest one) ends up at the front.</p><p>in option A there will be rotation on pop and there will be no rotation on push </p><p>in option B there will be rotation on push and there will be no rotation on pop</p><p>in option C there will be rotation on both push and pop and this double rotation cancels out.</p><p>in option d there is no rotation and it behaves like a plain FIFO</p><p> </p></div></section></div><p><a href="https://gateoverflow.in/377445" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

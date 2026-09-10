@@ -1,0 +1,76 @@
+<div><div id="playerQText"><p>Let $X$ be a random variable with $\mathrm{PDF}$<br/>$$f(x)= \begin{cases}C\left(1-x^2\right) &amp; -1 &lt;x&lt;1\\ 0 &amp; \text{otherwise} \end{cases}$$<br/>What is $C ?$</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$1 / 2$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$1 / 3$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$1 / 4$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$3 / 4$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 11)</small></h4><a name="403118"></a><div itemprop="text">By normalization $\displaystyle{}\int_{-1}^1 C\left(1-x^2\right) d x=\left.C\left(x-x^3 / 3\right)\right|_{-1} ^1=1$<br/>
+<br/>
+So $C(2-2 / 3)=4 C / 3=1$.<br/>
+<br/>
+So $C=3 / 4$.</div></section><section><h4>Source solution 2 <small>(score: 2)</small></h4><a name="456233"></a><div itemprop="text">We are given the probability density function (PDF) of a random variable \( X \):<br/>
+<br/>
+\[<br/>
+f(x) = \begin{cases} <br/>
+C(1 - x^2) &amp; \text{for} \quad -1 &lt; x &lt; 1 \\<br/>
+0 &amp; \text{otherwise}<br/>
+\end{cases}<br/>
+\]<br/>
+<br/>
+To find \( C \), we use the fact that the total probability must equal 1, i.e.,<br/>
+<br/>
+\[<br/>
+\int_{-\infty}^{\infty} f(x) \, dx = 1<br/>
+\]<br/>
+<br/>
+Since \( f(x) = 0 \) outside the interval \( -1 &lt; x &lt; 1 \), the integral reduces to:<br/>
+<br/>
+\[<br/>
+\int_{-1}^{1} C(1 - x^2) \, dx = 1<br/>
+\]<br/>
+<br/>
+Step 1: Split the integral<br/>
+<br/>
+We can split the integral as follows:<br/>
+<br/>
+\[<br/>
+\int_{-1}^{1} (1 - x^2) \, dx = \int_{-1}^{1} 1 \, dx - \int_{-1}^{1} x^2 \, dx<br/>
+\]<br/>
+<br/>
+Step 2: Compute each integral<br/>
+<br/>
+1. First, calculate the integral of \( 1 \) over \( [-1, 1] \):<br/>
+<br/>
+\[<br/>
+\int_{-1}^{1} 1 \, dx = 2<br/>
+\]<br/>
+<br/>
+2. Now, calculate the integral of \( x^2 \) over \( [-1, 1] \):<br/>
+<br/>
+\[<br/>
+\int_{-1}^{1} x^2 \, dx = \frac{2}{3}<br/>
+\]<br/>
+<br/>
+Step 3: Combine the results<br/>
+<br/>
+Thus, the integral becomes:<br/>
+<br/>
+\[<br/>
+\int_{-1}^{1} (1 - x^2) \, dx = 2 - \frac{2}{3} = \frac{6}{3} - \frac{2}{3} = \frac{4}{3}<br/>
+\]<br/>
+<br/>
+Step 4: Solve for \( C \)<br/>
+<br/>
+Substitute this result into the equation:<br/>
+<br/>
+\[<br/>
+C \cdot \frac{4}{3} = 1<br/>
+\]<br/>
+<br/>
+Solving for \( C \):<br/>
+<br/>
+\[<br/>
+C = \frac{3}{4}<br/>
+\]<br/>
+<br/>
+Final Answer:<br/>
+<br/>
+Thus, the value of \( C \) is:<br/>
+<br/>
+\[<br/>
+C = \frac{3}{4}<br/>
+\]</div></section></div><p><a href="https://gateoverflow.in/403117" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

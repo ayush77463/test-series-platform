@@ -1,0 +1,10 @@
+<div><div id="playerQText"><p>The logic function implemented by the circuit below is (ground implies a logic $\text{“0”})$</p><p style="text-align:center"><img alt="" height="243" src="https://ec.gateoverflow.in/?qa=blob&amp;qa_blobid=2115055924350430295" width="534"/></p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$\text{F=AND(P,Q})$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\text{F=OR(P,Q})$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\text{F=XNOR(P,Q})$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$\text{F=XOR(P,Q})$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> D</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Selected solution <small>(score: 6)</small></h4><a name="412982"></a><div itemprop="text"><p><em>The input is connected with ground i.e <strong>“0”.</strong></em></p>
+<p>So,   $I_{0} = \bar{\bar{0}}= 0$</p>
+<p>        $I_{1 }= I_{2} = \bar{0} = 1$</p>
+<p>        $I_{3} = 0$</p>
+<p>So, $F= P’Q’.(0) + P’Q.(1) + PQ’.(1) + PQ.(0) = P’Q + PQ’ = XOR \ (P, Q) $</p>
+<p> </p>
+<p>$Ans: Option \ D$</p></div></section><section><h4>Source solution 2 <small>(score: 0)</small></h4><a name="413665"></a><div itemprop="text"><p><strong>Detailed Video Solution:</strong> <a href="https://youtu.be/AtqUACtsI2Y" rel="nofollow" target="_blank">https://youtu.be/AtqUACtsI2Y</a> </p>
+<p>$I_0 = 0, I_1 = 1, I_2 = 1, I_3 = 0$</p>
+<p>So, $F = \overline{P} \bar{Q}(0) + \overline{P} Q(1) + P \overline{Q} (1) + PQ (0) $</p>
+<p>$F = \overline{P} Q + P \overline{Q} = XOR(P,Q)$ </p></div></section></div><p><a href="https://gateoverflow.in/412963" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,13 @@
+<div><div id="playerQText"><p>Which of the following is/are correct?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>A.</b> MLOP identifies the most frequently taken path and leverages this for future predictions,improving accuracy for stable branching behavior.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>B.</b> ROLP gives higher accuracy than MLOP in irregular branch scenarios because it relies on the most recent path taken.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>C.</b> MLOP typically requires maintaining frequency counts or path statistics, leading to higher storage overhead compared to ROLP.</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>D.</b> Both MLOP and ROLP are inherently compatible with two-level global branch history predictors without any conflict.</span></label></div><div class="psb-details"><p>(a, b, c)<br/>
+• MLOP tracks the most frequently taken execution path to enhance prediction reliability.<br/>
+This approach improves accuracy for branches with consistent and stable behavior. So, option (a)<br/>
+is correct.<br/>
+• ROLP focuses on the most recently observed path, adapting quickly to changes.<br/>
+Hence, it performs better in scenarios with irregular or dynamic control flow. So, option (b)<br/>
+is correct.<br/>
+• MLOP maintains path frequency statistics, which requires additional counters.<br/>
+This leads to a higher storage overhead compared to ROLP's minimal tracking. So, option (c)<br/>
+is correct.<br/>
+• MLOP and ROLP are not inherently conflict-free with two-level global predictors.<br/>
+Integration can cause aliasing or interference depending on indexing and history length.<br/>
+So, option (d) is incorrect.</p></div></div>

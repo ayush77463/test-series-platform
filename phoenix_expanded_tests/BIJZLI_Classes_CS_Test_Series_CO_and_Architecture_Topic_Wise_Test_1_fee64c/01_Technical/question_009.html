@@ -1,0 +1,15 @@
+<div><div id="playerQText"><p>The $8$-bit registers $\text{M, N, O}$ and $\text{P}$ initially have the following values.<br/>
+$$\text{M} = 10001111 ; \text{N} = 01100010 ; \text{O}=01001001 ; \text{P}=01110010$$<br/>
+The following assembly code is executed:</p>
+<ul>
+<li>$\text{M} \leftarrow \text{M} \oplus \text{N}$</li>
+<li>$\text{M} \leftarrow \text{CSL M}$</li>
+<li>$\text{N} \leftarrow \text{M+N}$</li>
+<li>$\text{O} \leftarrow \text{O} \wedge \text{N}$</li>
+<li>$\text{O} \leftarrow \text{CSR O}$</li>
+<li>$\text{P} \leftarrow \text{P + 1}$</li>
+<li>$\text{P} \leftarrow \text{P + O}$</li>
+</ul>
+<p>Determine the $8$-bit values in each register after the execution of the above sequence of micro-operations.<br/>
+$\text{CSL}:$ Circular shift left; $\text{CSR}:$ Circular shift right; $\wedge :$ logical AND; $+ :$ Arithmetic addition<br/>
+$\oplus :$ logical Ex-or.</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$\text{M}=11101101 ; \text{N}=00111101 ; \text{O}=10000100 ; \text{P}=11110111$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$\text{M}=11011011 ; \text{N}=00111101 ; \text{O}=10000100 ; \text{P}=11110111$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\text{M}=11011011 ; \text{N}=10111101 ; \text{O}=10000100 ; \text{P}=11110111$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\text{M}=11011011 ; \text{N}=00111101 ; \text{O}=00001001 ; \text{P}=01110011$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><p><a href="https://gateoverflow.in/380490" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

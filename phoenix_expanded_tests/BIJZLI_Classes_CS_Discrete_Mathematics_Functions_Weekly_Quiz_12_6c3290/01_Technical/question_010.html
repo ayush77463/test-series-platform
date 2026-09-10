@@ -1,0 +1,53 @@
+<div><div id="playerQText"><p>Let $\mathrm{g}: \mathrm{A} \rightarrow \mathrm{B}$ and $\mathrm{f}: \mathrm{B} \rightarrow \mathrm{C}$ be functions. If $\mathrm{f} \circ \mathrm{g}$ is bijective, then which of the following must be true?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$g$ is one to one.<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$g$ is onto.<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$f$ is one to one.<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\mathrm{f}$ is onto.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 8)</small></h4><a name="425589"></a><div itemprop="text"><p>If \( fog \) is bijective, it means that the composition function \( fog \) is both injective (one-to-one) and surjective (onto).</p><p>For a function \( fog \) to be bijective, it must satisfy the following:</p><p>1. $Injective$: Every element in the codomain of \( fog \) has $at$ $most$ one pre-image in the domain of \( fog \).</p><p><br/>2. $Surjective$: Every element in the codomain of \( fog \) has at $least$ one pre-image in the domain of \( fog \).</p><p>Given \( fog \) is bijective, let's analyze the options:</p><h3>A. \( g \) is one-to-one (injective):</h3><p><br/>  <strong> This must be true</strong>. If \( g \) were not one-to-one, there would be at least one element in \( A \) mapping to the same element in \( B \), which would violate the injective property of \( fog \).</p><h3>B. \( g \) is onto (surjective):</h3><p><br/>   <strong>This does not have to be true</strong>. While it's possible for \( g \) to be onto, it's not a requirement for \( fog \) to be bijective. \( fog \) could still be bijective even if \( g \) is not onto, as long as it's one-to-one.</p><h3>C. \( f \) is one-to-one (injective):</h3><p><br/> <strong>  This does not have to be true</strong>. While \( f \) being one-to-one is $not$ $sufficient$ for \( fog \) to be bijective. \( fog \) could still be bijective even if \( f \) is not one-to-one.</p><h3>D. \( f \) is onto (surjective):</h3><p><br/>   <strong>This must be true</strong>. If \( f \) were not onto, there would be at least one element in the codomain of \( fog \) that does not have a pre-image in the domain of \( f \), which would violate the surjective property of \( fog \).</p><p>So, the correct answer is:<br/>A. \( g \) is one-to-one.<br/>D. \( f \) is onto.</p></div></section><section><h4>Source solution 2 <small>(score: 3)</small></h4><a name="425538"></a><div itemprop="text">Suppose $\text{g}$ is function from $\text{A} \mapsto \text{B}$ and  $\text{f}$ is function from $\text{B} \mapsto \text{C}$ then $\text{f} \circ \text{g :} \text{ A} \mapsto \text{C}$<br/>
+<br/>
+Statement 1:- If $\text{f} \circ \text{g}$ is onto then so $\text{f}$.<br/>
+<br/>
+$\text{Proof}$:- Assume $\text{f} \circ \text{g}$ is onto.<br/>
+<br/>
+Suppose $\text{c is an arbitary element from the set } \text{C}$.<br/>
+<br/>
+$\text{(implies) }\mapsto \text{Since f(g(x)) is onto }\exists\text{a}\in\text{A}\text{( f(g(a) = c) }$.<br/>
+<br/>
+Since the Range of function  g is subset of $\text{B}$, $\forall \text{a} \in \text{A }$$\text{g(a) = b}  \text{ for some b} \in \text{B}$ <br/>
+<br/>
+$\text{(implies) }\mapsto \exists\text{b}\in\text{B}\text{( f(b) = c) }$<br/>
+<br/>
+$\text{(implies) } \mapsto \text{ for any arbitary c} \in \text{C}$ $ \exists\text{b}\in\text{B}\text{( f(b) = c) }$<br/>
+<br/>
+$\text{(implies) } \mapsto \text{f is onto}.$<br/>
+<br/>
+so $\text{f} \circ \text{g is onto then f is onto}.$<br/>
+<br/>
+$ $<br/>
+<br/>
+Statement 2:- if $\text{f} \circ \text{g}$ is one-one then so is $\text{g}$.<br/>
+<br/>
+$\text{Proof}$:- Assume $\text{f} \circ \text{g}$ is one-one and $\text{g}$ is not one-one/<br/>
+<br/>
+$\text{(implies) } \mapsto \exists\text{a}_1 \in A \exists\text{a}_2 \in A (\text{a}_1\neq\text{a}_2 \wedge g(\text{a}_1) = g(\text{a}_2).$<br/>
+<br/>
+$\text{(implies) } \mapsto \text{for such a}_1 \text{ and a}_2, (\text{f} \circ \text{g})(\text{a}_1 )= (\text{f} \circ \text{g})(\text{a}_2).$<br/>
+<br/>
+$\text{(implies) } \mapsto \text{f} \circ \text{g} \text{  is not one-one }.$<br/>
+<br/>
+which is a $\text{CONTRADICTION}$<br/>
+<br/>
+so by proof by contradiction,   if $\text{f} \circ \text{g}$ is one-one then so is $\text{g}$.<br/>
+<br/>
+$ $<br/>
+<br/>
+Since $\text{f} \circ \text{g}$ is bijective, option A , D are True.<br/>
+<br/>
+To contradict the option B, C check this example:<br/>
+<br/>
+$\text{g} : \mathbb{R}^+\cup \set{0}  \mapsto \mathbb{R} \text{ such that } \text{g(x) = }\sqrt(x), \text{g is one-one and g is not onto.} $<br/>
+<br/>
+$\text{f} : \mathbb{R}  \mapsto \mathbb{R}^+\cup \set{0} \text{ such that } \text{f(x) = x}^2, \text{f is onto and f is not one-one.} $<br/>
+<br/>
+then  $\text{f} \circ \text{g}: \mathbb{R}^+\cup \set{0} \mapsto \mathbb{R}^+\cup \set{0} \text{ such that } (\text{f} \circ \text{g})(x) = \text{ x}$<br/>
+<br/>
+$\text{we can clearly see that } \text{f} \circ \text{g is bijective but still g is not onto and f is not one-one}. $<br/>
+<br/>
+$ $ <br/>
+<br/>
+So options A, D are True.</div></section><section><h4>Source solution 3 <small>(score: 1)</small></h4><a name="425520"></a><div itemprop="text"><p>Let $g: A \rightarrow B$ and $f: B \rightarrow C$ be functions. Then If $f \circ g$ is bijective, then $g$ is one to one and $f$ is onto. </p><p><strong>Detailed Video Solution:</strong> <a href="https://www.youtube.com/watch?v=1Ht4IvdUNhQ&amp;t=3323s" rel="nofollow" target="_blank">https://www.youtube.com/watch?v=1Ht4IvdUNhQ&amp;t=3323s</a>  </p></div></section></div><p><a href="https://gateoverflow.in/425519" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

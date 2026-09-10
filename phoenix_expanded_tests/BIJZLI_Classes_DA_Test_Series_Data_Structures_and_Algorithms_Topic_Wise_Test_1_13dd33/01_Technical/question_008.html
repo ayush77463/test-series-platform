@@ -1,0 +1,28 @@
+<div><div id="playerQText"><p><span id="cke_bm_76S" style="display: none;"> </span> </p><p>The following code is intended to remove a node p from a doubly linked list. Assume that we know that p is in the list, so the list is not empty.</p><pre class="prettyprint linenums lang-python" data-pbcklang="python" data-pbcktabsize="4">class Node:
+    def __init__(self, value, next=None, prev=None):
+        self.value = value
+        self.next = next
+        self.prev = prev
+
+def remove_node(p, front, rear):
+    prev = p.prev
+    succ = p.next
+    
+    if p == front:
+        front = front.next
+        if front is None:
+            rear = None
+        else:
+            front.prev = None
+    else:
+        prev.next = succ
+
+    if p == rear:
+        rear = rear.next
+        rear.next = None
+    else:
+        succ.prev = prev
+
+    return front, rear
+
+</pre><p>Given three linked lists (a),(b), and (c) as shown below.</p><p><br/><strong><strong><img alt="" height="125" src="https://lh5.googleusercontent.com/XPGFupKtI_QF0e9Y3NAHHFagNXJ2gn0RGUDpVVmdFYAxh5tcawigOXLK_zDdG_Pcnkygy5kY7R5sVtVhVf0ub-bVT_sO81sQ1i4BldjDjLKPEcJiMhm8mMg2-Q6xycN_x8laaDHxZOvSK4ZfSw" width="875"/></strong></strong><br/>Mark the correct option(s).</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>Code will crash on linked list (a)</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>Code will crash on linked list (b)</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>Code will crash on linked list (c)</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>Code will not crash on any of the given linked lists</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B, C</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 6)</small></h4><a name="434023"></a><div itemprop="text"><p style="line-height: 100%; orphans: 2; widows: 2; margin-top: 0.42cm; margin-bottom: 0.42cm; text-align: left;">In test case <b>B</b> &amp; <b>C</b>:</p><p style="line-height: 100%; orphans: 2; widows: 2; margin-top: 0.42cm; margin-bottom: 0.42cm; text-align: left;">We are facing (<span style="font-family: Roboto Mono, serif;">None.prev</span>) or (<span style="font-family: Roboto Mono, serif;">None.next</span>), which leads to an AttributeError (similar to a segmentation fault in C). Hence, the test case fails.</p><p style="line-height: 100%; orphans: 2; widows: 2; margin-top: 0.42cm; margin-bottom: 0.42cm; text-align: left;">So, the correct answers are <b>B</b> and <b>C</b>.</p></div></section></div><p><a href="https://gateoverflow.in/434006" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

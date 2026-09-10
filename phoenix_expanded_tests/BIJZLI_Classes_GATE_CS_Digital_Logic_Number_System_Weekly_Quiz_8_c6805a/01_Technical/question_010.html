@@ -1,0 +1,15 @@
+<div><div id="playerQText">Let $N=2^{150}$.<br/>
+<br/>
+How many digits are required to write $N$ in decimal (base 10)? You may assume that $\log _{10} 2=0.30103$.</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 4)</small></h4><a name="495395"></a><div itemprop="text"><p>Answer is 46</p><p> </p><p><img alt="" height="600" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=1585208691376638714" width="707"/></p></div></section><section><h4>Source solution 2 <small>(score: 0)</small></h4><a name="480728"></a><div itemprop="text">just you have to use calculator <br/>
+<br/>
+2^150<br/>
+<br/>
+and this value put it in log base 10 with celing function=46</div></section><section><h4>Source solution 3 <small>(score: 0)</small></h4><a name="484678"></a><div itemprop="text"><p>Beautiful explaination to this concept : </p><p><a href="https://stackoverflow.com/questions/24176789/how-does-using-log10-correctly-calculate-the-length-of-a-integer " rel="nofollow" target="_blank">https://stackoverflow.com/questions/24176789/how-does-using-log10-correctly-calculate-the-length-of-a-integer </a></p><p><strong>With numerical example:</strong></p><p>Consider a number 123....</p><p>So it lies between 10^2 = 100(inclusive) to 10^3 (not included).... (i.e. 10^n-1 to 10^n)</p><p>So,log of this number gives us n-1 with fractional part(or no fractional part).....i.e log value will always be [2,3)</p><p>So, we just remove the fractional part by floor and add 1 to get 3...</p><p> </p></div></section><section><h4>Source solution 4 <small>(score: 0)</small></h4><a name="501933"></a><div itemprop="text">log == log base 10<br/>
+<br/>
+floor(log N) +1</div></section><section><h4>Source solution 5 <small>(score: 0)</small></h4><a name="532494"></a><div itemprop="text">General formula to calculate digits (or bits in case of Binary number system) for a number N in a number system with base b:<br/>
+<br/>
+$\lfloor \log_b(N) \rfloor + 1$<br/>
+<br/>
+Here, $b = 10$ and N = $2^{150}$. Therefore:<br/>
+<br/>
+ $\lfloor \log_{10}(2^{150})\rfloor + 1 = \lfloor150*\log_{10}2\rfloor + 1 = \lfloor150*0.30103\rfloor+1 = \lfloor45.1545\rfloor + 1=45+1 = 46$</div></section></div><p><a href="https://gateoverflow.in/480213" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

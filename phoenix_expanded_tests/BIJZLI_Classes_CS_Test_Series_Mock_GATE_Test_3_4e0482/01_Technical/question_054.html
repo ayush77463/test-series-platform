@@ -1,0 +1,6 @@
+<div><div id="playerQText"><p>Consider a CPU using a $5 -$stage pipeline structure (IF, ID, EX, MEM, WB) with separate data and instruction memories, no data forwarding mechanism, writing to the register bank on the rising edge of the clock and reading on the falling edge of the clock, and the following set of instructions:</p><pre class="prettyprint linenums lang-text" data-pbcklang="text" data-pbcktabsize="4">I1: lw   $2, 100($5)
+I2: add  $1, $2, $3
+I3: sub  $3, $2, $1
+I4: sw   $2, 50($1)
+I5: add  $2, $3, $3
+I6: sub  $2, $2, $4</pre><p><br/>Each stage takes exactly one clock cycle to complete. How many clock cycles are required for the execution of this code?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$10$<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$11$<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$16$<br/></p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$17$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> D</p><p><a href="https://gateoverflow.in/506739" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

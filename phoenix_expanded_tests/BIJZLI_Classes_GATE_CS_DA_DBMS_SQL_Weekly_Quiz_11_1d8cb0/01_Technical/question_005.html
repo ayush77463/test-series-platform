@@ -1,0 +1,27 @@
+<div><div id="playerQText"><p>Given:<br/><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=7932894279824456507"/><br/>Compute:</p><pre class="prettyprint linenums lang-sql" data-pbcklang="sql" data-pbcktabsize="4">SELECT R.A, R.B, S.B, S.C, S.D
+FROM R FULL OUTER JOIN S ON (R.A &gt; S.B AND R.B = S.C)</pre><p>Which of the following tuples of $R$ or $S$ is/are dangling (and therefore needs to be padded in the outer join)?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$(1,2)$ of $R$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$(3,4)$ of $R$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$(2,4,6)$ of $S$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$(4,7,9)$ of $S$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B, D</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Selected solution <small>(score: 0)</small></h4><a name="522419"></a><div itemprop="text">Answer is option $\boxed{B,D}$<br/>
+<br/>
+Outer join can be conditoinal or natural , in this case it is conditional. <br/>
+<br/>
+ Given Condition is ( $R.A&gt;S.B$ AND $R.B=S.C$ )<br/>
+<br/>
+1. $R(1,2)$: in $S$ none of $2,4$ and $6$ smaller than $1$. Hence its dangling tuple.<br/>
+<br/>
+2. $R(3,4)$: only tuple $S(2,4,6)$ satisfy the given condition.<br/>
+<br/>
+3. $R(5,6)$: only tuple $S(4,6,8)$ satify the given conditon.<br/>
+<br/>
+$$<br/>
+\begin{array}{|c|c|c|c|c|}<br/>
+\hline<br/>
+R.A &amp; R.B &amp; S.B &amp; S.C &amp; S.D \\<br/>
+\hline<br/>
+1 &amp; 2 &amp; \text{NULL} &amp; \text{NULL} &amp; \text{NULL} \\<br/>
+3 &amp; 4 &amp; 2 &amp; 4 &amp; 6 \\<br/>
+5 &amp; 6 &amp; 4 &amp; 6 &amp; 8 \\<br/>
+\text{NULL} &amp; \text{NULL} &amp; 4 &amp; 7 &amp; 9 \\<br/>
+\hline<br/>
+\end{array}<br/>
+$$<br/>
+<br/>
+$S(4,7,9)$ and $R(1,2)$ are dangling tuples.</div></section><section><h4>Source solution 2 <small>(score: 3)</small></h4><a name="430978"></a><div itemprop="text"><p><strong>Detailed Video Solution:</strong> <a href="https://www.youtube.com/watch?v=5O9Hk46boGI&amp;t=5531" rel="nofollow" target="_blank">https://www.youtube.com/watch?v=5O9Hk46boGI&amp;t=5531</a></p></div></section></div><p><a href="https://gateoverflow.in/430977" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

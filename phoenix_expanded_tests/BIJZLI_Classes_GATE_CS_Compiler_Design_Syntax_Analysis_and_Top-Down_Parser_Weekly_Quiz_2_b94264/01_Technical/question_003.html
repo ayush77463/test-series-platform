@@ -1,0 +1,58 @@
+<div><div id="playerQText"><p>Consider the Context-Free Grammar (CFG) $G$ defined by the following production rules:<br/>$$<br/>\begin{aligned}<br/>&amp; S \rightarrow 0 \mid A \\<br/>&amp; A \rightarrow A B \\<br/>&amp; B \rightarrow 1<br/>\end{aligned}<br/>$$<br/>After applying the algorithm to eliminate all $\textbf{useless symbols}$ (symbols that are either nongenerating or unreachable), which of the following represents the resulting simplified grammar?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$S \rightarrow 0 \mid A, \quad A \rightarrow A B, \quad B \rightarrow 1$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$S \rightarrow 0, \quad B \rightarrow 1$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$S \rightarrow 0$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$S \rightarrow 0, \quad A \rightarrow A B$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 0)</small></h4><a name="532254"></a><div itemprop="text">To eliminate useless symbols, we must perform two distinct phases in a specific order. A symbol is useful if and only if it is both $\textbf{Generating}$ and $\textbf{Reachable}$.<br/>
+<br/>
+$\textbf{Phase\ 1:\ Elimination\ of\ Non\text{-}Generating\ Symbols}$<br/>
+<br/>
+A symbol is generating if it can eventually derive a string of terminals.<br/>
+<br/>
+$\textbf{Basis}$: Terminals $\{0,1\}$ are generating.<br/>
+ <br/>
+<br/>
+$\textbf{Iteration 1}$:<br/>
+<br/>
+\[<br/>
+S \to 0 \quad (0\ is\ generating)\ \Longrightarrow\ S\ is\ generating.<br/>
+\]<br/>
+<br/>
+\[<br/>
+B \to 1 \quad (1\ is\ generating)\ \Longrightarrow\ B\ is\ generating.<br/>
+\]<br/>
+<br/>
+\[<br/>
+A \to AB \quad (A\ is\ not\ yet\ known\ to\ be\ generating,\ so\ we\ cannot\ conclude\ A\ is\ generating).<br/>
+\]<br/>
+<br/>
+$\textbf{Iteration 2}$: No new symbols can be added because the only rule for $A$ is $A \to AB$, and since $A$ never reaches a terminal string, it is non-generating.<br/>
+<br/>
+$\textbf{Generating\ Symbols:}\ \{S,B,0,1\}$<br/>
+<br/>
+$\textbf{Remove $A$ and all productions containing $A$}$:<br/>
+<br/>
+\[<br/>
+S \to 0<br/>
+\]<br/>
+<br/>
+\[<br/>
+B \to 1<br/>
+\]<br/>
+<br/>
+$\textbf{Phase\ 2:\ Elimination\ of\ Unreachable\ Symbols}$<br/>
+<br/>
+A symbol is reachable if it can be reached from the start symbol $S$.<br/>
+<br/>
+$\textbf{Basis$: $S$ is reachable.<br/>
+<br/>
+$\textbf{Iteration 1}$: From $S \to 0$, the terminal $0$ is reachable.<br/>
+<br/>
+$\textbf{Iteration 2}$: There are no other rules originating from $S$.<br/>
+<br/>
+$\textbf{Result:}$ The symbol $B$ and the terminal $1$ are unreachable from the start symbol $S$.<br/>
+<br/>
+$\textbf{Final\ Simplified\ Grammar:}$<br/>
+<br/>
+After removing non-generating symbols first, and then unreachable symbols:<br/>
+<br/>
+\[<br/>
+S \to 0<br/>
+\]<br/>
+<br/>
+$\textbf{Note:}$ If you reversed the order (checking Reachability before Generating), you might incorrectly conclude that $B$ is useful. However, because $A$ is non-generating, any path from $S$ to $B$ via $A$ is “broken,” making the entire branch useless.</div></section></div><p><a href="https://gateoverflow.in/532253" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

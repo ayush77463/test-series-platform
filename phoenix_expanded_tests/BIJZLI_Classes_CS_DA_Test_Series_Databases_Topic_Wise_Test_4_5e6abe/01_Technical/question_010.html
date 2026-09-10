@@ -1,0 +1,39 @@
+<div><div id="playerQText">In a $\text{B-tree},$ we store both keys and record pointers in the internal and leaf nodes, but in a $\mathrm{B}^+$ tree, we store the record pointers in the leaf nodes only.<br/>
+<br/>
+The main advantage of $\mathrm{B}^+$ trees over $\mathrm{B}$ trees is that $\mathrm{B}^+$ trees allow us to pack in more tree pointers to the internal nodes by removing pointers to data, thus increasing the fanout and potentially decreasing the depth of the tree.<br/>
+<br/>
+Leaf node of $\mathrm{B}^+$ tree has one block pointer which points to the sibling to the right of the tree.<br/>
+<br/>
+Given that the block size is $1 \mathrm{~K} \;\text{bytes},$ data record pointer is $\text{7 bytes}$ long, the value field is $\text{9 bytes}$ long and a block pointer is $\text{6 bytes}$ long.<br/>
+<br/>
+If we use $\text{B tree}$ index, then the maximum number of record pointers that can be stored in the index of height $1$ is $\mathrm{X}$, whereas If we use $\mathrm{B}^+$ tree index, then the maximum number of record pointers that can be stored in the index of height $1$ (i.e. two levels) is $\mathrm{Y}$, then $\mathrm{Y}-\mathrm{X}$ is _______</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 36)</small></h4><a name="385228"></a><div itemprop="text"><p>$\text{For B tree :}$<br/>
+Let’s find the maximum number of tree pointers per node :<br/>
+Let $\text{P}$ be the maximum number of tree/block pointers per node. So, we have :<br/>
+$\text{P}(6) + (\text{P}-1)(9+7) \leq 1024$<br/>
+So, $\text{P} = 47$<br/>
+Now :<br/>
+We want MAXIMUM number of KEYS in a $\text{B-Tree}$ of order $m$ of height $h :$<br/>
+In such a tree, each non-leaf node would have the maximal number of children $(m),$ and thus the maximal number of keys $(m-1).$<br/>
+Thus, we would have: (In the below formula, $h$ is number of levels. )<br/>
+ </p>
+<p style="text-align:center"><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=875154924565191941"/></p>
+<p><br/>
+Hence, if we have two levels, then number of keys stored will be $:<br/>
+46 + 46\ast 47 = 2208$<br/>
+<br/>
+$\text{For B}^+ \;\text{Tree :}$<br/>
+Let’s find the maximum number of tree pointers per internal node :<br/>
+Let $\text{P}$ be the maximum number of tree/block pointers per internal node. So, we have :<br/>
+$\text{P}(6) + (\text{P}-1)(9) &lt;= 1024$<br/>
+So, $\text{P} = 68$<br/>
+<br/>
+Let’s find the maximum number of keys per leaf node :<br/>
+Let $\text{K}$ be the maximum number of record pointers/keys per leaf node. So, we have $:6 + (\text{K})(16) \leq 1024$<br/>
+So, $\text{K} = 63$<br/>
+<br/>
+Now,<br/>
+To get maximum number of keys, we have root node full, so we have $68$ nodes on second level which all are leaf nodes, each having maximum $63$ keys, so $63  \ast 68 = 4284.$<br/>
+Hence, answer is $4284 - 2208 = 2076.$</p></div></section><section><h4>Source solution 2 <small>(score: 11)</small></h4><a name="415230"></a><div itemprop="text"><p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=16239087391318575614"/></p>
+<p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=10026413018053099106"/></p>
+<p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=12977768304490684888"/></p>
+<p>Hence X = 2208 and Y = 4284 . Now , Y – X = 2076 .</p></div></section><section><h4>Source solution 3 <small>(score: 1)</small></h4><a name="493963"></a><div itemprop="text"><p><img alt="" height="711" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=2558576340866921337" width="550"/></p><p><img alt="" height="711" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=18219263530320969709" width="550"/></p><p><img alt="" height="711" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=5130561931282256661" width="550"/>.</p></div></section><section><h4>Source solution 4 <small>(score: 1)</small></h4><a name="498105"></a><div itemprop="text"><p>Hope this helps:<br/><br/><img alt="" height="1733" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=11769918783850178838" style="float:left" width="1200"/></p></div></section></div><p><a href="https://gateoverflow.in/385227" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,12 @@
+<div><div id="playerQText"><p>A node $p$ in a control flow graph(CFG) $\text{N}$ dominates a node $q$ if every path from the entry node to $q$ goes through $p$. We say that node $p$ is a dominator of node $q.$<br/>
+The dominator set of node $q,\; \text{DOM(}q),$ is formed by all nodes that dominate $q.$ By definition, each node dominates itself, therefore, $\mathrm{q} \in \operatorname{DOM}(\mathrm{q})$</p>
+<ul>
+<li>$\mathrm{p}$ dominates $\mathrm{q}$, written $\mathrm{p} \leq \mathrm{q}$, i.e. $\mathrm{p} \in \operatorname{DOM}(\mathrm{q})$.</li>
+<li>$\mathrm{p}$ properly (strictly) dominates $\mathrm{q}$, written $\mathrm{p}&lt;\mathrm{q}$ if $\mathrm{p} \leq \mathrm{q}$ and $\mathrm{p} \neq \mathrm{q}$.</li>
+<li>$\mathrm{p}$ immediately (or directly) dominates $\mathrm{q}$, if $\mathrm{p}&lt;\mathrm{q}$ and there is no node $t$ such that $\mathrm{p}&lt;\mathrm{t}&lt;\mathrm{q}$.</li>
+</ul>
+<p>We say $p$ is the immediate dominator of $q$ and write $p=\operatorname{IDOM}(q)$<br/>
+Consider the following control flow graph(CFG) of a program $\text{P}$ in low level intermediate representation, which has $8$ basic blocks(nodes) :</p>
+<p style="text-align:center"><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=6371213926062274616"/></p>
+<p><br/>
+Which node is the immediate dominator of node $8?$</p></div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> 3</p><p><a href="https://gateoverflow.in/386912" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

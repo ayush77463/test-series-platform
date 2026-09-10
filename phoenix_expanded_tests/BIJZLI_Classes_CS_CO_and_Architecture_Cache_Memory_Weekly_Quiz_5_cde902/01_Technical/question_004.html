@@ -1,0 +1,7 @@
+<div><div id="playerQText"><p>Assume a system with:</p><ul><li>$8$-bit memory addresses<br/> </li><li>$2$-byte cache block size<br/> </li><li>The cache is $2$-way set associative with a total of $4$ sets</li></ul><p>Determine the number of tag bits.</p></div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 2)</small></h4><a name="488140"></a><div itemprop="text">Number of byte offset bits = $1$<br/>
+<br/>
+Number of index bits = $2$<br/>
+<br/>
+Number of tag bits = $5$<br/>
+<br/>
+Address format = [tag ($5$bits)][index ($2$bits)][offset ($1$bit)]</div></section><section><h4>Source solution 2 <small>(score: 1)</small></h4><a name="492519"></a><div itemprop="text"><table border="1" cellpadding="1" style="width: 200px; border-spacing: 1px;"><tbody><tr><td>Tag bits(5)</td><td>set Index bits(2)</td><td>offsetbit(1)</td></tr></tbody></table><p>No of sets =4 </p><p>so no of bits to represent sets =2(set index bits)</p><p>size of cache block= 2 Bytes</p><p>No of bits for represent each byte=1 </p><p>Tag bits = 8-2-1=5.</p><p> </p></div></section></div><p><a href="https://gateoverflow.in/488139" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

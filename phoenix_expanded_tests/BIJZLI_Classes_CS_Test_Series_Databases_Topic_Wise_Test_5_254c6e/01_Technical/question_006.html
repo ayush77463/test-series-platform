@@ -1,0 +1,56 @@
+<div><div id="playerQText"><p>Suppose that transaction $\mathrm{T} 1$ aborts after the following sequence of read write operations in the given schedule below : $$\text{Write1(X);  Write2(X);  Write1(Y)};\; \operatorname{Read3}(\mathrm{Y}) ;\; \operatorname{Read}4(\mathrm{X}) ;\; \operatorname{Read}4(\mathrm{Z})$$<br/>
+Which of the other transactions would need to be rolled back?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\text{T2}$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$\text{T3}$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\text{T4}$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>None</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 19)</small></h4><a name="385428"></a><div itemprop="text">A Recoverable execution is one which allows commits only when all transactions that wrote data items read by the committing transaction have committed.<br/>
+An execution is recoverable if, for every transaction $\mathrm{T}$ that commits, $\text{T's}$ commit follows the commit of every transaction from which $\mathrm{T}$ read.<br/>
+Since, $\text{T1}$ aborts, we see which transaction has read from $\text{T1},$ that is only $\text{T3}.$ So, $\text{T3}$ should abort as well.</div></section><section><h4>Source solution 2 <small>(score: 10)</small></h4><a name="416619"></a><div itemprop="text"><p>If one transaction failure causes multiple transactions to roll back, it is called as cascading roll back (or) cascading aborts.</p>
+<table border="1" cellpadding="1" style="width:150px">
+<thead>
+<tr>
+<th scope="col">T1</th>
+<th scope="col">T2</th>
+<th scope="col">T3</th>
+<th scope="col">T4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>w(x)</td>
+<td> </td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td>w(x)</td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td>w(y)</td>
+<td> </td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td>R(y)</td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>R(x)</td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>R(z)</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<p>Here, we can observe there is a dirty read conflicting operation between T1 → T3 </p>
+<p>So, rollback of T1 will result in rollback of T3.</p>
+<p>Hence, option B is correct</p></div></section><section><h4>Source solution 3 <small>(score: 4)</small></h4><a name="482515"></a><div itemprop="text"><p><img alt="" height="489" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=13795305231904391719" width="1200"/>.</p></div></section><section><h4>Source solution 4 <small>(score: 2)</small></h4><a name="501828"></a><div itemprop="text"><div>HERE <strong>2 Blind writes exist</strong> in simple words</div><ul><li>For variable X : <strong>T2-&gt;T4</strong></li><li>For variable Y : <strong>T1-&gt;T3</strong></li></ul><div><strong><em>but only one blind write is considered here , as both of them are independent of each other here.</em></strong></div><div> </div><ul><li>T4 dependent on T2</li><li>T3 dependent on T1</li></ul><div> </div><p data-end="718" data-start="593">A blind write <strong data-end="639" data-start="607">does not create a dependency</strong>, because the later transaction does <strong data-end="687" data-start="676">not use</strong> the earlier uncommitted value.</p><p data-end="730" data-start="720">Therefore:</p><ul data-end="849" data-start="731"><li data-end="788" data-start="731"><p data-end="788" data-start="733"><strong data-end="761" data-start="733">T2 does not depend on T1</strong>, so it is not rolled back.</p></li><li data-end="849" data-start="789"><p data-end="849" data-start="791"><strong data-end="822" data-start="791">T4 depends on T2, not on T1</strong>, so it is not rolled back.</p></li></ul><h3 data-end="885" data-start="851">✔ Only T3 must be rolled back as its dependent on T1 (blind write)</h3><p data-end="885" data-start="851">hope you understand my explanation. </p></div></section></div><p><a href="https://gateoverflow.in/385427" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

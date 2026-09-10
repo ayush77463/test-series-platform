@@ -1,0 +1,15 @@
+<div><div id="playerQText"><p>Let R and S be two relations with the following schema</p><p>$R(\underline{P,Q}, R1, R2, R3)$</p><p>$S(\underline{P,Q}, S1, S2)$</p><p>where $\left\{P, Q\right\}$ is the key for both schemas. Which of the following queries are equivalent?</p><ol style="list-style-type:upper-roman"><li><p>$\Pi_P \left(R \bowtie S\right)$</p></li><li><p>$\Pi_P \left(R\right) \bowtie \Pi_P\left(S\right)$</p></li><li><p>$\Pi_P \left(\Pi_{P, Q} \left(R\right) \cap \Pi_{P,Q} \left(S\right) \right)$</p></li><li><p>$\Pi_P \left(\Pi_{P, Q} \left(R\right) - \left(\Pi_{P,Q} \left(R\right) - \Pi_{P,Q} \left(S\right)\right)\right)$</p></li></ol></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>Only I and II</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Only I and III</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Only I, II and III</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Only I, III and IV</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 2)</small></h4><a name="481155"></a><div itemprop="text">If we look the question from a broad view rather than focusing on each queries individually we would find that:<br/>
+<br/>
+ <br/>
+<br/>
+I. The join is applied on R and S considering {P,Q} as common attributes and then P is projected.<br/>
+<br/>
+III. First we took {P,Q} attribute on both R and S and then we applied intersection operation and after then, projected P.<br/>
+<br/>
+IV. Similiarly in this query, we take everything on the basis of {P,Q}, applied the operations and projected P. <br/>
+<br/>
+ <br/>
+<br/>
+In all the above queries, everything is taken while considering {P,Q} as common attributes and thus we got the equivalent queries. <br/>
+<br/>
+While for the II. We only use {P} attribute to project and then joining R and S and thus it may yield different result.</div></section></div><p><a href="https://gateoverflow.in/432199" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

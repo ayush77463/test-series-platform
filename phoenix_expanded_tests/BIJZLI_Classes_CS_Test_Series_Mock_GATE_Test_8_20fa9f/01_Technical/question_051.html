@@ -1,0 +1,12 @@
+<div><div id="playerQText">Consider a single-issue in-order $5$-stage pipeline - IF (Instruction Fetch), ID (Instruction Decode and register read), EX (Execute), MEM (Memory), and WB (Write Back). All register reads take place in the second phase of a clock cycle and all register writes occur in the first phase and there is no operand forwarding in use. Consider the execution of the following instruction sequence:
+$$
+\begin{array}{ll}
+\text{I} 1: \text{ lw r} 0,0(\text{r} 5) &amp; /{ }^* \text{r} 0 \leftarrow \text{M[0 + r5]} \text { */ } \\
+\text{I} 2: \text { addi } \text{r} 5, \text{r} 5,4 &amp; /^* \text{r} 5 \leftarrow 4+\text{r} 5 \text { */ } \\
+\text{I} 3: \text { add } \text{r} 0, \text{r} 3, \text{r} 0 &amp; /{ }^* \text{r} 0 \leftarrow \text{r} 3+\text{r} 0 \text { */ } \\
+\text{I} 4: \text { sw } \text{r} 0,0(\text{r} 5) &amp; /^* \text{M[0 + r5]} \leftarrow \text{r} 0 \text { */ } \\
+\text{I}5 \text { :  } \; \text{xor} \text {  r} 6, \text{r} 2, \text{r} 5 &amp; /^* \text{r} 6 \leftarrow \text{r} 2+\text{r} 5 \text { */ } \\
+\text{I} 6: \text { add } \text{r} 2, \text{r} 6, \text{r} 2 &amp; / * \text{r} 2 \leftarrow \text{r} 6+\text{r} 2 \text { */ }
+\end{array}
+$$
+Identify all the data hazards in the above sequence of instructions. If the number of RAW (read after write) hazards is denoted by $\text{A},$ WAR (write after read) hazards by $\text{B}$ and WAW (write after write) hazards by $\text{C},$ then $\text{3A + 2B + C = }$</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><p><a href="https://gateoverflow.in/398099" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

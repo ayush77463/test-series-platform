@@ -1,0 +1,14 @@
+<div><div id="playerQText"><p>Let $A$ be a $12 \times 9$ matrix (i.e., $A$ has $12$ rows and $9$ columns) and $b$ be a vector in $\mathbb{R}^{12}$. We know that the matrix equation $A \mathbf{x}=\mathrm{b}$ has infinitely many solutions. Which of the following statements are false?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\mathrm{b}$ can be written as a linear combination of the columns of $A$.</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>Every row of $A$ has a pivot position.</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>The columns of $A$ are linearly dependent.</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\operatorname{rank} A \geq 9$.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 7)</small></h4><a name="380770"></a><div itemprop="text"><p>For a system of equations of the form $Ax= B$ to have infinitely many solutions, </p>
+<ol style="list-style-type:decimal" type="1">
+<li>The rank of rank$(A|B)$ $=$ $rank(A)$</li>
+<li>$rank(A)$ &lt; no. of unknowns</li>
+</ol>
+<p>#1 and #2 above mean that all rows of matrix A are not linearly independent</p>
+<p><u>Pivot:</u></p>
+<p>When scanning the rows of matrix from left-to-right, Pivot refers to the first non-zero entry of each row after the matrix is reduced to row-echelon form. </p>
+<p>So, when we reduce the matrix to its row-echelon form, some row of A will have all zeroes. This means not every row of A has a pivot position. So, option <strong>B</strong> is false</p>
+<p>We know that max rank of matrix A = $min(12,9) = 9$</p>
+<p>But, its given that system has infinitely many solutions. So, Rank cant be equal to 9 since it would mean all rows are independent thereby creating a contradiction</p>
+<p>So, option <strong>D</strong> is also false</p></div></section><section><h4>Source solution 2 <small>(score: 1)</small></h4><a name="483397"></a><div itemprop="text">B. If every row of A has a pivot element, then the A will have  a unique solution...<br/>
+<br/>
+D. rank(matrix) &lt;= min(rows,cols)</div></section></div><p><a href="https://gateoverflow.in/380392" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

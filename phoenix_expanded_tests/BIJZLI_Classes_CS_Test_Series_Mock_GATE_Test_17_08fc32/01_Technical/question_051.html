@@ -1,0 +1,7 @@
+<div><div id="playerQText"><p>Consider following C code -</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">int *pi1 = (int *) malloc(2 * sizeof(int));
+int *pi2 = pi1 + 1;
+int i = 1;
+free(pi1);
+*(pi2 - 1) = i;
+pi2 = NULL;
+</pre><p>What memory management error(s) result from each code snippet?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>Dangling pointer but No memory leak</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Memory leak but No Dangling pointer</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Both Dangling pointer and Memory leak</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>None</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><p><a href="https://gateoverflow.in/448318" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

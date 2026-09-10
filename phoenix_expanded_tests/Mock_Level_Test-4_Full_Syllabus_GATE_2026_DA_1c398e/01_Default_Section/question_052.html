@@ -1,0 +1,7 @@
+<div><div id="playerQText"><p>Consider a Bayesian network converted into a junction tree. Which of the following statements are correct?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>A.</b> Each node of the junction tree corresponds to a maximal clique of the moralized graph.</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>B.</b> Junction tree sampling guarantees exact inference for any query.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>C.</b> Messages in a junction tree are passed according to the sum-product algorithm.</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>D.</b> Junction tree sampling is always faster than Gibbs sampling.</span></label></div><div class="psb-details"><p>(a, c)<br/>
+• Each junction tree node corresponds to a maximal clique in the moralized and triangulated<br/>
+graph, which ensures consistent belief propagation across the network. So, option (a) is correct.<br/>
+• Sampling on a junction tree is approximate; only full message passing guarantees exact inference. So, option (b) is incorrect.<br/>
+• Messages are passed between cliques using the sum-product algorithm, allowing computation of marginals efficiently. So, option (c) is correct.<br/>
+• Junction tree sampling is not always faster than Gibbs sampling; efficiency depends on clique<br/>
+sizes and network structure. So, option (d) is incorrect.</p></div></div>

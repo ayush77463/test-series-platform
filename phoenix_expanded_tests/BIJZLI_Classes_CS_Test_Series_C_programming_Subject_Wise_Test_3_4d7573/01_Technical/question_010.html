@@ -1,0 +1,14 @@
+<div><div id="playerQText"><p>You compile and run the following <code>C</code> program. What is the output?</p><pre class="prettyprint linenums lang-" data-pbcklang="" data-pbcktabsize="">#include &lt;stdio.h&gt;
+int i; /* global variable */
+void plusplus(int i)
+{
+    i++;
+}
+int main(void)
+{
+    for (i = 0; i &lt; 10; plusplus(i))
+    {
+    }
+    printf("i = %d\n", i);
+    return 0;
+}</pre></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>i = $9$<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>i = $10$<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>i = $11$<br/></p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>There will be an infinite loop.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> D</p><p><a href="https://gateoverflow.in/476663" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

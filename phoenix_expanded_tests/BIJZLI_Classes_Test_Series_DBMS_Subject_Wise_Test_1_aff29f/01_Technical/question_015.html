@@ -1,0 +1,20 @@
+<div><div id="playerQText"><p>Assume we have two relations $\mathrm{R}(\mathrm{A}, \mathrm{B})$ and $\mathrm{S}(\mathrm{B}, \mathrm{C})$. All three attributes $\text{(A, B, C)}$ are integer attributes. Assume that Relation $\mathrm{R}$ contains the following tuples: $(1,2),(2,3)$, and $(3,4)$. Assume that relation $\text{S}$ contains the following tuples $(2,2),(2,3)$, and $(5,1)$. Note that $\text{“}\times \text{”}$  is Natural join, in following expressions.</p><p>Which of the following relational algebra expressions are equivalent, with respect to above information?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\pi_\text{A}\left(\sigma_{\text{B}=1}(\text{R})\right)$ and $\sigma_{\text{B}=1}\left(\pi_\text{A}(\text{R})\right)$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\pi_\text{A}\left(\sigma_{\text{A}=1}(\text{R})\right)$ and $\sigma_{\text{A}=1}\left(\pi_\text{A}(\text{R})\right)$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\pi_\text{A, B}(\text{R} \times \text{S})$ and $(\pi_\text{A, B}(\text{R})) \times \text{S}$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\sigma_{\text{B}=1}(\text{R} \times \text{S})$ and $\left(\sigma_{\text{B}=1}(\text{R})\right) \times \text{S}$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 14)</small></h4><a name="390811"></a><div itemprop="text"><p>Option A :</p>
+<ul>
+<li>$\pi_\mathrm{A}(\sigma_{\mathrm{B}=1}(\mathrm{R}))$ will give output $\mathrm{R} . \mathrm{A}(\mathrm{)}$ without any tuple.</li>
+<li>$\sigma_{\mathrm{B}=1}(\pi_\mathrm{A}(\mathrm{R}))$ is invalid query.</li>
+</ul>
+<p>Option B :</p>
+<ul>
+<li>$\pi_{\mathrm{A}}(\sigma_{\mathrm{A}=1}(\mathrm{R}))$ will give result $\text{R.A(1)}$</li>
+<li>$\sigma_{\text{A}=1}(\pi_{\text{A}}(\text{R}))$ will give result $\text{R.A(1)}$</li>
+</ul>
+<p>Option C :</p>
+<ul>
+<li>$\pi_\text{A, B}(\text{R} \times \text{S}):$ will give two columns in result, that is $\text{(A, B)}$</li>
+<li>$v(\pi_\mathrm{A}, \mathrm{B}(\mathrm{R})) \times \mathrm{S}:$ will give three columns in result, that is $(\mathrm{A}, \mathrm{B}, \mathrm{C})$</li>
+</ul>
+<p>Option D :</p>
+<ul>
+<li>$\sigma_{\mathrm{B}=1}(\text{R} \times \text{S}):$ Will give empty result but three columns $\text{(A, B, C)}$</li>
+<li>$(\sigma_{\mathrm{B}=1}(\mathrm{R})) \times \mathrm{S}$ : Will give empty result but three columns $(\mathrm{A}, \mathrm{B}, \mathrm{C})$.</li>
+</ul></div></section><section><h4>Source solution 2 <small>(score: 0)</small></h4><a name="538295"></a><div itemprop="text"><p>Main aim to check that if we identiify that in option A there is An Invalid query</p><p> <img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=17137038560285271508"/></p></div></section></div><p><a href="https://gateoverflow.in/390810" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,17 @@
+<div><div id="playerQText"><p>Consider the following function fun() that takes the head of a linked list.</p><pre class="prettyprint linenums lang-python" data-pbcklang="python" data-pbcktabsize="4">class Node:
+    def __init__(self, value=0, next=None):
+        self.value = value
+        self.next = next
+
+def fun(head):
+    if head is None:
+        return 1
+    p = head
+    q = p.next
+    while q is not None and q != p:
+        q = q.next
+        if q is None:
+            return 1
+        q = q.next
+        p = p.next
+    return 1 if q is None else 0</pre><p><br/>We say, a linked list has a loop if the last node of linked list points to some node of linked list and does not point to NULL.</p><p>What does the above function do?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>Returns $0$ is there is loop in linked list</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Returns $1$ is there is loop in linked list</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Returns $0$ is length of the linked list is even</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Function may go to infinite loop if there is a loop in linked list</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 4)</small></h4><a name="434028"></a><div itemprop="text"><p><img alt="" height="774" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=18003157780836581973" width="600"/></p></div></section><section><h4>Source solution 2 <small>(score: 0)</small></h4><a name="501198"></a><div itemprop="text"><p>Option D,<br/><img alt="" height="1136" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=13819559906109642189" width="1200"/></p></div></section></div><p><a href="https://gateoverflow.in/434001" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

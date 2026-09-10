@@ -1,0 +1,8 @@
+<div><div id="playerQText"><p>Consider a DAG $\mathrm{G}=(\mathrm{V}, \mathrm{E})$ which has topological ordering of vertices $v_1, v_2, \ldots ,v_n$. We want to count number of paths from vertex $v_i$ to vertex $v_n.$ Let $\text{Paths}(i)$ represents total number of paths from $i$ to $n$.</p>
+<p>Complete the following recurrence for $\text{Paths}(i).$<br/>
+$$<br/>
+\operatorname{Paths}(i)= \begin{cases}1 &amp; \text { if } i=n\\<br/>
+{\color{Red}{?}} &amp; \text { otherwise. }\end{cases}<br/>
+$$<br/>
+In options,</p>
+<p>$\sum_{j:(i, j) \in \text{E}} \operatorname{Paths}(j)$ is a quantity which sums $\operatorname{Paths}(j)$ for all outgoing edges from $i$ i.e., for edges $i \rightarrow j$.</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$\sum_{j:(i, j) \in \text{E}}(1+\operatorname{Paths}(j))$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$\sum_{j:(i, j) \in \text{E}} \operatorname{Paths}(j)$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$1+\sum_{j:(i, j) \in \text{E}} \operatorname{Paths}(j)$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$1+\operatorname{Paths}(j)$ for some edge $i \rightarrow j$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><p><a href="https://gateoverflow.in/380686" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

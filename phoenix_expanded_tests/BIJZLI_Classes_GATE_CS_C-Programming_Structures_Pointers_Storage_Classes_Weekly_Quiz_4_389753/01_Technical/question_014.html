@@ -1,0 +1,76 @@
+<div><div id="playerQText"><p>What will be the output of the following program?</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">struct s{
+    int i;
+    struct s *p;
+};
+
+struct s arr[4] = { 7, arr+3,
+    8, arr+2,
+    9, arr,
+    10, arr+1,
+};
+
+struct s *ap[] = {arr+3, arr+2, arr+1, arr};
+struct s **pp =ap;
+int main()
+{
+    printf("%d", ap[pp[0]-&gt;p-&gt;i%2]-&gt;i++);
+}
+</pre></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$7$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$10$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$9$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$8$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 9)</small></h4><a name="374345"></a><div itemprop="text"><p><strong>Answer: B</strong></p>
+<p>Similar to <a href="https://gateoverflow.in/374317/Go-classes-2023-weekly-quiz-8-question-1" rel="nofollow" target="_blank">WQ8-Q1</a></p>
+<p><a href="https://en.wikipedia.org/wiki/Sequence_point#Sequence_points_in_C_and_C++" rel="nofollow" target="_blank">https://en.wikipedia.org/wiki/Sequence_point#Sequence_points_in_C_and_C++</a></p>
+<blockquote>
+<p>Before a function is entered in a function call. The order in which the arguments are evaluated is not specified, but this sequence point means that all of their side effects are complete before the function is entered. In the expression <code>f(i++) + g(j++) + h(k++)</code>, <code>f</code> is called with a parameter of the original value of <code>i</code>, but <code>i</code> is incremented before entering the body of <code>f</code>. Similarly, <code>j</code> and <code>k</code> are updated before entering <code>g</code> and <code>h</code> respectively. However, it is not specified in which order <code>f()</code>, <code>g()</code>, <code>h()</code> are executed, nor in which order <code>i</code>, <code>j</code>, <code>k</code> are incremented. If the body of <code>f</code> accesses the variables <code>j</code> and <code>k</code>, it might find both, neither, or just one of them to have been incremented. (The function call <code>f(a,b,c)</code> is <em>not</em> a use of the comma operator; the order of evaluation for <code>a</code>, <code>b</code>, and <code>c</code> is unspecified.)</p>
+</blockquote>
+<table border="1" cellpadding="1" style="width:221px">
+<caption>arr</caption>
+<tbody>
+<tr>
+<td style="width:50px">7</td>
+<td style="width:49px">8</td>
+<td style="width:50px">9</td>
+<td style="width:51px">10</td>
+</tr>
+<tr>
+<td style="width:50px">arr + 3</td>
+<td style="width:49px">arr + 2</td>
+<td style="width:50px">arr + 0</td>
+<td style="width:51px">arr + 1</td>
+</tr>
+</tbody>
+</table>
+<table border="1" cellpadding="1" style="width:372px">
+<caption>ap</caption>
+<tbody>
+<tr>
+<td style="width:90px">arr + 3</td>
+<td style="width:95px">arr + 2</td>
+<td style="width:86px">arr + 1</td>
+<td style="width:80px">arr + 0</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<p>Precedence ( [] = → = ++ post = . struct member access) &gt; (++ pre) &gt; (- subtraction, not unary minus) .</p>
+<hr/>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">printf("%d", ap[pp[0]-&gt;p-&gt;i%2]-&gt;i++);</pre>
+<p>pp[0] = (arr + 3); (arr + 3) → p = (arr + 1); (arr + 1) → i = 8; 8 % 2 = 0;</p>
+<p>ap[0] = (arr + 3); (arr + 3) → i = 10; <span class="marker">10++;</span></p>
+<p><strong>Printed: 10</strong></p>
+<p><strong>Side effects: </strong></p>
+<table border="1" cellpadding="1" style="width:221px">
+<caption>arr</caption>
+<tbody>
+<tr>
+<td style="width:50px">7</td>
+<td style="width:49px">8</td>
+<td style="width:50px">9</td>
+<td style="background-color:yellow; width:51px">11</td>
+</tr>
+<tr>
+<td style="width:50px">arr + 3</td>
+<td style="width:49px">arr + 2</td>
+<td style="width:50px">arr + 0</td>
+<td style="width:51px">arr + 1</td>
+</tr>
+</tbody>
+</table></div></section><section><h4>Source solution 2 <small>(score: 1)</small></h4><a name="502895"></a><div itemprop="text"><p data-path-to-node="2"><b>Correct Answer: B. 10</b></p><h4 data-path-to-node="3"><b>1. Analyzing the Initialization</b></h4><p data-path-to-node="4">First, let's map out the memory state for <code>arr</code>, <code>ap</code>, and <code>pp</code>.</p><ul data-path-to-node="5"><li><p data-path-to-node="5,0,0"><b><code>struct s arr[4]</code> Initialization:</b></p><ul data-path-to-node="5,0,1"><li><p data-path-to-node="5,0,1,0,0"><code>arr[0]</code>: <code>{ i: 7, p: arr+3 }</code> (points to <code>arr[3]</code>)</p></li><li><p data-path-to-node="5,0,1,1,0"><code>arr[1]</code>: <code>{ i: 8, p: arr+2 }</code> (points to <code>arr[2]</code>)</p></li><li><p data-path-to-node="5,0,1,2,0"><code>arr[2]</code>: <code>{ i: 9, p: arr }</code> (points to <code>arr[0]</code>)</p></li><li><p data-path-to-node="5,0,1,3,0"><code>arr[3]</code>: <code>{ i: 10, p: arr+1 }</code> (points to <code>arr[1]</code>)</p></li></ul></li><li><p data-path-to-node="5,1,0"><b><code>struct s *ap[]</code> Initialization:</b></p><ul data-path-to-node="5,1,1"><li><p data-path-to-node="5,1,1,0,0"><code>ap[0]</code> = <code>arr + 3</code> (Points to <code>arr[3]</code>)</p></li><li><p data-path-to-node="5,1,1,1,0"><code>ap[1]</code> = <code>arr + 2</code> (Points to <code>arr[2]</code>)</p></li><li><p data-path-to-node="5,1,1,2,0"><code>ap[2]</code> = <code>arr + 1</code> (Points to <code>arr[1]</code>)</p></li><li><p data-path-to-node="5,1,1,3,0"><code>ap[3]</code> = <code>arr</code> (Points to <code>arr[0]</code>)</p></li></ul></li><li><p data-path-to-node="5,2,0"><b><code>pp</code> Initialization:</b></p><ul data-path-to-node="5,2,1"><li><p data-path-to-node="5,2,1,0,0"><code>pp</code> points to the start of the array <code>ap</code> (i.e., <code>&amp;ap[0]</code>).</p></li></ul></li></ul><h4 data-path-to-node="6"><b>2. Tracing the Expression</b></h4><p data-path-to-node="7">The expression inside <code>printf</code> is: <code>ap[pp[0]-&gt;p-&gt;i%2]-&gt;i++</code></p><p data-path-to-node="8">Let's evaluate it step-by-step from the inside out:</p><ol data-path-to-node="9" start="1"><li><p data-path-to-node="9,0,0"><b><code>pp[0]</code></b>:</p><ul data-path-to-node="9,0,1"><li><p data-path-to-node="9,0,1,0,0">Since <code>pp</code> points to <code>ap</code>, <code>pp[0]</code> is <code>ap[0]</code>.</p></li><li><p data-path-to-node="9,0,1,1,0"><b>Value:</b> Pointer to <code>arr[3]</code>.</p></li></ul></li><li><p data-path-to-node="9,1,0"><b><code>pp[0]-&gt;p</code></b>:</p><ul data-path-to-node="9,1,1"><li><p data-path-to-node="9,1,1,0,0">Access member <code>p</code> of <code>arr[3]</code>.</p></li><li><p data-path-to-node="9,1,1,1,0">From initialization, <code>arr[3].p</code> points to <code>arr[1]</code>.</p></li><li><p data-path-to-node="9,1,1,2,0"><b>Value:</b> Pointer to <code>arr[1]</code>.</p></li></ul></li><li><p data-path-to-node="9,2,0"><b><code>pp[0]-&gt;p-&gt;i</code></b>:</p><ul data-path-to-node="9,2,1"><li><p data-path-to-node="9,2,1,0,0">Access member <code>i</code> of <code>arr[1]</code>.</p></li><li><p data-path-to-node="9,2,1,1,0">From initialization, <code>arr[1].i</code> is <code>8</code>.</p></li><li><p data-path-to-node="9,2,1,2,0"><b>Value:</b> <code>8</code>.</p></li></ul></li><li><p data-path-to-node="9,3,0"><b><code>... % 2</code></b>:</p><ul data-path-to-node="9,3,1"><li><p data-path-to-node="9,3,1,0,0">Calculate <code>8 % 2</code>.</p></li><li><p data-path-to-node="9,3,1,1,0"><b>Value:</b> <code>0</code>.</p></li></ul></li><li><p data-path-to-node="9,4,0"><b><code>ap[...]</code> (Array Access)</b>:</p><ul data-path-to-node="9,4,1"><li><p data-path-to-node="9,4,1,0,0">The expression simplifies to <code>ap[0]</code>.</p></li><li><p data-path-to-node="9,4,1,1,0">From initialization, <code>ap[0]</code> points to <code>arr[3]</code>.</p></li><li><p data-path-to-node="9,4,1,2,0"><b>Value:</b> Pointer to <code>arr[3]</code>.</p></li></ul></li><li><p data-path-to-node="9,5,0"><b><code>...-&gt;i++</code></b>:</p><ul data-path-to-node="9,5,1"><li><p data-path-to-node="9,5,1,0,0">Access member <code>i</code> of <code>arr[3]</code>. <code>arr[3].i</code> is currently <code>10</code>.</p></li><li><p data-path-to-node="9,5,1,1,0">The <code>++</code> is a <b>post-increment</b> operator. It returns the <i>current</i> value (<code>10</code>) and then increments the memory to <code>11</code>.</p></li><li><p data-path-to-node="9,5,1,2,0"><b>Result:</b> <code>10</code>.</p></li></ul></li></ol><p data-path-to-node="10"><b>Output:</b> <code>10</code></p></div></section><section><h4>Source solution 3 <small>(score: 0)</small></h4><a name="532991"></a><div itemprop="text"><p>The array initialization is:</p><p>$\texttt{arr[0].i=7}$ and $\texttt{arr[0].p=arr+3}$</p><p>$\texttt{arr[1].i=8}$ and $\texttt{arr[1].p=arr+2}$</p><p>$\texttt{arr[2].i=9}$ and $\texttt{arr[2].p=arr}$</p><p>$\texttt{arr[3].i=10}$ and $\texttt{arr[3].p=arr+1}$<br/> </p><p style="text-align:center"><img alt="" height="604" src="https://cdn.mathpix.com/snip/images/WAS8MNI5-ZlVk8FPp30c4RV2dmblOSyudGL2kIIGkHI.original.fullsize.png" width="800"/></p><p data-end="355" data-start="327">Now evaluate the expression:</p><p data-end="391" data-start="357">$\texttt{ap[pp[0]-&gt;p-&gt;i\%2]-&gt;i++}$</p><p data-end="490" data-start="393">Here, $\texttt{pp}$ points to $\texttt{ap}$, so $\texttt{pp[0]}$ is the same as $\texttt{ap[0]}$.</p><p data-end="537" data-start="492">$\texttt{ap[0]}$ points to $\texttt{arr[3]}$.</p><p data-end="542" data-start="539">So,</p><p data-end="590" data-start="544">$\texttt{pp[0]-&gt;p}$ means $\texttt{arr[3].p}$.</p><p data-end="678" data-start="592">From the initialization, $\texttt{arr[3].p=arr+1}$, so it points to $\texttt{arr[1]}$.</p><p data-end="690" data-start="680">Therefore,</p><p data-end="755" data-start="692">$\texttt{pp[0]-&gt;p-&gt;i}$ means $\texttt{arr[1].i}$, which is $8$.</p><p data-end="761" data-start="757">Now,</p><p data-end="771" data-start="763">$8%2=0$</p><p data-end="799" data-start="773">So the expression becomes:</p><p data-end="822" data-start="801">$\texttt{ap[0]-&gt;i++}$</p><p data-end="887" data-start="824">Since $\texttt{ap[0]}$ points to $\texttt{arr[3]}$, this means:</p><p data-end="910" data-start="889">$\texttt{arr[3].i++}$</p><p data-end="1039" data-start="912">The value of $\texttt{arr[3].i}$ is $10$. Since post-increment is used, $10$ is printed first, and then the value becomes $11$.</p><p data-end="1068" data-is-last-node="" data-is-only-node="" data-start="1041">Final output: $\texttt{10}$</p><p data-end="1068" data-is-last-node="" data-is-only-node="" data-start="1041">Answer :<strong> B</strong></p></div></section><section><h4>Source solution 4 <small>(score: 0)</small></h4><a name="543553"></a><div itemprop="text"><p><strong>Silly Mistake Can Happens When You Not Makes Diagram Properly </strong></p><p><strong><img alt="" height="1600" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=10795098641276549010" width="1200"/></strong></p></div></section></div><p><a href="https://gateoverflow.in/374311" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

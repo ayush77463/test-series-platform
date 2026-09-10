@@ -1,0 +1,8 @@
+<div><div id="playerQText"><p>Consider the following code that accesses a two-dimensional array (of size $64 \times 64$ ints). Assume we are using a direct-mapped, $1 \mathrm{~KB}$ cache with $\text{16 B}$ block size.<br/>
+Consider Sizeof(int) = 4.</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+for (int i = 0; i &lt; 64; i++)
+    for (int j = 0; j &lt; 64; j++)
+        array[i][j] = 0; // assume &amp;array = 0x000000
+</pre>
+<p>What is the miss rate of the execution of the entire loop?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$25 \%$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$50 \%$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$100 \%$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$75 \%$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><p><a href="https://gateoverflow.in/398072" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

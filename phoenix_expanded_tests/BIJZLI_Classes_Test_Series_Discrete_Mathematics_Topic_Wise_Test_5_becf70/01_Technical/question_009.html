@@ -1,0 +1,11 @@
+<div><div id="playerQText"><p>Consider the following properties of an undirected simple graph $\text{G}$ with $n$ vertices.</p><ol start="1" style="list-style-type:lower-alpha"><li>$\text{G}$ is connected.</li><li>$\text{G}$ is acyclic.</li><li>$\text{G}$ has $n-1$ edges.</li><li>Every two different vertices in $\text{G}$ are connected by a unique path.</li></ol><p>Which of the following is correct?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>if $\text{G}$ satisfies properties (a) and (b), then $\text{G}$ satisfies property (c)</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>if $\text{G}$ satisfies properties (a) and (c), then $\text{G}$ satisfies property (b)</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>if $\text{G}$ satisfies properties (b) and (c), then $\text{G}$ satisfies property (a)</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>if $\text{G}$ satisfies properties (d), then $\text{G}$ satisfies property (a), (b), (c)</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 11)</small></h4><a name="375261"></a><div itemprop="text"><p>As you must know, graphs satisfying these three $(a,b,c)$ properties are called trees.</p>
+<p>The following statements are equivalent for a graph $\text{T}:$</p>
+<ol>
+<li>$\text{T}$ is a tree.</li>
+<li>Any two vertices in $\text{T}$ are connected by a unique path.</li>
+<li>$\text{T}$ is minimally connected, i.e. $\text{T}$ is connected but $\text{T}- e$ is disconnected for any edge $e$ of $\text{T}.$</li>
+<li>$\text{T}$ is maximally acyclic, i.e. $\text{T}$ is acyclic but $\text{T} + uv$ contains a cycle for any two nonadjacent vertices $u, v$ of $\text{T}.$</li>
+<li>$\text{T}$ is connected and $|\text{E(T)}| = |\text{V (T)}| - 1.$</li>
+<li>$\text{T}$ is acyclic and $\text{|E(T)| = |V (T)|} - 1.$</li>
+</ol>
+<p>So, All statements are true.</p></div></section></div><p><a href="https://gateoverflow.in/375260" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

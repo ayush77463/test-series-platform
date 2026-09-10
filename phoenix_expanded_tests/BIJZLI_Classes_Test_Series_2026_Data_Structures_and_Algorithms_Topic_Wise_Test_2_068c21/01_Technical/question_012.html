@@ -1,0 +1,40 @@
+<div><div id="playerQText"><p>Which of the following(s) is/are TRUE?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$ \displaystyle{}\sum_{i=0}^{n} 5^{-i}=\Theta(n)$<br/> </p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$2^{\log _{4} n}=\Theta(\sqrt{n})$<br/> </p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$\displaystyle{}\sum_{i=1}^{\log m} c 2^{2 i}=O\left(4^{\log m}\right)$<br/> </p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$\displaystyle{}\sum_{\mathrm{i}=1}^{n^{2}}{\mathrm{i} \log \mathrm{n}}=\Omega\left(\mathrm{n}^{3}\right)$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B, C, D, A</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 22)</small></h4><a name="375542"></a><div itemprop="text"><p><strong>Answer is Options : B,C,D </strong></p>
+<p><strong>Option A:</strong></p>
+<p>$\displaystyle \sum_{i=0}^{n}5^{-i} = \Theta\left ( \frac{5^{n+1}-1}{5^{n}} \right )\neq \Theta\left ( n \right )$</p>
+<p><strong>Option B:</strong></p>
+<p>$2^{\log _{4}n}= 2^{\left ( \frac{\log_{2}n}{\log_{2}4} \right )}= 2^{\log_{2}\sqrt{n}}= \Theta \left ( \sqrt{n} \right )$</p>
+<p><strong>Option C:</strong></p>
+<p><strong>$\displaystyle  \sum_{i=1}^{\log m} c2^{2i}= 2^{2}+2^{4}+\ldots +2^{2\log m}= O\left ( \left ( 2^{2} \right )^{\log m} \right )=O\left ( 4^{\log m} \right )$</strong></p>
+<p><strong>Option D:</strong></p>
+<p>$\displaystyle \sum_{i=1}^{n^{2}}i\log n= \log n(1+2+3+...+n^{2})= \log n.\frac{n^{2}(n^{2}+1)}{2}= O(n^{4}\log n)=\Omega (n^{3})$</p></div></section><section><h4>Source solution 2 <small>(score: 4)</small></h4><a name="407593"></a><div itemprop="text"><p style="text-align:center"><img alt="" height="1000" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=9972194044112107665" width="509"/></p>
+<p> </p>
+<p style="text-align:center"><img alt="" height="500" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=15628899749775361357" width="500"/></p>
+<p>ans</p></div></section><section><h4>Source solution 3 <small>(score: 1)</small></h4><a name="543030"></a><div itemprop="text"><p>the main thing is in C<img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=3306399641513667378"/></p></div></section><section><h4>Source solution 4 <small>(score: 0)</small></h4><a name="495089"></a><div itemprop="text">in first i also tapped in option b <br/>
+<br/>
+in option a is a decresing gp series so it give you constant time complexity <br/>
+<br/>
+in option c is increasing gp so we take the last term // note that you must remember these two statement <br/>
+<br/>
+thats why option c is correct <br/>
+<br/>
+in option d if we open the loop we concluded that sum of square of  natural number multiply with logn  <br/>
+<br/>
+here if we take lohn common then we apply the formula it return assymptotically n^3logn<br/>
+<br/>
+but in option give the lower bond thats why it is correct<br/>
+<br/>
+in option b there is formula apply you must remember<br/>
+<br/>
+2^LOG(base 4) n<br/>
+<br/>
+2^log(base2^2)n<br/>
+<br/>
+2^log(base 2)n/2<br/>
+<br/>
+n^log(base 2)2/2<br/>
+<br/>
+n^1/2<br/>
+<br/>
+thats why option b is corerect <br/>
+<br/>
+ </div></section></div><p><a href="https://gateoverflow.in/375447" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

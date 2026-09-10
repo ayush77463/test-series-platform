@@ -1,0 +1,9 @@
+<div><div id="playerQText"><p>Consider the following two declarations for $\textsf{arr1}$ and $\textsf{arr2}:$</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+int arr1[2][3];
+int r1[3];
+int r2[3];
+int * arr2[2] = {r1, r2};
+</pre>
+<p>Assume that the size of the integer is $4$ Bytes and the address size is $8$ Bytes.</p>
+<p>Which one of the following correctly gives their sizes?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$\operatorname{sizeof}(\operatorname{arr}1)=8$ bytes and sizeof $(\operatorname{arr2})=8$ bytes</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>sizeof $(\operatorname{arr}1)=24$ bytes and sizeof $(\operatorname{arr}2)=16$ bytes</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\operatorname{sizeof}(\operatorname{arr}1)=24$ bytes and sizeof $(\operatorname{arr}2)=24$ bytes</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\operatorname{sizeof}(\operatorname{arr}1)=48$ bytes and sizeof $(\operatorname{arr}2)=32$ bytes</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><p><a href="https://gateoverflow.in/420260" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

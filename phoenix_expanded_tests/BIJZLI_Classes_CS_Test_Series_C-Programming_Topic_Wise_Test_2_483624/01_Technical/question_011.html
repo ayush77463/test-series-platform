@@ -1,0 +1,9 @@
+<div><div id="playerQText"><p>Consider the following pair of mutually recursive functions. What does $g(g(2))$ evaluate to?</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">int f(int n){
+    if (n==0) return 0;
+    return f(n-1)+g(n-1);
+}
+int g(int n){
+    if (n==0) return 1;
+    return g(n-1) + f(n);
+}
+</pre></div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><p><a href="https://gateoverflow.in/374438" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

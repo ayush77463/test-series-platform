@@ -1,0 +1,11 @@
+<div><div id="playerQText"><p>Rank the following functions by increasing order of growth. That is, find any arrangement $g 1, g 2, g 3, g 4$ of the functions satisfying $g 1=O(g 2), g 2=O(g 3), g 3=$ $\mathrm{O}(\mathrm{g} 4)$.<br/>$$<br/>\begin{aligned}<br/>&amp;f_{1}(n)=2^{(\log n)^{4}}<br/>&amp;f_{2}(n)=\pi^{n}<br/>&amp;f_{3}(n)=n^{5(\log n)^{2}}<br/>&amp;f_{4}(n)=\sqrt{2^{\sqrt{n}}}<br/>\end{aligned}<br/>$$</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$f 1, f 3, f 4, f 2$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$f 3, f 1, f 4, f 2$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$f 1, f 3, f 2, f 4$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$f 1, f 3, f 4, f 2$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 19)</small></h4><a name="375725"></a><div itemprop="text"><p>Answer will be option : B </p>
+<p>we will see why</p>
+<p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=17534472172280814067"/></p></div></section><section><h4>Source solution 2 <small>(score: 0)</small></h4><a name="375629"></a><div itemprop="text"><p><strong>Answer : Option B</strong></p>
+<p><strong>Assume log base is 2</strong></p>
+<p>$f_{3}(n)= n^{5\left ( \log n \right )^{2}}= (2^{\log n})^{5(\log n)^{2}}=2^{5(\log n)^{3}}$-----(1)</p>
+<p>From (1) $f_{3}\left ( n \right )\leq f_{1}\left ( n \right )\Rightarrow f_{3}\left ( n \right )= O(f_{1}\left ( n \right ))$</p>
+<p>$f_{4}(n)= 2^{\frac{\sqrt{n}}{2}}$-----(2)</p>
+<p>From (2) $f_{1}\left ( n \right )\leq f_{4}\left ( n \right )\Rightarrow f_{1}\left ( n \right )= O(f_{4}\left ( n \right ))$</p>
+<p>$f_{4}\left ( n \right )\leq f_{2}(n)$ since $2^{\frac{\sqrt{n}}{2}}\leq 3.14^{n}$ ( π is approx equal to 3.14)$2^{\frac{\sqrt{n}}{2}}\leq 3.14^{n}\Rightarrow f_{4}(n)= O(f_{2}(n))$</p>
+<p>$\therefore f3,f1,f4,f2$ are in increasing order of growth</p>
+<p> </p></div></section></div><p><a href="https://gateoverflow.in/375601" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

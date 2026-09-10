@@ -1,0 +1,30 @@
+<div><div id="playerQText"><p>The following code is intended to remove a node p from a doubly linked list. Assume that we know that p is in the list, so the list is not empty.</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">struct node {
+    char value;
+    struct node *next;
+    struct node *prev;
+};
+struct node *prev *succ;
+prev = p-&gt;prev;
+succ = p-&gt;next;
+if (p == front) {
+    front = front-&gt;next;
+    if (front == NULL) rear = NULL;
+    else front-&gt;prev = NULL;
+}
+else prev-&gt;next = succ;
+if (p == rear) {
+    rear = rear-&gt;next;
+    rear-&gt;next = NULL;
+}
+else succ-&gt;prev = prev;
+</pre>
+<p>Given three linked lists (a),(b), and (c) as shown below.</p>
+<p><br/>
+<strong><img alt="" height="125" src="https://lh5.googleusercontent.com/XPGFupKtI_QF0e9Y3NAHHFagNXJ2gn0RGUDpVVmdFYAxh5tcawigOXLK_zDdG_Pcnkygy5kY7R5sVtVhVf0ub-bVT_sO81sQ1i4BldjDjLKPEcJiMhm8mMg2-Q6xycN_x8laaDHxZOvSK4ZfSw" width="875"/></strong><br/>
+Mark the correct option(s).</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>Code will crash on linked list (a)</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>Code will crash on linked list (b)</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>Code will crash on linked list (c)</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>Code will not crash on any of the given linked lists</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B, C</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 20)</small></h4><a name="376791"></a><div itemprop="text">In test case B &amp; C : <br/>
+<br/>
+We are facing (NULL-&gt;prev) or (NULL → next) which is a segmentation fault. Hence, test case fails.!!<br/>
+<br/>
+So, correct answers are B,C.</div></section><section><h4>Source solution 2 <small>(score: 7)</small></h4><a name="375997"></a><div itemprop="text"><p>The answer is <strong>option B,C<br/>
+<img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=13995732370505973723" style="float:left"/></strong></p></div></section><section><h4>Source solution 3 <small>(score: 0)</small></h4><a name="500036"></a><div itemprop="text">B &amp; C crashes due to dereferencing null !!!</div></section><section><h4>Source solution 4 <small>(score: 0)</small></h4><a name="514462"></a><div itemprop="text"><p>for option B</p><p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=2119679402244477"/></p></div></section></div><p><a href="https://gateoverflow.in/375107" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

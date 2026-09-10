@@ -1,0 +1,47 @@
+<div><div id="playerQText"><p>What is the value printed by the following program?</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">int main()
+{
+    int a = 0, b = 1, c = 0, d =-1;
+    d = (++a) &amp;&amp; (--b) &amp;&amp; (++c) ||(--a);
+    printf("%d", d);
+}
+</pre></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$0$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$1$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$-1$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$2$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 22)</small></h4><a name="373146"></a><div itemprop="text"><p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=16117243800570954276"/></p>
+<ol>
+<li>main()<br/>
+	{<br/>
+	int a=0,b=1,c=0, d=-1;<br/>
+	d=(++a) &amp;&amp;(--b) &amp;&amp;(++c) ||(--a);<br/>
+	printf("%d", d);<br/>
+	}</li>
+</ol></div></section><section><h4>Source solution 2 <small>(score: 5)</small></h4><a name="376017"></a><div itemprop="text"><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="8">int main()
+{
+    int a = 0, b = 1, c = 0, d =-1;
+    d = (++a) &amp;&amp; (--b) &amp;&amp; (++c) ||(--a);
+    printf("%d", d);
+}</pre>
+<p>To solve such a question where more than one operator is there in a single line, we use operator precedence and their associativity.</p>
+<p><strong>Operator precedence</strong>: The precedence of the operator determines which operator is performed first in an expression with more than one operator with different precedence there.</p>
+<p><strong>Associativity</strong>: Associativity of the operator is used when two or more operators of the same precedence are present.</p>
+<p>Here following operator are use such as:</p>
+<ul>
+<li>$() \rightarrow \text{Parentheses}$</li>
+<li>$++,--\rightarrow \text{Pre increment  and Pre decrement Operator}$</li>
+<li>$\&amp;\&amp; \rightarrow\text{Logical AND} $</li>
+<li>$|| \rightarrow \text{Logical OR}$</li>
+</ul>
+<p>Among these $()$ has the highest priority and has left to right associativity. After that logical AND has higher precedence than logical OR, both these operators having left to right associativity.</p>
+<p>Order of evaluation : $()&gt;\&amp;\&amp;&gt;||$</p>
+<ul>
+<li>d = (++a) &amp;&amp; (--b) &amp;&amp; (++c) ||(--a); here first solve  (++a) &amp;&amp; (--b). both $a$ and $b$ are preincrement and predecrement operator respectively. after evaluating this expression $a=1,b=0$.</li>
+<li>now putting the value of $a,b$ we get $1\&amp;\&amp;0=0$ as output. as we see the expression become zero so next $\&amp;\&amp;$ operator is not executed therefore $c$ value is unchanged because of short circuit property of logical operator.</li>
+<li>Now $ (((++a) \&amp;\&amp; (--b))\&amp;\&amp; (++c)) $ become $0$ so next $d=0||(--a)$ will be executed.</li>
+<li>since $a$ value is $1$ so when we pre decrement it becomes $0$.</li>
+<li>$d=0||0=0$, if both the input of logical OR gate is zero then output will be zero.</li>
+<li>Therefore the values of $d=0$  </li>
+</ul>
+<p><u><strong>Important points</strong></u>:</p>
+<ol>
+<li><a href="https://docs.microsoft.com/en-us/cpp/c-language/c-logical-operators?view=msvc-170" rel="nofollow" target="_blank">Short-circuiting property of logical operator</a>: while evaluating $\&amp;\&amp;$ operator if the left-hand side of the input is false then the right side of the part is never executed. similarly while evaluating the $||$ operator if the left-hand side of the input is true then the right side of the part is never be executed.</li>
+<li><a href="https://docs.microsoft.com/en-us/cpp/c-language/precedence-and-order-of-evaluation?view=msvc-170" rel="nofollow" target="_blank">Precedence and order of evaluation</a></li>
+</ol></div></section><section><h4>Source solution 3 <small>(score: 0)</small></h4><a name="373151"></a><div itemprop="text">According to priority order paranthesis is evaluated first and then &amp;&amp; and afterwards ||.<br/>
+<br/>
+This results d=0.</div></section></div><p><a href="https://gateoverflow.in/373091" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

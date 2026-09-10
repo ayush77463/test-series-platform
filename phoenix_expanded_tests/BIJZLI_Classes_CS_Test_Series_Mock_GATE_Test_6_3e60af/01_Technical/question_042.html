@@ -1,0 +1,56 @@
+<div><div id="playerQText"><p>Consider the C program fragment which uses a function $\text{foo}$.<br/>
+ </p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+main(){
+    int *p = foo();
+    p = NULL;
+    //some other stuff
+}
+</pre>
+<p><br/>
+$\text{foo}$ can be implemented in various following ways, all pieces of code are identical except for their use of free(). Each of them may be correct or they may have a memory leak, dangling pointer or both.</p>
+<p>$\textsf{P1:}$</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+int *copy(int *src) {
+    int *dst = malloc(sizeof(int));
+    *dst = *src;
+    return dst;
+}
+int foo() {
+    int a = 3;
+    int *b = copy(&amp;a);
+    return * b;
+}</pre>
+<p><br/>
+$\textsf{P2:}$</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+int *copy(int *src) {
+    int *dst = malloc(sizeof(int));
+    *dst = *src;
+    free (dst);
+    return dst;
+}
+int foo() {
+    int a = 3;
+    int *b = copy( &amp;a);
+    return * b;
+}
+</pre>
+<p><br/>
+$\textsf{P3:}$</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+int *copy(int *src) {
+    int *dst = malloc(sizeof(int));
+    *dst = *src;
+    return dst;
+}
+int foo() {
+    int a = 3;
+    int *b = copy( &amp;a);
+    free (b);
+    return * b;
+}
+</pre>
+<p>Which of the following is/are CORRECT?</p>
+<p>You should provide an answer for the complete program, which includes combining the main function with a specific implementation of the function $\text{foo}$.</p>
+<p> </p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$\textsf{P1}$ has Memory leak</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\text{P2}$ does not have memory leak or dangling pointer</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\text{P3}$ has Memory leak</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\text{P3}$ does not have memory leak or dangling pointer</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><p><a href="https://gateoverflow.in/396694" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,17 @@
+<div><div id="playerQText"><p>What will be the output of the following program?</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+#include&lt;stdio.h&gt;
+void swap(char **s1, char **s2){
+    char *tmp;
+    tmp=*s1;
+    *s1=*s2;
+    *s2=tmp;
+}
+int main()
+{
+    char *str[3]= {"orange", "apple", "pear"};
+    for (int i = 0; i&lt;2; i++)
+        swap(&amp;strs[i], &amp;strs[i+1]);
+    printf("%s %s %s", strs[0], strs[1], strs[2]);
+}
+</pre></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>pear apple orange</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>apple pear orange</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>orange apple pear</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>apple orange pea</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><p><a href="https://gateoverflow.in/419217" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

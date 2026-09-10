@@ -1,0 +1,39 @@
+<div><div id="playerQText"><p>Which of the following if statement(s) below is/are equivalent to the given switch statement (that is, produces the same output under the same conditions)? Assume the <strong>answer</strong> is a previously declared int.</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">switch (answer)
+{
+    case 0: printf("0 entered"); break;
+    case 1: printf("1 entered"); break;
+    case 3: printf("3 entered"); break;
+    case 5: printf("5 entered"); break;
+    default: printf("Other value entered");
+}
+</pre></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">if (answer == 0 || 1 || 3 || 5)
+    printf("%d entered", answer);
+else
+    printf("Other value entered");
+</pre></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">if ((answer &gt;= 1 &amp;&amp; answer &lt;= 5 &amp;&amp; 
+        answer % 2 == 1) || (answer == 0))
+    printf("%d entered", answer);
+else
+    printf("Other value entered");
+</pre></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">if (answer == 0)
+    printf("0 entered");
+if (answer == 1)
+    printf("1 entered");
+if (answer == 3)
+    printf("3 entered");
+if (answer == 5)
+    printf("5 entered");
+if (answer != 0 &amp;&amp; answer != 1 
+        &amp;&amp; answer != 3 &amp;&amp; answer != 5)
+    printf("Other value entered");
+</pre></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">if (answer == 0)
+    printf("0 entered");
+else if (answer == 1)
+    printf("1 entered");
+else if (answer == 3)
+    printf("3 entered");
+else if (answer == 5)
+    printf("5 entered");
+else if (answer != 0 &amp; 1 &amp; 3 &amp; 5)
+    printf("Other value entered");
+</pre></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B, C, D</p><p><a href="https://gateoverflow.in/374128" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

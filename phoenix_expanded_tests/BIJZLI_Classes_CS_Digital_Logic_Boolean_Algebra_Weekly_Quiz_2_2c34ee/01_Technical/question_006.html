@@ -1,0 +1,23 @@
+<div><div id="playerQText"><p>The combinatorial circuit shown below takes three 1-bit inputs: A, B, and C, and produces one 1-bit output. The relationship between the inputs and the output is shown below as a truth table. The circuit contains two identical, unknown gates $\mathrm{X}$.<br/><img alt="" height="407" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=11328571751932331390" width="1022"/><br/>What is gate $X$ ?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>AND</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>XNOR</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>NAND</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>XOR</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> D</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 9)</small></h4><a name="427385"></a><div itemprop="text">From the truth table it's clear that the circuit is \[ \overline{A} (B \oplus C) \qquad \to (1) \]<br/>
+<br/>
+The output from the given circuit is \[ (A\ X\ 1)[(A+B)\ X\ C] \qquad \to (2) \]<br/>
+<br/>
+$\text{XOR}$ and $\text{NAND}$ are the only gates among the options that will give $ A\ X\ 1 = \overline{A} $<br/>
+<br/>
+Let's assume that $X = \text{XOR gate}$.<br/>
+<br/>
+Now, eq. $(2) = \overline A  [(A + B) \oplus C]  \qquad \to (3)$<br/>
+<br/>
+$\underline{\text{Case 1: } A = 0} $<br/>
+<br/>
+$eq.\ (1) =  B \oplus C$<br/>
+<br/>
+$eq.\ (3) = B \oplus C = (1) \qquad \text{(If X was NAND then $(3) = B \uparrow C \neq (1)$. So, we can discard option C.)}  $<br/>
+<br/>
+$\underline{\text{Case 2: } A = 1} $<br/>
+<br/>
+$(1) =  0 = (3)$<br/>
+<br/>
+So, $eq. (1) = eq. (3)$<br/>
+<br/>
+$\bf \therefore Ans = D.$</div></section><section><h4>Source solution 2 <small>(score: 3)</small></h4><a name="427346"></a><div itemprop="text"><p><strong>Detailed Video Solution:</strong> <a href="https://youtu.be/N4rKytsRSCM" rel="nofollow" target="_blank">https://youtu.be/N4rKytsRSCM</a> </p><p>Best &amp; Quick way to solve this question: Hit &amp; Trial.<br/><br/>plugging in $C=1$ and looking at the table gives the value of $X(A, 1)$. Using that, one can figure out $X(B, 0)$ which gives the gate</p></div></section><section><h4>Source solution 3 <small>(score: 1)</small></h4><a name="427383"></a><div itemprop="text"><p>There are four options given: AND, XNOR, NAND, XOR.</p><p>1. Checking the diagram in the question, to get "high voltage"/output of the circuit as 1, the inputs to the last AND gate should be 1.</p><p>2. <strong>Equation1:  AX1=1 =&gt; 0X1=1 </strong>(as i/p for A is 0 for the final o/p of Function=1 in the truth table). So this eliminates X=AND and also X=XNOR (as 0 XNOR 1 =0 which will then send wrong i/p for AND Gate at last).</p><p>3. <strong>Only Option Left: NAND, XOR.</strong></p><p>4. <strong>Equation2: </strong>As per values of A &amp; B for function o/p=1, A=0, B=0/1. This combined with OR gate, we get two eqations: 0X1=1  OR  1X0=1 (<strong>Again both NAND &amp; XOR are options)</strong></p><p>5. Hit &amp; Trial: Lets take row 1 of truth table, put the input values with above two options.</p><p>We will see that the first row is only true if X =XOR Gate.</p></div></section><section><h4>Source solution 4 <small>(score: 1)</small></h4><a name="473390"></a><div itemprop="text"><p>ANSWER: OPTION D(X=XOR $\oplus$)</p><p><img alt="" height="466" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=16832321091574365455" width="400"/></p></div></section><section><h4>Source solution 5 <small>(score: 1)</small></h4><a name="498681"></a><div itemprop="text"><ul><li> </li><li>&lt;3<img alt="" height="420" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=773199672290500354" width="1200"/></li></ul></div></section></div><p><a href="https://gateoverflow.in/427345" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

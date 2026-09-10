@@ -1,0 +1,17 @@
+<div><div id="playerQText"><p>Consider the following code executed on a machine with a direct mapped cache of size $512$ bytes and block size $16$ bytes.</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+int x[2][128];
+int i;
+int sum = 0;
+for (i = 0; i &lt; 128; i++) {
+    sum += x[0][i] * x[1][i];
+}
+</pre>
+<p>Assume this code is executed under the following conditions:</p>
+<ul>
+<li>$\textsf{sizeof(int) = 4.}$</li>
+<li>Array $\textsf{x}$ begins at memory address $\textsf{0x0}$ and is stored in row-major order.</li>
+<li>The cache is initially empty.</li>
+<li>The only memory accesses are to the entries of the array $\textsf{x}.$ All other variables are stored in registers.</li>
+</ul>
+<p>What will be the cache miss rate?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$12.5\%$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$25\%$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$50\%$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$100\%$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> D</p><p><a href="https://gateoverflow.in/396653" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

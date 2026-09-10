@@ -1,0 +1,33 @@
+<div><div id="playerQText"><p>Let $M$ be a real symmetric $3 \times 3$ matrix that admits the vectors<br/>$$<br/>\mathbf{v}_{1}=(1,2,3)^{T} \quad \text { and } \quad \mathbf{v}_{2}=(1,1,-1)^{T}<br/>$$<br/>as eigenvectors.<br/><br/>Which of the following vectors is surely an eigenvector of $M$ ?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$(1,-1,0)^{T}$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$(-5,1,1)^{T}$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$(3,2,1)^{T}$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>None of the above</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 11)</small></h4><a name="474195"></a><div itemprop="text">Key Property: For real symmetric matrices, eigenvectors corresponding to distinct eigenvalues are orthogonal.<br/>
+<br/>
+We check whether $\mathbf{v}_{1}$ and $\mathbf{v}_{2}$ are orthogonal:<br/>
+$$<br/>
+\mathbf{v}_{1} \cdot \mathbf{v}_{2}=1 \cdot 1+2 \cdot 1+3 \cdot(-1)=1+2-3=0<br/>
+$$<br/>
+$\Rightarrow \mathbf{v}_{1} \perp \mathbf{v}_{2}$, so they correspond to distinct eigenvalues.<br/>
+Thus, the third eigenvector of $M$ must be orthogonal to both $\mathbf{v}_{1}$ and $\mathbf{v}_{2}$. Any vector that is orthogonal to both is surely an eigenvector of $M$.<br/>
+<br/>
+Now, check each option:<br/>
+(a) $\mathbf{w}_{a}=\left[\begin{array}{c}1 \\ -1 \\ 0\end{array}\right]$<br/>
+$$<br/>
+\mathbf{v}_{1} \cdot \mathbf{w}_{a}=1 \cdot 1+2 \cdot(-1)+3 \cdot 0=1-2=-1 \neq 0<br/>
+$$<br/>
+<br/>
+Not orthogonal to $\mathbf{v}_{1}$<br/>
+(b) $\mathbf{w}_{b}=\left[\begin{array}{c}-5 \\ 1 \\ 1\end{array}\right]$<br/>
+$$<br/>
+\begin{gathered}<br/>
+\mathbf{v}_{1} \cdot \mathbf{w}_{b}=1 \cdot(-5)+2 \cdot 1+3 \cdot 1=-5+2+3=0 \\<br/>
+\mathbf{v}_{2} \cdot \mathbf{w}_{b}=1 \cdot(-5)+1 \cdot 1+(-1) \cdot 1=-5+1-1=-5 \neq 0<br/>
+\end{gathered}<br/>
+$$<br/>
+<br/>
+Only orthogonal to $\mathbf{v}_{1}$, not both.<br/>
+(c) $\mathbf{w}_{c}=\left[\begin{array}{l}3 \\ 2 \\ 1\end{array}\right]$<br/>
+$$<br/>
+\mathbf{v}_{1} \cdot \mathbf{w}_{c}=1 \cdot 3+2 \cdot 2+3 \cdot 1=3+4+3=10 \neq 0<br/>
+$$<br/>
+<br/>
+Not orthogonal to $\mathbf{v}_{1}$<br/>
+<br/>
+None of the given vectors are orthogonal to both eigenvectors.</div></section></div><p><a href="https://gateoverflow.in/474194" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

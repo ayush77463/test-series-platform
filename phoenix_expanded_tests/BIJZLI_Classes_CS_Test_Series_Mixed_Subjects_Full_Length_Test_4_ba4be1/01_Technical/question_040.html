@@ -1,0 +1,14 @@
+<div><div id="playerQText"><p>Let $\textsf{Q}$ be a Queue. Enqueue and Dequeue are usual Queue operations to add and delete element respectively. $\textsf{Q.enqueue(x)}$ adds an element $\textsf{x}$ to the queue. $\textsf{Q.dequeue()}$ performs a dequeue operation on the queue and returns the value that gets dequeued.<br/>
+Consider the following segment of code:</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+Q.enqueue(1);
+int count=1;
+do {
+    count=count+1;
+    x = Q.dequeue();
+    Q.enqueue( 2*x );
+    Q.enqueue( 4*x );
+} while(x != 32);
+</pre>
+<p><br/>
+What will be the value of the variable count, when the above segment of code completes its execution?</p></div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><p><a href="https://gateoverflow.in/383544" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

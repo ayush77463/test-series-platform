@@ -1,0 +1,16 @@
+<div><div id="playerQText">Let $n = 100.$ What is the least number of edges possible in a connected non-planar simple graph which has $n$ vertices?</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 53)</small></h4><a name="375263"></a><div itemprop="text"><p>We know from Kuratowski’s theorem that we must have a subgraph that is homeomorphic to $\text{K}_{5}$ or $\text{K}_{3,3}.$ To get the minimum number of edges, we note that $\text{K}_{5}$ has $5$ vertices and $10$ edges while $\text{K}_{3,3}$ has $6$ vertices and $9$ edges. Therefore, it would seem that using $\text{K}_{3,3}$ would be the better choice. Every time we add one more vertex, we must add at least one more edge to keep the graph connected. Therefore, if there are $n$ vertices, we know we must have at least $n + 3$ edges. The following graph shows how this can be done by extending this path until the correct number of vertices are represented:<br/><strong><img alt="" height="227" src="https://lh6.googleusercontent.com/1Bci8uhuMwuL8T8heJd31abYssYzMSQUR-4VrfZZk0CvB9n86QbG3Iw4oysA00iN2UUHmx6YLs-zN9CNNG9O0LxE9pEEh7exzxNJgPoeNDeFvPQ-cQAeB3Td8ijFf5jRZZuykdlG9tsVbNF7_A" width="402"/></strong></p></div></section><section><h4>Source solution 2 <small>(score: 12)</small></h4><a name="487669"></a><div itemprop="text">So, we have 100 vertices, and we need to make it non planar using minimal edges, <br/>
+<br/>
+K3,3 is a non planar graph with least number of edges, so we will somehow try to incorporate this into our graph (which we making out of given 100 vertices), to make it a non planar. <br/>
+<br/>
+NOTE; include K3,3 in your graph =&gt; The graph is non planar now. Knowledge of K3,3 is compulsory to understand this solution. If u dont know K3,3 and K5 (watch BIJZLI Classes marathon part 5 i guess)<br/>
+<br/>
+So, K3,3 inclusion will require 6 vertices. giving them 6, we will be left with 94 vertices. <br/>
+We need minimum edges right? so, for all these 94 vertices, we will simply have 1 edge between each vi and vi+1, to keep it connected. like a path graph. <br/>
+<br/>
+Just like how 2 edges are needed to minimally connect 3 vertices, <br/>
+93 will be required to connect 94 vertices<br/>
+<br/>
+and the rest 6 vertices (as they are K3,3. they will have 3x3=9 edges between them)<br/>
+so, 93+ 9 +  1(this one edge connects that path graph which is planar, and k3,3 which is non planar)<br/>
+= 103 Answer</div></section><section><h4>Source solution 3 <small>(score: 8)</small></h4><a name="409900"></a><div itemprop="text"><p>The questions says about non-planar graphs </p>
+<p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=16372667868031654907"/></p></div></section><section><h4>Source solution 4 <small>(score: 3)</small></h4><a name="504123"></a><div itemprop="text"><p><b>Ans 103</b><img alt="" height="1280" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=15388978650819730099" width="1056"/></p></div></section></div><p><a href="https://gateoverflow.in/375262" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

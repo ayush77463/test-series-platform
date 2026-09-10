@@ -1,0 +1,32 @@
+<div><div id="playerQText"><p>A couple, Romeo and Juliet, share a bowl of frozen yogurt (We assume that the bowl is magical and has an infinite supply of frozen yogurt).</p>
+<p>Only one person can eat from the bowl at a time, and it doesn't matter who eats first.</p>
+<p>Let the initialization<strong> </strong>of semaphores be as follows-</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+semaphore s = 1;
+semaphore romeo = 0;
+semaphore juliet = 0;</pre>
+<p>Consider two possible solutions that use above semaphores to model the behavior of the couple.<br/>
+<br/>
+$\textsf{Solution 1}:$<br/>
+​​</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+Romeo:                        Juliet:        
+    while (true) {              while (true) {    
+        down(s)                     down(s)        
+        eat()                       eat()        
+        up(juliet)                  up(romeo)                           
+        down(romeo)                 down(juliet)    
+        up(s)                       up(s)    
+    }                           }    </pre>
+<p><br/>
+$\textsf{Solution 2}:$</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+Romeo:                        Juliet:        
+    while (true) {              while (true) {    
+        down(s)                     down(s)        
+        eat()                       eat()        
+        up(s)                       up(s)                           
+        up(juliet)                  up(romeo)    
+        down(romeo)                 down(juliet)    
+    }                           }    </pre>
+<p>Which of the following is true about these solutions?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>Solution $1$ may lead to deadlock but not solution $2$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Solution $2$ may lead to deadlock but not solution $1$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Both solutions may lead to deadlock</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>None of the solutions will ever lead to deadlock</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><p><a href="https://gateoverflow.in/398113" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

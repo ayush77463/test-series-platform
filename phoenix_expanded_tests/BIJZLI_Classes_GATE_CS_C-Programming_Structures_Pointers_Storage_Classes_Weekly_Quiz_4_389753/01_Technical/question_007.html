@@ -1,0 +1,17 @@
+<div><div id="playerQText"><p>What is the output of the following code?</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">#include&lt;stdio.h&gt;
+int main() {
+    unsigned int x = 1;
+    int y = -2;
+    (x + y &gt; 0) ? printf("WRONG ANSWER") : printf("CORRECT ANSWER");
+}
+</pre></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>WRONG ANSWER</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>CORRECT ANSWER</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Prints nothing</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>None of these</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 10)</small></h4><a name="374177"></a><div itemprop="text"><p>x = 1 = 000...001 (bit pattern of 1)</p>
+<p>y = – 2 = 111...110 (bit pattern of – 2)</p>
+<p>x + y = – 1 = 111...111 (bit patten of – 1), since x is unsigned int and y is signed int, so y will be promoted to unsigned int, resultant x + y will also be unsigned int.</p>
+<p>(x+y &gt; 0) = ( 111...111 &gt; 000...000 ) = <strong>True</strong>, x+y is unsigned int, since it is comparison between 2 unsigned numbers. (2^32 – 1 &gt; 0)</p>
+<p>Thus, program will print “Wrong Answer”.</p>
+<p><strong>Answer – A</strong></p></div></section><section><h4>Source solution 2 <small>(score: 4)</small></h4><a name="379633"></a><div itemprop="text"><p>-1 in Unsigned representation is <strong>all 1's</strong> i.e <strong>Max Unsigned Number.</strong></p>
+<p>Now, -2 is equal to <strong>(Max Unsigned Number - 1) </strong></p>
+<p>So, generally speaking let any negative integer  <strong>-k  :</strong></p>
+<p>           When type casted to unsigned int it becomes :   <strong>[Max Unsigned - (k-1)]</strong></p>
+<p>Finally we can say :<strong> ( x + y ) </strong>becomes : <strong>Max Unsigned - (1) + 1 </strong>i.e<strong> 11111..111 </strong>all 1’s &amp; evaluates to <strong>True</strong></p>
+<p>Therefore, o/p is “WRONG ANSWER”</p></div></section></div><p><a href="https://gateoverflow.in/374137" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

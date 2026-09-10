@@ -1,0 +1,12 @@
+<div><div id="playerQText"><p>Consider the given struct node.</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+struct node {
+int data;
+struct node* next;
+} n1, n2;
+</pre>
+<p>Which of the following statements are syntactically VALID (i.e. gets compiled without any error)?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+ n1.next = &amp;n2; </pre></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+ n2 → data = 351; </pre></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+ n1.next.data = 333; </pre></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+ (&amp;n2) → next → next.data = 451; </pre></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><p><a href="https://gateoverflow.in/417482" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

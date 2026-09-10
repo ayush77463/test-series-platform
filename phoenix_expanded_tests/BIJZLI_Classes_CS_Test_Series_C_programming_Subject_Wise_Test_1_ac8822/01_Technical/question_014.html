@@ -1,0 +1,20 @@
+<div><div id="playerQText"><p>Consider the following C program.</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">#include&lt;stdio.h&gt;  
+int g(int i){ 
+    static int Y = 0; 
+    Y = Y + i; 
+    return Y; 
+}
+int f(int i){ 
+    static int X = 0; 
+    X = X + i;
+    X = g(X); 
+    return X; 
+} 
+int main(){ 
+    int i, j; 
+    for (i = 0; i &lt;= 6; i++) 
+        j = f(i); 
+    printf("%d\n", j); 
+    return 0; 
+}
+</pre><p>The value printed by the above program is ______</p></div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><p><a href="https://gateoverflow.in/387792" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

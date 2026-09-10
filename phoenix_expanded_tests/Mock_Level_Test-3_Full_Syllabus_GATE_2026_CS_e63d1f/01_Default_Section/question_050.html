@@ -1,0 +1,12 @@
+<div><div id="playerQText"><p>Consider relation schema <em>R</em>(P, Q, R, S) and the two sets of functional dependencies:<br/>
+M = {P → Q, Q → P, PQ → R, PR → S, Q → R}<br/>
+N = {RP → Q, QP → S, Q → S, SQ → R}<br/>
+Which of the following is true?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><b>A.</b> N covers M</span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><b>B.</b> M covers N</span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>C.</b> M and N are equivalent</span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>D.</b> Neither M covers N not vice versa</span></label></div><div class="psb-details"><p>(b)<br/>
+Check N covers M:<br/>
+1. P → Q cannot be derived from N which is present in M, so N not covers M.<br/>
+Check M covers N:<br/>
+1. RP → Q can be derived from M i.e. P → Q then RP → RQ.<br/>
+2. QP → S can be derived from M i.e. P → Q, Q → PR, PR → S then Q → S and PQ → S.<br/>
+3. Q → S can be derived from M i.e. P → Q, Q → PR, PR → S then Q → S.<br/>
+4. SQ → R can be derived from M i.e. Q → R then SQ → SR.<br/>
+Hence M covers N.</p></div></div>

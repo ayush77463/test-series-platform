@@ -1,0 +1,30 @@
+<div><div id="playerQText"><p>A stack of int is implemented using an array as the following data type:</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">#define SIZE 20
+typedef struct {
+    int data[SIZE];
+    int top;
+} Stack;
+</pre><p>Fill up the missing codes in the $\textsf{PUSH, POP},$ and $\textsf{TOP}$ operations of the Stack.</p><p>Ignore underflow or overflow of stack in case of pop and push respectively. You can assume that underflow or overflow are handled before calling pop or push.</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">void Push(Stack *s, int d) {
+    // line X
+}
+void Pop(Stack *s) {
+    // line Y
+}
+int Top(Stack *s) {
+    // line Z
+}
+</pre></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">line X should be s-&gt;data[++s-&gt;top] = d;
+</pre></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">line Y should be --s-&gt;top;
+</pre></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">line Z should be return s-&gt;data[s-&gt;top]
+</pre></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>None of these</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 3)</small></h4><a name="480297"></a><div itemprop="text"><ul><li><strong>data[SIZE]</strong> → Array to store stack elements (maximum 20 integers).</li><li><p><strong>top</strong> → Index of the <em>current top element</em> in the stack.</p><ul><li><p>If the stack is empty, <code>top = -1</code> (usually set during initialization).</p></li><li><p>When an element is pushed, <code>top</code> increases.</p></li><li><p>When an element is popped, <code>top</code> decreases.</p></li></ul></li></ul><hr/><h2><span style="color:#d35400;"><strong> PUSH Operation</strong></span></h2><pre><code>void Push(Stack *s, int d) {
+    // line X
+}
+</code></pre><p>For <code>Push</code>, we need to:</p><ol><li><p>Move the <code>top</code> to the next position (<code>++s-&gt;top</code>).</p></li><li><p>Store the new element at that position.</p></li></ol><p>So:</p><pre><code>s-&gt;data[++s-&gt;top] = d;
+</code></pre><ul><li><p><code>++s-&gt;top</code> increments <code>top</code> first (from -1 to 0 for first push).</p></li><li><p>Then, <code>data[top]</code> gets the new value <code>d</code>.</p></li></ul><p><strong>Example:</strong></p><ul><li><p>Initially: <code>top = -1</code></p></li><li><p>Push(10):</p><ul><li><p><code>++top</code> → top = 0</p></li><li><p><code>data[0] = 10</code></p></li></ul></li></ul><hr/><h2><span style="color:#d35400;"><strong>POP Operation</strong></span></h2><pre><code>void Pop(Stack *s) {
+    // line Y
+}
+</code></pre><p>For <code>Pop</code>, we need to:</p><ol><li><p>Remove the top element logically (physically removing isn’t required).</p></li><li><p>Decrease <code>top</code> so the last element is ignored in future operations.</p></li></ol><p>So:</p><pre><code>--s-&gt;top;
+</code></pre><ul><li><p>No need to overwrite <code>data[top]</code>—we just reduce the <code>top</code> pointer.</p></li><li><p>The element is still in memory, but stack operations will ignore it.</p></li></ul><p><strong>Example:</strong></p><ul><li><p>Before pop: <code>top = 2</code>, <code>data[2] = 30</code></p></li><li><p>After <code>--top</code>: <code>top = 1</code> → now <code>data[1]</code> is considered top.</p></li></ul><hr/><h2><span style="color:#d35400;"><strong>TOP Operation</strong></span></h2><pre><code>int Top(Stack *s) {
+    // line Z
+}
+</code></pre><p>The <code>Top</code> function should return the element at the current top position without modifying the stack.</p><p>So:</p><pre><code>return s-&gt;data[s-&gt;top];
+</code></pre><ul><li><p>This doesn’t change <code>top</code>, just reads the value.</p></li></ul><p><strong>Example:</strong></p><ul><li><p>If <code>top = 1</code> and <code>data[1] = 20</code>, <code>Top()</code> returns 20.</p></li></ul><h2> </h2><p> </p></div></section></div><p><a href="https://gateoverflow.in/375813" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

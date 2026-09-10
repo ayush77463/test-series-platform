@@ -1,0 +1,31 @@
+<div><div id="playerQText">Consider the following relational database tables $\mathrm{R}, \mathrm{S}$ and $\mathrm{T}$:
+$$\underset{\begin{array}{|cc|}
+\hline  \mathrm{A} &amp; \mathrm{B} \\
+\hline 1 &amp; 2 \\
+3 &amp; 2 \\
+5 &amp; 6 \\
+7 &amp; 8 \\
+9 &amp; 8 \\
+\hline
+\end{array}}{\text{R}}\; \; \;\underset{\begin{array}{|ll|}
+\hline \hline \text{B} &amp; \text{C} \\
+\hline 6 &amp; 2 \\
+2 &amp; 4 \\
+8 &amp; 1 \\
+8 &amp; 3 \\
+2 &amp; 5 \\
+\hline
+\end{array}}{\text{S}}\;\;\; \underset{\begin{array}{|cc|}
+\hline  \mathrm{A} &amp; \mathrm{C} \\
+\hline 7 &amp; 1 \\
+1 &amp; 2 \\
+9 &amp; 3 \\
+5 &amp; 4 \\
+3 &amp; 5 \\
+\hline
+\end{array}}{\text{T}}
+$$
+What is the number of tuples in the result of the following relational algebra query:
+$$
+\pi_{\text{A, B}}(\mathbf{R} \bowtie \mathbf{S}) \bowtie \pi_{\text{A, C}}(\mathbf{S} \bowtie \mathbf{T}) ?
+$$</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> 5</p><p><a href="https://gateoverflow.in/394569" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

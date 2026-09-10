@@ -1,0 +1,21 @@
+<div><div id="playerQText"><p>Consider two independent Binomial random variables $\text{X}$ and $\text{Y}$ with parameters $n=5$ and $p=1/2.$ Determine which of the following options correctly describes the random variable represented by $\mathrm{X}+\mathrm{Y}$.</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$\text{X + Y}$ is a Binomial random variable with parameters $n=5$ and $p=1 / 2$.<br/> </p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$\text{X + Y}$ is a Binomial random variable with parameters $n=10$ and $p=1 / 2$.<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\text{X + Y}$ is a Binomial random variable with parameters $n=5$ and $p=1 / 4$.<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\text{X + Y}$ is a Binomial random variable with parameters $n=10$ and $p=1 / 4$.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 40)</small></h4><a name="403523"></a><div itemprop="text">E[X+Y] = E[X] + E[Y] = np + np = 5 x 0.5 + 5 x 0.5 = 5 <br/>
+<br/>
+As we can see only option B is satisfying the value of E[X+Y]. (option B :- np = 10 x 0.5 = 5)<br/>
+<br/>
+We can also calculate the variance of random variable X+Y. (not required in this question)<br/>
+<br/>
+Var[X+Y] = Var[X] + Var[Y] (because X &amp; Y are independent random variables)<br/>
+<br/>
+=&gt; Var[X+Y] = np(1-p) + np(1-p) = 1.25 + 1.25 = 2.5</div></section><section><h4>Source solution 2 <small>(score: 2)</small></h4><a name="403491"></a><div itemprop="text">$X$ and $Y$ are two independent Binomial Random Variables with parameters $n=5$ and $p=1/2$<br/>
+<br/>
+$X $ tells number of success in $5$ trails and so is $Y$<br/>
+<br/>
+$X+Y$ tells the number of successes in 10 trials<br/>
+<br/>
+$P(X+Y=0) = P(X=0)P(Y=0)= \frac{\binom{5}{0}*\binom{5}{0}}{2^5*2^5} = \frac{\binom{10}{0}}{2^{10}}$<br/>
+<br/>
+$P(X+Y=1) = P(X=0)P(Y=1)+P(X=1)P(Y=0)= \frac{\binom{5}{0}*\binom{5}{1}}{2^5*2^5}+\frac{\binom{5}{1}*\binom{5}{0}}{2^5*2^5} = \frac{\binom{10}{1}}{2^{10}}$<br/>
+<br/>
+and so on till $P(X+Y=10)$<br/>
+<br/>
+Option B is the answer</div></section><section><h4>Source solution 3 <small>(score: 0)</small></h4><a name="404455"></a><div itemprop="text">Since X and Y are Independent Binomial Random Variable value of n=5 for X and Y means 5 trials of each X and Y so to total number of trials for RV X+Y become 10 and probability of success dosen’t change.</div></section></div><p><a href="https://gateoverflow.in/403129" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

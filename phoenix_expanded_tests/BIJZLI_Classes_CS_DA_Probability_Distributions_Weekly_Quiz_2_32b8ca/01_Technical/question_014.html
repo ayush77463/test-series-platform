@@ -1,0 +1,38 @@
+<div><div id="playerQText"><p>Suppose that a person wins a game of chance with probability $0.40,$ and loses otherwise. If he wins, he earns $5$ dollars, and if he loses, then he loses $4$ dollars. Assume that he plays ten games independently. Let $X$ denote the number of games that he wins. What is his expected gain or loss (altogether) during the ten games?</p><p><strong>[Hint:</strong> $X$ is a binomial random variable with $k$ successes (or wins) but It is not asked to find $E[X ],$ you first need to find gain/loss in terms of $X$ then need to find the expectation of that term]</p></div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 39)</small></h4><a name="403155"></a><div itemprop="text">Let $X_{i}$ be the winnings in the $i^{th}$ game for $i$ in $[1,10]$,<br/>
+<br/>
+And let $Y$ be the total winnings. Then, $Y = X_{1} + X_{2} + X_{3} + …...+ X_{10}$<br/>
+<br/>
+Each $X_{i}$ takes the value $5$ with probability $0.4$ and the value $-4$ with probability $0.6$.<br/>
+<br/>
+For $i$ in $[1,10]$, $E[X_{i}]$ = $5(0.4)+(0.6)(-4)=-0.4$.<br/>
+<br/>
+$E[Y] = E[X_{1} + X_{2} + X_{3} + …...+ X_{10}] = E[X_{1}]  + E[X_{2}] + …… + E[X_{10}]$ = $10(-0.4)$<br/>
+<br/>
+$\therefore$ $E[Y] = -4$</div></section><section><h4>Source solution 2 <small>(score: 29)</small></h4><a name="403110"></a><div itemprop="text">His gain or loss is $5 X+(-4)(10-X)=9 X-40,$ since he loses $10-X$ games.<br/>
+$$<br/>
+\begin{aligned}<br/>
+&amp; E[X]=n p=10 \times 0.40=4 \\<br/>
+&amp; E(9 X-40)=9 E(X)-40=9(4)-40=-4<br/>
+\end{aligned}<br/>
+$$</div></section><section><h4>Source solution 3 <small>(score: 1)</small></h4><a name="456424"></a><div itemprop="text">Let \( X \) be the number of games the person wins out of 10 games. Since each game is independent, \( X \) follows a binomial distribution with parameters \( n = 10 \) and \( p = 0.40 \).<br/>
+<br/>
+The total gain or loss after 10 games is given by:<br/>
+<br/>
+\[<br/>
+G(X) = 5X - 4(10 - X) = 9X - 40<br/>
+\]<br/>
+<br/>
+The expected number of wins, \( E(X) \), is:<br/>
+<br/>
+\[<br/>
+E(X) = np = 10 \times 0.40 = 4<br/>
+\]<br/>
+<br/>
+Using the linearity of expectation:<br/>
+<br/>
+\[<br/>
+E(G(X)) = E(9X - 40) = 9E(X) - 40 = 9 \times 4 - 40 = -4<br/>
+\]<br/>
+<br/>
+Thus, the expected gain or loss after 10 games is \( \boxed{-4} \) dollars.<br/>
+ </div></section></div><p><a href="https://gateoverflow.in/403109" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

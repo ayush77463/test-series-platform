@@ -1,0 +1,160 @@
+<div><div id="playerQText"><p>Consider the following intermediate code from Exercise $9.1.4$, designed to compute the dot product of two vectors $A$ and $B$:</p><p>\[<br/>\begin{array}{l}<br/>dp\ =\ 0. \\<br/>i\ =\ 0 \\<br/>L:\ t1\ =\ i*8 \\<br/>\qquad t2\ =\ A[t1] \\<br/>\qquad t3\ =\ i*8 \\<br/>\qquad t4\ =\ B[t3] \\<br/>\qquad t5\ =\ t2*t4 \\<br/>\qquad dp\ =\ dp+t5 \\<br/>\qquad i\ =\ i+1 \\<br/>\qquad if\ i&lt;n\ goto\ L<br/>\end{array}<br/>\]</p><p><br/><br/>First, we partition this code into two standard Basic Blocks: $B_1$ (the initialization block) and $B_2$ (the loop body). We then perform an Available Expressions Analysis to identify redundant common subexpressions for optimization.</p><p style="text-align:center"><img alt="" height="655" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=3070719292607981843" width="500"/></p><p><br/><br/>Based on the strict computation of $IN$ and $OUT$ sets, and intra-block evaluation for Available Expressions Analysis, which of the following statements are $\textbf{CORRECT?}$ (Select all that apply)</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>In block $B_2$, the expression $i*8$ computed at $t3=i*8$ is a locally redundant common subexpression.<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>The expression $i*8$ is globally available at the entry of block $B_2\ (IN[B_2])$ because it is computed in the previous loop iteration.<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>At the end of block $B_2\ (OUT[B_2])$, the expression $i*8$ is $\textbf{NOT}$ available because it is killed by a subsequent instruction in the same block.<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>The expression $dp+t5$ is available at $IN[B_2]$ across loop iterations.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 0)</small></h4><a name="532366"></a><div itemprop="text">Available Expressions Analysis is a $\textbf{forward}$ data-flow analysis. An expression $x\ op\ y$ is available at a point if every path from the entry node to $p$ evaluates $x\ op\ y$, and after the last such evaluation prior to $p$, there are no subsequent assignments to $x$ or $y$.<br/>
+<br/>
+$\textbf{1.\ Formal\ Data\text{-}Flow\ Equations}$<br/>
+<br/>
+Let the Universal set of arithmetic expressions be<br/>
+<br/>
+$$<br/>
+U=\{i*8,\ t2*t4,\ dp+t5,\ i+1\}.<br/>
+$$<br/>
+<br/>
+Local Sets for each block $N$:<br/>
+<br/>
+$\bullet\ \ Eval[N]\ (or\ Gen[N]):$ Set of expressions evaluated in $N$ that are not subsequently killed within $N$.<br/>
+<br/>
+$\bullet\ \ Kill[N]:$ Set of expressions in $U$ that have at least one operand redefined (assigned a new value) within $N$.<br/>
+<br/>
+Global Equations:<br/>
+<br/>
+$$<br/>
+IN[B_1]=\emptyset<br/>
+\qquad<br/>
+(Entry\ node)<br/>
+$$<br/>
+<br/>
+$$<br/>
+IN[N]=\bigcap_{P\in Pred(N)}OUT[P]<br/>
+\qquad<br/>
+(For\ N\neq B_1)<br/>
+$$<br/>
+<br/>
+$$<br/>
+OUT[N]=Eval[N]\cup(IN[N]-Kill[N])<br/>
+$$<br/>
+<br/>
+$\textbf{2.\ Initialization\ and\ Local\ Variables\ Computation}$<br/>
+<br/>
+Lets carefully compute the $Eval$ and $Kill$ for our basic blocks.<br/>
+<br/>
+$\textbf{Block\ } B_1:$<br/>
+<br/>
+Instructions:<br/>
+<br/>
+$$<br/>
+dp=0;\ i=0<br/>
+$$<br/>
+<br/>
+$\bullet\ \ Eval[B_1]=\emptyset$<br/>
+(No complex expressions are evaluated).<br/>
+<br/>
+$\bullet\ \ Kill[B_1]=\{i*8,\ i+1,\ dp+t5\}$<br/>
+<br/>
+(Because variables $i$ and $dp$ are assigned, any expression containing them is killed).<br/>
+<br/>
+$\textbf{Block\ } B_2:$<br/>
+<br/>
+Instructions:<br/>
+<br/>
+$$<br/>
+t1=i*8;\ \ldots\ t3=i*8;\ \ldots\ t5=t2*t4;\ dp=dp+t5;\ i=i+1;<br/>
+$$<br/>
+<br/>
+$\bullet\ \textbf{Intra\text{-}block\ Analysis\ for\ Redundancy:}$<br/>
+<br/>
+At the instruction $t3=i*8$, the expression $i*8$ was already evaluated at $t1=i*8$. Since $i$ has $\textbf{NOT}$ been redefined between these two lines, $i*8$ is locally redundant. (This makes Option A correct).<br/>
+<br/>
+$\bullet\ \textbf{Calculating\ } Kill[B_2]:$<br/>
+<br/>
+$dp$ is assigned, killing $\{dp+t5\}$.<br/>
+<br/>
+$i$ is assigned, killing $\{i*8,\ i+1\}$.<br/>
+<br/>
+So,<br/>
+<br/>
+$$<br/>
+Kill[B_2]=\{i*8,\ i+1,\ dp+t5\}.<br/>
+$$<br/>
+<br/>
+$\bullet\ \textbf{Calculating\ } Eval[B_2]:$<br/>
+<br/>
+We only include expressions that are evaluated $\textbf{AND}$ survive to the end of the block.<br/>
+<br/>
+$\bullet\ \ i*8$ is evaluated, but later $i=i+1$ kills it.<br/>
+<br/>
+$\bullet\ \ dp+t5$ is evaluated, but $dp=dp+t5$ overwrites $dp$, killing it.<br/>
+<br/>
+$\bullet\ \ t2*t4$ is evaluated, and neither $t2$ nor $t4$ is redefined afterwards.<br/>
+<br/>
+Thus,<br/>
+<br/>
+$$<br/>
+Eval[B_2]=\{t2*t4\}.<br/>
+$$<br/>
+<br/>
+$\textbf{3.\ Data\text{-}Flow\ Iteration\ (Forward\ Pass)}$<br/>
+<br/>
+We initialize $OUT[N]=U$ for $N\neq B_1$ to compute the maximum fixed point (intersection operator).<br/>
+<br/>
+$\textbf{Initialization:}$<br/>
+<br/>
+$\bullet\ \ OUT[B_1]=\emptyset$<br/>
+<br/>
+$\bullet\ \ OUT[B_2]=U=\{i*8,\ t2*t4,\ dp+t5,\ i+1\}$<br/>
+<br/>
+$\textbf{Iteration\ 1:}$<br/>
+<br/>
+$\bullet\ \ B_1:$<br/>
+<br/>
+$$<br/>
+IN[B_1]=\emptyset<br/>
+$$<br/>
+<br/>
+$$<br/>
+OUT[B_1]=Eval[B_1]\cup(\emptyset-Kill[B_1])=\emptyset<br/>
+$$<br/>
+<br/>
+$\bullet\ \ B_2:$<br/>
+<br/>
+Predecessors of $B_2$ are $B_1$ and $B_2$ (due to the loop back-edge).<br/>
+<br/>
+$$<br/>
+IN[B_2]=OUT[B_1]\cap OUT[B_2]<br/>
+=\emptyset\cap U<br/>
+=\emptyset<br/>
+$$<br/>
+<br/>
+$$<br/>
+OUT[B_2]=Eval[B_2]\cup(IN[B_2]-Kill[B_2])<br/>
+$$<br/>
+<br/>
+$$<br/>
+=\{t2*t4\}\cup(\emptyset-\{i*8,i+1,dp+t5\})<br/>
+=\{t2*t4\}<br/>
+$$<br/>
+<br/>
+$\textbf{Iteration\ 2:}$<br/>
+<br/>
+$\bullet\ \ B_2:$<br/>
+<br/>
+$$<br/>
+IN[B_2]=OUT[B_1]\cap OUT[B_2]<br/>
+=\emptyset\cap\{t2*t4\}<br/>
+=\emptyset<br/>
+$$<br/>
+<br/>
+$$<br/>
+OUT[B_2]=\{t2*t4\}\cup(\emptyset-Kill[B_2])<br/>
+=\{t2*t4\}<br/>
+$$<br/>
+<br/>
+The sets have stopped changing, so the algorithm has converged.<br/>
+<br/>
+$\textbf{4.\ Evaluating\ the\ Options}$<br/>
+<br/>
+$\bullet\ \textbf{Option\ A\ (Correct):}$ During our intra-block scan, $t3=i*8$ evaluates an expression already computed in the block without intervening reassignments to $i$. It is a local common subexpression.<br/>
+<br/>
+$\bullet\ \textbf{Option\ B\ (Incorrect):}$ We found $IN[B_2]=\emptyset$. The expression $i*8$ is not globally available at the start of the loop because the previous iterations $i=i+1$ instruction killed it.<br/>
+<br/>
+$\bullet\ \textbf{Option\ C\ (Correct):}$ The expression $i*8$ is not in $OUT[B_2]$ because it is in $Kill[B_2]$ (due to $i=i+1$).<br/>
+<br/>
+$\bullet\ \textbf{Option\ D\ (Incorrect):}$ $IN[B_2]=\emptyset$, so $dp+t5$ is not available. It is killed by $dp=dp+t5$ at the end of every loop.</div></section><section><h4>Source solution 2 <small>(score: 0)</small></h4><a name="539799"></a><div itemprop="text"><blockquote><p style="text-align:center"><img alt="" height="1172" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=16067162607722197249" width="1200"/></p></blockquote><p>May Helpfull </p></div></section></div><p><a href="https://gateoverflow.in/532365" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

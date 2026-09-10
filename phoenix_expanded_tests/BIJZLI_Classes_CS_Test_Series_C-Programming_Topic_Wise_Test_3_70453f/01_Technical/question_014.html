@@ -1,0 +1,20 @@
+<div><div id="playerQText"><p>Consider struct alignment rules as described below –</p>
+<ol>
+<li>Each primitive data (int, char, float etc) type requiring $\text{K}$ bytes must be stored at the address must be multiple of $\text{K}.$</li>
+<li>Address of structure and structure length must be multiples of $\text{K}_{\max}.$ Where $\text{K}_{\max}$ is the largest size of any primitive element of the struct.</li>
+</ol>
+<p>Also, we define internal and external fragmentation of struct as follows–</p>
+<ul>
+<li>Internal fragmentation is padding used between any two primitive data types of the struct.</li>
+<li>External fragmentation is padding used at the end of the last element of struct to fulfill $2^{\text{nd}}$ rule requirement of alignment above.</li>
+</ul>
+<p>For a given struct below, what will be internal and external fragmentation, respectively? Consider that the system has $8$ bytes of address lines, $4$ bytes of integers, $2$ bytes of short, and $1$ byte of the character.</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+typedef struct {
+    int num_donors;
+    char** donor_names;
+    char has_soft_seats;
+    char location_name[10];
+    short height;
+} cse_building;
+</pre></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$4, 3$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$5, 2$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$0, 7$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$4, 0$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><p><a href="https://gateoverflow.in/374718" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

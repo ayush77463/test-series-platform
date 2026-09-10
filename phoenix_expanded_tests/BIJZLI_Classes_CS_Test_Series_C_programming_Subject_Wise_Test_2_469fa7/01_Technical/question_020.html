@@ -1,0 +1,10 @@
+<div><div id="playerQText"><p>What does the following program print? (assume 32 bit machine)<br/> </p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+#include &lt;stdio.h&gt;
+int main() {
+int x;
+char a = 0xaa, b = 0x11;
+a = b+a;
+x = a;
+printf ("%x", x);
+}
+</pre></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$00000067$<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$000000$bb<br/></p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>ffffffbb<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$100000$bb</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C</p><p><a href="https://gateoverflow.in/475372" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

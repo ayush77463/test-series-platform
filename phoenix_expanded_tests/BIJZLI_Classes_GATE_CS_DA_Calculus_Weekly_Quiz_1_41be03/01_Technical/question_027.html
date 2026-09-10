@@ -1,0 +1,18 @@
+<div><div id="playerQText"><p>We consider a function $f(x)$ defined for all real numbers. We suppose that the first and second derivatives $f^{\prime}(x)$ and $f^{\prime \prime}(x)$ are also defined for all real numbers. Below we show the graph of the second derivative of $f$. You may assume that $f^{\prime \prime}(x)$ is decreasing outside of the region shown.</p><p style="text-align:center"><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=824502575020001789" width="520"/></p><p>Suppose that $f^{\prime}(0)=5$. How many critical points does $f$ have?</p></div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 9)</small></h4><a name="404212"></a><div itemprop="text"><p><strong>Detailed Video Solution:</strong> <a href="https://youtu.be/6aIuj2b2J38" rel="nofollow" target="_blank">https://youtu.be/6aIuj2b2J38</a> </p>
+<p>By looking at the graph, we see that $f^{\prime}(x)$ is increasing on the intervals $(-\infty,-1.5)$ and $(0,1.5)$, and is decreasing on the intervals $(-1.5,0)$ and $(1.5,\infty)$. This tells us that $f^{\prime}(x)$ has a local minimum at $x=0$ and local maxima at $x=-1.5$ and $x=1.5$. Since $f^{\prime}(0)=5$, this means that $f^{\prime}(x)$ cannot be equal to $0$ on the interval $(-1.5,1.5)$, because it is always positive on this interval.<br/>
+<br/>
+Since $f^{\prime \prime}(x)$ is decreasing and positive on the interval $(-\infty,-1.5)$, we see that $f^{\prime}(x)$ is increasing and concave down on this interval. Therefore $f^{\prime}(x)$ diverges to $-\infty$ as $x \rightarrow-\infty$. Since $f^{\prime}(-1.5)$ is positive, we conclude that $f^{\prime}(x)$ must cross the $x$-axis once on the interval $(-\infty,-1.5)$. Similarly, since $f^{\prime \prime}(x)$ is decreasing and negative on the interval $(1.5, \infty)$, we see that $f^{\prime}(x)$ is decreasing and concave down on this interval. Therefore $f^{\prime}(x)$ diverges to $-\infty$ as $x \rightarrow \infty$. Since $f^{\prime}(1.5)$ is positive, we conclude that $f^{\prime}(x)$ must cross the $x$-axis once on the interval $(1.5, \infty)$<br/>
+<br/>
+We conclude that $f^{\prime}(x)$ is equal to $0$ at exactly two $x$-values, and so the function $f$ has $2$ critical points.</p></div></section><section><h4>Source solution 2 <small>(score: 4)</small></h4><a name="404352"></a><div itemprop="text">$\int_{0}^{x}$f’’(x) dx = $\int_{0}^{x}$[d(f’(x))/dx] dx = $\int_{0}^{x}$d(f’(x)) = [ f’(x) ]$^{x}_{0}$ = f’(x) – f’(0) = f’(x) – 5<br/>
+<br/>
+=&gt; $\int_{0}^{x}$f’’(x) dx = f’(x) – 5   ($\int_{0}^{x}$f’’(x) dx :- area under the graph of f’’(x))<br/>
+<br/>
+If x is critical point, then f’(x) = 0. So, for how many values of x we will get, $\int_{0}^{x}$f’’(x) dx = –5.<br/>
+<br/>
+$\int_{0}^{1.5}$(f’’(x) dx) &gt; 0  ;  $\forall$y&gt;1.5, $\int_{1.5}^{y}$(f’’(x) dx) &lt; 0  ;  $\lim_{x→\infty}$ f’’(x) = -$\infty$    =&gt; $\exists$z&gt;1.5, $\int_{0}^{x}$f’’(x) dx = –5<br/>
+<br/>
+$\int_{-1.5}^{0}$(f’’(x) dx) &lt; 0  ;  $\forall$y &lt; –1.5, $\int_{y}^{-1.5}$(f’’(x) dx) &gt; 0  ;  $\lim_{x→-\infty}$ f’’(x) = $\infty$    =&gt; $\exists$w &lt; –1.5, $\int_{0}^{w}$f’’(x) dx = –5<br/>
+<br/>
+$\therefore$ We have 2 critical points, $\exists$z &gt; 1.5 &amp; $\exists$w &lt; –1.5<br/>
+<br/>
+(If we think intuitively in terms of area under the graph then we don’t need to do this much math)</div></section></div><p><a href="https://gateoverflow.in/404211" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

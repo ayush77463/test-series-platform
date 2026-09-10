@@ -1,0 +1,11 @@
+<div><div id="playerQText"><p>Let $L_1$ and $L_2$ be the following languages:<br/><br/>$L_1 = \{\langle M \rangle \mid M$ is a $\text{Turing Machine}$, $N$ is a $\text{Turing Machine}$ that halts on all inputs, and $N \in L(M)\}$<br/><br/>$L_2 = \{\langle M \rangle \mid M$ is a $\text{Turing Machine}$, $N$ is a $\text{Turing Machine}$ that halts on all inputs, and $M \in L(N)\}$<br/><br/>Which of the following options is <strong>correct</strong>?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>Only $L_1$ is decidable<br/> </p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>Only $L_2$ is decidable<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Both $L_1$ and $L_2$ are decidable<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Neither $L_1$ nor $L_2$ is decidable</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 3)</small></h4><a name="536589"></a><div itemprop="text">$L_1 = \{\langle M \rangle \mid M$ is a $\text{Turing Machine}$, $N$ is a $\text{Turing Machine}$ that halts on all inputs, and $N \in L(M)\}$<br/>
+<br/>
+Here, $N$ is fixed TM and input is Turing Machine $M$.<br/>
+According to Rice Theorem, "$N \in L(M)$" is non trivial property for recursively enumerable languages. So, $L_1$ is undecidable.<br/>
+<br/>
+$L_2 = \{\langle M \rangle \mid M$ is a $\text{Turing Machine}$, $N$ is a $\text{Turing Machine}$ that halts on all inputs, and $M \in L(N)\}$<br/>
+<br/>
+Here also, $N$ is fixed TM and input is Turing Machine $M$. But question is, given Turing Machine $M$, does it belong to $L(N)?$<br/>
+For a decider, we can always determine if any string is accepted by it or not. So, $L_2$ is decidable.<br/>
+<br/>
+Correct Answer: $B$</div></section><section><h4>Source solution 2 <small>(score: 1)</small></h4><a name="538937"></a><div itemprop="text"><blockquote><p>Thanks </p></blockquote><p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=17596982140244729741"/></p></div></section></div><p><a href="https://gateoverflow.in/530585" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

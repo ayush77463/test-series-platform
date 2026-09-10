@@ -1,0 +1,19 @@
+<div><div id="playerQText"><p>Consider the following C code:</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">typedef struct { int x, y; } Point;
+typedef struct { Point* p; } Box;
+int rotate(int a, Box* b) {
+    int t = a;
+    a = b-&gt;p-&gt;x;
+    b-&gt;p-&gt;x = b-&gt;p-&gt;y;
+    b-&gt;p-&gt;y = t;
+    return a;
+}
+int main() {
+    int a = 3;
+    Point* p = malloc(sizeof(Point));
+    p-&gt;x = 10; p-&gt;y = 5;
+    Box b1 = {p};
+    a = rotate(a, &amp;b1);
+    printf("%d\n", a);
+    free(p);
+    return 0;
+}</pre><p><br/>What is the value printed by printf?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$3$<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$5$<br/></p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$10$<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Garbage value</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C</p><p><a href="https://gateoverflow.in/475393" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

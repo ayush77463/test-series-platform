@@ -1,0 +1,36 @@
+<div><div id="playerQText"><p>Consider a data structure StackWithMax that supports all operations of a stack, and in addition supports getMax.</p><ul><li>getMax() is a function that returns the maximum without deleting it.</li><li>StackWithMax is implemented using a singly linked list, and each node of the linked list has $3$ fields to store.</li></ul><p>Two fields are the usual element and next pointer, one extra field is there to facilitate getMax operation in efficient time.<br/>We can efficiently implement getMax of such data structure in -</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$\theta(1)$ time</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\theta(n)$ time</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\theta(n \log n)$ time</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\theta(\log n)$ time</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 38)</small></h4><a name="377440"></a><div itemprop="text">IDEA: StackWithMax will be implemented using a LinkedList where we add/remove nodes to/from front.<br/>
+<br/>
+Third field of each node in the LinkedList will have max value in the stack from this node to the end.<br/>
+<br/>
+When adding a new element, we compare the new element to max so far (in the third field), and set the maximum of them to be the max in the new node. getMax() function simply returns max in the third field of node in the linked list. Hence getMax() can efficiently be implemented in $\theta(1)$ time.</div></section><section><h4>Source solution 2 <small>(score: 9)</small></h4><a name="377606"></a><div itemprop="text"><p>Answer is Option A</p>
+<p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=11819922272741611788"/></p>
+<p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=18332535157151700188"/></p>
+<p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=7217452582128808110"/></p></div></section><section><h4>Source solution 3 <small>(score: 3)</small></h4><a name="380335"></a><div itemprop="text"><p>Simply compare elements &amp; set max in each node while inserting elements. <strong>$\Theta$(1)</strong></p></div></section><section><h4>Source solution 4 <small>(score: 2)</small></h4><a name="502833"></a><div itemprop="text">If we implement the given question using linked list remember, to implement push in stack you add the node at front.<br/>
+<br/>
+Now Consider an example<br/>
+<br/>
+Push 1,3,5,6,2,8,7 in given order in stack <br/>
+<br/>
+top of stack will be 7 and max will be 8<br/>
+<br/>
+Implementation steps:<br/>
+<br/>
+Add node in LL with key:1, maxtillnow:1, nextptr= NULL<br/>
+<br/>
+Add node at begin in LL with key:3, maxtillnow:3, nextptr= points to node with key 1<br/>
+<br/>
+Add node at begin in LL with key:5, maxtillnow:5, nextptr= points to node with key 3<br/>
+<br/>
+Add node at begin in LL with key:6, maxtillnow:6, nextptr= points to node with key 5<br/>
+<br/>
+Add node at begin in LL with key:2, maxtillnow:6, nextptr= points to node with key 6<br/>
+<br/>
+Add node at begin in LL with key:8, maxtillnow:8, nextptr= points to node with key 2<br/>
+<br/>
+Add node at begin in LL with key:7, maxtillnow:8, nextptr= points to node with key 7<br/>
+<br/>
+SO LL will look something like this<br/>
+<br/>
+(head)----&gt; (7,8,ptr)-----&gt;(8,8,ptr)-----&gt;(2,6,ptr)------&gt;(6,6,ptr)------&gt;(5,5,ptr)------&gt;(3,3,ptr)------&gt;(1,1,NULL).<br/>
+<br/>
+Finding max will just be now retriving the max field of the first node which will be done in O(1) time.</div></section><section><h4>Source solution 5 <small>(score: 0)</small></h4><a name="500529"></a><div itemprop="text"><p data-end="1387" data-start="1171">You can efficiently implement <strong data-end="1221" data-start="1201">getMax() in O(1)</strong> time because each node already stores the maximum value <strong data-end="1298" data-start="1278">up to that point</strong> in the stack. So retrieving the maximum is <strong data-end="1369" data-start="1342">just one pointer access</strong>, not a traversal.</p><p data-end="1387" data-start="1171"> </p></div></section><section><h4>Source solution 6 <small>(score: 0)</small></h4><a name="502312"></a><div itemprop="text"><p data-end="171" data-start="74">They say the stack is implemented using a <strong data-end="138" data-start="116">singly linked list</strong>, and <strong data-end="170" data-start="144">each node has 3 fields</strong>:</p><ol data-end="239" data-start="173"><li data-end="183" data-start="173"><p data-end="183" data-start="176"><code data-end="183" data-start="176">value</code></p></li><li data-end="193" data-start="184"><p data-end="193" data-start="187"><code data-end="193" data-start="187">next</code></p></li><li data-end="239" data-start="194"><p data-end="239" data-start="197"><strong data-end="239" data-start="197">one extra field to facilitate getMax()</strong></p></li></ol><p data-end="340" data-start="241">That extra field is specifically meant to store the <strong data-end="339" data-start="293">maximum value of the stack up to that node</strong>.</p><p data-end="366" data-start="342">So each node looks like:</p><pre data-end="401" data-start="368"> </pre><p><code>value | next | maxTillNow </code></p><p data-end="431" data-start="403">When you push a new element:</p><pre data-end="496" data-start="433"> </pre><p><code>newNode.maxTillNow = max(newNode.value, top.maxTillNow) </code></p><p data-end="576" data-start="498">So, at any moment, <strong data-end="575" data-start="517">the maximum of the entire stack is just top.maxTillNow</strong>.</p></div></section></div><p><a href="https://gateoverflow.in/377439" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

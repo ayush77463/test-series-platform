@@ -1,0 +1,21 @@
+<div><div id="playerQText"><p>Consider the following function $\textsf{parameterMystery}$ which takes three arguments and returns an integer.</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+#include&lt;stdio.h&gt;
+int parameterMystery(int *b, int *c, int a) {
+    (*b)++;
+    *c += 3;
+    a += 5;
+    return a;
+}
+
+int main() {
+    int a = 10;
+    int b = 200;
+    int c = 3000;
+    parameterMystery(&amp;a, &amp;b, c);
+    int d = parameterMystery(&amp;b, &amp;c, a);
+    printf("%d", d);
+    return 0;
+}
+</pre>
+<p>What will be the output printed by the above program?</p></div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><p><a href="https://gateoverflow.in/394560" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,13 @@
+<div><div id="playerQText"><p>Consider the following relation schema:</p>
+<div> </div>
+<div><img src="https://storage.googleapis.com/te8-prod-pb/56736/Autoupdate/test/QNI6433115/1769106900_11808_0.png"/></div>
+<div> </div>
+<div>What does the following SQL query return?<br/>
+Select distinct S.RollNo From Student S Where NOT EXISTS ((Select P.Pcode From Packages P)<br/>
+Minus (Select R.Pcode From Registers R Where R.RollNo = S.RollNo))</div></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><b>A.</b> RollNos of students who did not register for any of the packages.</span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>B.</b> RollNos of students who did not register for at least one package.</span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>C.</b> RollNos of students who registered for at least one package.</span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><b>D.</b> RollNos of students who registered for all the packages.</span></label></div><div class="psb-details"><p>(d)<br/>
+(Select P.Pcode From Packages P) → This selects Pcode of all the packages.<br/>
+(Select R.Pcode From Registers R Where R.RollNo = S.RollNo) → This selects Pcode of packages that belong to that particular student.<br/>
+Subtracting second from first will give, Pcode of packages that do not belong to that student. If<br/>
+this does not exist, then that student will be selected. We can say that a student is selected if there<br/>
+does not exist any package which does not belong to that student. Or, every package belongs to<br/>
+that student. Or, student who registered for all the packages.</p></div></div>

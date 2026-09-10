@@ -1,0 +1,21 @@
+<div><div id="playerQText"><p>Let $n \in \mathbf{N}$ be a natural number and let $\text{X} \subseteq \mathbf{N}$ be a subset with $n + 1$ elements.</p><p>Then which of the following is/are necessarily true ?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>there exist two distinct natural numbers $x, y \in \text{X}$ such that $x-y$ is divisible by $n.$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>there exist two distinct natural numbers $x, y \in \text{X}$ such that both $x, y$ are divisible by $n.$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>there exist two distinct natural numbers $x, y \in \text{X}$ such that $x + y$ is divisible by $n.$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>there exist two distinct natural numbers $x, y \in \text{X}$ such that $xy$ is divisible by $n.$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 27)</small></h4><a name="374923"></a><div itemprop="text">Take $n = 3 $ and $\text{X} = \{ 1,4,7,10 \}$<br/>
+<br/>
+Clearly, option B,C,D are false for this example.<br/>
+<br/>
+Option A is true.<br/>
+<br/>
+By the Pigeonhole Principle, if we have $n + 1$ natural numbers, then at least two of them must belong to the same congruence class modulo $n;$ in other words, they have the same reminder when you divide them by $n.$ So we have at least one pair $x, y$ such that $x = k_{1}n + r$ and $y = k_{2}n + r$ for some integers $k_{1}, k_{2}.$ Therefore $x - y = (k_{1} - k_{2})n$ which shows the desired result.</div></section><section><h4>Source solution 2 <small>(score: 10)</small></h4><a name="384396"></a><div itemprop="text"><p>Any array/set of size N contains elements with the remainder(after dividing by N) as {0,1…..(N-1)}, <strong>multiple copies of the same remainder are also possible.</strong></p>
+<p>Now 90% of observation is done.</p>
+<hr/>
+<p>In the question, it is given that we have (N+1) elements, which will result in any two elements (x,y) having the same remainder after dividing by N.</p>
+<p>x = k1*N + a</p>
+<p>y = K2*N + a</p>
+<p>Now if we take (x – y) ≈ (k1 – k2)*N → divisible by N.</p>
+<p>Option A is correct.</p></div></section><section><h4>Source solution 3 <small>(score: 4)</small></h4><a name="412035"></a><div itemprop="text"><p>those who have doubts watch : <a href="https://youtu.be/x2a05kJZ2xc?si=7TBwzvXlI8kkRJxH&amp;t=4457" rel="nofollow" target="_blank">https://youtu.be/x2a05kJZ2xc?si=7TBwzvXlI8kkRJxH&amp;t=4457</a>  (proof of option a)</p>
+<p>for option b : need not be remainder=0 same doesn’t guarantee =0;</p>
+<p>for option d : 5&amp;2 congruent to mod 8 but 5*+2=7is not divisible by 8</p>
+<p>for option d : 5&amp;2 congruent to mod 8 but 5*2=10 is not divisible by 8</p></div></section><section><h4>Source solution 4 <small>(score: 2)</small></h4><a name="506339"></a><div itemprop="text"><p data-path-to-node="20">Let $X \subseteq \mathbb{N}$ with $|X| = n + 1$. We consider remainders when elements are divided by $n$.</p><ul data-path-to-node="21"><li><p data-path-to-node="21,0,0">There are $n$ possible remainders modulo $n$: $\{0, 1, \dots, n-1\}$.</p></li><li><p data-path-to-node="21,1,0">Since we have $n+1$ elements (pigeons) and only $n$ possible remainders (holes), by the <b data-index-in-node="84" data-path-to-node="21,1,0">Pigeonhole Principle</b>, at least two distinct numbers $x, y \in X$ must have the same remainder modulo $n$.</p></li><li><p data-path-to-node="21,2,0">If $x \equiv y \pmod n$, then $n$ divides $(x - y)$.</p></li></ul><p data-path-to-node="22">Therefore, <b data-index-in-node="11" data-path-to-node="22">Option A</b> is necessarily true.</p></div></section><section><h4>Source solution 5 <small>(score: 1)</small></h4><a name="516390"></a><div itemprop="text">counter example for option B and D<br/>
+<br/>
+let n is any composite number ex:10<br/>
+<br/>
+X ={  any 11 prime numbers}</div></section></div><p><a href="https://gateoverflow.in/374922" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,21 @@
+<div><div id="playerQText"><p>Suppose, you have proposed an optimal algorithm which uses extra stack(s) to design a stack such that $\textsf{GetMinimum()}$ should be $O(1)$ for n number of elements.</p><p>Consider the following statements:</p><ul><li>$\text{S1} :$ Minimum number of extra stack(s) $: 1$</li><li>$\text{S2} :$ Time Complexity $: O(1)$</li><li>$\text{S3} :$ Space Complexity $: O(n)$</li></ul><p>Which of the following is/are correct?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>Both $\text{S1}$ and $\text{S2}$ are correct but not $\text{S3}$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Both $\text{S1}$ and $\text{S3}$ are correct but not $\text{S2}$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Both $\text{S2}$ and $\text{S3}$ are correct but not $\text{S1}$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$\text{S1, S2}$ and $\text{S3}$ are correct</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> D</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 15)</small></h4><a name="375902"></a><div itemprop="text"><p><strong>Objective : </strong>To implement a stack such that, along with normal stack operations, it can perform GetMinimun() in O(1), we can use extra stack(s).</p>
+<p>(We’ll try using only one extra stack (helper stack) to store current minimum for each element added)</p>
+<p><strong>push(x)</strong> – </p>
+<ul>
+<li>First push(x) in original stack, also push(x) in helper stack.</li>
+<li>For every subsequent push(x), check if x &lt;= top() of helper stack. If x is lesser or equal, then push(x) in both stacks else push(x) only in original stack.</li>
+</ul>
+<p><strong>pop()</strong> – </p>
+<ul>
+<li>temp = pop(), check if temp == top() of helper stack. If x is equal, then pop() from both stacks else do pop() from original stack only.</li>
+<li>For last pop(), pop() from both stacks.</li>
+</ul>
+<p><strong>GetMinimum()</strong> – </p>
+<ul>
+<li>return top() of helper stack.</li>
+</ul>
+<p>We’ve successfully achieved our objective.</p>
+<p>We’ve used only one helper stack. Thus, <strong>S1 is True.</strong></p>
+<p>Time complexity for GetMinimun(), push(), pop() is O(1). Thus, <strong>S2 is True.</strong></p>
+<p>In worst case, for every push(x) we’ve to also push(x) in helper stack. Thus,<strong> S3 is True.</strong></p>
+<p><strong>Answer :- D.</strong></p></div></section></div><p><a href="https://gateoverflow.in/375823" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

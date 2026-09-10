@@ -1,0 +1,18 @@
+<div><div id="playerQText">A company has been assigned a Class C IP address and decides to use $\mathbf{6}$ bits for subnetting.<br/>
+How many usable host addresses per subnet are available?</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> 2</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 5)</small></h4><a name="475962"></a><div itemprop="text">A Class C address has 8 bits for host addressing.<br/>
+<br/>
+If 6 bits are used for subnetting, only $8-6=2$ bits remain for host addresses.<br/>
+<br/>
+Total host addresses per subnet: $2^{2}=4$<br/>
+Usable host addresses $=2^{2}-2=2$<br/>
+<br/>
+Correct Answer: 2 usable host addresses per subnet</div></section><section><h4>Source solution 2 <small>(score: 1)</small></h4><a name="507536"></a><div itemprop="text">Answer 2<br/>
+Given class c network which means we will have 24bits for the network out of 32. Finally we are left out with 8bits(32-24=8). These 8bits will be host part.<br/>
+<br/>
+They also gave that 6 bits for subnetting. Subnetting means we need to borrow bits from the host.which means out of 8 bits left, we need to take 6bits for subnetting. So we are left with 2 bits. Finally we have 2 bits for host part.<br/>
+<br/>
+Now for 2 bits we can have 4 ip addresses. i.e,(2^2=4).<br/>
+<br/>
+From the total of 4 ip addresses usable addresses are only 2 because, we cant use network id(1st ip) and DBA(last ip) as host ip addresses so these 2 were also subtracted from 4 ip addresses.<br/>
+<br/>
+Finally the usable host addresses per subnet are only 2.</div></section></div><p><a href="https://gateoverflow.in/475961" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

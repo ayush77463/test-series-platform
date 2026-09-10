@@ -1,0 +1,20 @@
+<div><div id="playerQText">Consider the following relational schema and set of functional dependencies.<br/>
+<br/>
+$R(A, B, C, D, E)$ with functional dependencies $A B \rightarrow E$ and $D \rightarrow C$. Let $\mathrm{X}$ be the number of superkeys for this relation.<br/>
+<br/>
+Let $Y$ be the number of minimal superkeys for this relation. What is $\mathrm{X}+\mathrm{Y}?$</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Selected solution <small>(score: 9)</small></h4><a name="414608"></a><div itemprop="text">A key is a set of attributes which form a superkey and for which no subset is a superkey. In our example, $\{A, B, D\}$ is the only key.<br/>
+<br/>
+A superkey is a set of attributes $\mathrm{X}$ s.t. $X^{+}=$ all attributes.<br/>
+<br/>
+From the FDs above, we can derive:<br/>
+$$<br/>
+\begin{aligned}<br/>
+&amp; \{A, B, D\}^{+}=\{A, B, C, D\}^{+}=\{A, B, D, E\}^{+}=\{A, B, C, D, E\}^{+}=\{A, B, C, D, E\} \\<br/>
+&amp; \text { Hence, } \\<br/>
+&amp; \{A, B, D\},\{A, B, C, D\},\{A, B, D, E\} \text {, and }\{A, B, C, D, E\} \text { are all superkeys. }<br/>
+\end{aligned}<br/>
+$$</div></section><section><h4>Source solution 2 <small>(score: 12)</small></h4><a name="414659"></a><div itemprop="text"><p>( A B D) is only the candidate key <br/>
+so total no of super keys = 2^n where n is number of non prime attribute ( here n is C and E ) </p>
+<p><strong>X</strong> = no of super keys = 2^2 = 4 </p>
+<p><strong>Y</strong>= minimal super key is only 1 , i.e, candidate key ( A B D ) </p>
+<p>so X + Y = 4 + 1 = <strong>5</strong> </p></div></section><section><h4>Source solution 3 <small>(score: 0)</small></h4><a name="533919"></a><div itemprop="text"><p>$ABD$ is not present on RHS, hence $ABD$ is the $CK$ here as it is minimal $SK$ and can determine every attributes in $R$.</p><p>$\left( ABD\right)^+ \Rightarrow \left( ABCDE\right)$</p><p>Now, Superkey is the supersets of $CK$.</p><hr/><p>$\therefore$ $\left(ABD \ldots. \ldots \right) \Rightarrow$ 1 x 2 x 2.  </p><p>($\because$ ABD must be present and C,E have 2 choices each i.e. can be present or not)</p><p>$\therefore$ $X$ = No. of superkeys in a relation $\Rightarrow$ 4.</p><p>   $Y$ = minimal $SK$ i.e. $CK$ = $ABD$ $\Rightarrow$ 1.</p><p><br/><span style="color:#f1c40f;">$\therefore$ $X$ $+$ $Y$ = $4$ $+$ $1$ $\Rightarrow$ 5.</span></p><p><br/> </p></div></section></div><p><a href="https://gateoverflow.in/414607" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

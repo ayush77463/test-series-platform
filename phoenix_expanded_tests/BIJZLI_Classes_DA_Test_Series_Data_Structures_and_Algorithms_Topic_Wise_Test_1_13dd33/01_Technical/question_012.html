@@ -1,0 +1,19 @@
+<div><div id="playerQText"><p>Consider the following program. printlist() is a function that takes the head of a linked list and prints all nodes values separated by comma. Node can be assumed to be declared as class Node.</p><pre class="prettyprint linenums lang-python" data-pbcklang="python" data-pbcktabsize="4">def insert1(head, data):
+    new_node = Node(data)
+    new_node.next = head
+    head = new_node
+
+def insert2(head_ref, data):
+    new_node = Node(data)
+    new_node.next = head_ref[0]
+    head_ref[0] = new_node
+
+# create a linked list 1-&gt;2-&gt;3-&gt;4-&gt;5 and head points to the first node.
+head = insert1(head, 9)
+printlist(head)  # Line X
+
+# The list is restored to its initial state
+head_ref = [head]
+insert2(head_ref, 9)
+printlist(head_ref[0])  # Line Y
+</pre><p>Which of the following is/are true about the above program?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>Line $\text{X}$ prints $9,1,2,3,4,5$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>Line $\text{Y}$ prints $9,1,2,3,4,5$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>Line $\text{X}$ prints $1,2,3,4,5$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>Line $\text{Y}$ prints $1,2,3,4,5$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 4)</small></h4><a name="434027"></a><div itemprop="text"><p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=8434499007956816"/></p></div></section><section><h4>Source solution 2 <small>(score: 2)</small></h4><a name="500686"></a><div itemprop="text"><p><strong>insert_1(head, data)</strong></p><p><strong data-end="274" data-start="244">This does NOT return head.</strong></p><p>It just reassigns the local variable <code data-end="320" data-start="314">head</code> inside the function.</p><p>Python passes references <strong data-end="381" data-start="369">by value</strong>, so the caller’s <code data-end="405" data-start="399">head</code> is unchanged unless returned.</p><p>head = insert1(head, 9) = None</p><p><meta/>Thus <strong data-end="554" data-start="544">Line X</strong> prints <strong data-end="573" data-start="562">nothing</strong> (or raises error if printlist isn't null-safe).</p><hr/><p><strong>insert_2(head_ref, data)</strong></p><p><meta/>Here <code data-end="801" data-start="791">head_ref</code> is a <strong data-end="835" data-start="807">list containing the head</strong>:</p><p>head_ref = [head]</p><p><meta/>So modifying <code data-end="891" data-start="878">head_ref[0]</code> modifies the real head.</p><p data-end="995" data-start="962">insert2(head_ref, 9)</p><p data-end="995" data-start="962">correctly inserts 9 at the front.</p><p data-end="995" data-start="962"><strong data-end="1070" data-start="1052">Line Y prints:</strong></p><p data-end="995" data-start="962"><code data-end="1091" data-start="1073">9, 1, 2, 3, 4, 5</code></p></div></section></div><p><a href="https://gateoverflow.in/434002" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

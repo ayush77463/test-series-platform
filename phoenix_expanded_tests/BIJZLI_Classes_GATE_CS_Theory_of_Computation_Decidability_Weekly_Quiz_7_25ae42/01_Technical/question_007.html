@@ -1,0 +1,25 @@
+<div><div id="playerQText"><p>Here is the state diagram of a simple TM, where $\Sigma=\{0,1\}$ and $\Gamma=\{0,1, x, \#, B\}$. The accept state is $q_{a c c}$. Any transition not shown in the diagram is assumed to go to the reject state, $q_{\text {rej }}$<br/> </p><p style="text-align:center"><img alt="" height="356" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=18039422311133665431" width="450"/></p><p>Each step of the Turing machine first reads the symbol on the cell of the tape under the head. Depending on the symbol and the current state of the controller, it then</p><ul><li>(optionally) writes a new symbol at the current tape position,<br/> </li><li>moves either left or right, and<br/> </li><li>(optionally) changes to a new state.</li></ul><p>For example, the following transition is taken if the controller is in state $q$ and the symbol under the read head is a. It replaces the b with the character c and then moves right, switching the controller to the state $r$.<br/>$$<br/>q \quad \mathrm{~b} \rightarrow \mathrm{c}, R \quad r<br/>$$</p><p>Which of the following statements is/are false?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>The string $000111$ is accepted by TM<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>TM enters into an infinite loop on input $00111$<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>The language recognized by TM is $\{0^n 1^m \mid n,m \geq 1\}$<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>TM rejects the string $0011$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 0)</small></h4><a name="536808"></a><div itemprop="text">The language of Turing Machine is $\{ 0^n1^n \mid n,m \ge1 \}$<br/>
+<br/>
+A. TRUE<br/>
+<br/>
+B. FALSE<br/>
+$$\text{B}q_0{00111} \\<br/>
+\vdash x q_1 0111 \\<br/>
+\vdash x0 q_1 11 \\<br/>
+\vdash x0 q_2 \#11 \\<br/>
+\vdash x q_2 0\#11 \\<br/>
+\vdash q_2 x0\#11 \\<br/>
+\vdash x q_0 0\#11 \\<br/>
+\vdash xx q_1 \#11 \\<br/>
+\vdash xx\# q_1 11 \\<br/>
+\vdash xx\# q_2 \#1 \\<br/>
+\vdash xx q_2 \#\#1 \\<br/>
+\vdash x q_2 x\#\#1 \\<br/>
+\vdash xx q_0 \#\#1 \\<br/>
+\vdash xx\# q_3 \#1 \\ <br/>
+\vdash xx\#\# q_3 1 \\<br/>
+\vdash HALT (Reject)$$<br/>
+<br/>
+C. FALSE since $\{ 0^n1^n \mid n,m \ge1 \}$ <br/>
+<br/>
+D. FALSE since $000111 \in L(M)$</div></section></div><p><a href="https://gateoverflow.in/531160" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

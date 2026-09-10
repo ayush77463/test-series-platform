@@ -1,0 +1,23 @@
+<div><div id="playerQText"><p>Assume a system with:</p><ul><li>$8$-bit memory addresses<br/> </li><li>direct-mapped cache<br/> </li><li>$2$-byte cache block size<br/> </li><li>$4$ cache lines</li></ul><p>The following memory operations (R: read, W : write) are performed. Addresses are specified in base-$2$.<br/><br/>1. R$00101010$<br/><br/>2. W$00101011$<br/><br/>3. R$11001100$<br/><br/>4. R$11001010$<br/><br/>5. R$11001011$<br/><br/>6. W$00111101$<br/><br/>7. R$00111100$<br/><br/>8. W$00101100$<br/><br/>Each operation above is either a hit or a miss, which indicates whether the data is found in the cache or not. All cache lines are initially empty.<br/><br/>What is the total number of cache misses that occur during this sequence?</p></div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 1)</small></h4><a name="488134"></a><div itemprop="text">Number of byte offset bits = 1<br/>
+<br/>
+Number of index bits = 2<br/>
+<br/>
+Number of tag bits = 5<br/>
+<br/>
+Address format = [tag (5 bits)][index (2 bits)][offset (1 bit)]<br/>
+<br/>
+1. R 00101010 - Compulsory Miss, Maps to line 1<br/>
+<br/>
+2. W00101011 - Hit<br/>
+<br/>
+3. R11001100 - Compulsory Miss, Maps to line 2<br/>
+<br/>
+4. R11001010 - Compulsory Miss, Maps to line 1<br/>
+<br/>
+5. R11001011 - Hit<br/>
+<br/>
+6. W 00111101 - Compulsory Miss, Maps to line 2<br/>
+<br/>
+7. R 00111100 - Hit<br/>
+<br/>
+8. W00101100 - Compulsory Miss, Maps to line 2</div></section></div><p><a href="https://gateoverflow.in/488133" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

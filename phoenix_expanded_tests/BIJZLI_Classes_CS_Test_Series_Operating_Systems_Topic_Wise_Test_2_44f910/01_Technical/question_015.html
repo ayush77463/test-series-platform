@@ -1,0 +1,12 @@
+<div><div id="playerQText">Four processes $\text{A, B, C, D}$ are running concurrently using a shared variable counter which is initialized to zero.
+Processes $\text{A}$ and $\text{B}$ read count from memory, increment it by one and store back into memory and terminates.
+Processes $\text{C}$ and $\text{D}$ read count from memory and decrement it by two and store it back into memory and terminates.
+To synchronize the execution of the $4$ processes, a semaphore $\text{S}$ is used which is initialized to $2.$ See the table below.
+$$\begin{array}{|l|l|l|l|}
+\hline \text{Process A} &amp; \text{Process B} &amp; \text{Process C} &amp; \text{Process D} \\
+\hline \textsf{WAIT (S)} &amp; \textsf{WAIT (S)} &amp; \textsf{WAIT(S)} &amp; \textsf{WAIT(S)} \\
+\textsf{Read (count)} &amp; \textsf{Read(count)} &amp; \textsf{Read(count)} &amp; \textsf{Read(count)} \\
+\textsf{count=count+1} &amp; \textsf{count=count+1} &amp; \textsf{count=count-2} &amp; \textsf{count=count-2} \\
+\textsf{Write (count)} &amp; \textsf{Write (count)} &amp; \textsf{Write (count)} &amp; \textsf{Write (count)} \\
+\textsf{SIGNAL (S)} &amp; \textsf{SIGNAL (S)} &amp; \textsf{SIGNAL (S)} &amp; \textsf{SIGNAL (S)} \\ \hline\end{array}$$
+If the maximum and minimum possible values of “count” after all processes complete execution are $\text{X, Y}$ respectively then $\text{X – Y}$ is ________</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> 6</p><p><a href="https://gateoverflow.in/384364" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,12 @@
+<div><div id="playerQText"><p>You are given the following structure for a singly linked list where each node contains a dynamically allocated string using malloc:</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">struct node {
+    char *s;
+    struct node *next;
+};
+</pre><p><br/>You are to implement the function <strong>free_linked_list</strong>, which deallocates the entire linked list - including each node and the string stored in it - without causing memory leaks or undefined behavior.<br/> </p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">void free_linked_list(struct node *lst) {
+    if (lst = NULL) return;
+    
+    Line 1:________________________
+    Line 2:________________________
+    Line 3:________________________
+    
+}</pre><p><strong>Which of the following options correctly fills Line 1, Line 2, and Line 3?</strong></p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>free(lst  $-$$&gt;$s)$;$<br/>    free_linked_list(lst $-$$&gt;$next)$;$ <br/>    free(last)$;$<br/></p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>free_linked_list(lst $-$$&gt;$next)$;$<br/>    free(lst$-$$&gt;$s)$;$<br/>    free(last)$;$<br/></p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>free(lst)$;$<br/>    free_linked_list(lst $-$$&gt;$next)$;$<br/>    free(lst$-$$&gt;$s)$;$<br/></p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>free(lst)$;$<br/>    free(lst$-$$&gt;$s)$;$<br/>    free_linked_list(lst $-$$&gt;$next)$;$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><p><a href="https://gateoverflow.in/475367" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

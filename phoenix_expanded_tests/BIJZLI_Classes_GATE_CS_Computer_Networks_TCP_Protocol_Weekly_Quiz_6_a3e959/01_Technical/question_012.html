@@ -1,0 +1,6 @@
+<div><div id="playerQText"><p>Alice is sending data to Bob over a TCP (Transmission Control Protocol) connection in the congestion avoidance (Additive Increase, Multiplicative Decrease) phase.</p><ul><li>Maximum Segment Size (MSS) = $100$ bytes<br/> </li><li>Current Congestion Window (CWND) $=1000$ bytes<br/> </li><li>Alice sends a packet with sequence number $801$, and Bob replies with Acknowledgment $(A C K)=901$.</li></ul><p>What will be the updated Congestion Window (CWND) after this acknowledgement?</p></div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 7)</small></h4><a name="488833"></a><div itemprop="text">In congestion avoidance, the congestion window increases by one MSS ( $100$ bytes) after all $1000$ bytes in the current window are acknowledged.<br/>
+<br/>
+This means: if $1000$ bytes acknowledged $\rightarrow$ CWND increases by $100$ bytes.<br/>
+So, if only $100$ bytes are acknowledged (as in this ACK), the increase is $(100/1000)$ of $100$ bytes $=10$ bytes.<br/>
+<br/>
+Hence, new CWND $= 1000 + 10 = 1010$ bytes.</div></section></div><p><a href="https://gateoverflow.in/488832" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

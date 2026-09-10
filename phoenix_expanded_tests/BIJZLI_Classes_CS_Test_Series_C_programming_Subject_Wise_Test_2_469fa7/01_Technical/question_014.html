@@ -1,0 +1,11 @@
+<div><div id="playerQText"><p>What will be the output of the following C program?</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">#include &lt;stdio.h&gt;
+int fun(int *a, int i) {
+    return a[i] + i;
+}
+int main() {
+    int arr[] = {10, 20, 30, 40};
+    int i = 1;
+    printf("%d\n", fun(arr, i++) + fun(arr, ++i));
+    return 0;
+}
+</pre></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$6$<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$63$<br/></p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>Undefined Behavior<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$60$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C</p><p><a href="https://gateoverflow.in/475354" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

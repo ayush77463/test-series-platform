@@ -1,0 +1,7 @@
+<div><div id="playerQText"><p>In α – β pruning, a MIN node has an inherited α value of 15 and its own β value is currently 18.<br/>
+If it finds a child with utility 16, what happens next?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><b>A.</b> The node updates β to 15 and prunes.</span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>B.</b> The node updates β to 16 and prunes.</span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>C.</b> The node prunes immediately because the utility 16 is greater than α = 15.</span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><b>D.</b> The node updates β to 16 and continues searching its remaining children.</span></label></div><div class="psb-details"><p>(d)<br/>
+At MIN node, the value is update as β = min (current β, child value).<br/>
+The MIN node update β to min (18, 16) = 16.<br/>
+Pruning occurring only if a α ≥ β.<br/>
+Here, 15 &gt; 16 (false).<br/>
+So, pruning therefore, the MIN node update β to 16 and continue evaluating other children.</p></div></div>

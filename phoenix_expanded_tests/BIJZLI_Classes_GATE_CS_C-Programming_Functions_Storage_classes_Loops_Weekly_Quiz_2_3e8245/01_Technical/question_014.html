@@ -1,0 +1,67 @@
+<div><div id="playerQText"><p>Consider the following two .$c$ files which both include the same $.h$ file:</p><p><img alt="" height="410" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=10746269507857044941" width="554"/></p><p><br/>When compiled, linked, and executed, the following output results:<br/>$x = 1 \; y = 2\; z = 3\; w = 4\; v = 5$<br/>Assuming that this program compiled and linked successfully, and based on the output shown above, add static and/or extern modifiers to the blank lines $(1)$ through $(10)$.<br/><br/>Leave them blank if neither modifier would be appropriate.<br/><br/>For example, if we say line $(2)$ is static then we consider line $(2)$ as $\text{“static int x”}$. Or if we say line $(9)$ is empty then we treat line $9$ as $\text{“int w = 4”}$.</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><br/>Line$(1)$ – empty<br/>Line$(2)$ - static<br/>Line$(3)$ - empty<br/>Line$(4)$ - extern<br/>Line$(5)$ – empty<br/>Line$(6)$ - empty<br/>Line$(7)$ - empty<br/>Line$(8)$ - static<br/>Line$(9)$ - empty<br/>Line$(10)$ - static</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><br/>Line$(1)$ – static<br/>Line$(2)$ - static<br/>Line$(3)$ - extern<br/>Line$(4)$ - empty<br/>Line$(5)$ – extern<br/>Line$(6)$ - empty<br/>Line$(7)$ - extern<br/>Line$(8)$ - static<br/>Line$(9)$ - empty<br/>Line$(10)$ - static</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><br/>Line$(1)$ – static<br/>Line$(2)$ - static<br/>Line$(3)$ - empty<br/>Line$(4)$ - empty<br/>Line$(5)$ – empty<br/>Line$(6)$ - empty<br/>Line$(7)$ - empty<br/>Line$(8)$ - static<br/>Line$(9)$ - empty<br/>Line$(10)$ - static</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><br/>Line$(1)$ – empty<br/>Line$(2)$ - static<br/>Line$(3)$ - empty<br/>Line$(4)$ - empty<br/>Line$(5)$ – extern<br/>Line$(6)$ - empty<br/>Line$(7)$ - empty<br/>Line$(8)$ - static<br/>Line$(9)$ - empty<br/>Line$(10)$ - static</span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Selected solution <small>(score: 14)</small></h4><a name="375174"></a><div itemprop="text"><p><strong>(1)</strong> Needs to be static, or else linking fails due to 2 conflicting strong symbols ‘inc’ with an “already defined” error</p>
+<p><strong>(2)</strong> x must be static. If it weren’t, and a.c and b.c shared the same x, its value would be 2, not 1.</p>
+<p><strong>(3)</strong> y should be extern (it must be shared between a.c and b.c, else its value wouldn’t be 2.) However, leaving it without modifier works also (For what its worth, int y; followed by int y = 1; compiles and the strong definition is used.) It cannot be static.</p>
+<p><strong>(4)</strong> z’s modifier must be blank so that ‘z’ becomes a common symbol (shared, but weak). If extern were used, z would be nowhere defined (undefined reference error). If static were used, it would have the value 4, not 3. Note that defining ‘z’ in a header file is generally considered bad practice.</p>
+<p><strong>(5)</strong> Should be extern (or left blank, which has identical semantics for functions.) If it were static, ‘b’ would be undefined in a.c</p>
+<p><strong>(6)</strong> Must be blank – static would conflict with the earlier declaration of y in the header file. Extern, which declares a variable, is incompatible with an initialization, which can only be used with a definition.</p>
+<p><strong>(7)</strong> Like (3), can be extern or blank. Note that neither choice is good design. If extern, the declaration should appear in a header. If blank, the definition is redundant (and will be dominated by b.c’s strong definition of w.</p>
+<p><strong>(8)</strong> Must be static since the value printed is 5 – a.c has its own copy of ‘v’</p>
+<p><strong>(9)</strong> Must be blank so that ‘w’ is defined globally. If static, a.o would have an resolved reference. Like (6), you cannot use extern with a definition.</p>
+<p><strong>(10)</strong> Could be blank or static. b.c could operate on a global symbol for ‘v’, or have a local copy – either way, it will not affect the output. Like (9), it cannot be extern.</p>
+<p> </p>
+<p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=2523939464336124695"/></p></div></section><section><h4>Source solution 2 <small>(score: 12)</small></h4><a name="373159"></a><div itemprop="text"><p>The preprocessor generates a modified version of the source code, which includes the content of the header files and the values of the macros. This happens prior to compilation. <br/>
+<br/>
+In the given source code, after the preprocessing stage, the contents of “a.h” will be available to both “a.c” and “b.c”.  </p>
+<p>Line (1): ___ int inc (int x) { .. };<br/>
+This has to be <strong>Static</strong>.  Since this is inside header file, it will be copied into the modified source code, before compilation. So there will be two copies of the same function, one in each file.<br/>
+If we have it Empty or Extern, then during the linking process, Linker will not be able to distinguish the two functions and it will result in ambiguity / name conflict. <br/>
+So, if we have it as static, then we are making sure this function is not visible for linking. </p>
+<p>Line (2): ___ int x;<br/>
+This cannot be extern because there is no other definition anywhere.<br/>
+This may be <strong>Static or Global</strong>. During execution, the value of x remains unaffected, this is because both “a.c” and “b.c” will be working with its own version of “a.h”.</p>
+<p>Line (3): ___ int y;<br/>
+In “a.c”,  y is declared globally in Line (6) and assigned a value 1.  So, line (3) has to be <strong>extern</strong> to avoid conflicts.<br/>
+During execution, the value of y changes from 1 to 2, this happens because call to b() increments y. From “b.c” point of view, y is declared as extern, which refers to the definition at Line(6) in “a.c”. </p>
+<p>Line (4): ___ int z;<br/>
+This cannot be extern because there is no other definition anywhere.<br/>
+This cannot be static, because we know static variables are not available for linking. But here, we see the value of z is made 4 by “a.c” and next it is decremented by “b.c”, and final result is 3. For this to happen, z must be <strong>global (empty).</strong></p>
+<p>Line (5): ___ void b(void);<br/>
+Function void b(void) is being used externally inside of “a.c”  while it’s definition is in “b.c”. For the declaration, we may have it as <strong>Extern or Empty.</strong> </p>
+<p>Line (6): ___ int y = 1;<br/>
+This has to be <strong>Global (empty)</strong>, since Line (3) is extern.</p>
+<p>Line (7): ___ int w;<br/>
+The value of w is defined in “b.c” even though it is being used in “a.c”. So, it has to be declared as <strong>extern.</strong></p>
+<p>Line (8): ___ int v=5;<br/>
+The variable v in “a.c” is initialized to 5, and is not affected by b(). So it must be declared as <strong>Static.</strong></p>
+<p>Line (9): ___ int w=4;<br/>
+The variable w is being initialized here, which is being referred externally by “a.c”. So it must be <strong>global (empty).</strong>   </p>
+<p>Line (10): ___ int v=5;<br/>
+The variable v in “b.c” is independent of v in “a.c”. So it may be declared as <strong>Static or Global.<br/>
+<br/>
+Answer: B</strong><br/>
+ </p></div></section><section><h4>Source solution 3 <small>(score: 7)</small></h4><a name="373160"></a><div itemprop="text"><p><strong>Answer : B</strong><br/>
+1. <strong>static</strong> - function definition, cannot be left empty or made extern, so as to avoid name conflict.<br/>
+2. <strong>static</strong> - from the result we can conclude both x's are different in file a.c and b.c<br/>
+3. <strong>extern</strong> - since y is defined in file a.c and is being used by function in file b.c (from output we can conclude it)<br/>
+4. <strong>empty </strong>- it can’t be made extern since there’s no other definition of z and will cause undefined reference error. it can’t be made static also since it is being used in file b.c (from output we can conclude it)<br/>
+5. <strong>extern/empty</strong> - function declaration<br/>
+6. <strong>extern/empty</strong> - must not be made static since y is being used by another file b.c<br/>
+7. <strong>extern</strong> - since w is defined in file b.c<br/>
+8. <strong>static</strong> - since this v is not same as that of file b.c<br/>
+9. <strong>extern/empty</strong> - must not be made static since w is being used by another file a.c<br/>
+10. <strong>static</strong> - since this v is not same as that of file a.c</p>
+<p>In 6 and 9, we can also use extern because when used with definitions extern also creates memory for that variable, but compiler will give warning.</p>
+<p>Answer :- <strong>B</strong></p></div></section><section><h4>Source solution 4 <small>(score: 2)</small></h4><a name="428354"></a><div itemprop="text">option elimination at time of exam is best i think.<br/>
+<br/>
+since 'w' need to be  4<br/>
+<br/>
+There is only one way to fullfill this <br/>
+<br/>
+Line(7) should be extern and only option B fullfill this  so all others can be eliminated</div></section><section><h4>Source solution 5 <small>(score: 1)</small></h4><a name="477974"></a><div itemprop="text">A quick lookover <br/>
+when you see b.c line 7.<br/>
+we want w to be 4 and this line is fullfilling our case.<br/>
+so just , extern line 7.<br/>
+no other option matches .<br/>
+so B .<br/>
+<br/>
+This was luck, if not , go systematic.</div></section></div><p><a href="https://gateoverflow.in/373090" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

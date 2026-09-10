@@ -1,0 +1,55 @@
+<div><div id="playerQText"><p>Let relation $R(A, B, C, D)$ satisfy the following functional dependencies:<br/>$A \rightarrow B, B \rightarrow C, C \rightarrow A$<br/>Call this set S1. A different set S2 of functional dependencies is equivalent to S1 if exactly the same FDs follow from S1 and S2. Which of the following sets of FDs is equivalent to the set above?<br/> </p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\mathrm{B} \rightarrow \mathrm{A}, \mathrm{B} \rightarrow \mathrm{C}, \mathrm{C} \rightarrow \mathrm{B}$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\mathrm{A} \rightarrow \mathrm{BC}, \mathrm{C} \rightarrow \mathrm{AB} $</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\mathrm{A} \rightarrow \mathrm{BC}, \mathrm{B} \rightarrow \mathrm{AC} $</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\mathrm{C} \rightarrow \mathrm{B}, \mathrm{B} \rightarrow \mathrm{A}, \mathrm{A} \rightarrow \mathrm{C}$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Selected solution <small>(score: 10)</small></h4><a name="429578"></a><div itemprop="text">To determine which set of functional dependencies (FDs) is equivalent to \( R \):<br/>
+<br/>
+\( R: \{ A \to B, B \to C, C \to A \} \)<br/>
+<br/>
+               \( A^+ = \{ A, B, C \} \)<br/>
+<br/>
+               \( C^+ = \{ C, A, B \} \)<br/>
+<br/>
+               \( B^+ = \{ B, C, A \} \)<br/>
+<br/>
+We compare the closures of each attribute \( A, B, \) and \( C \) under the given sets of FDs.<br/>
+<br/>
+Option A: \( \{ B \to A, B \to C, C \to B \} \)<br/>
+<br/>
+              \( B^+ = \{ B, A, C \} \)<br/>
+<br/>
+              \( C^+ = \{ C, B, A \} \)<br/>
+<br/>
+              \( A^+ = \{ A \} \)<br/>
+<br/>
+              Not equivalent because \( A^+ \neq \{ A, B, C \} \).<br/>
+<br/>
+Option B: \( \{ A \to BC, C \to A \} \)<br/>
+<br/>
+               \( A^+ = \{ A, B, C \} \)<br/>
+<br/>
+               \( B^+ = \{ B \} \)<br/>
+<br/>
+                \( C^+ = \{ C, A, B \} \)<br/>
+<br/>
+               Not equivalent because \( B^+ \neq \{ B, C, A \} \).<br/>
+<br/>
+Option C: \( \{ A \to BC, B \to AC \} \)<br/>
+<br/>
+                \( A^+ = \{ A, B, C \} \)<br/>
+<br/>
+                \( B^+ = \{ B, A, C \} \)<br/>
+<br/>
+                \( C^+ = \{ C \} \)<br/>
+<br/>
+                 Not equivalent because \( C^+ \neq \{ C, A, B \} \).<br/>
+<br/>
+Option D: \( \{ C \to B, B \to A, A \to C \} \)<br/>
+<br/>
+               \( C^+ = \{ C, B, A \} \)<br/>
+<br/>
+               \( B^+ = \{ B, A, C \} \)<br/>
+<br/>
+               \( A^+ = \{ A, B, C \} \)<br/>
+<br/>
+                Equivalent because all closures match \( R \).<br/>
+<br/>
+Therefore, Option D is equivalent to \( R \):<br/>
+<br/>
+\[ \{ C \to B, B \to A, A \to C \} \]</div></section><section><h4>Source solution 2 <small>(score: 2)</small></h4><a name="429221"></a><div itemprop="text"><p><strong>Detailed Video Solution:</strong> <a href="https://youtu.be/vBA71RvWLYE" rel="nofollow" target="_blank">https://youtu.be/vBA71RvWLYE</a></p></div></section></div><p><a href="https://gateoverflow.in/429197" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

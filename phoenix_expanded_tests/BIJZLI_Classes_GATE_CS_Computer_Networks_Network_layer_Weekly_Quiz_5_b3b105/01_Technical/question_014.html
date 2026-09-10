@@ -1,0 +1,43 @@
+<div><div id="playerQText"><p>We can think of the network as a tree, with the video server at the root and the one million subscribers $\left(10^{6}\right)$ at the leaves. Assuming that the tree has degree four (i.e., each router in the tree connects to four routers closer to the leaves), then roughly how many routers does a packet pass through from the root to each subscriber?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$2$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$15$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$10$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$20$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 2)</small></h4><a name="479630"></a><div itemprop="text">Let the depth of the tree (i.e., the number of routers a packet passes through from the root to a leaf) be $h$. At each level of the tree, the number of nodes grows as:<br/>
+<br/>
+$$<br/>
+\text { Number of leaf nodes }=4^{h}<br/>
+$$<br/>
+<br/>
+We are told:<br/>
+<br/>
+$$<br/>
+4^{h} \approx 10^{6}<br/>
+$$<br/>
+<br/>
+Taking logarithm base 4 on both sides:<br/>
+<br/>
+$$<br/>
+h=\log _{4}\left(10^{6}\right)<br/>
+$$<br/>
+<br/>
+Using the change of base formula:<br/>
+<br/>
+$$<br/>
+h=\frac{\log _{10}\left(10^{6}\right)}{\log _{10}(4)}=\frac{6}{\log _{10}(4)}<br/>
+$$<br/>
+<br/>
+We know:<br/>
+<br/>
+$$<br/>
+\log _{10}(4)=\log _{10}\left(2^{2}\right)=2 \cdot \log _{10}(2) \approx 2 \cdot 0.3010=0.602<br/>
+$$<br/>
+<br/>
+So:<br/>
+<br/>
+$$<br/>
+h \approx \frac{6}{0.602} \approx 9.97 \approx 10<br/>
+$$<br/>
+<br/>
+Thus, the number of routers a packet passes through from the root to a subscriber is approximately: $10$</div></section><section><h4>Source solution 2 <small>(score: 1)</small></h4><a name="499168"></a><div itemprop="text">10^6  ~ 2^20<br/>
+<br/>
+(2^2)^x = 2^20<br/>
+<br/>
+=&gt; (2^2)^x = (2^2)^10<br/>
+<br/>
+=&gt;   x = 10</div></section><section><h4>Source solution 3 <small>(score: 0)</small></h4><a name="524220"></a><div itemprop="text"><p><img alt="" height="213" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=14696547888251243558" width="698"/>More Accurate Answer will be <br/><br/><img alt="" src="denied:blob:https://gateoverflow.in/09f71d8d-0cb4-446d-9de1-796474fd51d6"/></p></div></section></div><p><a href="https://gateoverflow.in/479629" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

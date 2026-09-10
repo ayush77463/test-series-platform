@@ -1,0 +1,26 @@
+<div><div id="playerQText"><p>A $3$-input majority gate is defined by the logic function $M(a,b,c)=ab+bc+ca$. Which one of the following gates is represented by the function $M(\overline{M(a,b,c)}, M(a,b,\overline{c}),c)$?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$3$-input NAND gate</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$3$-input XOR gate</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$3$-input NOR gate</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$3$-input XNOR gate</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Selected solution <small>(score: 27)</small></h4><a name="412645"></a><div itemprop="text"><p>Given function $M(a,b,c) = ab+bc+ca$</p>
+<p>$Let,\; X=\overline{M(a,b,c)} = \overline{(ab+bc+ca)} = (\overline{a} +\overline{b})(\overline{b}+\overline{c})(\overline{c}+\overline{a})=\overline{a}\;\overline{b}+\overline{b}\;\overline{c}+\overline{c}\;\overline{a}$</p>
+<p>$Y=M(a,b,\overline{c})=ab+b\overline{c}+\overline{c}a$</p>
+<p>$\therefore M(\overline{M(a,b,c)},M(a,b,\overline{c}),c)=M(X,Y,c)=XY+Yc+cX$</p>
+<p>$XY = (\overline{a}\;\overline{b}+\overline{b}\;\overline{c}+\overline{c}\;\overline{a})(ab+b\overline{c}+\overline{c}a)=a\overline{b}\overline{c}+\overline{a}b\overline{c}$</p>
+<p>$Yc=(ab+b\overline{c}+\overline{c}a)c=abc$</p>
+<p>$cX=c(\overline{a}\;\overline{b}+\overline{b}\;\overline{c}+\overline{c}\;\overline{a}) = \overline{a}\overline{b}c$</p>
+<p>So, $M(X,Y,c)= a\overline{b}\overline{c}+\overline{a}b\overline{c}+abc+\overline{a}\overline{b}c$</p>
+<p>These expression matches with $\text{3-input XOR}$ gate output below:</p>
+<p style="text-align:center"><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=10311831970196317381"/></p>
+<p>$\color{Green}Ans: B$</p></div></section><section><h4>Source solution 2 <small>(score: 1)</small></h4><a name="429794"></a><div itemprop="text"><p><strong>Method-1 : </strong>Draw truth table for M(M'(a,b,c),M(a,b,c'),c). But it will take long.</p><p><strong>Method-2 :</strong> Try some random inputs to judge behavior of the circuit-:<br/> I/P                O/P</p><p>000                 0</p><p>111                 1</p><p>3-input nand gate, nor gate, xnor gate are not agreeing with this behavior. Thus the only option left is XOR gate.</p><p><strong>NOTE-:</strong></p><p>XOR : Odd 1's detector<br/>XNOR : Even 1's detector</p></div></section><section><h4>Source solution 3 <small>(score: 0)</small></h4><a name="428852"></a><div itemprop="text">After simplification - abc+a'b'c+a'bc'+ab'c'<br/>
+<br/>
+See in terms of minterms - 111,001,010,100 =&gt; Function is 1 when there is odd no. of 1s =&gt; 3 i/p XOR gate</div></section><section><h4>Source solution 4 <small>(score: 0)</small></h4><a name="451642"></a><div itemprop="text"><figure class="image" style="float:left"><img alt="" height="1280" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=17381923275938452697" width="1009"/><figcaption>Answer for question  Caption</figcaption></figure><p> </p></div></section><section><h4>Source solution 5 <small>(score: 0)</small></h4><a name="472635"></a><div itemprop="text">Finding better way<br/>
+we know M is majority function<br/>
+so atleast two 1's gives us M=1<br/>
+now take 110(even number of 1's) and 100(odd number of 1's) as hit and trial cases.<br/>
+<br/>
+A=taking 110 to find<br/>
+110 gives M=1 so M'=0 and M(a,b,c')=M(1,1,1)=1 and c=0<br/>
+so we have M(0,1,0)=gives us 0 {this is hinting us either xor or nor,reason being xor is odd function while xnor is 1 when even 0's}<br/>
+<br/>
+now take B=100(odd number of 1 we are taking means if our expression is nor we will get 0 and if xor we will get 1}<br/>
+So M(1,0,0)=M(0,1,0) which gives us what 1 <br/>
+hence answer is xor<br/>
+<br/>
+ </div></section><section><h4>Source solution 6 <small>(score: 0)</small></h4><a name="504170"></a><div itemprop="text"><p data-end="132" data-start="79"><strong data-end="92" data-start="79">XNOR gate</strong> and <strong data-end="114" data-start="97">XNOR function</strong> are not the same.</p><p data-end="292" data-start="137">An <strong data-end="153" data-start="140">XNOR gate</strong> is simply the logical complement of an XOR gate <strong data-end="226" data-start="202">with the same fan-in</strong>.<br/><br/>for more context: </p><p><strong>3 Inputs XNOR gate, Complete Analysis:</strong> <a href="https://youtu.be/uAadNn38oFo" rel="nofollow" target="_blank" title="">https://youtu.be/uAadNn38oFo</a> </p></div></section></div><p><a href="https://gateoverflow.in/412478" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

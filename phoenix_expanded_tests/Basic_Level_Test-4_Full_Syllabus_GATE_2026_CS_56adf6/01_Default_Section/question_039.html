@@ -1,0 +1,10 @@
+<div><div id="playerQText"><p>Which of the following statements is/are correct?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><b>A.</b> In the write-back protocol coherence is not present, so inclusion is always success.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>B.</b> Conflict and interference misses can be reduced by doubling the associativity of a cache design.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>C.</b> Compulsory misses cannot be eliminated regardless of cache size or associativity.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>D.</b> Write-through protocol increases memory traffic compared to write-back protocol.</span></label></div><div class="psb-details"><p>(b, c, d)<br/>
+• Write-back does not inherently break coherence - coherence must be provided by protocol<br/>
+(MESI/MOESI, snooping or directory). Inclusion is not guaranteed by write-back. Option (a)<br/>
+is incorrect.<br/>
+• Increasing associativity reduces conflict (and related interference) misses because more lines<br/>
+can reside in the same set. Option (b) is correct.<br/>
+• Compulsory misses (first-time references) cannot be removed by larger cache or higher<br/>
+associativity - only prefetching or changing program behavior can avoid them. Option (c) is correct.<br/>
+• Write-through updates memory on every write, causing more memory traffic than writeback<br/>
+(which buffers writes and writes back on eviction). Option (d) is correct.</p></div></div>

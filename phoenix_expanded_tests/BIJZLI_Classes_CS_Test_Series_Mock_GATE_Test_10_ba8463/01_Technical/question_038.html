@@ -1,0 +1,9 @@
+<div><div id="playerQText"><p>Suppose that there are $2$ processes in a system that uses preemptive round-robin scheduling with a scheduling quantum of $5$ milliseconds. The system has a single CPU. Both processes run a function which behaves as follows -</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+for i from 1 to 10 do
+    compute for 2 milliseconds
+    sleep for 3 milliseconds
+end
+</pre>
+<p>At the end of for loop, a process is finished and it exits. During the “compute” part of each of its iterations, a process is runnable (running or ready to run). During the “sleep” part of each of its iterations, a process is blocked.</p>
+<p>Suppose that both of the processes are created at time $t = 0.$ At what time (in milliseconds) will both of the processes be finished?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$50$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$51$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$52$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$53$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C</p><p><a href="https://gateoverflow.in/417450" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

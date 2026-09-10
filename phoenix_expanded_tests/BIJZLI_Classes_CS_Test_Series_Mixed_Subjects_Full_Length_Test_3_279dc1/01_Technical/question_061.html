@@ -1,0 +1,17 @@
+<div><div id="playerQText"><p>Assume the following code is compiled and run on a modern Linux machine</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+main() {
+    int a = 0;
+    int rc = fork();
+    a++;
+    if (rc == 0) {
+        rc = fork();
+        a++;
+    }   else {
+            a++;
+        }
+    printf("Hello!\n");
+    printf("a is %d\n", a);
+}</pre>
+<p><br/>
+What will be the largest value of $\textsf{“a”}$ displayed by the program?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$2$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$3$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$5$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>None of the above</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><p><a href="https://gateoverflow.in/391635" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

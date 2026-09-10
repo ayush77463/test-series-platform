@@ -1,0 +1,41 @@
+<div><div id="playerQText"><p>Consider a family of grammars $G_{n}$ defined by the following productions for an integer $n \geq 1$ :<br/>$$<br/>\begin{aligned}<br/>S &amp; \rightarrow A_{i} b_{i} \quad \text { for } 1 \leq i \leq n \\<br/>A_{i} &amp; \rightarrow a_{j} A_{i} \mid a_{j} \quad \text { for } 1 \leq i, j \leq n \text { and } i \neq j<br/>\end{aligned}<br/>$$<br/>(where $S$ is the start symbol, $A_{i}$ are non-terminals, and $a_{j}, b_{i}$ are terminals).<br/>Based on the construction of the grammar $G_{n}$ and the properties of LR parsing, which of the following statements are correct? (Select all that apply)</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>For any integer $n \geq 1$, the grammar $G_{n}$ has exactly $2 n^{2}-n$ productions.<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>For $n=3$, the grammar $G_{3}$ has exactly 15 productions.<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>The grammar $G_{n}$ is an SLR(1) grammar because its FOLLOW sets do not overlap in a way that creates conflicts.<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>The grammar $G_{n}$ is NOT an SLR(1) grammar because the parser will encounter unavoidable shift/reduce conflicts on the terminal symbols $a_{j}$.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 4)</small></h4><a name="532448"></a><div itemprop="text">$\bullet$ $\textbf{Statement\ A\ is\ correct:}$ Lets count the exact number of productions in $G_n$.<br/>
+<br/>
+$\qquad$ -- For the start symbol $S\to A_ib_i$, there are $n$ distinct productions $(1\leq i\leq n)$.<br/>
+<br/>
+$\qquad$ -- For the non-terminals $A_i$, the productions are $A_i\to a_jA_i\ |\ a_j$. For a specific $i$, the index $j$ can be any value from $1$ to $n$ except $i$. This gives $(n-1)$ choices for $j$.<br/>
+<br/>
+$\qquad$ -- For each choice of $j$, there are $2$ productions $(a_jA_i\ \text{and}\ a_j)$. So, there are $2(n-1)$ productions for each $A_i$.<br/>
+<br/>
+$\qquad$ -- Since there are $n$ different $A_i$ non-terminals, the total number of $A_i$ productions is<br/>
+<br/>
+$$<br/>
+n\times2(n-1)=2n^2-2n.<br/>
+$$<br/>
+<br/>
+$\qquad$ -- Total productions in $G_n$:<br/>
+<br/>
+$$<br/>
+n+(2n^2-2n)=2n^2-n.<br/>
+$$<br/>
+<br/>
+$\bullet$ $\textbf{Statement\ B\ is\ correct:}$ Using the formula derived in Statement $A$, we substitute $n=3$:<br/>
+<br/>
+$$<br/>
+2(3)^2-3=2(9)-3=18-3=15<br/>
+$$<br/>
+<br/>
+productions.<br/>
+<br/>
+$\bullet$ $\textbf{Statement\ C\ is\ correct\ and\ Statement\ D\ is\ incorrect:}$ To determine if $G_n$ is $SLR(1)$, we check for Shift/Reduce and Reduce/Reduce conflicts using $FOLLOW$ sets.<br/>
+<br/>
+$\qquad$ -- $FOLLOW$ sets: The only place $A_i$ appears on the right-hand side of a production (other than recursive calls at the end of a string) is in $S\to A_ib_i$. Therefore,<br/>
+<br/>
+$$<br/>
+FOLLOW(A_i)=\{b_i\}.<br/>
+$$<br/>
+<br/>
+$\qquad$ -- $\textbf{Reduce/Reduce\ Check:}$ If a state contains multiple items, say $A_i\to a_j.$ and $A_k\to a_j.$, we look at their $FOLLOW$ sets. Since $FOLLOW(A_i)=\{b_i\}$ and $FOLLOW(A_k)=\{b_k\}$, and $b_i\neq b_k$ for $i\neq k$, the intersection is empty. Thus, no reduce/reduce conflicts exist.<br/>
+<br/>
+$\qquad$ -- $\textbf{Shift/Reduce\ Check:}$ A reduction item like $A_i\to a_j.$ will reduce only when the lookahead is $b_i$. A shift operation in the same state would occur on some terminal $a_m$ (from an item like $A_k\to .a_mA_k$). Since the lookahead for shifting $(a_m)$ and reducing $(b_i)$ are distinct, there is no shift/reduce conflict.<br/>
+<br/>
+Because there are no conflicts in the parsing table, $G_n$ is definitively an $SLR(1)$ grammar.</div></section></div><p><a href="https://gateoverflow.in/532447" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

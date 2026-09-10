@@ -1,0 +1,46 @@
+<div><div id="playerQText"><p>Given a circular array-based queue capable of holding $100$ objects. Suppose the queue is initially empty, and then objects are put into the queue at the rate of $10$ per minute while meantime they are processed and removed from the queue at the rate of $5$ per minute. After $120$ elements have been added to the queue, which of the following is true?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>You can't add $120$ elements to an array holding $100$ entries.<br/> </p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>There will be $60$ elements in the queue, $20$ of them at the front of the array where the queue started, and $40$ at the other end.<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>There will be $60$ elements in the queue, $30$ of them at the front of the array where the queue started, and $30$ at the other end.<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>There will be $60$ elements in the queue, $40$ of them at the front of the array where the queue started, and $20$ at the other end.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 32)</small></h4><a name="377483"></a><div itemprop="text"><p>We can solve this manually using a array representation like this</p>
+<p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=13413429669730113923"/></p>
+<p>Here we have 30 elements box, like this we make a row of 100 elements (given capacity). Then we proceed by adding 10 elements and deleting 5 elements respectively. So after 1 minute it will be:</p>
+<p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=2734132794122978333"/></p>
+<p>Again, after 1 minute it will be:</p>
+<p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=7226294433890144256"/></p>
+<p>After inserting 100 objects:</p>
+<p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=1973497002618192837"/></p>
+<p>We need to store 20 more to get “120 elements have been added to the queue”, to do this we need to wrap around which makes the queue:</p>
+<p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=16510337387410020285"/></p>
+<p>So observing here we see, there are 20 of them at the front of the array where the queue started, and 40 at the other end.</p>
+<p><strong>So Option B is correct.</strong></p></div></section><section><h4>Source solution 2 <small>(score: 11)</small></h4><a name="377571"></a><div itemprop="text"><p>Answer is Option B</p>
+<p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=10648826714884217293"/></p></div></section><section><h4>Source solution 3 <small>(score: 3)</small></h4><a name="408323"></a><div itemprop="text"><div style="text-align:center">
+<figure class="image" style="display:inline-block"><img alt="" height="1178" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=13772643466312544786" width="692"/>
+<figcaption>Caption</figcaption>
+</figure>
+</div>
+<p> </p></div></section><section><h4>Source solution 4 <small>(score: 1)</small></h4><a name="407281"></a><div itemprop="text"><p>Given : In 1 min 10 elements are pushed into stack and at the same time 5 elements are popped out of stack.</p>
+<p>Front  = -1, Rear =-1: no input are pushed and popped </p>
+<p>Front =5, Rear =10: after 10 inputs are pushed and 5 inputs are popped .</p>
+<p>Front=9, Rear =20 :  after 10 more inputs are pushed and 5 more inputs are popped.</p>
+<p><strong>So , after 80 more inputs it will look like</strong> </p>
+<p>Front =50 , Rear =100 . </p>
+<p>Now 50 spaces at front are vacant and it's a circular based queue and Rear and front both are incremented using (front +1%Capacity) and (Rear +1%Capacity ) , so on the next inputs of elements Rear will start pointing at the first location .</p>
+<p>For 20 more inputs, Front =60 and Rear =20 .</p>
+<p>Now the elements are in the back and in the front . </p>
+<p>No . Of elements in the back are = Capacity - Front =100 - 60 =40 </p>
+<p>No . Of elements in the front are = 20 . </p></div></section><section><h4>Source solution 5 <small>(score: 0)</small></h4><a name="407259"></a><div itemprop="text">For every element we add we increase the rear like, (r + 1)%CAPACITY and leave the front untouched, so after 120 such inserts, the value of rear will be = 20(approx)<br/>
+<br/>
+For every element we delete, we increase the front like, (f + 1)%CAPACITY, and after 60 such deletions the value of the front will be = 60(approx)<br/>
+<br/>
+Note: Insert and delete are mutually exclusive, so we don’t have to worry that some get inserted and some get deleted simultaneously so configuration may differ.<br/>
+<br/>
+The values are written approx based on initial configuration of f=r=-1 may differ with f=r=0<br/>
+<br/>
+That leaves us with the configuration of 100 – 60 = 40 elements at the end of the array and 20 elements at the front of the array.<br/>
+<br/>
+ <br/>
+<br/>
+That means option (B) is correct.</div></section><section><h4>Source solution 6 <small>(score: 0)</small></h4><a name="408324"></a><div itemprop="text"><p> option B</p>
+<div style="text-align:center">
+<figure class="image" style="display:inline-block"><img alt="" height="1178" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=13772643466312544786" width="692"/>
+<figcaption>Caption</figcaption>
+</figure>
+</div>
+<p> </p></div></section></div><p><a href="https://gateoverflow.in/377438" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

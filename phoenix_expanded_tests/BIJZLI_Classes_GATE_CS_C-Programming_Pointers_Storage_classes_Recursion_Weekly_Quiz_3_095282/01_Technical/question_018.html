@@ -1,0 +1,64 @@
+<div><div id="playerQText"><p>Mark all options which are likely to create problems with memory, i.e., run time error or has a memory leak.</p><p>Assume that malloc is successful in all cases.</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">Program 1:
+int *p = malloc(sizeof(int));
+*p = 0;
+free(p);
+*p = 0;
+</pre><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">Program2:
+int *p = malloc(sizeof(int));
+*p = 0;
+free(p);
+p = 0;
+</pre><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">Program 3:
+int *p = malloc(3*sizeof(int));
+*p = 0;
+p++;
+free(p);
+</pre><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">Program 4:
+int *p = malloc(sizeof(char));
+*p = 0;
+</pre></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>Program $1$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>Program $2$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>Program $3$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>Program $4$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A, C, D</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 18)</small></h4><a name="374343"></a><div itemprop="text"><p><strong>Answer: A, C, D</strong></p>
+<p><strong>Program 1:</strong></p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">int *p = malloc(sizeof(int));
+*p = 0;
+free(p);
+*p = 0;
+</pre>
+<p>Line 1 is valid, so is line 2 where the value of that heap memory is altered, and line 3 where the memory is freed.</p>
+<p>Writing into the freed memory is illegal: <strong>Dangling Pointer</strong></p>
+<hr/>
+<p><strong>Program 2:</strong></p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">int *p = malloc(sizeof(int));
+*p = 0;
+free(p);
+p = 0;</pre>
+<p>It’s same as Program 1 till line 3. In line 4 however notice that the pointer is instructed to point to different memory location (0 in case of pointer is NULL)<a href="https://stackoverflow.com/questions/1296843/what-is-the-difference-between-null-0-and-0" rel="nofollow" target="_blank">[1]</a>.</p>
+<p>The <strong>value of pointer</strong> is changed not the <strong>value at memory location pointed</strong> by the pointer. This would be illegal if the reference to heap allocated memory was lost but since it was already freed this is legal.</p>
+<hr/>
+<p><strong>Program 3: </strong></p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">int *p = malloc(3*sizeof(int));
+*p = 0;
+p++;
+free(p);</pre>
+<p>Line 1, 2 are legal, and asks for 3 int memory locations. In line 3 the pointer is pointing to the second (1<sup>th</sup>) int and is then freed, but the the first (0<sup>th</sup>) int is never freed: <strong>Memory leak</strong></p>
+<hr/>
+<p><strong>Program 4: </strong></p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">int *p = malloc(sizeof(char));
+*p = 0;</pre>
+<p>Asked for 1 byte (sizeof(char)) and using as int: Writing to an area which is not your own, illegal.</p>
+<p> </p>
+<p> </p>
+<p> </p>
+<p><strong>References: </strong></p>
+<ol style="list-style-type:decimal" type="1">
+<li><a href="https://stackoverflow.com/questions/1296843/what-is-the-difference-between-null-0-and-0" rel="nofollow" target="_blank">https://stackoverflow.com/questions/1296843/what-is-the-difference-between-null-0-and-0</a></li>
+</ol></div></section><section><h4>Source solution 2 <small>(score: 0)</small></h4><a name="536346"></a><div itemprop="text"><p>The options that will create problems with memory are Program 1, Program 3, and Program 4.</p><p><strong>Program 1: ❌ Problematic (Runtime Error)</strong></p><ul><li>The Issue: Dangling Pointer Dereference.</li><li>Why: After <code>free(p);</code> is executed, the memory block is released back to the heap. Line 5 (<code>*p = 0;</code>) tries to write data into that freed memory address, which causes undefined behavior or an immediate segmentation fault (runtime error).</li></ul><div><strong>Program 2: Perfect (Safe)</strong></div><ul><li>Why: <code>free(p);</code> releases the memory safely, and <code>p = 0;</code> resets the pointer to <code>NULL</code>. This prevents it from becoming a dangling pointer.</li></ul><div><strong>Program 3: ❌ Problematic (Runtime Error &amp; Memory Leak)</strong></div><ul><li>The Issue: Invalid Free Pointer.</li><li>Understand: Executing <code>p++</code> moves the pointer to point precisely to the second integer in that 3-integer block.<ul><li>The heap block contains space for 3 integers, but because <code>p</code> is an <code>int*</code>, any pointer arithmetic operations scale by exactly one integer unit (4 bytes) at a time.</li><li>Assume Heap memory block starting at memory address 1000:</li></ul></li></ul><div><pre><code>Memory Addresses:   [ 1000 ]    [ 1004 ]    [ 1008 ]
+                    +----------+----------+----------+
+Array Elements:     |  Int #1  |  Int #2  |  Int #3  |
+                    +----------+----------+----------+
+                      ▲          ▲
+                      │          │
+Initial state:     p (1000)      │
+                                 │
+After executing p++:          p (1004)
+</code>
+</pre><ul><li><strong> Why this causes a Runtime Error on <code>free(p)</code></strong><ul><li>The <code>free()</code> function relies on hidden metadata stored right <em>before</em> the allocated block (at address 996, for example) to know how many bytes to release.</li><li>Because <code>p++</code> changed the pointer value to 1004, you are passing an address into <code>free()</code> that doesn't align with the start of an allocated block. The heap manager can't find its metadata, which triggers an immediate heap corruption runtime error.</li></ul></li><li>Passing a modified pointer to <code>free(p);</code> breaks heap allocation rules, leading to a critical heap corruption crash (runtime error) and a permanent memory leak.</li></ul></div><div><strong>Program 4: ❌ Problematic (Buffer Overflow &amp; Memory Leak)</strong></div><ul><li>The Issue: Heap Out-of-Bounds Write.</li><li>Why: <code>malloc(sizeof(char))</code> allocates only 1 byte of memory. However, <code>p</code> is an integer pointer (<code>int *p</code>), so executing <code>*p = 0;</code> attempts to write an entire 4-byte integer into that 1-byte space. This overwrites adjacent heap metadata (buffer overflow crash). Additionally, the memory is never freed, creating a memory leak.</li></ul></div></section></div><p><a href="https://gateoverflow.in/374308" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

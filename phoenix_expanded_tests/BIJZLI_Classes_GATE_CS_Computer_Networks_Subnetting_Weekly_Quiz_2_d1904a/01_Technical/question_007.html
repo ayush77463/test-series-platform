@@ -1,0 +1,35 @@
+<div><div id="playerQText">Consider the forwarding table of some router $\mathrm{R}$ as follows -<br/>
+$$<br/>
+\begin{array}{lc}<br/>
+\quad \textbf{Prefix} &amp; \quad \textbf{Outgoing Interface} \\<br/>
+\hline 128.2 .0 .0 / 24 &amp; \text{interface 1} \\<br/>
+128.2 .1 .0 / 24 &amp; \text{interface 2} \\<br/>
+128.2 .2 .0 / 24 &amp; \text{interface 2} \\<br/>
+128.2 .3 .0 / 24 &amp; \text{interface 3}<br/>
+\end{array}$$<br/>
+Suppose we perform route aggregation on the table (such that routing decisions are unchanged for incoming IP packets to $\mathrm{R})$ then what will be the number of rows after aggregation?</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> 3</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 8)</small></h4><a name="412340"></a><div itemprop="text"><p>Even though have<strong> common interface</strong> doesn’t mean can aggregate.</p>
+<p>Have to check for conflict too.</p>
+<p><a href="https://gateoverflow.in/412075/classes-2024-weekly-quiz-subnetting-supernetting-question" rel="nofollow" target="_blank">https://gateoverflow.in/412075/classes-2024-weekly-quiz-subnetting-supernetting-question</a></p>
+<p>(Aggregation not possible in this Question)</p>
+<p> </p>
+<p> </p>
+<p>All prefix are same i.e. <strong>24 bits</strong></p>
+<p><strong>128.2.1.0/24 </strong>    interface <strong>2</strong></p>
+<p><strong>128.2.2.0/24   </strong>  interface<strong> 2</strong></p>
+<p>can be aggregate :<strong> 128.2.0.0/22 </strong>, network id same as of interface 1</p>
+<p>Any packet with IP address belonging to <strong>aggregated</strong>(interface <strong>2</strong>) and interface <strong>1</strong> will be forwarded to interface <strong>1</strong> because of longest prefix match <strong>(and no conflict)</strong></p>
+<p><strong>Ans: 3</strong></p></div></section><section><h4>Source solution 2 <small>(score: 8)</small></h4><a name="428812"></a><div itemprop="text">128.2.1.0/24 and 128.2.20/24 both pointing to interface 2,can be aggregated.<br/>
+<br/>
+The aggregated route becomes 128.2.0.0/22 .<br/>
+<br/>
+But will it create any conflict or changes in routing decesion?<br/>
+<br/>
+the answer is NO. why?<br/>
+<br/>
+becaue it may seem that 128.2.3.0/24 is clashing because, 128.2.3.0 can be inside 128.2.0.0/22 but both networks are having different netmasks /24 and /22 , that is , for example if 128.2.3.24 is the destinaation then due to highest prefix match in the network id and higher number of ones in the /24 mask, there is clear distinction where packets should go. That is why aggregating both causes no harm.<br/>
+<br/>
+Aggregation is Not possible in cases where the network id and mask both becomes same after aggregtion. That may Create Conflict.</div></section><section><h4>Source solution 3 <small>(score: 0)</small></h4><a name="412265"></a><div itemprop="text">Answer = 3<br/>
+<br/>
+Because the second and the third IP addresses belong to the same interface (interface 2).<br/>
+<br/>
+So, they can be merged together and form – 128.2.0.0/22</div></section><section><h4>Source solution 4 <small>(score: 0)</small></h4><a name="500159"></a><div itemprop="text"><p data-path-to-node="0"><b>Task:</b> Aggregate the routing table rows without changing routing decisions and determine the number of rows remaining.</p><p data-path-to-node="4"><b>Analysis:</b></p><ol data-path-to-node="5" start="1"><li><p data-path-to-node="5,0,0"><b>Current Table:</b></p><ul data-path-to-node="5,0,1"><li><p data-path-to-node="5,0,1,0,0"><code>128.2.0.0/24</code> $\rightarrow$ Interface 1</p></li><li><p data-path-to-node="5,0,1,1,0"><code>128.2.1.0/24</code> $\rightarrow$ Interface 2</p></li><li><p data-path-to-node="5,0,1,2,0"><code>128.2.2.0/24</code> $\rightarrow$ Interface 2</p></li><li><p data-path-to-node="5,0,1,3,0"><code>128.2.3.0/24</code> $\rightarrow$ Interface 3</p></li></ul></li><li><p>Aggregation Strategy (Longest Prefix Match):</p><p>We look for a way to group these subnets into a larger "supernet" while preserving the correct destination for each specific subnet.</p><ul data-path-to-node="5,1,1"><li><p data-path-to-node="5,1,1,0,0">Notice that the subnets <code>0.0</code>, <code>1.0</code>, <code>2.0</code>, and <code>3.0</code> are contiguous. Together, they form the block <code>128.2.0.0/22</code> (which covers <code>128.2.0.0</code> to <code>128.2.3.255</code>).</p></li><li><p data-path-to-node="5,1,1,1,0">Interfaces 2 handles two of these subnets (<code>1.0</code> and <code>2.0</code>). This is the "majority" interface.</p></li><li><p data-path-to-node="5,1,1,2,0">We can create a broad rule for the whole <code>/22</code> block pointing to Interface 2, and then create specific "exceptions" (longer prefixes) for the subnets that <i>don't</i> go to Interface 2.</p></li></ul></li><li><p data-path-to-node="5,2,0"><b>New Optimized Table:</b></p><ul data-path-to-node="5,2,1"><li><p>Row 1 (General Rule): 128.2.0.0/22 $\rightarrow$ Interface 2</p><p>(This covers 0.0, 1.0, 2.0, and 3.0)</p></li><li><p>Row 2 (Exception for Int 1): 128.2.0.0/24 $\rightarrow$ Interface 1</p><p>(Because /24 is longer than /22, packets for 0.0 will match this row and go to Int 1 correctly.)</p></li><li><p>Row 3 (Exception for Int 3): 128.2.3.0/24 $\rightarrow$ Interface 3</p><p>(Packets for 3.0 will match this longer prefix and go to Int 3 correctly.)</p></li></ul></li><li><p data-path-to-node="5,3,0"><b>Verification:</b></p><ul data-path-to-node="5,3,1"><li><p data-path-to-node="5,3,1,0,0">Packet to <code>128.2.1.x</code>: Matches Row 1 only. Goes to <b>Interface 2</b>. (Correct)</p></li><li><p data-path-to-node="5,3,1,1,0">Packet to <code>128.2.2.x</code>: Matches Row 1 only. Goes to <b>Interface 2</b>. (Correct)</p></li><li><p data-path-to-node="5,3,1,2,0">This setup uses <b>3 rows</b>. It is impossible to reduce it to 2 rows because we have 3 distinct interfaces that must be reachable.</p></li></ul></li></ol><p data-path-to-node="6"><b>Answer:</b> The number of rows after aggregation is <b>3</b>.</p></div></section></div><p><a href="https://gateoverflow.in/412073" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,6 @@
+<div><div id="playerQText"><p>Expressions in a certain language can be described in Backus-Naur form (BNF) as follows:</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+&lt; expression &gt; ::= &lt; term &gt; | &lt; expression &gt; op1 &lt; term &gt; 
+&lt; term &gt; ::= &lt; item &gt; | &lt; term &gt; op2 &lt; item &gt; 
+&lt; item &gt; ::= &lt; variable &gt; | &lt; number &gt;</pre>
+<p>The syntax is most appropriate when the order of evaluation is</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>from left to right always</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>from left to right, but $\textsf{op1}$ takes precedence over $\textsf{op2}$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>from left to right, but $\textsf{op2}$ takes precedence over $\textsf{op1}$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>In any order, but $\textsf{op1}$ takes precedence over $\textsf{op2}$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C</p><p><a href="https://gateoverflow.in/387343" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,50 @@
+<div><div id="playerQText">Consider an empty $\text{B}^+\;\text{Tree}$ with order $5$ for every node, i.e. there are at most $5$ pointers per node (i.e. at most $4$ keys per node). The records with key values as even numbers from $100$ to $202\; (\text{i.e.} \;100,102,104, \ldots, 202)$ are inserted into the $\text{B}^+\;\text{tree}$ in some order such that each leaf is full.<br/>
+<br/>
+The maximum and minimum number of nodes that are possible in such $\mathrm{B}^+\;\text{tree}$ are $\mathrm{X}, \mathrm{Y}$ respectively. Then $\mathrm{X}-\mathrm{Y}$ is _______</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 49)</small></h4><a name="385218"></a><div itemprop="text"><p>In the leaf level, there will be $\lceil 52/4 \rceil =13$ nodes.<br/>So, we need $13$ pointers at the second last level.<br/>So, for maximum number of nodes, we will put minimum pointers per node and for minimum number of nodes, we will put maximum pointers per node.</p><ul><li>For maximum number of nodes : on second last level, we have $13 / 3=4$ nodes(With pointers occupancy 3,3,3,4). And one node at root level(With pointers occupancy 4).</li><li>For minimum number of nodes : on second last level, we have $13 / 5=3$ nodes(With pointers occupancy 5,5,3). And one node at root level(With pointers occupancy 3).</li></ul><p>So, $\mathrm{X}-\mathrm{Y}=1$</p><p>The height $=2.$</p><hr/><p><strong>NOTE:</strong></p><p>For Maximum Nodes calculation, If you got $5$ nodes in the second last level, then it is Wrong.</p><p>For Maximum Nodes calculation, If you are having 5 Nodes in the second last Level, How will you put 13 pointers in these 5 Nodes?? </p><p>Pointers occupancy 3,3,3,3,1  ??? </p><p>But NOTE that Every B+ tree node (except root) must ALWAYS have at least 50% pointers occupancy.. So every node (except root) must always have at least 3 pointers. </p></div></section><section><h4>Source solution 2 <small>(score: 13)</small></h4><a name="483309"></a><div itemprop="text">Order p: $5$  <br/>
+<br/>
+Max pointers/children: $5$  <br/>
+<br/>
+Min pointers/children (non-root): $\lceil 5/2 \rceil = 3$  <br/>
+<br/>
+Total Keys: Even numbers from $100$ to $202$ is $52$ keys.  <br/>
+<br/>
+Leaf Node Configuration: Every leaf is full. A full leaf has the maximum number of keys, which is $p-1 = 4$.  <br/>
+<br/>
+Number of Leaf Nodes: $52/4 = 13$ leaf nodes.  <br/>
+<br/>
+The number of leaf nodes is fixed at $13$ for both cases, the difference between $X$ and $Y$ comes from the number of internal nodes (including the root).  <br/>
+<br/>
+Minimum Number of Nodes $Y$:  <br/>
+We have $13$ leaf nodes. Max children per internal node = $5$.  <br/>
+Minimum parent nodes = $\lceil 13/5 \rceil = \lceil 2.6 \rceil = 3$.  <br/>
+The distribution: $(5,5,3)$ which is valid since all $\ge 3$.  <br/>
+These $3$ internal nodes need $1$ root.  <br/>
+<br/>
+$Y = 13 + 3 + 1 = 17$.  <br/>
+<br/>
+Maximum Number of Nodes $X$:  <br/>
+We have $13$ leaf nodes. Min children per internal node = $3$.  <br/>
+Maximum parents = $\lfloor 13/3 \rfloor = 4$.  <br/>
+Distribution: $(3,3,3,4)$. Valid since all $\ge 3$.  <br/>
+These $4$ internal nodes need $1$ root.  <br/>
+<br/>
+$X = 13 + 4 + 1 = 18$.  <br/>
+<br/>
+Thus we obtain: $X - Y = 18 - 17 = 1$</div></section><section><h4>Source solution 3 <small>(score: 5)</small></h4><a name="498080"></a><div itemprop="text"><p>Hope this is easier to understand:<br/><br/><img alt="" height="2162" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=15088616539276519332" style="float:left" width="1200"/></p></div></section><section><h4>Source solution 4 <small>(score: 4)</small></h4><a name="417036"></a><div itemprop="text"><p>Note every node should have same order including root node</p>
+<p>max order =5</p>
+<p>min order = 3 =ceil(5)</p>
+<p>max key= 4 </p>
+<p>min key =2</p>
+<p>MAX NO of Nodes:---------------------------</p>
+<p>0 level – 1 node 4 child pointers</p>
+<p>1 level -3 nodes with 3 child pointers and 1 node with 4 child pointers</p>
+<p>it cannot be 4 nodes with 3 child pointers  because  4*3=12 we are left with one node but we should not have a node with one child as we min child pointers is 3.</p>
+<p>2<sup>nd</sup> levevl -13 nodes </p>
+<p>so total =Y== 13+4+1</p>
+<p>MIN NO of Nodes:------------------------------</p>
+<p>0 level : 1 node with 3 child pointers</p>
+<p>1<sup>st</sup> level : 2 nodes with 5 child pointers and 1 node with  3 child pointers </p>
+<p>2<sup>nd</sup> level: 13 leaves nodes</p>
+<p>total=X =13+3+1</p>
+<p>X-Y=1</p>
+<p> </p></div></section><section><h4>Source solution 5 <small>(score: 1)</small></h4><a name="533322"></a><div itemprop="text"><p>We have $\frac{202-100}{2}+1= 52 $ keys</p><p> </p><p>Given Order = 5, key restriction:</p><ul><li>Root node = 1 to 4 keys</li><li>Internal node = 2 to 4 keys</li><li>Leaf node = 2 to 4 keys</li></ul><div> </div><div>Given Order = 5, BP restriction:</div><ul><li>Root node = 2 to 5 BPs</li><li>Internal node = 3 to 5 BPs</li><li>Leaf node = 3 to 5 BPs</li></ul><div> </div><div><u>When we find max/min nodes we need to follow the above restrictions</u></div><div> </div><div>Also the question states that the <u>leaf node is FULL</u></div><div> </div><div><hr/><p><span style="color:#e74c3c;"><strong>Min # of nodes in a B+ Tree of 52 keys, order 5 &amp; leaf node FULL</strong></span></p><p><strong>Leaf Node</strong></p><p>We have 52 keys </p><p>Each node in leaf takes 4 keys max (FULL)</p><p>We have 52/4 = 13 nodes</p><p> </p><p><strong>Internal node</strong></p><p>Level below has 13 nodes</p><p>So here we need 13 fanout/BPs to level below</p><p>We need min 3 nodes (5 5 3 BPs)</p><p> </p><p><strong>Root node</strong></p><p>Level below has 3 nodes</p><p>So here we need 3 fanouts/BPs to level below</p><p>We need min 1 node (3 BPs)</p><p> </p><p>Total nodes = 13 + 3 + 1 = 17 </p><p> </p><hr/><p><span style="color:#e74c3c;"><strong>Max # of nodes in a B+ Tree of 52 keys, order 5 &amp; leaf node FULL</strong></span></p><p><strong>Leaf Node</strong></p><p>We have 52 keys </p><p>Each node in leaf takes 4 keys max (FULL) </p><p>We have 52/4 = 13 nodes</p><p> </p><p><strong>Internal node</strong></p><p>Level below has 13 nodes</p><p>So here we need 13 fanout/BPs to level below</p><p>We need max 4 nodes (3 3 3 4 BPs)</p><p><em>Note: If we go for 5 nodes (3 3 3 3 1) that is wrong, because internal node can't have 1 BP in a node</em></p><p> </p><p><strong>Root node</strong></p><p>Level below has 4 nodes</p><p>So here we need 4 fanout/BPs to level below</p><p>We need max 1 node (4 BPs)</p><p> </p><p>Total nodes = 13 + 4 + 1 = 18 nodes</p><p> </p><hr/>Max # of nodes - Min # of nodes = 18 - 17 = 1 </div><div> </div></div></section></div><p><a href="https://gateoverflow.in/385217" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

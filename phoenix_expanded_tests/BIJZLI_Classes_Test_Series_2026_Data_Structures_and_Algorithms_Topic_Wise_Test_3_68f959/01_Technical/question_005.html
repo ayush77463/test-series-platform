@@ -1,0 +1,18 @@
+<div><div id="playerQText"><p>Let $s$ be a sorted array of $n$ integers. Let $t(n)$ denote the time taken for the most efficient algorithm to determine if there are two elements with sum less than $1000$ in $s.$</p><p>Which of the following statements is true?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$t(n)$ is $O(1)$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$n &lt; t(n) &lt; n \log_2 n$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$n \log_2 n &lt; t(n) &lt; \binom{n}{2}$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$t(n) = \binom{n}{2}$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 20)</small></h4><a name="375841"></a><div itemprop="text">Since the given array is already sorted it is enough if we check the first two<br/>
+elements of the array.</div></section><section><h4>Source solution 2 <small>(score: 0)</small></h4><a name="541721"></a><div itemprop="text">$arr = [100,200,300,400,500,600,700,800]$<br/>
+<br/>
+$100+200 &lt;1000 : return \ true$<br/>
+<br/>
+lets say,<br/>
+<br/>
+$arr = [700,800,900,1000,1222,13456]$<br/>
+<br/>
+$700+800&lt;1000 : false$<br/>
+<br/>
+since array is already sorted and 700,800 are the elements with least value if their sum is not $&lt; 1000, $  then no need to check further, as any pair of elements after $arr[0]\ and \ arr[1]$ will definitely return a greater sum <br/>
+<br/>
+for array in decreasing order check $a[n]$ and $a[n-1]$<br/>
+<br/>
+$arr = [800,700,500,300,200,100]$<br/>
+<br/>
+same logic</div></section></div><p><a href="https://gateoverflow.in/375840" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,55 @@
+<div><div id="playerQText">$\text{G(V, E)}$ is a simple undirected graph with $8$ vertices. The edges of $\text{G}$ are decided by tossing a fair coin for each two vertex combination. Edge is added between any two vertices iff head is turned up. Expected number of edges in the graph $\text{G(V, E)}?$</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 24)</small></h4><a name="375271"></a><div itemprop="text">Probability of every edge is $1/2.$ Hence, Expected number of edges is half the maximum possible number of edges, which is $28/2 = 14.$</div></section><section><h4>Source solution 2 <small>(score: 23)</small></h4><a name="411516"></a><div itemprop="text">$Answer : 14$<br/>
+<br/>
+Maximum possible edges in graph with 8 vertices is ${ }^8 C_2 = 28$. Which is equal to the number of tosses.<br/>
+<br/>
+Let’s place this edge in one row as such<br/>
+<br/>
+_  _  _  _ … $28$ times where each blank represents one edge. Now, an edge is present in graph if coin lands on head.<br/>
+<br/>
+$\therefore$ Expected number of edges = expected number of heads<br/>
+<br/>
+Expected number of heads = $$<br/>
+\frac{1 \times{ }^{28} C_1+2 \times{ }^{28} C_2+\ldots+28 \times{ }^{28} C_{28}}{2^{28}}=\frac{\sum_{k=1}^{28} k{ }^{28} C_k}{2^{28}}<br/>
+$$<br/>
+<br/>
+Now, $$<br/>
+\sum_{k=0}^n k { }^{n} C_k=n 2^{n-1}<br/>
+$$<br/>
+<br/>
+$$<br/>
+=\frac{28 \times 2^{27}}{2^{28}}=14.<br/>
+$$</div></section><section><h4>Source solution 3 <small>(score: 4)</small></h4><a name="527661"></a><div itemprop="text"><h2 data-path-to-node="3">Defining the Random Variables</h2><p data-path-to-node="4">In a simple undirected graph with $n$ vertices, the maximum possible number of edges is given by the combination $nC_2$. For $n = 8$:</p><p>$$\text{Total possible edges} = \binom{8}{2} = \frac{8 \times 7}{2} = 28$$</p><p data-path-to-node="6">We define <b data-index-in-node="10" data-path-to-node="6">28 separate Bernoulli random variables</b>, $X_{i}$, where each variable corresponds to one specific potential edge between a pair of vertices.</p><p data-path-to-node="7">Let $X_{i}$ be defined as:</p><ul data-path-to-node="8"><li><p data-path-to-node="8,0,0">$X_{i} = 1$ if the edge exists (Heads).</p></li><li><p data-path-to-node="8,1,0">$X_{i} = 0$ if the edge does not exist (Tails).</p></li></ul><h2 data-path-to-node="10"> </h2><h2 data-path-to-node="10">Probability and Individual Expectation</h2><p data-path-to-node="11">Since the coin is fair, the probability of an edge being added is $P(\text{Head}) = 0.5$.</p><p data-path-to-node="12">The expected value for a single Bernoulli random variable $X_{i}$ is:</p><p>$$E[X_{i}] = (1 \times P(X_{i}=1)) + (0 \times P(X_{i}=0))$$</p><p>$$E[X_{i}] = (1 \times 0.5) + 0 = 0.5$$</p><h2 data-path-to-node="16"> </h2><h2 data-path-to-node="16">Applying Linearity of Expectation</h2><p data-path-to-node="17"><strong>Let $X$ be the total number of edges in the graph $G$.</strong> The total number of edges is the sum of all individual indicator variables:</p><p>$$X = X_1 + X_2 + X_3 + \dots + X_{28}$$</p><p data-path-to-node="19">By the <b data-index-in-node="7" data-path-to-node="19">Linearity of Expectation</b>, the expectation of the sum is the sum of the expectations (regardless of whether the variables are independent):</p><p>$$E[X] = E[X_1 + X_2 + \dots + X_{28}]$$</p><p>$$E[X] = E[X_1] + E[X_2] + \dots + E[X_{28}]$$</p><p data-path-to-node="22">Since all 28 edges have the same probability:</p><p>$$E[X] = 28 \times E[X_i]$$</p><p>$$E[X] = 28 \times 0.5$$</p><p> </p><p data-path-to-node="27"><b data-index-in-node="0" data-path-to-node="27">The expected number of edges in the graph $G(V, E)$ is 14.</b></p></div></section><section><h4>Source solution 4 <small>(score: 2)</small></h4><a name="486925"></a><div itemprop="text">As there are 8 nodes:<br/>
+<br/>
+1st node will connect to remaning 7 nodes with probability of each edge 1/2 = 7*(1/2) = 7/2<br/>
+<br/>
+2nd node will connect to remaning 6 nodes with probability of each edge 1/2 = 6*(1/2) = 6/2<br/>
+<br/>
+3rd node will connect to remaning 5 nodes with probability of each edge 1/2 = 5*(1/2) = 5/2<br/>
+<br/>
+4th node will connect to remaning 4 nodes with probability of each edge 1/2 = 4*(1/2) = 4/2<br/>
+<br/>
+5th node will connect to remaning 3 nodes with probability of each edge 1/2 = 3*(1/2) = 3/2<br/>
+<br/>
+6th node will connect to remaning 2 nodes with probability of each edge 1/2 = 2*(1/2) = 2/2<br/>
+<br/>
+7th node will connect to remaning 1 nodes with probability of each edge 1/2 = 1*(1/2) = 1/2<br/>
+<br/>
+Total number of edges = (7+6+5+4+3+2+1)/2<br/>
+<br/>
+                                     = 28/2 = 14 edges<br/>
+<br/>
+ </div></section><section><h4>Source solution 5 <small>(score: 1)</small></h4><a name="491803"></a><div itemprop="text">total no of edges can formed= nc2=(8*7)/2 =28<br/>
+<br/>
+The edges adding and not adding are like independent with each other so we can apply binomial for n independent trails<br/>
+<br/>
+by applying Binomial distribution <br/>
+<br/>
+            we get Expected no of edges(Mean) = total no of edges * probability of head(through fair coin)<br/>
+<br/>
+                                   Expected   no of edges  = 28*(1/2)=14 <br/>
+<br/>
+                                                <br/>
+<br/>
+                                          <br/>
+<br/>
+ </div></section></div><p><a href="https://gateoverflow.in/375270" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

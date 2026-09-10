@@ -1,0 +1,47 @@
+<div><div id="playerQText"><p>How many statements are FALSE?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>A.</b> Support Vector Machines, similar to logistic regression models, provide a probability distribution over the potential labels for a given input example.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>B.</b> In general, as we transition from a linear kernel to higher-order polynomial Kernels, we anticipate the support vectors to largely remain unchanged.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>C.</b> Support Vector Machines construct decision boundaries with maximum margins, and these boundaries generally result in lower generalization errors compared to other linear classifiers.</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>D.</b> Any decision boundary obtained from a generative model with class-conditional Gaussian distributions could, in principle, be replicated using an SVM with a polynomial kernel of degree three or lower.</span></label></div><div class="psb-details"><p>(a, b, c)<br/>
+Support Vector Machines, similar to logistic regression models, provide a probability distribution<br/>
+over the potential labels for a given input example.<br/>
+Answer with Explanation:<br/>
+The statement is incorrect. Support Vector Machines (SVMS) are not inherently probabilistic models<br/>
+like logistic regression. While SVMs can be used for classification tasks. Their primary objective is<br/>
+to find the hyperplane that best separates different classes. SVMs do not naturally provide a<br/>
+probability distribution over class labels.<br/>
+However, there is a variant called “Support Vector Machines for Classification” (SVC) that can be<br/>
+used in a probabilistic manner. By enabling the ‘probability’ parameter in some implementations<br/>
+of SVM (e.g., scikit-learn’s SVC), the model can output probability estimates using techniques like<br/>
+Platt scaling. This allows SVM to provide probability scores, but it’s important to note that SVMs<br/>
+are not originally designed for probabilistic predictions.<br/>
+In general, as we transition from a linear Kernel to higher-order polynomial Kernels, we anticipate<br/>
+the support vectors to largely remain unchanged.<br/>
+Answer with Explanation:<br/>
+The statement suggests that when moving from a linear Kernel to higher-order polynomial kernels.<br/>
+the set of support vectors is expected to remain relatively consistent.</p>
+<p>Explanation:<br/>
+• Support vectors are data points that play a crucial role in determining the decision boundary<br/>
+in SVM. They are the instances closest to the decision boundary and contribute to the definition<br/>
+of the margin.<br/>
+• When using a linear Kernel, the decision boundary is a hyperplane in the original feature<br/>
+space.<br/>
+• When transitioning to higher-order polynomial kernels, the decision boundary becomes more<br/>
+flexible, allowing for a better fit to nom linear relationships in the data.<br/>
+• However, in many cases, the support vectors that lie near the decision boundary in the linear<br/>
+case may continue to be influential in the higher-dimensional feature space. Their relative<br/>
+importance and positions may be preserved, leading to a substantial overlap in the sets of<br/>
+support vectors.<br/>
+While the exact behavior can depend on the specific data distribution and the chosen Kernel<br/>
+parameters, the statement reflects a common expectation in SVM analysis.<br/>
+Support Vector Machines construct decision boundaries with maximum margins, and these<br/>
+boundaries generally result in lower generalization errors compared to other linear classifiers.<br/>
+Explanation:<br/>
+• Support Vector Machines (SVMs) aim to find decision boundaries with maximum margins,<br/>
+which are the widest possible separations between different classes in the feature space.<br/>
+• The concept of maximum margin contributes to better generalization performance. A wider<br/>
+margin indicates a more robust decision boundary that is less sensitive to small variations in<br/>
+the training data.<br/>
+• The intuition is that a decision boundary with a larger margin is more likely to generalize<br/>
+well to unseen data because it provides a greater buffer against noise or outliers.<br/>
+• SVMs prioritize finding the hyperplane that not only separates classes but also maximizes the<br/>
+distance between the nearest data points of different classes (support vectors).<br/>
+• While the statement emphasizes the advantage of maximum margin decision boundaries, it’s<br/>
+important to note that the effectiveness of SVMs depends on factors such as the choice of<br/>
+Kernel and regularization parameters, as well as the characteristics of the data.</p></div></div>

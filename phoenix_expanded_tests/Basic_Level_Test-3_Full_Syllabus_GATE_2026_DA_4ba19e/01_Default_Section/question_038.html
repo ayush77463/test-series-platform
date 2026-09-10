@@ -1,0 +1,9 @@
+<div><div id="playerQText"><p>Which of the following is true about training a Multilayer Perceptron (MLP) using backpropagation?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>A.</b> It computes gradients using dynamic programming to reuse intermediate results.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>B.</b> It guarantees convergence to a global minimum.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>C.</b> It requires non-differentiable activation functions.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>D.</b> It updates only the weights of the last layer.</span></label></div><div class="psb-details"><p>(a)<br/>
+• Backpropagation applies the chain rule efficiently by reusing partial derivatives of intermediate<br/>
+layers (similar to dynamic programming). So, option (a) is correct.<br/>
+• Training an MLP involves a non-convex error surface, so backpropagation does not guarantee<br/>
+convergence to the global minimum. So, option (b) is incorrect.<br/>
+• Backpropagation requires differentiable (or sub-differentiable, like ReLU) activation functions.<br/>
+Non-differentiable functions cannot be trained. So, option (c) is incorrect.<br/>
+• Backpropagation updates all layers, not just the last one, since error gradients are propagated<br/>
+backward. So, option (d) is incorrect.</p></div></div>

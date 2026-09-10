@@ -1,0 +1,17 @@
+<div><div id="playerQText"><p>Consider a database system that uses a basic timestamp-based concurrency control protocol. Let <em>T</em><sub>1</sub>, <em>T</em><sub>2</sub>, …, <em>T<sub>n</sub></em> be concurrent transactions with distinct timestamps.<br/>
+Consider the following statements:<br/>
+I. The protocol cannot enter deadlock, even if multiple transactions simultaneously request conflicting operations.<br/>
+II. A transaction with an older timestamp may never complete if it repeatedly conflicts with younger transactions.<br/>
+III. In the protocol, a read operation is rejected if a younger transaction has already written the<br/>
+same data item.<br/>
+IV. The protocol guarantees strict first-come-first-serve order of transaction execution.<br/>
+How many number of statements are correct?</p></div><div id="playerOptions"></div><div class="psb-details"><p>3<br/>
+• Deadlocks occur when transactions wait in a cycle for resources (as in 2PL). In timestamp<br/>
+protocol, transactions that violate timestamp ordering are aborted immediately, not made to<br/>
+wait. Hence deadlock is impossible.<br/>
+• Older transactions may keep getting aborted if younger transactions consistently conflict<br/>
+with their operations. This is called starvation.<br/>
+• If a younger transaction wrote a data item, an older transaction trying to read it violates<br/>
+timestamp order. The older transaction is aborted or restarted, so the read is rejected.<br/>
+• Execution depends on timestamps, not actual arrival order. A transaction that arrives first<br/>
+may have a later timestamp than another, so first-come-first-serve is not guaranteed.</p></div></div>

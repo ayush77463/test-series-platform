@@ -1,0 +1,11 @@
+<div><div id="playerQText"><p>Which of the following statements is/are correct?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><b>A.</b> The horizon effect refers to the exponential growth of nodes as the depth of a game tree increases.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>B.</b> The horizon effect occurs when an inevitable loss is pushed just beyond the depth limit of the search, making the current position appear non-losing.</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>C.</b> The horizon effect arises due to the inability of the alpha-beta pruning algorithm to prune nodes at the deepest level of the tree.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>D.</b> The horizon effect is a limitation inherent to fixed-depth game tree search algorithms.</span></label></div><div class="psb-details"><p>(b, d)<br/>
+• This statement describes the exponential growth of nodes due to branching factor in a game<br/>
+tree. It is unrelated to evaluation errors caused by depth-limited search. So, option (a) is<br/>
+incorrect.<br/>
+• The horizon effect occurs when an unfavorable outcome is delayed just beyond the search<br/>
+cutoff depth. As a result, the algorithm incorrectly evaluates the current position as safe. So,<br/>
+option (b) is correct.<br/>
+• The horizon effect is not specific to alpha-beta pruning. It occurs even in basic minimax search<br/>
+and is independent of pruning capability. So, option (c) is incorrect.<br/>
+• The horizon effect is a known limitation of fixed-depth search algorithms, as they cannot<br/>
+account for consequences that lie beyond the depth limit. So, option (d) is correct.</p></div></div>

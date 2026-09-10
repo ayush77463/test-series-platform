@@ -1,0 +1,25 @@
+<div><div id="playerQText">Consider  the number $1001$ in $2's$ Complement number system _________</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> 7</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 15)</small></h4><a name="403573"></a><div itemprop="text">Value of $(1001)_{2}$ (signed number) in $2$’s complement system is $-2^{3}+1 = -7$</div></section><section><h4>Source solution 2 <small>(score: 5)</small></h4><a name="403632"></a><div itemprop="text"><p><em>2’s compliment of 1001 = 1111 where the last 1 on rhs is the sign bit. </em></p>
+<p><em>So, 111 in binary = 7 in decimal. </em></p>
+<p><em>After applying the -ve sign, the equivalent decimal value = -7.</em></p></div></section><section><h4>Source solution 3 <small>(score: 3)</small></h4><a name="403880"></a><div itemprop="text">(1001)2 is a 4 bit signed number.So in 2’s complement system its binary equivalent is -2^3+2^0=-8+1=-7 there is also another method as (1001)2 is a signed number and its MSB is 1 then it is a negative number.So take 2’s complement of this number and convert it to a decimal  equivalent number appending with (-ve) sign .<br/>
+<br/>
+2’s complement of (1001)2 is (0111)2 and if we convert it to a decimal number appending with (-ve) sign then it would be (-7)</div></section><section><h4>Source solution 4 <small>(score: 1)</small></h4><a name="403622"></a><div itemprop="text"><p>Since <span style="font-size:10.8333px">the number is in 2s compliment form and MSB =1, decimal value = -2^3 + 1 = -7</span></p></div></section><section><h4>Source solution 5 <small>(score: 0)</small></h4><a name="404480"></a><div itemprop="text">4-bit signed number is 1001  now we need to find decimal of the binary considering it to be in 2’s compliment System. also since it was given that it is a signed number so it was not needed to tell about the 2’s compliment system.<br/>
+<br/>
+now  there are two method two convert the binary 2’s comp to decimal first and the easy way is to take sum of each  multiplication of each bits with its 2’s power depending on the place of the bit if 1 bit is at place 3 from right then multiply 1 with ${2}$$^{2}$ but since it is 2’s comp so just multiply -1 to the MSB →  then ${1001(in decimal) = (-1*1*2}$$^{3}$${)+0+0+(1*2}$$^{0}$${)=-8+1=-7}$<br/>
+<br/>
+ <br/>
+<br/>
+${Hence }$    ${ Ans: -7}$</div></section><section><h4>Source solution 6 <small>(score: 0)</small></h4><a name="404931"></a><div itemprop="text"><p><strong>Method 1 : </strong></p>
+<p>Multiply the most significant bit value to -1 and convert the rest of the bits according to their actual value.</p>
+<p>1001  ≡  -1.(2³)  +  0.2²  +  0.2¹  + 1.2⁰ ≡ -7 (This is our ans)</p>
+<p><strong>Method 2 :</strong></p>
+<ol>
+<li> If the number is positive(most significant bit is zero) then convert the number to decimal normally.</li>
+<li> If the number is negative, Take 2’s complement, Convert the number to decimal, put minus sign in the front.</li>
+</ol>
+<p>Given number : 1001</p>
+<p><strong>Step 2.1 : Calculate 2’s complement</strong>:</p>
+<p>2’s complement of 1001 = 0110 + 1 = 0111</p>
+<p><strong>Step 2.2 : Convert the number to decimal:</strong></p>
+<p>0111 in binary = 7 in decimal</p>
+<p><strong>Step 2.3 : Put a minus sign in the front:</strong></p>
+<p>-7 (This is our ans)</p></div></section></div><p><a href="https://gateoverflow.in/403572" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,38 @@
+<div><div id="playerQText"><p>Consider the following relational schemes for a library database:</p><pre class="sql">Book (Title, Author, Catalog_no, Publisher, Year, Price)
+Collection(Title, Author, Catalog_no)
+</pre><p>with the following functional dependencies:</p><ol style="list-style-type:upper-roman"><li><p>$\text{Title Author }\rightarrow\text{ Catalog_no}$</p></li><li><p>$\text{Catalog_no }\rightarrow\text{ Title Author Publisher Year}$</p></li><li><p>$\text{Publisher Title Year}\rightarrow\text{ Price}$</p></li></ol><p>Assume $\left\{\text{ Author, Title }\right\}$ is the key for both schemes. Which of the following statements is $\text{true}$?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>Both Book and Collection are in $\text{BCNF}$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Both Book and Collection are in $\text{3NF}$ only</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>Book is in $\text{2NF}$ and Collection in $\text{3NF}$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Both Book and Collection are in $\text{2NF}$ only</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Selected solution <small>(score: 7)</small></h4><a name="429476"></a><div itemprop="text"><p><strong>Detailed Video Solution, with Complete &amp; Correct Analysis:</strong> <a href="https://youtu.be/ldl47NMWciE" rel="nofollow" target="_blank">https://youtu.be/ldl47NMWciE</a> </p><p>Source:</p><p><a href="https://gateoverflow.in/492/gate-cse-2008-question-69" rel="nofollow" target="_blank">https://gateoverflow.in/492/gate-cse-2008-question-69</a></p><p><a href="https://gateoverflow.in/56753/ugc-net-cse-june-2014-part-3-question-22" rel="nofollow" target="_blank">https://gateoverflow.in/56753/ugc-net-cse-june-2014-part-3-question-22</a></p><p><strong>Watch Above Video Solution for</strong> <strong>Correct Understanding.</strong></p></div></section><section><h4>Source solution 2 <small>(score: 1)</small></h4><a name="542541"></a><div itemprop="text"><pre>My analysis:
+
+Collection:
+
+Candidate keys are {Title, Author} and {Catalog_no}, since:
+- Title, Author -&gt; Catalog_no
+- Catalog_no -&gt; Title, Author
+
+Hence, every non-trivial FD has a superkey on the LHS. Therefore, Collection is in BCNF.
+
+Book:
+
+Candidate keys are {Title, Author} and {Catalog_no}.
+
+The relation is in 2NF because no proper subset of the composite candidate key {Title, Author} determines any non-prime attribute.
+
+However, the FD
+
+Publisher, Title, Year -&gt; Price
+
+violates 3NF because:
+- {Publisher, Title, Year} is not a superkey.
+- Price is a non-prime attribute.
+
+Also,
+
+Catalog_no -&gt; Publisher, Title, Year
+Publisher, Title, Year -&gt; Price
+
+imply
+
+Catalog_no -&gt; Price.
+
+Although this forms a dependency chain, the actual reason for the 3NF violation is the FD Publisher, Title, Year -&gt; Price, where the LHS is not a superkey and the RHS is a non-prime attribute.
+
+Therefore, Book is in 2NF but not in 3NF, while Collection is in BCNF. Hence, Option C is the correct answer.</pre><div id="08FA6F55_83C5_001B_2D44_6CB55FE504C6"> </div></div></section></div><p><a href="https://gateoverflow.in/428930" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,20 @@
+<div><div id="playerQText"><p>What will be the value printed by the following program?</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">int i = 10;
+i = !i &gt; 14;
+printf("%d", i);
+</pre></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$10$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$14$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$0$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$1$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C, E</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 17)</small></h4><a name="373111"></a><div itemprop="text"><p><strong>Answer: C</strong></p><p>$!$ has higher priority than $&gt;$,</p><p>$!10 $ will give false i.e. $0$ and $0&gt;14$ is also false so $i$ will store value 0, hence 0 will be printed.</p></div></section><section><h4>Source solution 2 <small>(score: 4)</small></h4><a name="373112"></a><div itemprop="text"><p>! is unary operator which has higher precedence than &gt; so first !i will be evaluated  so !(10) which will give 0 as this is same as !(true) as all value other than 0 are considered as true then this will be evaluated 0&gt;14  which is obviously false so  0 will be the answer <strong>option c</strong></p></div></section><section><h4>Source solution 3 <small>(score: 0)</small></h4><a name="477969"></a><div itemprop="text">Another , Silly mistake prone question .<br/>
+! have heigher precedence , and any non zero value gives true<br/>
+So, !True =false i.e. 0<br/>
+0&gt;14 again false i.e. 0<br/>
+so 0</div></section><section><h4>Source solution 4 <small>(score: 0)</small></h4><a name="531889"></a><div itemprop="text">i = 10<br/>
+<br/>
+i= ( ! i ) &gt; 14 <br/>
+<br/>
+i = ( ! 10) &gt;14 ,  means (! Non-zero) == 0(false)<br/>
+<br/>
+i = 0 &gt; 14  is false <br/>
+<br/>
+i beacome 0<br/>
+<br/>
+PF (" 0")<br/>
+<br/>
+Output : 0 ( Answer C)</div></section></div><p><a href="https://gateoverflow.in/373099" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

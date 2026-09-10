@@ -1,0 +1,29 @@
+<div><div id="playerQText"><p>Let $M$ be the Deterministic Finite Automata (DFA) shown below:</p>
+<p><br/>
+<strong><img alt="" height="288" src="https://lh5.googleusercontent.com/iRuQO30tgPVdNBWXAUars3Hs229BVyWF01KZt2TUr_Jpu382Q9YnDpMZ-wlaNp4OxdZ1uIR45mLienws5DTSB18mNRcCkVL-2waQag5o5oNaoxc9TPC7A0DNGrsym7B_VCyzvlzxjXMbViAh5Q" width="536"/></strong></p>
+<p>The DFA shown above describes a context-free language $L$ over input alphabet $= \{0, 1\}.$ How many strings of length $10$ over $\{0,1\}$ do not belong to $L?$</p></div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 72)</small></h4><a name="376553"></a><div itemprop="text"><p><strong>Detailed Video Solution:</strong> <a href="https://youtu.be/1MiJGnZluLs " rel="nofollow" target="_blank">https://youtu.be/1MiJGnZluLs </a></p>
+<p>The DFA shown above describes a language over $\{0,1\}$ that contains strings with exactly $2\; 0's.$<br/>
+<br/>
+For length $10,$ we have a total $2^{(10)}=1024$ strings, out of which $10 \mathrm{C} 2= 45$ strings have exactly $2$ zeros. Hence, the answer is $1024-45=979$.<br/>
+<br/>
+Note that Because the language $L$ is defined by a DFA $M,$ it is a regular language. A regular language is always a context free language. That is because a CFL is defined by a PDA and a PDA is equivalent to a NFA with a stack-so it includes all NFA's.</p></div></section><section><h4>Source solution 2 <small>(score: 13)</small></h4><a name="376965"></a><div itemprop="text"><p>This is how I approach this question : </p>
+<p>If you observe carefully, the pattern is : </p>
+<p>[111…….x times] <strong>0</strong> [111…...y times] <strong>0</strong> [11…..z times]</p>
+<p>Now total length should be 10 so, x + 1 + y + 1 + z = 10 : x + y + z = 8.</p>
+<p>Now to solve x + y + z = 8.</p>
+<p>I take first :</p>
+<p>x = 8 →  y = 0 and z = 0 [1 way]</p>
+<p>x = 7 → y = 1 and  z = 0 </p>
+<p>              y = 0 and z = 1 [2 ways]</p>
+<p>…...similarly pattern is : </p>
+<p>8 7 6 5 4 3 2 1 0 (x value)</p>
+<p>1 2 3 4 5 6 7 8 9 (ways) = 9*10/2 = 45 </p>
+<p>So, U  – 45 = answer</p>
+<p>U = 2^10 = 1024</p>
+<p>so, 1024 – 45 = <strong>979.</strong></p>
+<p><strong>Thank you.</strong></p></div></section><section><h4>Source solution 3 <small>(score: 4)</small></h4><a name="415161"></a><div itemprop="text">Here it would be difficult to recognize all those strings not belongs to L <br/>
+So will Go with complement Approach <br/>
+Total strings can be formed with 2^10 ways as {0,1} there .<br/>
+Now here the language is all those strings with exactly two 0’s <br/>
+So for 10 length strings , two 0 can be anywhere it will be 10C2 choice and rest 1’s have only 1 choice <br/>
+Now , Required Ans is Total –  10c2 ==&gt; 1024 -45 =979</div></section><section><h4>Source solution 4 <small>(score: 1)</small></h4><a name="486632"></a><div itemprop="text"><p>L = { w in (0+1)* | w has exact two zeros } <br/><br/>Total possible pattern of length 10 is 2^10 = 1024 </p><p><br/>With context of  language L we have 2 zeros and 8 ones </p><p>= 10! / 2! * 8! </p><p>= 45 </p><p> </p><h3>Ans : 1024 - 45  = <strong>979 </strong></h3></div></section><section><h4>Source solution 5 <small>(score: 0)</small></h4><a name="497510"></a><div itemprop="text"><p><strong>_ 0 _ 0 _ = 10</strong></p><p><strong>10-2 = 8. </strong></p><p><strong>if we take 8 once in first _ : 1 possibilty .</strong></p><p><strong>" " 7 = 2 </strong></p><p><strong>" " 6 = 3 </strong></p><p><strong>" " 5 = 4</strong></p><p><strong>" " 4 = 5</strong></p><p><strong>" " 3 = 6 </strong></p><p><strong>" " 2 = 7</strong></p><p><strong>" " 1 = 8</strong></p><p><strong>" " 0 = 9</strong></p><p><strong>1+2+3+4+5+6+7+8+9 = 9(9+1)/2 = 45 . </strong></p><p><strong>number non accepted strings of length 10 = total number of strings possible - strings accepted of length 10 . </strong></p><p><strong>total string possible of length 10 = 2^10 = 1024 </strong></p><p><strong>1024 - 45 = 979 . </strong></p><p><strong>979 is answer . </strong></p></div></section><section><h4>Source solution 6 <small>(score: 0)</small></h4><a name="503562"></a><div itemprop="text"><p> </p><p><a id="gdev-id-503561" title=""></a></p><p>ans=total - num of string with excetly 2 '0' (of length 10)<br/>1024-10c2=1024-45=979</p></div></section></div><p><a href="https://gateoverflow.in/376552" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

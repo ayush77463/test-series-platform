@@ -1,0 +1,19 @@
+<div><div id="playerQText"><p>Consider the following program.</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+L0: e := 0
+b := 1
+d := 2
+L1: a := b + 2
+c := d + 5
+e := e + c
+f := a * a
+if f &lt; c goto L3
+L2: e := e + f
+goto L4
+L3: e := e + 2
+L4: d := d + 4
+b := b - 4
+if b != d goto L1
+L5:</pre>
+<p>This program uses six temporaries, $\textsf{a-f}.$ Assume that the only variable that is live on exit from this program is $\textsf{e}.$<br/>
+Maximum how many variables will be live simultaneously (at some program point)?</p></div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> 5</p><p><a href="https://gateoverflow.in/386898" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

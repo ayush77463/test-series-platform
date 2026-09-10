@@ -1,0 +1,19 @@
+<div><div id="playerQText"><p>Consider a grammar $G$ with the following productions:<br/>$$<br/>\begin{aligned}<br/>&amp; E \rightarrow E+T \mid T \\<br/>&amp; T \rightarrow i d<br/>\end{aligned}<br/>$$<br/>If a set of items $I$ initially contains only the item $\{E \rightarrow \cdot E+T\}$, which of the following represents the complete set of items in $\operatorname{CLOSURE}(I)$ ?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$\{E \rightarrow \cdot E+T\}$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\{E \rightarrow \cdot E+T, E \rightarrow \cdot T\}$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\{E \rightarrow \cdot E+T, E \rightarrow \cdot T, T \rightarrow \cdot i d\}$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\{E \rightarrow \cdot E+T, T \rightarrow \cdot i d\}$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 0)</small></h4><a name="532472"></a><div itemprop="text">$\textbf{Solution:}$ To find $CLOSURE(I)$, we apply the two rules mentioned in the text:<br/>
+<br/>
+$\textbf{1.\ Rule\ 1:}$ Add every item in $I$ to $CLOSURE(I)$.<br/>
+<br/>
+$\bullet$ Current set: $\{E\to .E+T\}$<br/>
+<br/>
+$\textbf{2.\ Rule\ 2\ (Iteration\ 1):}$ Since the dot is before the non-terminal $E\ (E\to .E+T)$, we add all productions of $E$ with the dot at the beginning.<br/>
+<br/>
+$\bullet$ Add: $E\to .E+T$ (already exists) and $E\to .T$.<br/>
+<br/>
+$\bullet$ Current set: $\{E\to .E+T,\ E\to .T\}$<br/>
+<br/>
+$\textbf{3.\ Rule\ 2\ (Iteration\ 2):}$ Now, the item $E\to .T$ has the dot before the non-terminal $T$. We must add all productions of $T$ with the dot at the beginning.<br/>
+<br/>
+$\bullet$ Add: $T\to .id$.<br/>
+<br/>
+$\bullet$ Current set: $\{E\to .E+T,\ E\to .T,\ T\to .id\}$<br/>
+<br/>
+$\textbf{4.\ Final\ Check:}$ The dot in $T\to .id$ is before a terminal $(id)$, so no further productions are added. The process terminates.</div></section></div><p><a href="https://gateoverflow.in/532471" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

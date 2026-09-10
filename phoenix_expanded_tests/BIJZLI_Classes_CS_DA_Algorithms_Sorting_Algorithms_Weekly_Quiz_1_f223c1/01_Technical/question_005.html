@@ -1,0 +1,20 @@
+<div><div id="playerQText"><p>Consider the number of element swaps performed by selection sort and bubble sort in the worst case for a list of size $N$.<br/><br/>Which of the following statements are correct?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>Selection sort always performs exactly ( $N-1$ ) element swaps.<br/> </p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>The number of element swaps in selection sort depends on the initial arrangement of elements.<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>Bubble sort, in the worst case, performs $\frac{(N-2)(N-1)}{2}$ element swaps.<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>Bubble sort performs the same number of element swaps for both sorted and reverse-sorted arrays.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 5)</small></h4><a name="489285"></a><div itemprop="text"><ul><li>A $\checkmark \rightarrow$ True, classic selection sort does one swap per pass.</li></ul><p> </p><ul><li>B $╳$  Check option A above</li></ul><p> </p><ul><li>C $╳$ Worst-case bubble sort swaps $=$ comparisons $=\frac{N(N-1)}{2}$.</li></ul><p> </p><ul><li>D $╳$   Sorted $\rightarrow 0$ swaps, reverse sorted $\rightarrow$ maximum swaps.</li></ul></div></section><section><h4>Source solution 2 <small>(score: 1)</small></h4><a name="490925"></a><div itemprop="text"><p>The number of element swaps performed by selection sort and bubble sort in the <strong>worst case</strong> for a list of size N</p><p>A. For each iteration in Selection sort, one minimum or maximum is selected and swapped with first/last place in the array. Therefore True</p><p>B. If the elements are already sorted in the desired order, swapping won't be needed, but comparisons will be needed. There can be doubt over the fact that it is the worst case we are talking about, and in the worst case you won't have the array sorted in the desired format. But then again, the statement is true regardless of sorted or not. Therefore B is True.</p><p>C. This option assumes (n-1)(n-2)/2 as the O(n) of bubble sort.<br/>Therefore O(n) = (n2−3n+2​)/2 ; which isn't equal to n(n-1)/2 :- the standard worst case of bubble sort<br/>The difference between the two time complexities = −(n−1), which proves that (n2−3n+2​)/2 is off by 1 swap. Therefore Option C is incorrect</p><p>D. It does worst case for one and best case for the other. Therefore they don't have equal time complexity. D is incorrect</p><p>These were my reasonings, correct me if I am wrong. <a href="https://gateoverflow.in/user/GO%20Classes" rel="nofollow" target="_blank">@BIJZLI Classes</a> <a href="https://gateoverflow.in/user/GO%20Classes%20Support" rel="nofollow" target="_blank">@BIJZLI Classes Support</a></p></div></section><section><h4>Source solution 3 <small>(score: 0)</small></h4><a name="500039"></a><div itemprop="text"><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">void selectionSort(int arr[], int n) {
+    int i, j, min_index, temp;
+
+    for (i = 0; i &lt; n - 1; i++) {
+        min_index = i;
+
+        // Find the minimum element in the unsorted part
+        for (j = i + 1; j &lt; n; j++) {
+            if (arr[j] &lt; arr[min_index]) {
+                min_index = j;
+            }
+        }
+
+        // Swap the found minimum with the first element
+        temp = arr[min_index];
+        arr[min_index] = arr[i];
+        arr[i] = temp;
+    }
+}
+</pre><p> </p></div></section></div><p><a href="https://gateoverflow.in/489284" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

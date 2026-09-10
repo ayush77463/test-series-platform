@@ -1,0 +1,9 @@
+<div><div id="playerQText"><p>Which of the following problems are undecidable?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>A.</b> Does a given program ever produce an output?</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>B.</b> If <em>L</em> is a context-free language, then, is ~ <em>L</em> also context-free?</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>C.</b> If <em>L</em> is a regular language, then, is ~ <em>L</em> also regular?</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>D.</b> If <em>L</em> is a recursive language, then, is ~ <em>L</em> also recursive</span></label></div><div class="psb-details"><p>(a, b)<br/>
+(a) Equivalent to the Halting Problem. It is undecidable because we cannot predict in general<br/>
+whether a program will halt and produce output.<br/>
+(b) CFLs are not closed under complement, and there is no algorithm to decide if the complement<br/>
+of a given CFL is also CFL hence, this problem is undecidable.<br/>
+(c) Regular languages are closed under complement, and we can construct the complement DFA<br/>
+from a given DFA. This problem is decidable.<br/>
+(d) Recursive languages are closed under complement, so membership in I can always be decided.<br/>
+This problem is decidable.</p></div></div>

@@ -1,0 +1,14 @@
+<div><div id="playerQText"><p>Consider the following CFG, where the set of terminals is $\{a, b, \#, \%, !\}$ :<br/>
+$$<br/>
+\begin{aligned}<br/>
+&amp; \text{S} \rightarrow \% a \text{T} \mid \text{U} ! \\<br/>
+&amp; \text{T} \rightarrow a \text{S} \mid b a \text{T} \mid \epsilon \\<br/>
+&amp; \text{U} \rightarrow \# a \text{TU} \mid \epsilon<br/>
+\end{aligned}<br/>
+$$<br/>
+Which of the following is true?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>The FIRST sets for each of the non-terminals $\text{S, T, U}$ is as follows :<br/>
+	$$\begin{aligned} 
+	\&amp; \text{S}:\{\%, \#, !\} \\ 
+	\&amp; \text{T}:\{a, b, \epsilon\} \\ 
+	\&amp; \text{U}:\{\#, \epsilon\} 
+	\end{aligned}$$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>The FOLLOW sets for each of the non-terminals $\text{S, T, U}$ is as follows : $$\begin{aligned} \&amp; \text{S}:\{\#, !, \$\}\\ \&amp; \text{T}:\{\#, !, \$\}\\ \&amp; \text{U}:\{!\} \end{aligned}$$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>The grammar is $\text{LL(1)}.$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>The grammar is $\text{LR(1)}.$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A, B, C, D</p><p><a href="https://gateoverflow.in/394164" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

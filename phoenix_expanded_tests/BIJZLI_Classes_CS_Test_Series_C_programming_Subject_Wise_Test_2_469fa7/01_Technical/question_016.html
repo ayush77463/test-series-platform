@@ -1,0 +1,11 @@
+<div><div id="playerQText"><meta/><p> </p><p>For which values of an integer named <code>choice</code> do these two code fragments produce the same results?</p><div class="codebox"><div class="codecol"><pre>//Code1
+
+if (choice == 1) duel();
+else if (choice == 2) train();
+else forfeit();</pre></div><div class="codecol"><pre>//Code2
+
+switch (choice) {
+  case 1: duel(); break;
+  case 2: train();
+  default: forfeit();
+}</pre></div></div></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>choice less than or equal to 1</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>choice equal to 2</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>choice greater than or equal to 3</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><p><a href="https://gateoverflow.in/475389" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

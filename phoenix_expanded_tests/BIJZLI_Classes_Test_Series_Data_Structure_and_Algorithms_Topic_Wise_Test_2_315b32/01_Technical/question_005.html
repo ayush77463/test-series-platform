@@ -1,0 +1,11 @@
+<div><div id="playerQText"><p>What is the time complexity of code given?</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">int fun(int n)
+{
+    int count = 0;
+    for (int i = n; i &gt; 0; i /= 2)
+    for (int j = 0; j &lt; i; j++)
+        count += 1;
+    return count;
+}
+</pre></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$\Theta(\log n)$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$\Theta(n)$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\Theta(n \log n)$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\Theta\left(n^{2}\right)$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 26)</small></h4><a name="375499"></a><div itemprop="text"><p><strong>Answer is Option B : O(n)</strong></p>
+<p><strong><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=10028264441083680255"/></strong></p></div></section><section><h4>Source solution 2 <small>(score: 0)</small></h4><a name="537700"></a><div itemprop="text"><p>Here is solution Step by Step --<img alt="" height="1091" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=9785166442052168525" width="1200"/></p><p> </p></div></section><section><h4>Source solution 3 <small>(score: 0)</small></h4><a name="543244"></a><div itemprop="text"><p>The highlighted part is everyone is thinking that it is a decreasing series so neglect that GP but deep down it's a game of convergent and cumulative series. You can read my comment after that question</p><p><a href="https://gateoverflow.in/375449/go-classes-cs-da-ds-asymptotic-notation-%26-loop-time-complexity-weekly-quiz-1-question-5?show=543235#c543235" rel="nofollow" target="_blank">https://gateoverflow.in/375449/go-classes-cs-da-ds-asymptotic-notation-%26-loop-time-complexity-weekly-quiz-1-question-5?show=543235#c543235</a></p><p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=7906676334712212357"/></p></div></section></div><p><a href="https://gateoverflow.in/375454" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

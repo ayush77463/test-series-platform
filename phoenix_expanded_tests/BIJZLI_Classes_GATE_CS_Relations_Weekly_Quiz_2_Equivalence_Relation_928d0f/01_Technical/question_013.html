@@ -1,0 +1,38 @@
+<div><div id="playerQText">Consider the relation $\text{T}$ defined on set $\text{S} =\{0,1,2,3,4,5,6,7,8,9\}$ defined by $x\text{T}y$ if and only if $3|(x^{3}-y^{3}).\; \text{T}$ is an equivalence relation. For any $x \in \text{S},$ let $[x]$ denote the equivalence class of $\text{T}$ containing $x.$<br/>
+<br/>
+What is the cardinality of $[6]?$</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> 4</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 4)</small></h4><a name="374287"></a><div itemprop="text"><p><strong>Detailed Video Solution: </strong><a href="https://www.youtube.com/watch?v=Rfc5CavStLM" rel="nofollow" target="_blank">https://www.youtube.com/watch?v=Rfc5CavStLM</a>  </p>
+<p>$\text{T}$ is reflexive: let $x\in \text{S}.$ Then $x^3-x^3=0$ and $3|0$ so $x\text{T}x.$<br/>
+<br/>
+$\text{T}$ is symmetric: let $x,y\in \text{S}$ and suppose $x\text{T}y.$ Then by definition of $\text{T}, 3|(x^3-y^3)$ and by properties of divisibility $3|(y^3-x^3).$ So $y\text{T}x.$<br/>
+<br/>
+$\text{T}$ is transitive: let $x,y,z\in\text{S}$ and suppose $x\text{T}y$ and $y\text{T}z.$ The by definition of $\text{T}$ we have $3|(x^3-y^3)$ and $3|(y^3-z^3).$ Now by properties of divisibility we have $3|(x^3-z^3)$, so $x\text{T}z$ (use $a|b \wedge a|c \Rightarrow a|(b+c)$ with $a=3, b=x^3-y^3$ and $c=y^3-z^3).$<br/>
+<br/>
+The equivalence classes are $[0]=\{0,3,6,9\}, [1]=\{1,4,7\},[2]=\{2,5,8\},$ and $[6] = \{0,3,6,9\}.$</p></div></section><section><h4>Source solution 2 <small>(score: 3)</small></h4><a name="382457"></a><div itemprop="text">[6] = set of y where yR6 means x value 6.<br/>
+<br/>
+3|(6^3 - y^3) is equal to<br/>
+<br/>
+6^3 mod 3 = y^3 mod 3<br/>
+<br/>
+6^3 mod 3 = 0 <br/>
+<br/>
+So we have to find y so that y^3 mod 3 =0<br/>
+<br/>
+Means y^3 multiple of 3 so {0^3 ,3^3 ,6^3, 9^3}is multiple of 3 so [6] = {0,3,6,9} so cardinality is 4</div></section><section><h4>Source solution 3 <small>(score: 1)</small></h4><a name="403963"></a><div itemprop="text">Relation $T$ defined on base set $S=\{0,1,2,3,4,5,6,7,8,9\}$ by <br/>
+<br/>
+$x\text{T}y$ iff $3|(x^{3}-y^{3})$ means $\text{3 divides}\; (x^{3} -y^{3})$<br/>
+<br/>
+$[6]$ denote equivalence class of $\text{T}$ containing $6$.<br/>
+<br/>
+$6\text{T}0$ as $3|(6^{3}-0^{3})$<br/>
+<br/>
+$6\text{T}3$ as $3|(6^{3} -3^{3})$<br/>
+<br/>
+$6\text{T}6$ as $3|(6^{3}-6^{3})$<br/>
+<br/>
+$6\text{T}9$ as $3|(6^{3}-9^{3})$<br/>
+<br/>
+So, $[6]_{T} = \{0,3,6,9\}$<br/>
+<br/>
+$\therefore |[6]_{T}| = 4$<br/>
+<br/>
+$\color{Green}\text{Ans: 4}$</div></section><section><h4>Source solution 4 <small>(score: 0)</small></h4><a name="533093"></a><div itemprop="text"><p style="text-align:center"><img alt="" height="788" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=11962845434035985176" width="1200"/></p><p>.........</p></div></section></div><p><a href="https://gateoverflow.in/374286" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

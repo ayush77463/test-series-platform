@@ -1,0 +1,9 @@
+<div><div id="playerQText"><p><strong>Code </strong></p><pre class="prettyprint linenums lang-" data-pbcklang="" data-pbcktabsize="">int main() {
+    int *p;
+    for (int i = 0; i &lt; 1000; i++) {
+        p = malloc(sizeof(int) * 10);
+        p[0] = i;
+    }
+    free(p);
+    return 0;
+}</pre><p>Which of the following best describes the behaviour of the above program?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>No memory leak; &lt;code&gt;p&lt;/code&gt; is freed properly<br/></p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>Only the last allocated block is freed; the rest are leaked<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><code>p</code> becomes a dangling pointer before <code>free()</code><br/></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>All 1000 allocations are freed correctly</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><p><a href="https://gateoverflow.in/476679" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

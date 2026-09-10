@@ -1,0 +1,102 @@
+<div><div id="playerQText"><p>Consider the following function fun() that takes the head of a linked list.</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">struct node {
+    int value;
+    struct node *next;
+};
+typedef struct node Node;
+
+int fun(Node *head){
+    if(head== NULL) return 1;
+    Node *p,*q;
+    p = head;
+    q = p-&gt;next;
+    while(q!=NULL &amp;&amp; q!=p){
+        q = q-&gt;next;
+    if(q==NULL) return 1;
+    q = q-&gt;next;
+    p = p-&gt;next;
+    }
+return (q==NULL);
+}
+</pre>
+<p><br/>
+We say, a linked list has a loop if the last node of linked list points to some node of linked list and does not point to NULL.</p>
+<p>What does the above function do?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>Returns $0$ is there is loop in linked list</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Returns $1$ is there is loop in linked list</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Returns $0$ is length of the linked list is even</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Function may go to infinite loop if there is a loop in linked list</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 32)</small></h4><a name="375024"></a><div itemprop="text"><p>Answer will be option A </p>
+<p>we will also see why some options are not correct<img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=1825630533907544910"/></p></div></section><section><h4>Source solution 2 <small>(score: 4)</small></h4><a name="407503"></a><div itemprop="text"><p>From the given question and options we can see that, it is dealing with a loop in a linked list, so input to the list can be categorized into two types</p>
+<p><strong>Type 1:- linked list with no cycle</strong></p>
+<ul>
+<li>if there is no cycle, then definitely list will be having one node where its address part will be null ( i.e last node ), and if you take the simple list and do the dry run, then the code will return 1  [ which is <strong>not present</strong> in the options ] </li>
+</ul>
+<p><strong>Type 2:- linked list with cycle </strong></p>
+<ul>
+<li>if there is a cycle, then no possibility of having a node with its address part as NULL </li>
+<li>now let’s take an example with a list having a cycle, depending on the example that you choose, after a couple of iterations both <strong>p</strong> and <strong>q</strong> will be entering to loop</li>
+<li><em><u>if(q==NULL) return 1 </u> will never be true </em></li>
+<li> </li>
+<li>As we know both pointers are inside a circle/loop, they will revolve in a circle and they meet DEFINITELY [ why? ] 
+	<ul>
+<li>we are moving one pointer by 1x speed and another pointer by 2x speed</li>
+</ul>
+</li>
+<li>Now while loop will become fails, and definitely p and q will not be NULL and They will meet </li>
+<li>so return (q==NULL) is <strong>FALSE, </strong>so output <strong>returns 0</strong>      </li>
+</ul>
+<p> </p></div></section><section><h4>Source solution 3 <small>(score: 0)</small></h4><a name="417020"></a><div itemprop="text"><p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=17182720965614269979"/></p>
+<p>Consider the above linked list containing cycle</p>
+<p> </p>
+<p> </p>
+<ol>
+<li>
+<p><strong>First iteration:</strong></p>
+<ul>
+<li><code>q</code> becomes <code>q-&gt;next</code>, moving to node <code>2</code>.</li>
+</ul>
+</li>
+<li>
+<p><strong>Second iteration:</strong></p>
+<ul>
+<li><code>q</code> becomes <code>q-&gt;next</code>, moving to node <code>3</code>.</li>
+</ul>
+</li>
+<li>
+<p><strong>Third iteration:</strong></p>
+<ul>
+<li><code>q</code> becomes <code>q-&gt;next</code>, moving to node <code>4</code>.</li>
+</ul>
+</li>
+<li>
+<p><strong>Fourth iteration:</strong></p>
+<ul>
+<li><code>q</code> becomes <code>q-&gt;next</code>, moving to node <code>5</code>.</li>
+</ul>
+</li>
+<li>
+<p><strong>Fifth iteration:</strong></p>
+<ul>
+<li><code>q</code> becomes <code>q-&gt;next</code>, moving to node <code>3</code>.</li>
+</ul>
+</li>
+<li>
+<p><strong>Sixth iteration:</strong></p>
+<ul>
+<li><code>q</code> becomes <code>q-&gt;next</code>, moving to node <code>4</code>.</li>
+</ul>
+</li>
+<li>
+<p><strong>Seventh iteration:</strong></p>
+<ul>
+<li><code>q</code> becomes <code>q-&gt;next</code>, moving to node <code>5</code>.</li>
+</ul>
+</li>
+<li>
+<p><strong>Eighth iteration:</strong></p>
+<ul>
+<li><code>q</code> becomes <code>q-&gt;next</code>, moving to node <code>3</code>.</li>
+</ul>
+</li>
+</ol>
+<p>... and so on.</p>
+<p>At this point, <code>q</code> is caught in a loop, moving between nodes 3, 4, and 5. Meanwhile, <code>p</code> stays at the initial position (head). The condition <code>q != NULL &amp;&amp; q != p</code> will never be false as long as the cycle exists, and the loop will continue indefinitely.</p>
+<p>So in this case :</p>
+<p><strong>Option D</strong> <strong>: Function may go to infinite loop if there is a loop in linked list</strong> becomes TRUE<strong>.</strong></p>
+<p>Correct me if I’m wrong.</p></div></section><section><h4>Source solution 4 <small>(score: 0)</small></h4><a name="464710"></a><div itemprop="text">since q pointer is one ahead of the p pointer, hemce, if = there is loop in the linked list, then , at some point they will be pointing on the same node. Now, which means at some point we will ome out of the while loop and when we do, we return q==null which is pointing at null obviously, and , since p is also pointing where q is pointing and so is head, hence returning 1</div></section></div><p><a href="https://gateoverflow.in/374986" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

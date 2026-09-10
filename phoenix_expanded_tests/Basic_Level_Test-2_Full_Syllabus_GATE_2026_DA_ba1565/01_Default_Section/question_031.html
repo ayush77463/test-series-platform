@@ -1,0 +1,14 @@
+<div><div id="playerQText"><p>Which of the following statements is/are correct?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>A.</b> SVMs generally perform better than Naive Bayes when the data is not linearly separable.</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>B.</b> Naive Bayes requires more hyperparameter tuning than SVMs.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>C.</b> SVMs use kernel functions to handle non-linear data.</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>D.</b> SVMs do not require any hyperparameter tuning for non-linear data.</span></label></div><div class="psb-details"><p>(a, c)<br/>
+• SVMs can handle non-linear data better than Naive Bayes because they use optimization<br/>
+techniques to find the best separating hyperplane.<br/>
+Non-linear separability can be addressed using Kernels, which Naive Bayes cannot exploit<br/>
+effectively. So, option (a) is correct.<br/>
+• Naive Bayes is a simple probabilistic classifier and requires very few or no hyperparameters<br/>
+to tune. SVMs, on the other hand, need careful tuning of parameters like C, gamma, and<br/>
+kernel type for good performance. So, option (b) is incorrect.<br/>
+• SVMs use Kernel functions (e.g., RBF, polynomial) to map non-linear data into higherdimensional<br/>
+space. This transformation allows the SVM to find a linear separating hyperplane<br/>
+in the transformed space, effectively handling non-linear patterns. So, option (c) is correct.<br/>
+• SVMs do require hyperparameter tuning when using non-linear Kernels. Parameters such as<br/>
+C (regularization) and gamma (for RBF Kernel) significantly affect model performance. So,<br/>
+option (d) is incorrect.</p></div></div>

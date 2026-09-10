@@ -1,0 +1,30 @@
+<div><div id="playerQText"><p>Let $A$ be a $5 \times 5$ matrix, and suppose that the dimension of the solution space of the homogeneous system $A x=0$ is at least $2$ .<br/>Then, which of the following statements are true?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\operatorname{Rank}\left(A^{2}\right) \leq 3$<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\operatorname{Rank}\left(A^{2}\right) \geq 3$<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\operatorname{Rank}\left(A^{2}\right)=3$<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\operatorname{det}\left(A^{2}\right)=0$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 6)</small></h4><a name="474372"></a><div itemprop="text">We are given:<br/>
+Number of linearly independent solutions of $A x=0 \geq 2$<br/>
+The dimension of the solution space of $A x=0$ is:<br/>
+$$<br/>
+\text { Dimension }=5-\operatorname{rank}(A)<br/>
+$$<br/>
+<br/>
+Given that this dimension is at least 2 :<br/>
+$$<br/>
+5-\operatorname{rank}(A) \geq 2 \Rightarrow \operatorname{rank}(A) \leq 3<br/>
+$$<br/>
+<br/>
+Now, we use the following property of matrix rank:<br/>
+$$<br/>
+\begin{gathered}<br/>
+\operatorname{rank}\left(A^{2}\right) \leq \min (\operatorname{rank}(A), \operatorname{rank}(A))=\operatorname{rank}(A) \\<br/>
+\Rightarrow \operatorname{rank}\left(A^{2}\right) \leq 3<br/>
+\end{gathered}<br/>
+$$<br/>
+<br/>
+Therefore, option (A) is correct.<br/>
+Since $\operatorname{rank}(A)&lt;5$, the matrix $A$ is singular. Thus:<br/>
+$$<br/>
+\operatorname{det}(A)=0 \Rightarrow \operatorname{det}\left(A^{2}\right)=(\operatorname{det} A)^{2}=0<br/>
+$$<br/>
+<br/>
+Therefore, option (D) is also correct.<br/>
+As for the remaining options:<br/>
+(B) $\operatorname{rank}\left(A^{2}\right) \geq 3$ is not necessarily true - it could be less than 3 .<br/>
+(C) $\operatorname{rank}\left(A^{2}\right)=3$ is also not guaranteed - equality is not always achieved.</div></section></div><p><a href="https://gateoverflow.in/474371" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,23 @@
+<div><div id="playerQText">What is the smallest value of $n$ such that the complement of a cycle graph on $n$ vertices has an Eulerian circuit (and is connected)?</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 20)</small></h4><a name="375285"></a><div itemprop="text"><p>If a vertex $u$ has degree $d$ in graph $G$ then in $\bar{G},$ degree $(u)=(n-1)-d$.</p><p>Since, every vertex in $C_n$ has degree $2 ,$ so, degree of every vertex in $\overline{C_n}$ in $n-3$.</p><p><strong>Theorem or Result:</strong></p><p>The complement of a cycle graph on $n$ vertices is connected if and only if $n \geq 5.$</p><p>i.e. If $C_n$ is a cycle graph on $n$ vertices then $\overline{C_n}$ is connected if $n \geq 5$.</p><p><strong>Proof:</strong></p><p>Take any two vertices $a, b$ in $\overline{C_n}$. We show that they will be connected by a path.</p><p>Case $1: a, b$ are Not adjacent in $C_n$ :</p><p>In this case, $a, b$ will be adjacent in $\overline{C_n}$. So, they are connected by a path (of length one)</p><p>Case $2: a, b$ are adjacent in $C_n$ :</p><p>Since $n \geq 5$ and every vertex in $C_n$ has degree $2,$ also $a, b$ are adjacent, so, there is at least one vertex, say $x$ which is Not adjacent to $a, b,$ So, in $\overline{C_n}, a x, b x$ will be edges, so, we have a path between $a, b$.<br/>Hence proved.</p><p>Since, we can manually check that $\overline{C_3}, \overline{C_4}$ are disconnected, so, we can say the following theorem :</p><p><strong>Theorem: </strong>If $C_n$ is a cycle graph on $n$ vertices then $\overline{C_n}$ is connected if and only if $n \geq 5$.<br/><br/>Hence, for $\text{C5},$ complement graph will be connected and have an Eulerian circuit (because in $\overline{C5}$, every vertex has degree 2, that is even.).</p><hr/><p><strong>Graph Theory - Complete Compact Course &amp; GATE PYQs Playlist:</strong> <a href="https://youtube.com/playlist?list=PLIPZ2_p3RNHjc-4op-pdzurJHffENy41S&amp;si=gCXYtbfBVadMhamq " rel="nofollow" target="_blank">https://youtube.com/playlist?list=PLIPZ2_p3RNHjc-4op-pdzurJHffENy41S&amp;si=gCXYtbfBVadMhamq </a></p></div></section><section><h4>Source solution 2 <small>(score: 13)</small></h4><a name="441398"></a><div itemprop="text">Graph Cn have n vertices with degree of each vertex as 2.<br/>
+<br/>
+Hence, Complement of Cn (--Cn) has (n-1)-2 degree for each vertex i.e. (n-3) degree for each vertex<br/>
+<br/>
+Necessary condition for a graph containing Eulerian circuit or Euler is : Each vertex should have even degree<br/>
+<br/>
+but, here we have all the degrees same, Hence we want (n-3) to be even i.e. 0,2,4,6,8,....<br/>
+<br/>
+We can not assume (n-3) = 0 as the it will become a NULL graph with no edges and we Want our graph to be connected. Hence, Assume (n-3) = 2 <br/>
+<br/>
+Then, n=5 is the Answer.</div></section><section><h4>Source solution 3 <small>(score: 11)</small></h4><a name="408782"></a><div itemprop="text">Cycle Graph = G(n) , No of edges = N<br/>
+<br/>
+Complementary Graph = ~G(n) , No of edges = N<br/>
+<br/>
+Eulerian Circuit (connected and complete) = E(N) = N(N-1) /2<br/>
+<br/>
+hence , G(N) +   ~G(n)  &lt;= E(N)<br/>
+<br/>
+     =&gt;   N+N &lt;=  N(N-1)/2<br/>
+<br/>
+    =&gt;  2N &lt;= N(N-1)/2<br/>
+<br/>
+  =&gt; N &lt;=5</div></section></div><p><a href="https://gateoverflow.in/375284" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

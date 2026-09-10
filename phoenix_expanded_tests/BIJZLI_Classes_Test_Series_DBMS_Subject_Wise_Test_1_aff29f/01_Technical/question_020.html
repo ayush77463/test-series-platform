@@ -1,0 +1,20 @@
+<div><div id="playerQText"><p>Which of the following are true in relational algebra :</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>For any database relation $\mathrm{R}$ and predicates $p,q$, we have<br/>$$ \sigma_{p \wedge q}(\text{R})=\sigma_p\left(\sigma_q(\text{R})\right) $$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>selection is commutative, that is,<br/>$$ \sigma_p\left(\sigma_q(\text{R})\right)=\sigma_q\left(\sigma_p(\text{R})\right) $$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>For any subsets $a$ and $b$ of a database relation $\mathrm{R}$ such that $\mathrm{a} \subseteq b$, we have<br/>$$ \pi_a(\text{R})=\pi_a\left(\pi_b(\text{R})\right) $$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>For any subset "$a$" of the attributes of a database relation $\mathrm{R}$, and any predicate $p$ only on "$a$", we have<br/>$$ \pi_a\left(\sigma_p(\text{R})\right)=\sigma_p\left(\pi_a(\text{R})\right) $$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 4)</small></h4><a name="389567"></a><div itemprop="text">All are true.<br/>
+1. Conjunctive selection operations can be deconstructed into a sequence of individual selections.<br/>
+<br/>
+$$<br/>
+\sigma_{\theta_1 \wedge\theta_2}(\text{E})=\sigma_{\theta_1}\left(\sigma_{\theta_2}(\text{E})\right)<br/>
+$$<br/>
+<br/>
+2. Selection operations are commutative.<br/>
+$$<br/>
+\sigma_{\theta_1}\left(\sigma_{\theta_2}(\text{E})\right)=\sigma_{\theta_2}\left(\sigma_{\theta_1}(\text{E})\right)<br/>
+$$<br/>
+3. Only the last in a sequence of projection operations is needed, the others can be omitted.<br/>
+$$<br/>
+\Pi_{\text{L}_1}\left(\Pi_{\text{L}_2}\left(\ldots\left(\Pi_{\text{L}_n}(\text{E})\right) \ldots\right)\right)=\Pi_{\text{L}_1}(\text{E})<br/>
+$$<br/>
+Commutativity of Selection and Projection :<br/>
+- For any subset a of the attributes of a database relation $\mathrm{R}$, and any predicate $\mathrm{p}$ on a, we have<br/>
+$$<br/>
+\pi_a\left(\sigma_p(\text{R})\right)=\sigma_p\left(\pi_a(\text{R})\right)<br/>
+$$</div></section></div><p><a href="https://gateoverflow.in/389566" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

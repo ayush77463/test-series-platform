@@ -1,0 +1,13 @@
+<div><div id="playerQText"><p>If two different variables in a context-free grammar $G$ each derive $\epsilon$, then:</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$G$ must be ambiguous<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\epsilon \in L(G)$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Converting $G$ to $G^{\prime}$ in Chomsky normal form makes $L\left(G^{\prime}\right) \neq L(G)$<br/> </p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>None of the above necessarily happens.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> D</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Selected solution <small>(score: 8)</small></h4><a name="441527"></a><div itemprop="text">Consider the following CFG-<br/>
+S→aS/a<br/>
+A→∈<br/>
+B→∈<br/>
+<br/>
+Here 2 different variables (A and B) derive ∈, but both are unreachable from the start state.<br/>
+Thus,<br/>
+1.G is ambiguous - FALSE ..∀w ∈ L(G), there exists only one parse Tree.<br/>
+2 ∈ ∉  L(G)<br/>
+3.Converting given grammar to chomsky NF,L(G) doesn't change.<br/>
+<br/>
+ANSWER - None of the above necessarily happens.<br/>
+ </div></section></div><p><a href="https://gateoverflow.in/441458" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

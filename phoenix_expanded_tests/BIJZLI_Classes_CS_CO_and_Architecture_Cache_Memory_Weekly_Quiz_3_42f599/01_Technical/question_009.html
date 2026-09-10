@@ -1,0 +1,27 @@
+<div><div id="playerQText">Consider a $256$ KB $4$-way set associative cache with $256$ byte cache lines for a processor that uses $64$-bit data words and $48$-bit byte addresses. What is the size (in bits) of the tag field per cache block?</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 2)</small></h4><a name="487234"></a><div itemprop="text">64 -bit word $/ 8$ bits per byte $=8$ bytes per word $\Rightarrow 3$ bits to select byte in word 256 byte line $/ 8$ bytes per word $=32$ words per line $\Rightarrow 5$ bits to select word in line 256 k cache $/ 256$ bytes per line $/ 4$ ways per set $=256$ sets $\Rightarrow 8$ bits to select set The rest of the bits are the tag $\Rightarrow 32$ bit tag.<br/>
+<br/>
+$$<br/>
+\begin{array}{|c|c|c|c|}<br/>
+\hline<br/>
+47:16 &amp; 15:8 &amp; 7:3 &amp; 2:0 \\<br/>
+\hline<br/>
+\text{tag} &amp; \text{set} &amp; \text{word in line} &amp; \text{byte in word} \\<br/>
+\hline<br/>
+\end{array}<br/>
+$$</div></section><section><h4>Source solution 2 <small>(score: 2)</small></h4><a name="489490"></a><div itemprop="text">Given , 48bit byte addresses. Means total  address space is 48bits. <br/>
+<br/>
+ • 256 bytes cache lines which means each cache line (block) is of 256 bytes i.e, block offset equals to 256bytes = 8 bits. <br/>
+<br/>
+       • 256kB is the cache size therefore no of cache lines is equal to (cache size/cache block size) = 256kb/256 = 2^10 lines <br/>
+<br/>
+        •In cache there are 2^10 lines for index bits 2^10/4(since 4 way set associative) = 2^8. <br/>
+<br/>
+8 bits for offset. <br/>
+<br/>
+8bits for index. <br/>
+<br/>
+Finally tag bits = 48bits-8bits(index)-8bits(offset) <br/>
+<br/>
+32 bits remaining for tag bits. <br/>
+<br/>
+Therefore 32 is the answer.</div></section><section><h4>Source solution 3 <small>(score: 2)</small></h4><a name="499972"></a><div itemprop="text"><p data-path-to-node="0">Based on the problem provided in the image, here is the step-by-step solution to find the size of the tag field.</p><p data-path-to-node="1"> </p><h3><b>Given Data:</b></h3><p> </p><ul data-path-to-node="2"><li><p data-path-to-node="2,0,0"><b>Total Cache Size:</b> $256 \text{ KB}$</p></li><li><p data-path-to-node="2,1,0"><b>Block Size (Line Size):</b> $256 \text{ bytes}$</p></li><li><p data-path-to-node="2,2,0"><b>Associativity:</b> $4$-way set associative</p></li><li><p data-path-to-node="2,3,0"><b>Physical Address Size:</b> $48 \text{ bits}$</p></li><li><p data-path-to-node="2,4,0"><b>Note:</b> The "$64$-bit data words" is extra information regarding the data bus width and does not affect the address bit calculation because the problem specifies the system uses <b>byte addresses</b>.</p></li></ul><hr data-path-to-node="3"/><p data-path-to-node="4"> </p><h3><b>Step 1: Calculate Block Offset Bits</b></h3><p> </p><p>The block offset bits determine the specific byte within a cache block.</p><p> </p><p>$$\text{Block Offset} = \log_2(\text{Block Size})$$</p><p>$$\text{Block Offset} = \log_2(256) = \log_2(2^8) = \mathbf{8 \text{ bits}}$$</p><p data-path-to-node="8"> </p><h3><b>Step 2: Calculate the Number of Sets</b></h3><p> </p><p>To find the number of index bits, we first need to know how many sets are in the cache.</p><p> </p><p>$$\text{Number of Sets} = \frac{\text{Total Cache Size}}{\text{Block Size} \times \text{Associativity}}$$</p><ul data-path-to-node="11"><li><p data-path-to-node="11,0,0">Convert Cache Size to bytes: $256 \text{ KB} = 256 \times 1024 \text{ bytes} = 2^{18} \text{ bytes}$</p></li><li><p data-path-to-node="11,1,0">Block Size: $256 \text{ bytes} = 2^8 \text{ bytes}$</p></li><li><p data-path-to-node="11,2,0">Associativity: $4 = 2^2$</p></li></ul><p>$$\text{Number of Sets} = \frac{2^{18}}{2^8 \times 2^2} = \frac{2^{18}}{2^{10}} = 2^8 = \mathbf{256 \text{ Sets}}$$</p><p data-path-to-node="13"> </p><h3><b>Step 3: Calculate Set Index Bits</b></h3><p> </p><p>The index bits identify which set the address belongs to.</p><p> </p><p>$$\text{Set Index Bits} = \log_2(\text{Number of Sets})$$</p><p>$$\text{Set Index Bits} = \log_2(256) = \log_2(2^8) = \mathbf{8 \text{ bits}}$$</p><p data-path-to-node="17"> </p><h3><b>Step 4: Calculate Tag Bits</b></h3><p> </p><p>The physical address is split into Tag, Set Index, and Block Offset.</p><p> </p><p>$$\text{Tag Bits} = \text{Total Address Bits} - (\text{Set Index Bits} + \text{Block Offset Bits})$$</p><p>$$\text{Tag Bits} = 48 - (8 + 8)$$</p><p>$$\text{Tag Bits} = 48 - 16$$</p><p>$$\text{Tag Bits} = \mathbf{32 \text{ bits}}$$</p><hr data-path-to-node="23"/><p data-path-to-node="24"> </p><h3><b>Final Answer:</b></h3><p> </p><p data-path-to-node="25">The size of the tag field per cache block is <b>32 bits</b>.</p></div></section><section><h4>Source solution 4 <small>(score: 0)</small></h4><a name="530167"></a><div itemprop="text"><p>solution :- <img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=236624968445970566"/></p></div></section></div><p><a href="https://gateoverflow.in/487233" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

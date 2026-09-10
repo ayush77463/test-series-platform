@@ -1,0 +1,9 @@
+<div><div id="playerQText"><p>In bottom-up dynamic programming, we need an order to fill in the solution cells in a table, such that all needed subproblems are solved before solving a subproblem. For the following relation, give a valid traversal order.<br/>
+$$<br/>
+\begin{aligned}<br/>
+&amp;\text{A}(i, j)=\mathrm{F}(\text{A}(i, j-1), \text{A}(i-1, j-1), \text{A}(i-1, j+1))\\<br/>
+&amp;\text{A}(0, j)=0\\<br/>
+&amp;\text{A}(i, 0)=0\\<br/>
+\end{aligned}<br/>
+$$<br/>
+Where $\mathrm{F}(.)$ is a function.</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>Fill values of $\text{A}(i, j)$ column-wise, i.e., fill the first column then the second column, and so on.</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Fill the last column of $\text{A}(i, j)$, then the second last column, and so on.</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>Fill values of $\text{A}(i, j)$ row-wise i.e. fill the first row then the second row, and so on.</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>No order is possible as there is cyclic dependency in subproblems.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C</p><p><a href="https://gateoverflow.in/380692" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

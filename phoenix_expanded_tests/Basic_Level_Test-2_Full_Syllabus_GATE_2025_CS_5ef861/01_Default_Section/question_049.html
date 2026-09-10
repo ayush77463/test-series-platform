@@ -1,0 +1,10 @@
+<div><div id="playerQText"><p>Which of the following languages are decidable. Note that &lt;<em>M</em>&gt; indicates encoding of the Turing Machine (TM) <em>M</em></p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>A.</b> <p>
+<em>L</em> = {&lt;<em>M</em>&gt;?<em>M</em> is a TM and M has odd number of states}</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>B.</b> <p>
+<em>L</em> = {&lt;<em>M</em>&gt;?<em>M</em> is a TM and ?<em>L</em>(<em>M</em>)?≥ 10}</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>C.</b> <p>
+<em>L</em> = {&lt;<em>M</em>&gt;?<em>M</em> is a TM and there exists a string on which M halts in less than 2023 steps}</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>D.</b> <p>
+<em>L</em> = {&lt;<em>M</em>&gt;?<em>M</em> is a TM which accepts atleast one even numbers}</p></span></label></div><div class="psb-details"><p>(a, c)<br/>
+Use Rice’s theorem<br/>
+(a) Every TM can converted to equivalent TM with odd number of states.<br/>
+(b) L is undecidable because it’s impossible to count the number of accepted strings for an arbitrary TM.<br/>
+(c) Steps are finite, so strings of that steps are also finite. So, run finite strings with finite steps is decidable.<br/>
+(d) is undecidable because checking of a TM accepts any specific string is similar to the undecidable emptiness problem.</p></div></div>

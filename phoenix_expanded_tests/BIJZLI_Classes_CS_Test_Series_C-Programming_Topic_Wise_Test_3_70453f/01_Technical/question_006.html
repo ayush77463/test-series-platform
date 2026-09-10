@@ -1,0 +1,8 @@
+<div><div id="playerQText"><p>Consider the given declaration</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">int arr[3][4];
+int (*p)[12];
+p = malloc(sizeof(int) * 24); // assume malloc() is successful
+</pre><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">sizeof(int) = 4 bytes and sizeof(int *) = 8 bytes.
+</pre><p>What will be the output of the following lines of C code ?</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">printf("%d " , sizeof(arr[2]));
+printf("%d ", sizeof(p));
+printf("%d", sizeof(*p));
+</pre></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$8\; 8\; 8$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$8\; 8\; 48$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$16\; 8\; 96$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$16\; 8\; 48$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> D</p><p><a href="https://gateoverflow.in/374735" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

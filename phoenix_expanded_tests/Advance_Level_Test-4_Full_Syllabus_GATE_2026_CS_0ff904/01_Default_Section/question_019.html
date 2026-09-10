@@ -1,0 +1,7 @@
+<div><div id="playerQText"><p>Consider the following relational schemes: R(A, B, C, D, E, F) and S(A, B, C) within the following functional dependencies: {AB → C, C → ABDE, ADE → F}. Assume {A, B} is the key for both schemes. Which of the following statements is true?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><b>A.</b> Both <em>R</em> and <em>S</em> are in 2NF only and <em>R</em> covers <em>S</em>.</span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>B.</b> Both <em>R</em> and <em>S</em> are in 3NF only and <em>R</em> covers <em>S</em>.</span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><b>C.</b> <em>R</em> is in 2NF and <em>S</em> is in 3NF and <em>R</em> covers <em>S</em>.</span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>D.</b> <em>R</em> is in 2NF and <em>S</em> is in 3NF and <em>S</em> covers <em>R</em>.</span></label></div><div class="psb-details"><p>(c)<br/>
+<em>R</em> is in 2NF and S is in 3NF and <em>R</em> covers <em>S</em>.<br/>
+Because for the relation <em>R</em> FD’s are {AB → C, C → ABDE, ADE → F} out of these 3 FD’s 2<sup>nd</sup> one<br/>
+is giving (non-key → non-key) so it is not in 3NF, but there are no partial dependencies, you<br/>
+might be confused in 3<sup>rd</sup> FD (but it not partial FD).<br/>
+Regarding relation <em>S</em>, it is in BCNF means it is also in 3NF right.<br/>
+So option (c) is more appropriate.</p></div></div>

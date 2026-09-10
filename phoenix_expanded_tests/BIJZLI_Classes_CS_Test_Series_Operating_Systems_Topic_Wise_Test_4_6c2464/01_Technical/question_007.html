@@ -1,0 +1,20 @@
+<div><div id="playerQText"><p>Given the following piece of code:</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+main(int argc, char ** argv)
+{
+    int child = fork();
+    int c = 5;
+    if(child == 0)
+    {
+        c += 5;
+    }
+    else
+    {
+        child = fork();
+        c += 10;
+        if(child)
+            c += 5;
+    }
+}
+</pre>
+<p>How many different copies of the variable $\textsf{c}$ are there?</p></div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> 3</p><p><a href="https://gateoverflow.in/384893" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

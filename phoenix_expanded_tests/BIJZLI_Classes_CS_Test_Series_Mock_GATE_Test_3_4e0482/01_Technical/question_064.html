@@ -1,0 +1,19 @@
+<div><div id="playerQText"><p style="line-height:1.7;">Consider the following C program:</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">#include &lt;stdio.h&gt;
+
+int mystery(int *p, int n)
+{
+    if (n &lt;= 1)
+        return *p;
+
+    int y = mystery(p + 1, n - 1);
+
+    return (*p &gt; y) ? *p : y;
+}
+
+int main()
+{
+    int a[5] = {12, 7, 45, 23, 9};
+
+    printf("%d", mystery(a, 5));
+    return 0;
+}</pre><p style="line-height:1.7;">What will be the output of the program?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$12$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$23$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$45$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$9$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C</p><p><a href="https://gateoverflow.in/506724" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

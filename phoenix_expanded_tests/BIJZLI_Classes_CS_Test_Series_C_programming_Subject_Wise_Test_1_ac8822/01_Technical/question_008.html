@@ -1,0 +1,20 @@
+<div><div id="playerQText"><p>What will be the output of running file main.c?</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">write.c
+***********************
+extern int count;
+
+void write_extern()
+{
+    count +=2;
+}</pre><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">main.c
+***********************
+#include "write.c"
+#include&lt;stdio.h&gt;
+int count = 5;
+
+main()
+{
+    write_extern();
+    write_extern();
+    printf("%d", count);
+}
+</pre></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$0$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$5$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$9$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>None of these</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C</p><p><a href="https://gateoverflow.in/374456" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

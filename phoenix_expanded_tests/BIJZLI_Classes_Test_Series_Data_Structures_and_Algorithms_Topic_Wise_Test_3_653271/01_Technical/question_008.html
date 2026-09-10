@@ -1,0 +1,8 @@
+<div><div id="playerQText"><p>Consider the following pseudo-code that uses a stack. What will be the output of $n = 50.$</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">while (n &gt; 0) {
+    stack.push (n % 2);
+    n /= 2;
+}
+while (!stack.isEmpty())
+    print(stack.pop());
+</pre></div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 10)</small></h4><a name="377436"></a><div itemprop="text">It prints the binary representation of $n \;(110010$ when $n$ is $50).$</div></section><section><h4>Source solution 2 <small>(score: 0)</small></h4><a name="503814"></a><div itemprop="text"><p>The elements that get into the stack are in the order of 0 1 0 0 1 1 .<br/><br/>But, pop will return them in reverse order  (since ,we are using stack Data structure , for pop it return elements in the order of <b><i><u>last in first out</u></i></b> ) </p><p> therefore o/p is 1 1 0 0 1 0. </p></div></section></div><p><a href="https://gateoverflow.in/377435" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

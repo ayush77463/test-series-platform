@@ -1,0 +1,19 @@
+<div><div id="playerQText"><p>A depth-first forest classifies the edges of a graph into tree, back, forward, and cross edges. A breadth-first tree can also be used to classify the edges reachable from the source of the search into the same four categories. In a breadth-first search of an undirected graph, which of the<br/>
+following properties hold?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>A.</b> There are no back edges and no forward edges.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>B.</b> For each tree edge <img align="absmiddle" src="https://storage.googleapis.com/te8-prod-pb/56736/Autoupdate/test/QNI6433115/1769106905_30189_0.png"/></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>C.</b> There may be back edges but no forward edges.</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>D.</b> <img align="absmiddle" src="https://storage.googleapis.com/te8-prod-pb/56736/Autoupdate/test/QNI6433115/1769106905_37181_0.png"/></span></label></div><div class="psb-details"><p>(a, b)<br/>
+If we discovered a back edge, it meant that there were two vertices, one of which was a descendant<br/>
+of the other, but there was already a path connecting the ancestor and the descendant that didn’t<br/>
+need climbing the tree. There can be no other paths to that kid because doing so would make it<br/>
+more than a single edge away, making this a contradiction. The only children in the bfs tree are<br/>
+those that are a single edge away. The same approach is used to verify that there are no forward<br/>
+edges. If a vertex had a forward edge, it would indicate that we have already processed one of its<br/>
+children. However, since all children are only one edge, this is not possible.<br/>
+If an edge leads to a vertex that has not yet been taken into account, it is added to the list of edges<br/>
+to be processed. It follows that the distance between that vertex and the root must be at least the<br/>
+current vertex’s distance plus 11. Since we may just follow the path that entails going to the<br/>
+current vertex and following its path to the root, it is also at most that.<br/>
+Because it would have been utilized as a tree edge when we were processing that earlier element,<br/>
+we are aware that a cross edge cannot go deeper than one less. Additionally, it can’t be heading<br/>
+to a vertex that is more than one depth down because we wouldn’t have processed a vertex that<br/>
+was that far from the root before. Since the cross edge’s vertices cannot be more than one apart in<br/>
+depth, the conclusion is reached by potentially switching the functions of u and v, which is possible<br/>
+because the edges are unordered.</p></div></div>

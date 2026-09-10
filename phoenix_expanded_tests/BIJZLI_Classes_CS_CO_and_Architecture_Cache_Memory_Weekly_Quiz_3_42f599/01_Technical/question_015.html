@@ -1,0 +1,19 @@
+<div><div id="playerQText"><p>The size of the physical address space of a processor is $2^P$ bytes. The word length is $2^W$ bytes. The capacity of cache memory is $2^N$ bytes. The size of each cache block is $2^M$ words. For a $K$-way set-associative cache memory, the length (in number of bits) of the tag field is</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$P-N- \log_2K$<br/> </p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$P-N+ \log_2 K$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$P-N-M-W- \log_2 K$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$P-N-M-W+ \log_2 K$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 4)</small></h4><a name="487263"></a><div itemprop="text">$\text{Physical Address Space} =2^P$ Bytes, i.e., $P$ bits to represent the size of total memory.<br/>
+<br/>
+$\text{Cache Size} = 2^N$ Bytes, i.e., $N$ bits to represent Cache memory.<br/>
+<br/>
+$\text{Tag size} = 2^X$ Bytes, i.e., $X$ bits to represent Tag.<br/>
+<br/>
+Cache is $K-$way associative.<br/>
+<br/>
+$\text{(Size of Tag)} \times \frac{\text{Cache Size}}{K} = \text{Total Memory Size}$<br/>
+<br/>
+$\implies 2^X \times \frac{2^N}{K} = 2^P $<br/>
+<br/>
+$\implies 2^{X+N-\log(K)} = 2^P $<br/>
+<br/>
+$\implies 2^{X} = 2^{P-N+\log(K)} $<br/>
+<br/>
+$\implies X (\text{Size of Tag in bits}) = P - N + \log(K)$<br/>
+<br/>
+Correct Answer: $B$</div></section><section><h4>Source solution 2 <small>(score: 0)</small></h4><a name="529509"></a><div itemprop="text"><p><strong>Answer:</strong> (B)</p><p>\[<br/>\begin{aligned}<br/>\textbf{Physical Address Bits:} \quad<br/>&amp; \log_2(2^P) = P \\[6pt]<br/><br/>\textbf{Block Size:} \quad<br/>&amp; 2^M \text{ words} = 2^M \cdot 2^W = 2^{M+W} \\<br/>&amp; \Rightarrow \text{Block offset bits} = M + W \\[6pt]<br/><br/>\textbf{Number of Lines:} \quad<br/>&amp; \frac{2^N}{2^{M+W}} = 2^{N - M - W} \\[6pt]<br/><br/>\textbf{K-way Set Associative Cache:} \quad<br/>&amp; \text{Number of sets} = \frac{2^{N - M - W}}{K} \\<br/>&amp; \Rightarrow \text{Set index bits} = \log_2\left(\frac{2^{N - M - W}}{K}\right) \\<br/>&amp; = N - M - W - \log_2 K \\[6pt]<br/><br/>\textbf{Let Tag Bits} = x \\[6pt]<br/><br/>\textbf{Address Breakdown:} \quad<br/>&amp; x + \text{Set bits} + \text{Offset bits} = P \\<br/>&amp; x + (N - M - W - \log_2 K) + (M + W) = P \\[6pt]<br/><br/>\textbf{Final Result:} \quad<br/>&amp; x = P - N + \log_2 K<br/>\end{aligned}<br/>\]</p></div></section><section><h4>Source solution 3 <small>(score: 0)</small></h4><a name="530480"></a><div itemprop="text"><p><img alt="" height="900" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=13467199740907995392" width="1200"/></p><p>Sorry for the poor formating, I was not able to rotate the image. I hope this helps</p></div></section></div><p><a href="https://gateoverflow.in/487223" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

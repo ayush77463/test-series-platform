@@ -1,0 +1,24 @@
+<div><div id="playerQText"><p>Ben Bitdiddle wants to implement a concurrent application. Instead of doing the sensible thing and holding a lock while manipulating shared data, Ben decides to be clever. Ben’s code, shown below, runs in two separate threads on a computer with two CPUs; no other threads are running on the system. There are three shared global variables, initialized before the threads start$: \textsf{i}$ is initialized to zero, $\textsf{x}$ is initialized to a three-element array of zeros, and binary semaphore $\textsf{x_lock}$ is initialized to one.<br/>
+<br/>
+$\textsf{Thread 1:}$</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+while (i &lt; 3) {
+    while (i % 2 == 0);
+    P(x_lock);
+    x[i] = 1;
+    i = i + 1;
+    V(x_lock);
+}
+</pre>
+<p><br/>
+$\textsf{Thread 2:}$</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+while (i &lt; 3) {
+    while (i % 2 == 1);
+    P(x_lock);
+    x[i] = 2;
+    i = i + 1;
+    V(x_lock);
+}
+</pre>
+<p>After both threads reach the end of their code segments, which of the following are possible values for the contents of the $\textsf{x[ ]}$ array?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\textsf{x = 2, 1, 1}$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$\textsf{x = 2, 1, 2}$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\textsf{x = 2, 2, 1}$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>A runtime error could occur if one of the threads attempts to write past the end of the array.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B, D</p><p><a href="https://gateoverflow.in/396690" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

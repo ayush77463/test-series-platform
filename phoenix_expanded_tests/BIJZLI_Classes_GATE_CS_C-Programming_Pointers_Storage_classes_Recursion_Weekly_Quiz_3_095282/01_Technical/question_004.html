@@ -1,0 +1,58 @@
+<div><div id="playerQText"><p>Which of the following is NOT a valid C program? A valid program is a program having no compile-time errors.</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">Program 1
+auto int a; 
+main ()
+{
+  auto int b; 
+  for (b = 0; b &lt; 10; b++)
+  {
+    auto int a = b; 
+  }
+}
+</pre><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">Program 2
+static int a; 
+main ()
+{
+  static int b; 
+  for (b = 0; b &lt; 10; b++)
+  {
+    static int a = 1; 
+  }
+}
+</pre><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">Program 3
+int a; 
+main ()
+{
+  static int b; 
+  for (b = 0; b &lt; 10; b++)
+  {
+    static int a = 1; 
+  }
+}
+</pre><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">Program 4
+extern int a; 
+main ()
+{
+  static int b; 
+  for (b = 0; b &lt; 10; b++)
+  {
+    static int a = 1; 
+  }
+}
+</pre></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>Program $1$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Program $2$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Program $3$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Program $4$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 20)</small></h4><a name="374559"></a><div itemprop="text">In program 1, during compilation compiler sees auto int a; as a global variable and in auto int a we can say that we cannot declare auto int as a global variable since auto storage class is only used for variables which are defined locally and auto is not defined locally in this case.<br/>
+<br/>
+In program 2, a is a static variable and we can define static globally and locally. We defined static variable b inside the main function and then we have for loop in which we have defined another variable of static storage class which in every iteration adds local a and upper block’s b to it.<br/>
+<br/>
+In program 3, a is a global variable . We defined static variable b inside the main function and then we have for loop in which we have defined another variable of static storage class which in every iteration adds local a and upper block’s b to it.<br/>
+<br/>
+In program 4, extern a is a reference to some variable a which is present somewhere else in this file or another file. We defined static variable b inside the main function and then we have for loop in which we have defined another variable of static storage class which in every iteration adds local a and upper block’s b to it.</div></section><section><h4>Source solution 2 <small>(score: 4)</small></h4><a name="374558"></a><div itemprop="text"><p>Program 1 is not a valid program in C.<br/>
+<strong>Option A </strong>is correct.<br/>
+<strong>auto variables should always be within a block.</strong><br/>
+So <strong>program 1 will have “compiler error</strong>” as scope checking is done by the compiler. Therefore during compilation when the compiler encounters an auto variable that is supposed to be inside a  block but is present outside a block (global declaration), it will show an error.<br/>
+<br/>
+In prog 4, there is no linker error. Because we are not even using the ‘a’ referred by the extern. Actually,<br/>
+inside the for loop, the static ‘a’ is being used.</p></div></section><section><h4>Source solution 3 <small>(score: 0)</small></h4><a name="528220"></a><div itemprop="text"><p class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4"><strong><span style="color:#3498db;">Answer</span><span style="color:#2980b9;">:</span><span style="color:#c0392b;"> </span><span style="color:#3498db;">Program 1 will throw error</span></strong></p><p class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4"><br/><strong><span style="color:#2ecc71;">REASON</span><br/><br/><span style="color:#c0392b;">Program 1 :-</span><span style="color:#000000;"> "auto" storage class can only be used as local variable</span></strong><br/>The question arises why ??<br/>The reason the variables declared as Auto gets stored in the stack area  whereas Global variable stored in static area so there is conflict for the compiler between the two storage classes<br/><br/><strong><span style="color:#c0392b;">Program 2 :-</span><span style="color:#000000;"> No error </span></strong><br/>Because one is "a" has a global scope whereas the a inside the for loop has a local scope it will overwrite everytime "a" is used in its block <br/><br/><strong><span style="color:#c0392b;">Program 3 :-</span><span style="color:#000000;"> No error </span></strong><br/>Because one is "a" has a global scope whereas the a inside the for loop has a local scope it will overwrite everytime "a" is used in its block <br/><br/><strong><span style="color:#c0392b;">Program 4 :-</span><span style="color:#000000;"> No Compiler Error, No linker Error </span></strong><br/>Question arises why ??<br/>So the extern class tells the compiler that there is a global variable named "a" in this file or another file, also extern is kind of declaration it doesnot allocate memory<br/>now when the compiler goes line by line (compiler reads from line 1, execution of code starts from <strong>main</strong>) and encounters <strong><em>static int a=1 </em></strong>you may say <em>"that okay there is a variable "a" and is locally defined but the compiler expects "a" to be global variable so there will be a compiler error"</em>, <span style="color:#c0392b;">but wait</span> this is not the case as <strong><em>static int a=1 </em></strong>just overwrites or shadows the global "a" and hence no error<br/>and since global "a" is not used anywhere so no linking error as well <br/><br/><em>consider the code below:</em></p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">int main(){
+    extern int i;
+    int i =10;
+    printf(i);
+    return 0;
+}</pre><p class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">This code will throw a compiler error because at one place you say there is a "GLOBAL" variable i and in the next line you go on declaring a local variable "i" inside the local scope.<br/><br/><br/> </p></div></section></div><p><a href="https://gateoverflow.in/374466" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

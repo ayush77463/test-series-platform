@@ -1,0 +1,25 @@
+<div><div id="playerQText"><p>A shopping mall has a large basement parking lot with parking slots painted in it along a single row. These slots are quite narrow; a compact car can fit in a single slot but an SUV requires two slots. When a car arrives, the parking attendant guides the car to the first available slot from the beginning of the row into which the car can fit.<br/><br/>For our purpose, cars are numbered according to the order in which they arrive at the lot. For example, the first car to arrive is given a number $1$, the second a number $2$, and so on. This numbering does not indicate whether a car is a compact or an SUV. The configuration of a parking lot is a sequence of the car numbers in each slot. Each single vacant slot is represented by letter $V$.<br/><br/>For instance, suppose cars numbered $1$ through $5$ arrive and park, where cars $1,3$ and $5$ are compact cars and $2$ and $4$ are SUVs. At this point, the parking lot would be described by the sequence $1,2,3,4$, $5$. If cars $2$ and $5$ now vacate their slots, the parking lot would now be described as $1, V, V, 3,4$. If a compact car (numbered $6$) arrives subsequently followed by an SUV (numbered $7$), the parking lot would be described by the sequence $1, 6, V,3,4,7$<br/><br/>Initially cars numbered $1,2,3,$ and $4$ arrive among which $1$ and $4$ are SUVs while $2$ and $3$ are compact cars. Car $1$ then leaves, followed by the arrivals of car $5$ (a compact car) and car $6$ (an SUV). Car $4$ then leaves. Then car $7$ (an SUV) and car $8$ (a compact car) arrive. At this moment, which among the following numbered car is parked next to car $3$?<br/> </p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$6$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$5$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$8$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$7$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 0)</small></h4><a name="540199"></a><div itemprop="text">Initial (${1}$, $\mathbf{4}$ are SUVs; ${2}$, $\mathbf{3}$ are Compacts): [$1$, $1$] [$2$] [$3$] [$4$, $4$]<br/>
+<br/>
+Car ${1}$ leaves: [$V$, $V$] [$2$] [$3$] [$4$, $4$]<br/>
+<br/>
+Car ${5}$ (Compact) arrives: Takes the first open single slot.<br/>
+<br/>
+[$5$, $V$] [$2$] [$3$] [$4$, $4$]<br/>
+<br/>
+Car ${6}$ (SUV) arrives: Needs ${2}$ consecutive slots, goes to the end.<br/>
+<br/>
+[$5$, $V$] [$2$] [$3$] [$4$, $4$] [$6$, $6$]<br/>
+<br/>
+Car ${4}$ leaves:<br/>
+<br/>
+[$5$, V] [$2$] [$3$] [$V$, $V$] [$6$, $6$]<br/>
+<br/>
+Car ${7}$ (SUV) arrives: Takes the newly freed double slot.<br/>
+<br/>
+[$5$, V] [$2$] [$3$] [$7$, $7$] [$6$, $6$]<br/>
+<br/>
+Car ${8}$ (Compact) arrives: Fills the remaining single slot near the front.<br/>
+<br/>
+[$5$, $8$] [$2$] [$3$] [$7$, $7$] [$6$, $6$]<br/>
+<br/>
+Looking at the final arrangement ... [$2$] [$3$] [$7$ ..., Car $7$ is parked directly to the right of Car $3$.</div></section></div><p><a href="https://gateoverflow.in/540198" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

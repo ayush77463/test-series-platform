@@ -1,0 +1,47 @@
+<div><div id="playerQText">Consider the shift-reduce parsing process for the input string $\textbf{id * id $\$ $ }$ . The grammar used for this parse is the expression grammar:<br/>
+$$<br/>
+\begin{aligned}<br/>
+&amp; E \rightarrow E+T \mid T \\<br/>
+&amp; T \rightarrow T * F \mid F \\<br/>
+&amp; F \rightarrow(E) \mid \text { id }<br/>
+\end{aligned}<br/>
+$$<br/>
+Let $x$ be the total number of shift operations performed during the parse, and $y$ be the total number of reduce operations performed (excluding the final "accept" action).<br/>
+Calculate the value of $\frac{x}{y}$ up to $2$ decimal places.</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 4)</small></h4><a name="535755"></a><div itemprop="text"><p>First find the RMD of this input string,</p><p> no. of reduction = length of RMD, </p><p>no. of shift = length of string (actually it's equal to no. of token (id = 1 token)).</p><p>so find in less time: <br/> </p><p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=13200650613761229995"/></p></div></section><section><h4>Source solution 2 <small>(score: 1)</small></h4><a name="532468"></a><div itemprop="text">$$<br/>
+\begin{array}{|c|c|c|c|c|}<br/>
+\hline<br/>
+LINE &amp; STACK &amp; SYMBOLS &amp; INPUT &amp; ACTION \\<br/>
+\hline<br/>
+(1) &amp; 0 &amp; \$ &amp; id*id\$ &amp; shift\ to\ 5 \\<br/>
+\hline<br/>
+(2) &amp; 05 &amp; \$\ id &amp; *id\$ &amp; reduce\ by\ F\to id \\<br/>
+\hline<br/>
+(3) &amp; 03 &amp; \$\ F &amp; *id\$ &amp; reduce\ by\ T\to F \\<br/>
+\hline<br/>
+(4) &amp; 02 &amp; \$\ T &amp; *id\$ &amp; shift\ to\ 7 \\<br/>
+\hline<br/>
+(5) &amp; 027 &amp; \$\ T* &amp; id\$ &amp; shift\ to\ 5 \\<br/>
+\hline<br/>
+(6) &amp; 0275 &amp; \$\ T*id &amp; \$ &amp; reduce\ by\ F\to id \\<br/>
+\hline<br/>
+(7) &amp; 02710 &amp; \$\ T*F &amp; \$ &amp; reduce\ by\ T\to T*F \\<br/>
+\hline<br/>
+(8) &amp; 02 &amp; \$\ T &amp; \$ &amp; reduce\ by\ E\to T \\<br/>
+\hline<br/>
+(9) &amp; 01 &amp; \$\ E &amp; \$ &amp; accept \\<br/>
+\hline<br/>
+\end{array}<br/>
+$$<br/>
+<br/>
+$\textbf{Total counts:}$<br/>
+<br/>
+ Number of shifts $(x)=3$<br/>
+<br/>
+Number of reductions $(y)=5$<br/>
+<br/>
+$\textbf{Evaluation:}$<br/>
+$$<br/>
+\frac{x}{y}=\frac{3}{5}=0.6<br/>
+$$<br/>
+<br/>
+The value up to 2 decimal places is $\mathbf{0 . 6 0}$.</div></section></div><p><a href="https://gateoverflow.in/532467" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

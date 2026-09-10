@@ -1,0 +1,31 @@
+<div><div id="playerQText"><p>Which of the following(s) function declarations can be used to pass the following array?</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">char myArray[3][4];
+</pre></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">void fun(char a[3][]);</pre></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">void fun(char a[][4]);</pre></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">void fun(char (*a)[4]);</pre></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">void fun(char **a);</pre></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B, C, A</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 9)</small></h4><a name="374762"></a><div itemprop="text"><p><strong>Answer: B, C</strong></p>
+<p>int a [5] = {1, 2, 3, 4, 5}; While passing this into a function we don’t really care about the size (although we should and that must be passsed as another integer argument). a is an <strong>array of intergers</strong> so we use a <strong>pointer to an integer </strong>to work with it.</p>
+<p> </p>
+<p>Similarly char myArray[3][4] is an array of 3 “objects/rows” where each object/row itself is an array of 4 chars.</p>
+<table border="1" cellpadding="1" style="width:500px; border-spacing: 1px;">
+<tbody>
+<tr>
+<td>a</td>
+<td>b</td>
+<td>c</td>
+<td>d</td>
+</tr>
+<tr>
+<td>e</td>
+<td>f</td>
+<td>g</td>
+<td>h</td>
+</tr>
+<tr>
+<td>i</td>
+<td>j</td>
+<td>k</td>
+<td>l</td>
+</tr>
+</tbody>
+</table>
+<p>So to work in this situation we need a pointer that points to an array of four charcters: <strong>char (*ptr)[4]. </strong></p>
+<p>Now <strong>void fun(char ptr[X][4]); </strong>is internally translated to <strong>char (*ptr)[4] </strong>only and ‘X’ can be any value, that will be ignored by the compiler.</p>
+<p><strong>A: </strong>Wrong, missing the crucial details, the size of row.</p>
+<p><strong>D: </strong>Note this: Double pointers has nothing to do with 2D arrays, they are not related in any manner.</p></div></section><section><h4>Source solution 2 <small>(score: 2)</small></h4><a name="495241"></a><div itemprop="text"><table><thead><tr><th>function declaration</th><th>valid?</th><th> reason</th></tr></thead><tbody><tr><td><code>void fun(char a[3][]);</code></td><td>invalid</td><td>When passing 2D array, only the first dimension can be omitted, not the second. Here 2nd dimension is missing so compiler doesn’t know the size of each row → invalid.<br/> </td></tr><tr><td><code>void fun(char a[][4]);</code></td><td>valid</td><td>Here the 2nd dimension (4) is known, so compiler can calculate row-to-row jump. First dimension is optional while passing array → so this works.<br/> </td></tr><tr><td><code>void fun(char (*a)[4]);</code></td><td>valid</td><td>This is the exact decay type. <code>myArray</code> decays to pointer to an array of 4 chars (<code>char (*)[4]</code>). So this matches the true type → valid.<br/> </td></tr><tr><td><code>void fun(char **a);</code></td><td>invalid</td><td><code>char**</code> means pointer to pointer to char, which is a completely different type. 2D array pointer is NOT equal to pointer-to-pointer → so not acceptable.</td></tr></tbody></table></div></section><section><h4>Source solution 3 <small>(score: 1)</small></h4><a name="532954"></a><div itemprop="text"><p>In C, when you pass a 2D array (like $\texttt{char\ myArray[3][4]}$) to a function, it "decays" into a pointer to its first element. The first element of a 2D array is a 1D array (a row). Therefore, the array decays into a pointer to an array of $4$ characters.</p><p>To access an element like $\texttt{a[i][j]}$, the compiler needs to calculate its exact memory address using this formula:</p><p>$$\text{Address} = \text{Base\_Address} + (i \times \text{number\_of\_columns} + j) \times \text{size\_of\_type}$$</p><p data-path-to-node="7">Because $\text{number_of_columns}$ is required for this calculation, the compiler must know the inner dimension(s) of the array. The first dimension (number of rows) is not needed for this calculation, which is why it can be left blank.</p><ul><li data-end="949" data-start="911"><strong>A. </strong>$\texttt{void\ fun(char\ a[3][]);}$<br/><strong>Incorrect.</strong> The compiler needs to know the size of the columns to perform pointer arithmetic. Leaving the second set of brackets empty is illegal in C.<br/> </li><li data-end="1141" data-start="1103"><strong>B.</strong> $\texttt{void\ fun(char\ a[][4]);}$<br/><strong>Correct. </strong>The first dimension can be omitted when declaring a function parameter, but the second dimension, $4$, is explicitly provided. This gives the compiler the information it needs.<br/> </li><li data-end="1141" data-start="1103"><strong>C. </strong>$\texttt{void\ fun(char\ (*a)[4]);}$<br/><strong>Correct</strong>. This is exactly what $\texttt{myArray}$ decays into. It declares $\texttt{a}$ as a pointer to an array of $4$ characters. In the context of function parameters, option B and option C are completely equivalent to the compiler.<br/> </li><li data-end="1642" data-start="1607"><strong>D.</strong> $\texttt{void\ fun(char\ **a);}$<br/><strong>Incorrect.</strong> $\texttt{char\ **a}$ is a pointer to a pointer, often used to point to an array of string literals or dynamically allocated row pointers. A standard 2D array like $\texttt{char\ myArray[3][4]}$ is a single, contiguous block of memory. It does not decay into a double pointer, so passing it to this function would result in incompatible pointer type errors.</li></ul></div></section></div><p><a href="https://gateoverflow.in/374738" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

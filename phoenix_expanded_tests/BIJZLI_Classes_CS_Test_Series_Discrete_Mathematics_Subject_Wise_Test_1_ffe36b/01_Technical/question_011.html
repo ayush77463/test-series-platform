@@ -1,0 +1,15 @@
+<div><div id="playerQText">Piyush is taking the BIJZLI Classes Test Series' Discrete Mathematics test which consists of 5 dreadful MSQs (multiple select questions). Each MSQ has 5 options A, B, C, D and E. In a MSQ question, one or more than one options out of the five options is/are correct. In how many ways can Piyush write his answers for the test, assuming that he writes at least one option in each MSQ question.<br/>
+Note that the order of the options in his answer of a question does not matter, for example, $\mathrm{ABC}, \mathrm{ACB}$ and $\mathrm{BCA}$ are considered the same answer. Also, the order in which he answers the questions, does not matter.</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 12)</small></h4><a name="433277"></a><div itemprop="text">For each MSQ question, Piyush has 31 ways (i.e. $2^{\wedge} 5-1$ ).<br/>
+Let's find out the number of ways to answer a particular MSQ question:<br/>
+- Each MSQ has 5 options: A, B, C, D, and E.<br/>
+- Piyush must choose at least one option to include in his answer.<br/>
+- The order of the options doesn't matter.<br/>
+<br/>
+Since the order doesn't matter, for each option, Piyush has two choices: either include it in his answer or not include it.<br/>
+<br/>
+For each MSQ, there are 5 options, so there are $2^{\wedge} 5$ possible combinations of including or not including each option. However, one of these combinations is the scenario where Piyush chooses none of the options, which we need to exclude.<br/>
+<br/>
+Thus, the number of valid combinations where Piyush chooses at least one option is:<br/>
+$2^{\wedge} 5-1=32-1=31$<br/>
+<br/>
+Therefore, each MSQ question has 31 ways to answer it; So, for 5 question, answer is  $31^5.$</div></section></div><p><a href="https://gateoverflow.in/433276" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

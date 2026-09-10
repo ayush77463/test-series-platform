@@ -1,0 +1,10 @@
+<div><div id="playerQText"><p>
+	The degree sequence of a simple graph is the sequence of the degree of the nodes in the graph in decreasing order. Which of the following sequence can be the degree sequence of any graph?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>A.</b> 7, 6, 5, 4, 4, 3, 2, 1</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>B.</b> 7, 6, 6, 4, 4, 3, 2, 2</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>C.</b> 6, 6, 6, 6, 3, 3, 2, 2</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>D.</b> None of these</span></label></div><div class="psb-details"><p>
+	(a, b)<br/>
+	Using Havell-Hakimi algorithm:<br/>
+	(i) Remove top node of the sequence.<br/>
+	(ii) Substract 1 from as many nodes in remaining sequence as the degree of top node that was removed.<br/>
+	(iii) Rearrange the sequence in non-increasing order.<br/>
+	(iv) Check if result sequence is a graph.<br/>
+	(v) Proceed again step (i)<br/>
+	If the given sequence is not a graph. We will see a violation in step (iv). Such as presence of negative degrees in the sequence. Otherwise the algorithm will bottom out with a degree sequence consisting of only even number of 1’s and any number of 0’s.</p></div></div>

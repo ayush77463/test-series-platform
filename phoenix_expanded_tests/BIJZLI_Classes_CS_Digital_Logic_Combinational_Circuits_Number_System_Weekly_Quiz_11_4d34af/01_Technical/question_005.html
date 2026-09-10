@@ -1,0 +1,45 @@
+<div><div id="playerQText"><p>In the circuit shown below, $\text{Y}$ is a $2$-bit $\left(\text{Y}_1 \text{Y}_0\right)$ output of the combinational logic. What is the maximum value of $\text{Y}$ for any given digital inputs, $\text{A}_1 \text{A}_0$ and $\text{B}_1 \text{B}_0?$</p><p style="text-align:center"><img alt="" height="170" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=13657112309157761904" width="496"/></p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$01$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$10$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$00$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$11$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Selected solution <small>(score: 27)</small></h4><a name="413805"></a><div itemprop="text">Let’s look at this circuit in stages:<br/>
+<br/>
+$\underline{\text{Stage 1: 2 ORs – }}$<br/>
+<br/>
+$\begin{align*}<br/>
+A_0 + A_1 &amp;= A &amp;&amp; \text{(Output from upper OR gate. Let’s call it A)} \\<br/>
+B_0 + B_1 &amp;= B &amp;&amp; \text{(Output from lower OR gate. Let’s call it B)} \\<br/>
+\end{align*}<br/>
+$<br/>
+<br/>
+$\underline{\text{Stage 2: XOR – }}$<br/>
+<br/>
+$\begin{align*}<br/>
+A \oplus B<br/>
+\end{align*}<br/>
+$<br/>
+<br/>
+$\underline{\text{Stage 3: 2 ANDs – }}$<br/>
+<br/>
+$\begin{align*}<br/>
+A \cdot (A \oplus B) &amp;= A \cdot \overline{B} &amp;&amp; \text{(Output from upper AND gate.)} \\<br/>
+B \cdot (A \oplus B) &amp;= \overline{A} \cdot B &amp;&amp; \text{(Output from lower AND gate.)}<br/>
+\end{align*}<br/>
+$<br/>
+<br/>
+$\underline{\text{Last Stage – }}$<br/>
+<br/>
+$\begin{align*}<br/>
+Y_0 &amp;= A \cdot \overline{B} \oplus \overline{A} \cdot B = A \cdot \overline{B} + \overline{A} \cdot B = A \oplus B \\<br/>
+Y_1 &amp;= A \cdot \overline{B} \cdot \overline{A} \cdot B = 0\\<br/>
+\end{align*}<br/>
+$<br/>
+<br/>
+So, the max output of $Y (= Y_1Y_0)$ is $01$ when $(A_0 + A_1) \neq (B_0 + B_1)$<br/>
+<br/>
+$\bf \therefore Ans = A.$</div></section><section><h4>Source solution 2 <small>(score: 2)</small></h4><a name="413775"></a><div itemprop="text"><p>here in this question they are asking what maximum value we can get as output so,<br/>
+just divide this circuit in 4 level .<br/>
+----------------------------------------------------------------------------------------------------------------------------------------------<br/>
+we will go by option elimnation </p>
+<ol start="500" style="list-style-type:lower-roman" type="i">
+<li>the maximum value that can come at output is 11 . if maximum value at  output  is 11 so at 3 level both and gate must should give output 1,1 then only Y1 can be 1.but if 3 level both and gives 1,1 then Y0 never be 1 so maximum value 11 not possible.</li>
+</ol>
+<p>b)assume maximum value at output is 10 means y1 is 1. so 3 level and gate must should give output 1,1 then only Y1 can be 1.Now, 3 level gives output 1 if it gets both input as 1. which is not possible because if all input is one then OR gate gives output 1 and therefore 1,1 become input for xor and XOR will give output 0 .<br/>
+so b is also not possible<br/>
+a) it is correct  </p></div></section></div><p><a href="https://gateoverflow.in/413728" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

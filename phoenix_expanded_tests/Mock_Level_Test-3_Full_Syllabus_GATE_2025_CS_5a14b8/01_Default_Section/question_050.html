@@ -1,0 +1,5 @@
+<div><div id="playerQText"><p>
+	Suppose we run the Bellman-Ford algorithm on a weighted graph with n vertices and observe that some distances decrease in iteration <em>n</em> + 1. Which of the following is not a valid conclusion.</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><b>A.</b> The graph has negative edge weights.</span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>B.</b> The graph has a negative cycle.</span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>C.</b> If we iterate further, distances will continue to decrease.</span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><b>D.</b> <p>
+	Some shortest path entry in iteration <em>n</em> + 1 must be negative.</p></span></label></div><div class="psb-details"><p>
+	(d)<br/>
+	There is definitely a negative cycle, so there are negative edge weights and distances will continue to decrease. However, a large positive weight may have cancelled out small negative weights so there need not be a negative distance after <em>n</em> + 1 iterations.</p></div></div>

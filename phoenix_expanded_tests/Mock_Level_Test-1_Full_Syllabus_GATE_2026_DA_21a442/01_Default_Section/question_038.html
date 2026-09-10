@@ -1,0 +1,12 @@
+<div><div id="playerQText"><p>Which of the following statements is/are correct regarding the computational cost of crossvalidation methods?<br/>
+<em>S</em><sub>1</sub> : For linear regression, LOOCV can be performed with the cost of a single model fit using a specific computational shortcut.<br/>
+<em>S</em><sub>2</sub> : For most complex non-linear models on large datasets, LOOCV is computationally prohibitive, making k-fold cross validation the practical choice.<br/>
+<em>S</em><sub>3</sub> : The model chosen via k-fold cross validation’s error estimate is usually retrained on the entire dataset to create the final production model.</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><b>A.</b> Only <em>S</em><sub>1</sub> and <em>S</em><sub>3</sub></span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>B.</b> Only <em>S</em><sub>2</sub> and <em>S</em><sub>3</sub></span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>C.</b> Only <em>S</em><sub>1</sub> and <em>S</em><sub>2</sub></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><b>D.</b> All of these</span></label></div><div class="psb-details"><p>(d)<br/>
+• For linear regression, LOOCV can use a hat matrix shortcut, avoiding n separate model fits.<br/>
+This reduces computational cost to roughly a single model fit. So, S<sub>1</sub> is correct.<br/>
+• For complex non-linear models or large datasets, LOOCV requires training n times, which is<br/>
+very expensive. Using k-fold CV reduces computation while still providing a reliable error<br/>
+estimate. So, <em>S</em><sub>2</sub> is correct.<br/>
+• After k-fold CV is used to estimate errors or select hyperparameters, the model is usually<br/>
+retrained on the full dataset. This ensures the final production model uses all available data,<br/>
+improving performance. So, <em>S</em><sub>3</sub> is correct.</p></div></div>

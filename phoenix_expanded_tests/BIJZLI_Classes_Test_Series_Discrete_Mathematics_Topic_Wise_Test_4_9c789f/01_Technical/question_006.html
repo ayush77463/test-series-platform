@@ -1,0 +1,47 @@
+<div><div id="playerQText">A student is given an exam consisting of $8$ essay questions divided into $4$ groups of $2$ questions each. The student is required to select a set of $6$ questions to answer, including at least $1$ question from each of the $4$ groups. How many sets of questions satisfy this requirement?</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 31)</small></h4><a name="376756"></a><div itemprop="text">$\textbf{Method 1:}$<br/>
+<br/>
+$$\left(\begin{array}{l}8 \\6\end{array}\right)=28$$<br/>
+Then let's take away the choices where we don't cover all $4$ groups. There are only $4.$  Why? To not cover all $4$ groups but to choose $6$ means to pick all questions but $2$ questions of the same group. That is, from $4$ groups, pick $1$ group to exclude or equivalently pick $3$ groups to include<br/>
+$$\begin{gathered} \left(\begin{array}{l} 4 \\3 \end{array}\right)=\left(\begin{array}{l} 4 \\ 1 \end{array}\right)=4 \\ \therefore\left(\begin{array}{l} 8 \\ 6 \end{array}\right)-\left(\begin{array}{l} 4 \\ 3 \end{array}\right)=\left(\begin{array}{l} 8 \\ 6<br/>
+\end{array}\right)-\left(\begin{array}{l} 4 \\ 1 \end{array}\right)=28-4=24 \end{gathered} $$<br/>
+<br/>
+$\textbf{Method 2:}$<br/>
+<br/>
+Because we only have four groups and you need to pick up 6 balls which means you need to pick up two groups of balls and one ball each from the other two groups so the final result would be $\left(^{4} \mathrm{C} _{2}\right) \times 2 \times 2$ which is $24.$<br/>
+<br/>
+$\textbf{Method 3:}$<br/>
+<br/>
+The student can choose two questions to omit, not both in the same group. There are $8$ options for the first question, and then there are $6$ options left for the second question. Of course the order in which the questions are chosen doesn't matter, so we get $8 \times 6 / 2=24$ options.<br/>
+<br/>
+Alternatively, the student can choose two groups to omit a question from, and then one question from each group. This way we get $\left(^{4} \mathrm{C}_{2}\right)\left(^{2} \mathrm{C} _{1}\right)\left(^{2} \mathrm{C} _{1}\right)=6 \times 2 \times 2=24$ options.</div></section><section><h4>Source solution 2 <small>(score: 11)</small></h4><a name="407679"></a><div itemprop="text"><p><strong>Answer</strong> : 24 </p>
+<p>$Explanation : $</p>
+<p>Consider 4 groups $G_1, G_2, G_3, G_4$. and each contains $2$ questions.</p>
+<table border="1" cellpadding="1" style="width:500px; border-spacing: 1px;">
+<tbody>
+<tr>
+<td>$G_1$</td>
+<td>$G_2$</td>
+<td>$G_3$</td>
+<td>$G_4$</td>
+</tr>
+<tr>
+<td>$a, b$</td>
+<td>$c, d$</td>
+<td>$e, f$</td>
+<td>$g, h$</td>
+</tr>
+</tbody>
+</table>
+<p><br/>
+It is given that the student is required to select a set of $6$ questions to answer, including at least $1$ question from each of the $4$ groups. </p>
+<p>Only possible case that meets this condition is when $2$ questions are selected from $2$ groups and then selecting $1$ element from remaining $2$ groups. So, for simplicity we represent it by $2, 2, 1, 1$.</p>
+<p>$(2, 2, 1, 1) = $ $\binom{2}{1}$</p>
+<p>Total $\binom{4}{2}$ such cases are possible. In above cases whenever $2$ is written it means we have selected whole group because per group there are only 2 questions. </p>
+<p>So, Number of sets which satisfy all requirement are $\binom{4}{2}*\binom{2}{1}*\binom{2}{1}=24$</p></div></section><section><h4>Source solution 3 <small>(score: 2)</small></h4><a name="404526"></a><div itemprop="text"><p>I have used a simple method to solve this qustion. Forgive me if i have done any mistake. This is my 1<sup>st</sup> answer on Gateoverflow.</p>
+<p><strong><em>The question clearly mentions that i have to select at least one question from each of the 4 groups which consists of 2 questions each.</em></strong></p>
+<p><strong><em>So basically considering all the cases the answer is given by :-</em></strong></p>
+<p><strong>CASE 1: WHEN WE SELECT ONLY 1 QUESTION FROM 1ST GROUP:</strong>-</p>
+<p>(2C1)(2C1)(2C2)(2C2) + (2C1)(2C2)(2C2)(2C1) + (2C1)(2C2)(2C1)(2C2)</p>
+<p><strong>CASE 2: WHEN WE SELECT 2 QUESTIONS FROM 1ST GROUP:</strong>-</p>
+<p>(2C2)(2C2)(2C1)(2C1) + (2C2)(2C1)(2C2)(2C1) + (2C2)(2C1)(2C1)(2C2) </p>
+<p><strong><em>If you add CASE 1 and CASE 2, you will get 24 as the Answer.  </em></strong></p></div></section><section><h4>Source solution 4 <small>(score: 0)</small></h4><a name="542840"></a><div itemprop="text"><p><strong>Confusion</strong></p><p>Since each of the 4 groups must contribute at least one question, we may think of first selecting <strong>one question from each group</strong>. This accounts for 4 of the 6 questions.</p><ul><li>There are \(2^4=16\) ways to choose these four "initial" questions (one from each group).</li><li>Now only 2 questions remain to be selected. Since each group has at most 2 questions, these extra questions must come from <strong>two different groups</strong>.</li><li>Hence there are</li></ul><p>\[<br/>\binom{4}{2}=6<br/>\]</p><p>ways to choose the groups that contribute the extra questions.</p><p>Therefore, this reasoning gives</p><p>\[<br/>2^4\cdot\binom{4}{2}=16\cdot6=96.<br/>\]</p><p>But the correct answer is \(24\). Why?</p><p><strong>Explanation</strong></p><p>The overcount occurs because the "initial" question chosen from a group that ultimately contributes <strong>both</strong> questions is <strong>not unique</strong>.</p><p>For example, suppose Groups \(A\) and \(B\) contribute both questions. When choosing one initial question from each group, we could have initially picked any of the following:</p><p>\[<br/>(A<em>1,B</em>1),\ (A<em>1,B</em>2),\ (A<em>2,B</em>1),\ (A<em>2,B</em>2).<br/>\]</p><p>After adding the remaining questions, all four choices lead to the <strong>same final set</strong>.</p><p>Thus, every valid selection is counted</p><p>\[<br/>2\times2=4<br/>\]</p><p>times (once for each choice of the initial question in the two doubled groups). Hence,</p><p>\[<br/>\frac{96}{4}=24.<br/>\]</p><p>A cleaner counting method is:</p><p>1. Choose the <strong>2 groups</strong> from which both questions are selected:</p><p>\[<br/>\binom{4}{2}.<br/>\]</p><p>2. The remaining <strong>2 groups</strong> must each contribute <strong>exactly one</strong> question. Since each group contains <strong>2 questions</strong>, there are <strong>2 choices</strong> from the first remaining group and <strong>2 choices</strong> from the second remaining group. By the multiplication principle, the number of ways is</p><p>\[<br/>2\times2=2^2.<br/>\]</p><p>Therefore,</p><p>\[<br/>\binom{4}{2}\cdot2^2<br/>=6\cdot4<br/>=24.<br/>\]</p></div></section></div><p><a href="https://gateoverflow.in/376755" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,15 @@
+<div><div id="playerQText"><p>Suppose within your Web browser you click on a link to obtain a web page. The IP address for the associated URL is not cached in your local host, so a DNS look-up is necessary to obtain the IP address. Suppose that $n$ DNS servers are visited before your host receives the IP address from DNS; the successive visits incur an $\mathrm{RTT}$ of $\mathrm{RTT}_1$, $\ldots, \mathrm{RTT}_{n}$. Further suppose that the web page associated with the link contains exactly one object, consisting of a small amount of a small amount of HTML text. Let $\text{RTT}$ denote the $\text{RTT}$ between the local host and the server containing the object. Assuming zero transmission time of the object, how much time elapses from when the client clicks on the link until the client receives the object?</p>
+<p>In all options $\mathrm{X}=\text{RTT}_1+\text{RTT}_2+\ldots +\text{RTT}_n$.</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$\text{RTT}_0+\mathrm{X}$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$2 \text{RTT}_0+\mathrm{X}$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\mathrm{X}$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\mathrm{X} / 2$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 16)</small></h4><a name="397494"></a><div itemprop="text">The total amount of time to get the IP address is<br/>
+$$<br/>
+\text{RTT}_1+\text{RTT}_2+\ldots +\text{RTT}_n .<br/>
+$$<br/>
+Once the IP address is known, $\text{RTT}_0$ elapses to set up the TCP connection and another $\text{RTT}_0$ elapses to request and receive the small object. The total response time is<br/>
+$$<br/>
+2 \text{RTT}_0+\text{RTT}_1+\text{RTT}_2+\ldots +\text{RTT}_n .<br/>
+$$</div></section><section><h4>Source solution 2 <small>(score: 2)</small></h4><a name="437089"></a><div itemprop="text">In a simple language we can understand it like it has been given in the question that before receving IP it has already done n RTTs while searching IP<br/>
+<br/>
+Then after that we got that particular IP that we were searching <br/>
+<br/>
+Now will we will search that webpage associated with that IP which will take 2RTT = 1 RTT(request &amp; response)+1 RTT (small object)<br/>
+<br/>
+Thus suming up all RTTs = 2RTT+ RTT1, RTT2....RTTn</div></section></div><p><a href="https://gateoverflow.in/397493" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

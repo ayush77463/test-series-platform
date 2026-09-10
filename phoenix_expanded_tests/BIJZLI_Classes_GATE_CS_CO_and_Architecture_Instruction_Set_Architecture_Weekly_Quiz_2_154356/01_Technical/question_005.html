@@ -1,0 +1,25 @@
+<div><div id="playerQText">Consider an $8$-bit register containing the binary value $X=10010110_{2}$. Let $Y$ be the value resulting from a Logical Shift Right (LSR) by $2$ bits on $X$. Let $Z$ be the value resulting from an Arithmetic Shift Right (ASR) by $2$ bits on the original value $X$. Calculate the absolute difference between the unsigned decimal values of $Z$ and $Y$ (i.e., $|Z-Y|$).</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 0)</small></h4><a name="531669"></a><div itemprop="text">Initial value $X=10010110_{2}$.<br/>
+<br/>
+Calculate $Y$ (LSR by $2$): Logical Shift Right shifts in zeros into the MSB positions.<br/>
+<br/>
+$$<br/>
+X=10010110 \xrightarrow{\text { LSR } 2} 00100101_{2}<br/>
+$$<br/>
+<br/>
+Unsigned decimal value of $Y=32+4+1=37_{10}$.<br/>
+<br/>
+Calculate $Z$ (ASR by $2$): Arithmetic Shift Right replicates the sign bit (the MSB of $X$, which is $1$).<br/>
+<br/>
+$$<br/>
+X=10010110 \xrightarrow{\text { ASR } 2} 11100101_{2}<br/>
+$$<br/>
+<br/>
+Unsigned decimal value of $Z=128+64+32+4+1=229_{10}$.<br/>
+<br/>
+Calculate $|Z-Y|$:<br/>
+<br/>
+$$<br/>
+229-37=192_{10}<br/>
+$$<br/>
+<br/>
+(Shortcut: The only difference between $Z$ and $Y$ is the top $2$ bits. $Z$ has $11$ at the top, $Y$ has $00$. The value of those top two bits is $128+64=192$.)</div></section></div><p><a href="https://gateoverflow.in/531668" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

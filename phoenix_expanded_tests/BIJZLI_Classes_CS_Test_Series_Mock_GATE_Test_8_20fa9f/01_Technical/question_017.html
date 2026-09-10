@@ -1,0 +1,13 @@
+<div><div id="playerQText"><p>Consider the following pseudocode of a recursive sorting algorithm which takes an array $\text{L}$ of $n$ integers:</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+Sillysort(L){
+    if(len(L) &lt;= 1){
+        return L;
+    } else{
+        1. Sillysort the first third of L;
+        2. Heapsort the remaining two thirds of L;
+        3. Merge the two sorted lists together (using 
+           standard merge procedure of merge sort);
+    }
+}</pre>
+<p>What is the time complexity of $\textsf{Sillysort}$ for an array of $n$ integers?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$\theta (n^2)$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$\theta(n \log n)$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\theta(n^2\log n)$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\theta(n^3\log n)$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><p><a href="https://gateoverflow.in/398143" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

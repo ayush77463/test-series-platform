@@ -1,0 +1,14 @@
+<div><div id="playerQText"><div style="max-width:900px; margin:20px auto; font-family:Arial, Helvetica, sans-serif; line-height:1.7; color:#111;"><p>Consider the following definitions of path orders of a binary tree:</p><div style="display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:12px; align-items:start;"><div><p>$\text{Order A:}$</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">if the binary tree is not empty:
+{
+  visit the root;
+  traverse the left subtree in B-order;
+  traverse the right subtree in
+    B-order;
+}</pre><p> </p></div><div><p>$\text{Order B:}$</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">if the binary tree is not empty:
+{
+  visit the root;
+  traverse the right subtree in
+    Order A;
+  traverse the left subtree in
+    Order A;
+}</pre><p> </p></div></div><p style="margin-top:30px;">Consider the following binary tree. The path of the binary tree shown is:</p><p style="text-align:center"><img alt="Binary Tree Diagram" height="227" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=5052718891749058571" width="479"/></p><p style="margin-top:22px;">If the root of the given binary tree is passed to $\text{Order A}$, what will be the resulting sequence of node visits?</p></div></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$\text{A B C D E K L M F I J G H}$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\text{A B C D E F G H I J K L M}$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$\text{A B D C E K L M F G H I J}$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\text{A B E C D F K G I L M H J}$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C</p><p><a href="https://gateoverflow.in/506725" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

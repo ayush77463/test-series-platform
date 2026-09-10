@@ -1,0 +1,20 @@
+<div><div id="playerQText"><p>Let<br/>$$<br/>A=\left[\begin{array}{ccc}<br/>2 &amp; 0 &amp; 5 \\<br/>1 &amp; 2 &amp; 3 \\<br/>-1 &amp; 5 &amp; 1<br/>\end{array}\right]<br/>$$<br/>Consider the system of linear equations $A x=y$, where $x \in \mathbb{R}^{3}$ and $y \in \mathbb{R}^{3}$. For which vectors $y$ does this system have a solution?<br/>Which one of the following statements is true?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>The system has a solution only for $y=\left[\begin{array}{lll}r \&amp; 0 \&amp; 0\end{array}\right]^{T}, r \in \mathbb{R}$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>The system has a solution only for $y=\left[\begin{array}{lll}0 \&amp; s \&amp; 0\end{array}\right]^{T}, s \in \mathbb{R}$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>The system has a solution only for $y=\left[\begin{array}{lll}0 \&amp; s \&amp; t\end{array}\right]^{T}, s, t \in \mathbb{R}$<br/> </p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>The system has a solution for all $y \in \mathbb{R}^{3}$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> D</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 6)</small></h4><a name="474362"></a><div itemprop="text">To determine whether $A x=y$ has a solution for all $y \in \mathbb{R}^{3}$, we need to check whether the matrix $A$ is invertible.<br/>
+<br/>
+This is equivalent to checking whether $\operatorname{det}(A) \neq 0$.<br/>
+Compute the determinant:<br/>
+$$<br/>
+\operatorname{det}(A)=\left|\begin{array}{ccc}<br/>
+2 &amp; 0 &amp; 5 \\<br/>
+1 &amp; 2 &amp; 3 \\<br/>
+-1 &amp; 5 &amp; 1<br/>
+\end{array}\right|=2\left|\begin{array}{ll}<br/>
+2 &amp; 3 \\<br/>
+5 &amp; 1<br/>
+\end{array}\right|+5\left|\begin{array}{cc}<br/>
+1 &amp; 2 \\<br/>
+-1 &amp; 5<br/>
+\end{array}\right|<br/>
+$$<br/>
+$=2(2 \cdot 1-5 \cdot 3)+5(1 \cdot 5-(-1) \cdot 2)=2(2-15)+5(5+2)=2(-13)+5(7)=-26+35=9$<br/>
+Since $\operatorname{det}(A)=9 \neq 0$, the matrix $A$ is invertible.<br/>
+Therefore, the system $A x=y$ has a solution for all $y \in \mathbb{R}^{3}$.</div></section><section><h4>Source solution 2 <small>(score: 0)</small></h4><a name="542458"></a><div itemprop="text">R^3 is having 3 LI columns , it will fill space hence any y can be generated. Ans is D</div></section></div><p><a href="https://gateoverflow.in/474361" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

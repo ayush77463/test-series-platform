@@ -1,0 +1,16 @@
+<div><div id="playerQText"><p>What will be printed by the following program?</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">#include&lt;stdio.h&gt;
+int func(int n, int * fg) {
+    int t, f;
+    if (n &lt;= 1) {
+        *fg = 1;
+        return 1;
+    }
+    t = func(n - 1, fg);
+    f = t + *fg;
+    *fg = t;
+    return f;
+}
+int main() {
+    int x = 15;
+    printf("%d\n", func(5, &amp;x));
+}</pre></div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> 8</p><p><a href="https://gateoverflow.in/374730" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

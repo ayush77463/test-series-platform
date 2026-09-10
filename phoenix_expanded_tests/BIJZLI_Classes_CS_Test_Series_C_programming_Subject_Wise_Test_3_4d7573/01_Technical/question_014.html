@@ -1,0 +1,13 @@
+<div><div id="playerQText"><p>The following C program compiles and runs without errors. What is the output produced by this program?<br/> </p><pre class="prettyprint linenums lang-" data-pbcklang="" data-pbcktabsize="">int x = 0;
+void swap(int x, int *y) {
+    int temp = x;
+    x = *y;
+    * y = temp;
+}
+int main(void) {
+    int x = 1;
+    int y = 2;
+    swap(x, &amp;y);
+    printf("x = %d y = %d \n", x, y);
+    return 0;
+}</pre></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$x=1 \quad y=1$<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$x=1 \quad y=2$<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$x=2 \quad y=1$<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$x=2 \quad y=2$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><p><a href="https://gateoverflow.in/476656" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

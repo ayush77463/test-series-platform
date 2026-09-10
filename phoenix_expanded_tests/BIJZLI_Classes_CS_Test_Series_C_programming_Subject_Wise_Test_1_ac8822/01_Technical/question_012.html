@@ -1,0 +1,9 @@
+<div><div id="playerQText"><p>Consider the mutually recursive $\mathrm{C}$ functions.</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">int f(int x){
+    if (x==0) return 1 ;
+        return f(x-1)+g(x-1);
+}
+int g(int x){
+    if (x==0) return 2;
+        return g(x-1)+f(x-1);
+}
+</pre><p>What does $\textsf{f(g(2))}$ evaluate to?</p></div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><p><a href="https://gateoverflow.in/390800" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

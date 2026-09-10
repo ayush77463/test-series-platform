@@ -1,0 +1,60 @@
+<div><div id="playerQText"><p>Input bits $\mathrm{X}$ and $\mathrm{Y}$ are added by using the combinational logic as shown below. $\text{S}$ represents the sum of the two bits. For a correct implementation of the sum, the signals $\text{D}_0, \text{D}_1, \text{D}_2, \text{D}_3$ are, respectively.</p><p style="text-align:center"><img alt="" height="406" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=17168756653134108042" width="421"/></p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$1,0,0,1$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$0,1,0,1$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$1,0,1,1$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$0,1,1,0$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Selected solution <small>(score: 17)</small></h4><a name="413782"></a><div itemprop="text"><p>$S$ represents the <strong><em>SUM</em></strong> of the two bits i.e $ X \oplus Y :$</p>
+<table border="1" cellpadding="1" style="width:185px">
+<tbody>
+<tr>
+<td style="width:53px">   $X$</td>
+<td style="width:54px">   $Y$ </td>
+<td style="width:62px">
+<p>    $ \ X \oplus Y$</p>
+</td>
+</tr>
+<tr>
+<td style="width:53px">     $0$</td>
+<td style="width:54px">     $0$</td>
+<td style="width:62px">     $0$</td>
+</tr>
+<tr>
+<td style="width:53px">     $0$</td>
+<td style="width:54px">     $1$</td>
+<td style="width:62px">     $1$</td>
+</tr>
+<tr>
+<td style="width:53px">     $1$</td>
+<td style="width:54px">     $0$</td>
+<td style="width:62px">     $1$</td>
+</tr>
+<tr>
+<td style="width:53px">     $1$   </td>
+<td style="width:54px">     $1$ </td>
+<td style="width:62px">     $0$</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<p>From the given Combinational Circuit, </p>
+<p>$S = D_{1} .\overline{X}. \overline{Y} + D_{3} .\overline{X}.Y + D_{0}. X. \overline{Y} + D_{2} .X.Y$</p>
+<p> </p>
+<p><strong><u>Option A:</u> </strong></p>
+<p>Putting the values of<strong> $D_{0} = 1,  D_{1} =0, D_{2} =0, D_{3} =1 :$</strong></p>
+<p> </p>
+<p>$S =  \overline{X}.Y + X. \overline{Y} = X \oplus Y$</p>
+<p> </p>
+<p><strong><u>Option B:</u> </strong></p>
+<p>Putting the values of<strong> $D_{0} = 0,  D_{1} =1, D_{2} =0, D_{3} =1 :$</strong></p>
+<p> </p>
+<p>$S = \overline{X}. \overline{Y} + \overline{X}.Y  = \overline X$</p>
+<p> </p>
+<p><strong><u>Option C:</u> </strong></p>
+<p>Putting the values of<strong> $D_{0} = 1,  D_{1} =0, D_{2} =1, D_{3} =1 :$</strong></p>
+<p> </p>
+<p>$S = \overline{X}.Y +  X. \overline{Y} + X.Y$</p>
+<p>     $= \overline{X}.Y +  X$</p>
+<p>     $=  X + Y$</p>
+<p> </p>
+<p><strong><u>Option D:</u> </strong></p>
+<p>Putting the values of<strong> $D_{0} = 0,  D_{1} =1, D_{2} =1, D_{3} =0:$</strong></p>
+<p> </p>
+<p>$S = \overline{X}. \overline{Y} +  X.Y$</p>
+<p>    $= X \odot Y $</p>
+<p> </p>
+<p><strong>Correct Ans :  $Option A$</strong></p></div></section></div><p><a href="https://gateoverflow.in/413729" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

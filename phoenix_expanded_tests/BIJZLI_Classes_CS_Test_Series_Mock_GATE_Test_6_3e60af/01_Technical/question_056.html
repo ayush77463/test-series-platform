@@ -1,0 +1,18 @@
+<div><div id="playerQText"><p>Consider the following transaction interleaving $\text{S}$ of transactions $\text{T}_1, \text{T}_2, \text{T}_3:$<br/>
+$$<br/>
+\begin{array}{c|c|c}<br/>
+\hline \text{T}_1 &amp; \text{T}_2 &amp; \text{T}_3 \\<br/>
+\hline &amp; \text{Write(X)} &amp; \\<br/>
+\hline \text{Writes(Z)} &amp; &amp; \\<br/>
+\hline \text{Writes(X}) &amp; &amp; \\<br/>
+\hline \text{Commit} &amp; &amp; \\<br/>
+\hline &amp; \text{Writes(Y)} &amp; \\<br/>
+\hline &amp; \text{Reads(Y)} &amp; \\<br/>
+\hline &amp; &amp; \text{Writes(Z)} \\<br/>
+\hline &amp; &amp; \text{Writes(M)} \\<br/>
+\hline &amp; &amp; \text{Commit} \\<br/>
+\hline &amp; \text{Reads(M)} &amp; \\<br/>
+\hline &amp; \text{Commit} &amp; \\<br/>
+\hline<br/>
+\end{array} $$<br/>
+Which one of the following statements is CORRECT?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$\text{S}$ is conflict-serializable but not recoverable.</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$\text{S}$ is not conflict-serializable but is recoverable.</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\text{S}$ is both conflict-serializable and recoverable.</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\text{S}$ is neither conflict-serializable nor is it recoverable.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><p><a href="https://gateoverflow.in/396670" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,9 @@
+<div><div id="playerQText"><p>Which of the following statements are correct?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><b>A.</b> In the star schema The structure is considered highly normalized, aiming to minimize data redundancy.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>B.</b> Dimension tables in a Snowflake Schema are fully normalized to the third normal form (3NF) or higher.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>C.</b> Snowflake Schema achieves better storage efficiency than Star Schema by eliminating redundant storage of dimension attribute values.</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>D.</b> Star Schema requires less overall memory because its simpler structure allows for more efficient indexing</span></label></div><div class="psb-details"><p>(b, c)<br/>
+• Star schema is denormalized, not normalized. It intentionally keeps redundancy to speed up<br/>
+query performance. So, option (a) is incorrect.<br/>
+• Snowflake schema applies full normalization to dimension tables. This removes redundancy<br/>
+and breaks dimensions into multiple related tables. So, option (b) is correct.<br/>
+• Normalization in snowflake schema reduces repeated dimension attributes. Hence, it provides<br/>
+better storage efficiency. So, option (c) is correct.<br/>
+• Star schema uses denormalized tables, which increase memory usage. Its advantage is faster<br/>
+query performance, not lower memory consumption. So, option (d) is incorrect.</p></div></div>

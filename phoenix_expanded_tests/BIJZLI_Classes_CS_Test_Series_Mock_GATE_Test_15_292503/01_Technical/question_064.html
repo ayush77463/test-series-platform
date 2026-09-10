@@ -1,0 +1,11 @@
+<div><div id="playerQText"><p>Consider the following schema:</p>
+<p style="text-align:center"><img alt="" height="106" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=10466054165775303351" width="636"/></p>
+<p>The primary key fields are underlined, and the domain of each field is listed after the field name. Assume there are no NULL values in any column of any relation and every relation has at least one tuple. $\textsf{“Sid”}$ of Reserves is foreign key to $\textsf{Sailors.sid}.$</p>
+<p>Assume that there is at least one sailor who has reserved a boat with bid $104$ in the reserves table.</p>
+<p>Consider the following query :</p>
+<pre class="prettyprint linenums lang-sql" data-pbcklang="sql" data-pbcktabsize="4">
+SELECT S.sid
+FROM Sailors S, Reserves R
+WHERE S.rating = 10 OR R.bid = 104
+</pre>
+<p>What is the output of the above query?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>All sids of sailors who have a rating of $10$ AND have reserved boat $104.$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>All sids of sailors who have a rating of $10 $ OR have reserved boat $104.$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>All sids of sailor table</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Empty set.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C</p><p><a href="https://gateoverflow.in/421123" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

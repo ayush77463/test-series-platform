@@ -1,0 +1,29 @@
+<div><div id="playerQText"><p>Consider the (decimal) number $182$, whose binary representation is $10110110$. How many positive integers are there in the following set?$$\{n\in \mathbb{N}: n\leq 182 \text{ and n has } \textit{exactly four} \text{ ones in its binary representation}\}$$</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$91$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$70$<br/> </p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$54$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$35$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 4)</small></h4><a name="480773"></a><div itemprop="text">Option C: 54<br/>
+<br/>
+<a href="https://gateoverflow.in/333122/tifr-cse-2020-part-b-question-3?show=333154" rel="nofollow" target="_blank">https://gateoverflow.in/333122/tifr-cse-2020-part-b-question-3?show=333154</a></div></section><section><h4>Source solution 2 <small>(score: 0)</small></h4><a name="480189"></a><div itemprop="text">isn"t the answer coming 70</div></section><section><h4>Source solution 3 <small>(score: 0)</small></h4><a name="489471"></a><div itemprop="text">Solve by fix msb by 1 like:<br/>
+<br/>
+if firx 1 (8th bit) then u can't take 7th bit bec exceed 182+ so take 6c3=20 (after 7th bit u can take anyone position).<br/>
+Now fix msb by 0 then u can take any position from 7th bit so 7c4 =35<br/>
+<br/>
+20+35=55</div></section><section><h4>Source solution 4 <small>(score: 0)</small></h4><a name="502714"></a><div itemprop="text">if we take first bit as 0   (any value &lt;182) then we 7 places from we can choose 4   1's -&gt; 7c4=35<br/>
+<br/>
+if we take first bit 1  then second bit must be 0 to get less than 182<br/>
+<br/>
+we can do option elimination  we can't  get 70 ( we need to add 35 more  which is not possible since first 2 are fixed )and we get a greater value than 35 so answer in options is  C.54<br/>
+<br/>
+ so  10(first two bits    fixed   )<br/>
+<br/>
+ case i: if we take take third bit 0 we get the value &lt;182 so from next 5 we can choose 3 1's since already one is taken -&gt;5c3=10<br/>
+ <br/>
+<br/>
+ case ii. if we take take third bit 1 and fourth bit  0(value &lt;182)  so from next 4 bits we can choose 2 1's  -&gt;4c2=  6<br/>
+<br/>
+until 4th  bit we can't change since all covered 5th bit is already 0 we can't take 1<br/>
+<br/>
+so sixth bit we have the choice of taking 0 so next two bits we have to select one 1 -&gt;=2c1=2<br/>
+<br/>
+already we have 182 which is not covered in any choice -&gt;=1<br/>
+<br/>
+so finaly 35+10+6+2+1=54<br/>
+<br/>
+ </div></section><section><h4>Source solution 5 <small>(score: 0)</small></h4><a name="527568"></a><div itemprop="text"><p>option C is correct. <img alt="" height="1391" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=5644073825156383720" width="1200"/></p></div></section></div><p><a href="https://gateoverflow.in/480080" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,15 @@
+<div><div id="playerQText"><p>Consider a processor with a four-stage pipeline $\text{(IF, ID, EX, and WB)}.$<br/>
+The functionality of the stages of this pipeline is as follows :</p>
+<ul>
+<li>$\text{IF}$ – Instruction fetch from instruction memory</li>
+<li>$\text{RD}$ – Instruction decode and Register read</li>
+<li>$\text{EX}$ – Execute-ALU cooperation for data $\&amp;$ address calculation</li>
+<li>$\text{WB}$ – Register write back</li>
+</ul>
+<p>Consider the following sequence of instructions in which the destination register is the first (leftmost) register. All the instructions use register addressing modes for sources and destination.</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+I1 : SUB   R1,R2,R3  
+I2 : ADD   R4,R1,R2
+I3 : DIV   R5,R1,R4
+</pre>
+<p>Each instruction in each stage takes one clock cycle. The number of clock cycles required to complete the above sequence of instructions starting from $\text{I1},$ assuming data/operand forwarding is used, is ________</p></div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> 6</p><p><a href="https://gateoverflow.in/391661" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

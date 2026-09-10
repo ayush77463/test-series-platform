@@ -1,0 +1,36 @@
+<div><div id="playerQText"><p>Relation R has schema $\mathrm{R}(\mathrm{a}, \mathrm{b}, \mathrm{c})$.</p><pre class="prettyprint linenums lang-sql" data-pbcklang="sql" data-pbcktabsize="4">SELECT a, b, c
+FROM R
+ORDER BY c DESC, b ASC;</pre><p>In the result of the above query, what condition must a tuple $t$ satisfy so that t necessarily precedes the tuple $(5,5,5)$ ?<br/>Identify such tuples from the list below.</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$(3,6,3)$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$(1,5,5)$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$(5,5,6)$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$(3,3,5)$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Selected solution <small>(score: 0)</small></h4><a name="522450"></a><div itemprop="text">Anwer is option $\boxed{C,D}$<br/>
+<br/>
+$<br/>
+\text{DESC C and ASC B.}<br/>
+$<br/>
+<br/>
+$<br/>
+(5,5,6)<br/>
+$<br/>
+<br/>
+Now both $(3,3,5)$ and $(1,5,5)$ has equal value of $C$. So we will choose tuple with lesser value of attribute $B$. Why? coz tuples are ordered in ascending order based on attribute $B$<br/>
+ <br/>
+<br/>
+$<br/>
+(5,5,6)<br/>
+$<br/>
+<br/>
+$<br/>
+(3,3,5)<br/>
+$<br/>
+<br/>
+$<br/>
+(1,5,5)<br/>
+$<br/>
+<br/>
+$<br/>
+(3,6,3)<br/>
+$<br/>
+<br/>
+Now $ (5,5,5)$ can come after $(1,5,5)$ or before $(1,5,5)$<br/>
+<br/>
+Question uses the words `necessarily' therefore we only include $(5,5,6)$ and $(3,3,5)$<br/>
+ </div></section><section><h4>Source solution 2 <small>(score: 6)</small></h4><a name="430972"></a><div itemprop="text">Exp:<br/>
+Detailed Video Solution: <a href="https://www.youtube.com/watch?v=5O9Hk46boGI&amp;t=1473s" rel="nofollow" target="_blank">https://www.youtube.com/watch?v=5O9Hk46boGI&amp;t=1473s</a></div></section></div><p><a href="https://gateoverflow.in/430971" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,15 @@
+<div><div id="playerQText"><p>Consider the following declarations of variables in a system having $4$ bytes for integers.</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">int a[5][4];
+int (*p1)[2];
+int (*p2)[2];
+int (*t1)[4];
+int (*t2)[4];</pre><p>Suppose array a has base address of $1000$ and initial values of $p1, p2, t1$ and $t2$ are $1000, 1048, 1016$ and $1064$ respectively. What will be the value of $p2-p1$ and $t2-t1$ respectively?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$6 \;3$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$48\; 24 $</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$12\; 6$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$24\; 12$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 15)</small></h4><a name="373561"></a><div itemprop="text"><p>p1 and p2 both are pointer to an integer array of size 2. p1 = 1000 and p2 = 1048<br/>
+<br/>
+Thus, <strong>p2 - p1</strong> = (1048 – 1000) / sizeof(*p1) = 48 / (2*4) = <strong>6</strong><br/>
+<br/>
+t1 and t2 both are pointer to an integer array of size 4. t1 = 1016 and t2 = 1064<br/>
+<br/>
+Thus, <strong>t2 - t3</strong> = (1064 – 1016) / sizeof(*t1) = 48 / (4*4) = <strong>3</strong><br/>
+<br/>
+<a href="https://onlinegdb.com/UbKb88Ao8" rel="nofollow" target="_blank">https://onlinegdb.com/UbKb88Ao8</a> refer this to see execution/output.<br/>
+<br/>
+Answer :- <strong>A. 6 3</strong></p></div></section></div><p><a href="https://gateoverflow.in/373495" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,8 @@
+<div><div id="playerQText"><p>What is the output of the following code? Assume that int is $32$ bits, short is $16$ bits, and the representation is two’s complement.</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">unsigned int x = 0xDEADBEEF;
+unsigned short y = 0xFFFF;
+signed int z = -1;
+if (x &gt; (signed short) y)
+    printf("Hello");
+if (x &gt; z)
+    printf("World");
+</pre></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>Prints nothing</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Prints ”Hello”</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Prints ”World”</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Prints ”HelloWorld”</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><p><a href="https://gateoverflow.in/374138" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

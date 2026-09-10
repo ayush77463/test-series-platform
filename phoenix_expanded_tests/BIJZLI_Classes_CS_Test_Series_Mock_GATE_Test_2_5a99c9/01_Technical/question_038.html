@@ -1,0 +1,52 @@
+<div><div id="playerQText"><p>Consider the grammar</p>
+<pre class="prettyprint linenums lang-text" data-pbcklang="text" data-pbcktabsize="4">
+A ::= x B | C x
+B ::= z A |  ε
+C ::= y A | z C</pre>
+<p>where $\text{{A, B, C}}$ is the set of nonterminal symbols, $\text{A}$ is the start symbol, $\{x, y, z\}$ is the set of terminal symbols, and ‘ε’ denotes the empty string. The grammar is $\text{LL(1)}.$ Assume that a recursive descent parser for the above grammar declares a variable ‘next’ of type token, and that the program has three procedures $\textsf{A(), B(), C(),}$ and the following main part:</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+void main() {
+next = getnexttoken();
+     <u>   P    </u>    
+}
+</pre>
+<p><br/>
+The procedure $\textsf{getnexttoken()}$ gets the next token from an input file. Assume also we have the following helper procedure, written in pseudo-code:</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+void eat(token t) {
+    if (t == next) {
+        next = getnexttoken();
+    }
+    else {
+        error();
+    }
+}
+</pre>
+<p>The procedure $\textsf{B()}$ looks like:</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+if (next == z) {
+    eat(z);
+    A();
+}
+    else {
+       <u>     Q       </u>   
+}
+</pre>
+<p>The procedure $\textsf{C()}$ looks like:</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+if (next == y) {
+    eat(y);
+    A();
+}
+    else {
+          <u>  R          </u>
+}
+</pre>
+<p>Which of the following is/are correct statements for $\text{P, Q, R}?$</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+P:  A();
+</pre></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+Q:  /* do nothing */
+</pre></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+Q:  error();
+</pre></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+R:  if (next == z) { eat(z); C() } else { error(); }</pre></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A, B, D</p><p><a href="https://gateoverflow.in/394552" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

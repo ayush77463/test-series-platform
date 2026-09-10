@@ -1,0 +1,68 @@
+<div><div id="playerQText"><p>Find $\displaystyle\int x e^{-3 x} d x$</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$\dfrac{1}{2} e^{-3 x}(x-3)+C$&lt;p&gt; &lt;/p&gt;</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$-\dfrac{1}{9} e^{-3 x}(3 x+1)+C$&lt;p&gt; &lt;/p&gt;</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$-\dfrac{1}{6} x^2 e^{-3 x}+C$&lt;p&gt; &lt;/p&gt;</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$-\dfrac{1}{3} e^{-3 x}(x+1)+C$&lt;p&gt; &lt;/p&gt;</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Selected solution <small>(score: 5)</small></h4><a name="404292"></a><div itemprop="text"><p>Applying by parts by Tic Tac Toe method</p>
+<p> </p>
+<table border="0" cellpadding="1" style="width:500px">
+<thead>
+<tr>
+<th scope="col" style="text-align:center; vertical-align:middle">derivative</th>
+<th scope="col" style="text-align:center; vertical-align:middle">Integral</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center; vertical-align:middle">$x$</td>
+<td style="text-align:center; vertical-align:middle">$e^{-3x}$</td>
+</tr>
+<tr>
+<td style="text-align:center; vertical-align:middle">$1$</td>
+<td style="text-align:center; vertical-align:middle">$\frac{e^-3x}{-3}$</td>
+</tr>
+<tr>
+<td style="text-align:center; vertical-align:middle">$0$</td>
+<td style="text-align:center; vertical-align:middle">$\frac{e^-3x}{9}$</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<p>$\int xe^{-3x}dx = (+x.\frac{e^{-3x}}{-3})+(-1.\frac{e^{-3x}}{9}) = \frac{-1}{9}.e^{-3x}(3x+1) + C$</p>
+<p>Option B is the answer</p>
+<p> </p></div></section><section><h4>Source solution 2 <small>(score: 0)</small></h4><a name="429275"></a><div itemprop="text">we will use integration by parts with ILATE or LIATE rule:<br/>
+<br/>
+$\int x.e^{-3x} \, dx$<br/>
+<br/>
+here, we will take $u = x$ as it is easier to differentiate and $dv = e^{-3x} \, dx$ as integrating it will not make it more complex.<br/>
+<br/>
+now, $u = x$<br/>
+<br/>
+$\frac {du}{dx} = 1$<br/>
+<br/>
+$du = 1.dx$<br/>
+<br/>
+$du = dx$<br/>
+<br/>
+and $dv = e^{-3x} \, dx$<br/>
+<br/>
+$\int dv = \int e^{-3x}dx$<br/>
+<br/>
+$v = \frac {-1}{3}.e^{-3x}$<br/>
+<br/>
+so, we have got all we need,<br/>
+<br/>
+$u = x, du = dx$<br/>
+<br/>
+$v = \frac{-1}{3}e^{-3x}, dv = e^{-3x} \, dx$<br/>
+<br/>
+now, we will use integration by parts formula and subsitute these values:<br/>
+<br/>
+$\int u \, dv = u.v - \int v \, du$<br/>
+<br/>
+$\int x . e^{-3x} \, dx = x.\frac{-1}{3}e^{-3x} - \int \frac{-1}{3}e^{-3x} \, dx$<br/>
+<br/>
+$\int x . e^{-3x} \, dx = x.\frac{-1}{3}e^{-3x} + \frac{1}{3} \int e^{-3x} \, dx$<br/>
+<br/>
+$\int x . e^{-3x} \, dx = \frac{-1}{3}.xe^{-3x} + \frac{1}{3} . \frac {-1}{3}.e^{-3x} + c$<br/>
+<br/>
+$\int x . e^{-3x} \, dx = \frac{-1}{3}.xe^{-3x} - \frac{1}{9}e^{-3x} + c$<br/>
+<br/>
+$\int x . e^{-3x} \, dx = \frac{-1}{9}.3xe^{-3x} - \frac{1}{9}e^{-3x} + c$<br/>
+<br/>
+$\int x . e^{-3x} \, dx = \frac{-1}{9}e^{-3x} ( 3x + 1) + c$</div></section></div><p><a href="https://gateoverflow.in/404248" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

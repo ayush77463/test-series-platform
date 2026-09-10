@@ -1,0 +1,13 @@
+<div><div id="playerQText"><p>A bank maintains checking account data in a relational database, while customer (owner) information is stored in a separate file system on a different server. An operation in performed that adds a new owner to the file system and associates that owner with a newly created account<br/>
+in that database.<br/>
+Assume there is no distributed transaction management between the database and the file system.<br/>
+Which of the following is true regarding the ACID properties of this operation?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>A.</b> Atomicity is not guaranteed, as failure in one system may not roll back change in the other.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>B.</b> Isolation is not always ensured as the operations occurs independently on separate system.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>C.</b> Durability is satisfied only if both system independently ensure persistence after commit.</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>D.</b> Consistency is always maintained, as each system handles its own constraints.</span></label></div><div class="psb-details"><p>(a, b, c)<br/>
+<strong>DB + File system on another server:</strong><br/>
+Two independent systems:<br/>
+• Relational data base<br/>
+• Separate file system<br/>
+No distributed transaction:<br/>
+• Manager to co-ordinate them.<br/>
+<strong>RDBMS server File System server</strong><br/>
+Required distributed<br/>
+Transaction manager to coordinate system of RDBMS server, FS servers.</p></div></div>

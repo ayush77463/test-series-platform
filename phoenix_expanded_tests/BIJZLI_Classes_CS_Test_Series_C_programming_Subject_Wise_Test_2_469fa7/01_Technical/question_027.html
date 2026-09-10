@@ -1,0 +1,15 @@
+<div><div id="playerQText"><p>What will be the output of the following C program?<br/> </p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">#include &lt;stdio.h&gt;
+struct Block {
+    int mat[2][2];
+};
+int main() {
+    struct Block b[] = {
+        {{{1, 2}, {3, 4} }},
+        {{{5,6}, {7, 8} }}
+    };
+    struct Block *ptr = b;
+    
+    printf("%d", (*((ptr + 1))-&gt;mat)[0]);
+    return 0;
+}
+</pre></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$5$<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$6$<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$7$<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Compilation Error</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><p><a href="https://gateoverflow.in/475356" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

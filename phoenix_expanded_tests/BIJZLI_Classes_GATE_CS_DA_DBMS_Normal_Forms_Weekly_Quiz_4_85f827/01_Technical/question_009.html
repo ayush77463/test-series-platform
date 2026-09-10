@@ -1,0 +1,55 @@
+<div><div id="playerQText"><p>Consider a relational schema $S=(U,V,W,X,Y,Z)$ on which the following functional dependencies hold:</p><p>$(U \rightarrow V, VW \rightarrow X, Y \rightarrow W, X \rightarrow U)$</p><p>Which are the candidate keys among following options?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$UY, VY$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$UY, VY, XY$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$UYZ, VYZ, VWZ$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$UYZ, VYZ, XYZ$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> D</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Selected solution <small>(score: 2)</small></h4><a name="429047"></a><div itemprop="text">A Candidate Key is the minimal set of attributes that can functionally determine all attributes of the relation.<br/>
+<br/>
+Given the functional dependencies:<br/>
+<br/>
+\(U \to V\)<br/>
+<br/>
+\(VW \to X\)<br/>
+<br/>
+\(Y \to W\)<br/>
+<br/>
+\(X \to U\)<br/>
+<br/>
+The attributes that are not on the RHS of any FD are:<br/>
+<br/>
+\(Y\), \(Z\)<br/>
+<br/>
+So, \(Y\) and \(Z\) must be part of any candidate key as no other attribute or set of attributes can derive them.<br/>
+<br/>
+Next, let's determine the minimal sets of attributes that can determine all other attributes by including \(Y\) and \(Z\) and checking the closures of these sets:<br/>
+<br/>
+\(YZ^+\):<br/>
+<br/>
+\(YZ^+ = \{Y, Z, W\}\)<br/>
+<br/>
+Thus, \(YZ\) is not sufficient to determine all attributes of \(S\).<br/>
+<br/>
+Now, let's check combinations of other attributes with \(YZ\).<br/>
+<br/>
+First, single attribute combinations:<br/>
+<br/>
+\(UYZ^+\):<br/>
+<br/>
+\(UYZ^+ = \{U, V, W, X, Y, Z\}\)<br/>
+<br/>
+Thus, \(UYZ\) determines all attributes \(\{U, V, W, X, Y, Z\}\).<br/>
+<br/>
+\(VYZ^+\):<br/>
+<br/>
+\(VYZ^+ = \{V, U, W, X, Y, Z\}\)<br/>
+<br/>
+Thus, \(VYZ\) determines all attributes \(\{V, U, W, X, Y, Z\}\).<br/>
+<br/>
+\(XYZ^+\):<br/>
+<br/>
+\(XYZ^+ = \{X, U, V, W, Y, Z\}\)<br/>
+<br/>
+Thus, \(XYZ\) determines all attributes \(\{X, U, V, W, Y, Z\}\).<br/>
+<br/>
+So, the candidate keys are:<br/>
+<br/>
+\(UYZ\), \(VYZ\), \(XYZ\)<br/>
+<br/>
+Therefore, option D is correct answer<br/>
+<br/>
+\(UYZ\), \(VYZ\), \(XYZ\)</div></section></div><p><a href="https://gateoverflow.in/428936" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

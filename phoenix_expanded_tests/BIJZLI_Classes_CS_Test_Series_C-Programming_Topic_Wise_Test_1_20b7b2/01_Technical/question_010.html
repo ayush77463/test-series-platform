@@ -1,0 +1,22 @@
+<div><div id="playerQText"><p>The statement</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">while ( --counter &gt;= 1 )
+    counter % 2 ? printf("A") : printf("B");</pre><p><br/>can $\text{NOT}$ be rewritten as</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">while ( --counter &gt;= 1 )
+    if ( counter % 2 )
+        printf("A");
+    else
+        printf("B");</pre></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">while ( counter &gt;= 1 )
+    if (counter % 2)
+        printf("A");
+    else
+        printf("B");
+    --counter;</pre></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">while ( counter &gt; 1 )
+{
+    --counter;
+    if ( counter % 2 )
+        printf("A");
+    else
+        printf("B");
+}</pre></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">do
+{
+    --counter;
+    printf( counter % 2 ? "A" : "B" );
+} while ( counter &gt;= 2 );</pre></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B, D</p><p><a href="https://gateoverflow.in/374131" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

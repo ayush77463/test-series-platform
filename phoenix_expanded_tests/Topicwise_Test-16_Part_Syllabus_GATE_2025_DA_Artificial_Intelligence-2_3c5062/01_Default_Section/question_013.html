@@ -1,0 +1,12 @@
+<div><div id="playerQText"><p>
+	Consider the process of likelihood weighting in approximate Bayesian inference.<br/>
+	(a) Likelihood weighting samples from the prior distribution of variables.<br/>
+	(b) Likelihood weighting assigns weights to samples based on how well they match the observed evidence.<br/>
+	(c) Likelihood weighting always guarantees exact posterior probabilities.<br/>
+	(d) Likelihood weighting is computationally efficient for large Bayesian networks.<br/>
+	Which of the above statements is/are correct?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><b>A.</b> a</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>B.</b> b</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>C.</b> c</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>D.</b> d</span></label></div><div class="psb-details"><p>
+	(b, d)<br/>
+	• Likelihood weighting samples from the conditional distribution of variables given the observed evidence, not from the prior distribution. So option (a) is incorrect.<br/>
+	• In likelihood weighting, samples are assigned weights proportional to their likelihood under the observed evidence. This allows for estimation of posterior probabilities. So option (b) is correct.<br/>
+	• Likelihood weighting provides an approximation to the posterior distribution, especially useful when exact inference is computationally infeasible. So option (c) is incorrect.<br/>
+	• Likelihood weighting can be computationally efficient compared to other exact methods, especially for large networks. However, it depends on the complexity of the network and the number of samples required. So option (b) is correct.</p></div></div>

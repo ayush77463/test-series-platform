@@ -1,0 +1,13 @@
+<div><div id="playerQText"><p>Consider the following pseudo-code which takes a stack as input and returns some other stack.</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+bar(stack st) {
+    stack tmp; //declaring a stack
+    int position=1;
+    while (!st.empty()) {
+        if (position++ % 2 == 1) tmp.push(st.top());
+        st.pop();
+    }
+    return tmp;
+}
+</pre>
+<p>If Stacks are implemented using an array where the bottom of the stack is the $0^{\text{th}}$ index of an array. Which of the following is true about the above function-(odd or even positions are defined as odd or even array indices)</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>The function returns a stack which contains all odd positioned elements from the input stack.</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>The function returns a stack which contains all even positioned elements from the input stack.</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>The function returns a stack which contains all odd positioned elements in the reversed form of the input stack</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>None of these</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> D</p><p><a href="https://gateoverflow.in/383520" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

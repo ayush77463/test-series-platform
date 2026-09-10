@@ -1,0 +1,41 @@
+<div><div id="playerQText"><p><img alt="" height="220" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=6039114059227282084" width="642"/><br/>Compute the results.<br/>Which of the following is/are true:</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$(0,1,1,0)$ appears twice.</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$(1,1,0,1)$ does not appear.</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$(1,1,1,0)$ appears once.</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$(1,1,1,1)$ does not appear.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A, D, B</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Selected solution <small>(score: 0)</small></h4><a name="522448"></a><div itemprop="text">Answer is option $\boxed{A,D}$<br/>
+<br/>
+$R(a,b)=S(a,b)=T(a,b)=\{(0,0),(0,1),(1,0),(1,1)\}$<br/>
+<br/>
+$\textbf{Query:}$<br/>
+<br/>
+$\text{SELECT } R.a, R.b, S.b, T.b$<br/>
+<br/>
+$\text{FROM } R,S,T$<br/>
+<br/>
+$\text{WHERE } R.b = S.a \text{ AND } S.b \ne T.b$<br/>
+<br/>
+Output Query would be :<br/>
+<br/>
+$$<br/>
+\begin{array}{|c|c|c|c|}<br/>
+\hline<br/>
+R.a &amp; R.b &amp; S.b &amp; T.b \\<br/>
+\hline<br/>
+0 &amp; 0 &amp; 0 &amp; 1 \\<br/>
+0 &amp; 0 &amp; 0 &amp; 1 \\<br/>
+0 &amp; 0 &amp; 1 &amp; 0 \\<br/>
+0 &amp; 0 &amp; 1 &amp; 0 \\<br/>
+1 &amp; 0 &amp; 0 &amp; 1 \\<br/>
+1 &amp; 0 &amp; 0 &amp; 1 \\<br/>
+1 &amp; 0 &amp; 1 &amp; 0 \\<br/>
+1 &amp; 0 &amp; 1 &amp; 0 \\<br/>
+0 &amp; 1 &amp; 0 &amp; 1 \\<br/>
+0 &amp; 1 &amp; 0 &amp; 1 \\<br/>
+0 &amp; 1 &amp; 1 &amp; 0 \\<br/>
+0 &amp; 1 &amp; 1 &amp; 0 \\<br/>
+1 &amp; 1 &amp; 0 &amp; 1 \\<br/>
+1 &amp; 1 &amp; 0 &amp; 1 \\<br/>
+1 &amp; 1 &amp; 1 &amp; 0 \\<br/>
+1 &amp; 1 &amp; 1 &amp; 0 \\<br/>
+\hline<br/>
+\end{array}<br/>
+$$<br/>
+<br/>
+$\textbf{Total tuples = 16}$</div></section><section><h4>Source solution 2 <small>(score: 2)</small></h4><a name="430976"></a><div itemprop="text">Exp:<br/>
+Detailed Video Solution: <a href="https://www.youtube.com/watch?v=5O9Hk46boGI&amp;t=463s" rel="nofollow" target="_blank">https://www.youtube.com/watch?v=5O9Hk46boGI&amp;t=463s</a></div></section></div><p><a href="https://gateoverflow.in/430975" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

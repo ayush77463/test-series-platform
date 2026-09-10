@@ -1,0 +1,50 @@
+<div><div id="playerQText">For a simple undirected finite graph $\text{G},$ graph degrees (degrees of vertices of graph ) are stored in a database table $\text{Deg(G)}.$ This table has two attributes $\text{V, D}$ where $\mathrm{V}$ represents the vertices and $\text{D}$ represents corresponding degree of those vertices i.e. If $v_i$ is some vertex of degree $d_i$ in graph $\text{G}$ then there will be a row $v_i, d_i$ in $\text{Deg(G)}.$<br/>
+<br/>
+$\mathrm{V}$ is the primary key in this table.<br/>
+<br/>
+For a $100$ vertices simple graph $\text{G},$ the summation of minimum and maximum possible value of $\left|\pi_{\mathrm{D}}(\operatorname{Deg}(\mathrm{G}))\right|$ will be _________</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 50)</small></h4><a name="384728"></a><div itemprop="text"><p>In EVERY simple undirected graph with at least $2$ vertices, there are at least two vertices of same degree.</p><p><strong>Learn Proof Here:</strong> <a href="https://www.youtube.com/watch?v=pSJGEvvqsiE&amp;t=2734s" rel="nofollow" target="_blank">Every graph contains at least 2 vertices of same degree</a></p><p>In any graph, we have at least two vertices of the same degree, so, the minimum possible cardinality of the given query is $1$ (when a regular graph where all vertices have the same degree), Maximum possible is $99$ (In any graph, we have at least two vertices of the same degree, So, we cannot have $100$ different values in the output). Hence, the summation will be $100.$<br/>It is asking the cardinality of the resulting relation, i.e., the number of tuples.</p><p><strong>Maximum $99$ is possible :</strong><br/>Take a path graph of two vertices(i.e., an edge only). Now repeat the procedure: Add new vertex $u$ such that $u$ is adjacent to every vertex. Now add a new vertex $v$ such that $v$ is adjacent to $u$. Now you have a $4$ vertex graph where three vertices have different degrees. Now repeat the same procedure again and again until you get $100$ vertices.</p></div></section><section><h4>Source solution 2 <small>(score: 9)</small></h4><a name="417316"></a><div itemprop="text"><p>$G(V,E)$ is simple. So, there can’t be any self loops or multiple edges in $G$. Now, take a vertex $v_1 \in V$. maintaining $G$’s simple property, add one edge from $v_1$ to every vertex other than $v_1$, i.e., $v_2, v_3, \ldots ,v_{100}$. Now $deg(v_1)=99$ and $deg(v_i)=1$ , where $i=2\ldots100$. This is actually a <em>Star Graph. </em></p>
+<p> </p>
+<p><em>Star Graph: A Star Graph of order $n$ on $n$ vertices, is a tree where one vertex has degree $n-1$ and other $n-1$ vertices has degree $1$.</em></p>
+<p><em>Thus the summation of minimum and maximum value of the degrees will be, $99+1=100$.</em></p></div></section><section><h4>Source solution 3 <small>(score: 1)</small></h4><a name="388885"></a><div itemprop="text"><p>For <strong>MINIMUM CARDINALITY</strong>.</p>
+<p>take K-regular graph or consider each node isolated in that case also, cardinality is 1.(i.e. degree = 0)</p>
+<hr/>
+<p>Let me try explaining <strong>MAXIMUM CARDINALITY</strong>. </p>
+<p>The main observation here is → <strong>if we have n vertices with us then we can always create a graph G in such a way that we have vertices with degrees from [1 to (n-1)].</strong></p>
+<p>For example take n = 5 → </p>
+<p>Degree 1 : <strong>1 vertex</strong></p>
+<p>Degree 2 : <strong>2 vertex</strong></p>
+<p>Degree 3 : <strong>1 vertex</strong></p>
+<p>Degree 4 : <strong>1 vertex</strong></p>
+<hr/>
+<p>Now, to give you an intuition of why this works → </p>
+<p>Consider a graph G(having n nodes) where all nodes are connected to only 1 node.(yth node)</p>
+<p>So, the degree of y<sup>th</sup> node is “n” &amp; all other nodes have degree 1.</p>
+<hr/>
+<p>Now, when we take vertex (x)<sup>th</sup> of G.</p>
+<p>we will add 2 edges → 1<sup>st</sup> to vertex having (x-2)<sup>th</sup> degree &amp; 2<sup>nd</sup> with having (x-3)<sup>th</sup> degree. why ?</p>
+<p>because we already have 1 to (x-2)<sup>th</sup> degree with us, now by adding edge to (x-2)<sup>th</sup> degree we will make that vertex having (x-1)<sup>th</sup> degree &amp; (x-3)<sup>th</sup> as (x-2)<sup>th</sup> in order to save (x-2)<sup>th</sup> degree because it's being used for (x-1).</p>
+<p>Result in degree from [1 to (x-1)].</p>
+<p> </p>
+<p><strong>Everything is visualization</strong>.</p></div></section><section><h4>Source solution 4 <small>(score: 1)</small></h4><a name="443227"></a><div itemprop="text">i think the main crux here is<br/>
+<br/>
+they are asking maximum and minimum of the projection not the deagrees<br/>
+<br/>
+so min projection is 1 if we take deagree 0 for all<br/>
+<br/>
+and for max upto 99 till 1 every deagree possible so now projection cardinality became 99<br/>
+<br/>
+hope it helps! correct me if i am wrong!</div></section><section><h4>Source solution 5 <small>(score: 1)</small></h4><a name="489717"></a><div itemprop="text">A pretty simple question yet needs understanding ..<br/>
+<br/>
+We have in total 100 vertices . Now we have bben asked about the sum of max and min cardinality of degree d. <br/>
+<br/>
+Now if a graph is regular graph we will definately have every vertex with same degree ie '99 is degree of every vertex' so every value in the degree column will be 99. Hence projectiong it will give only "ONE TUPLE" WHICH BECOMES MIN CONDITION.<br/>
+<br/>
+Now by pegion hole principle , in a graph we have atleast two vertices with same degree . <br/>
+<br/>
+So let any two vertices have same degree and rest 98 vertices have distinct degrees.<br/>
+<br/>
+Intotal we will project 99 tuples which wiil be max condition.<br/>
+<br/>
+Adding the we get 100<br/>
+<br/>
+ </div></section></div><p><a href="https://gateoverflow.in/384727" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

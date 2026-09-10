@@ -1,0 +1,26 @@
+<div><div id="playerQText"><p>A TCP connection has been established between hosts $\text{A}$ and $\text{B. A}$ receives a packet from $\text{B}$ with the following field values shown below:</p>
+<ul>
+<li>Sequence: $1001$</li>
+<li>Acknowledgment: $5001$</li>
+<li>Window size: $3000$</li>
+<li>[TCP Payload Size: $52]$</li>
+</ul>
+<p><br/>
+Note: the size of the TCP payload is not a field, but is the number of bytes in the TCP payload, which the receiver can determine from the header lengths and total length, so we treat it here as something that can be determined from the headers. TCP payload size represents total length minus header length.<br/>
+<br/>
+Which of the following are possible valid responses from $\text{A}$, i.e., which represent TCP packets that A might generate immediately after receiving this packet? Keep in mind the possibility that data or ACK packets might be lost or delayed in the connection.</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>Sequence: $5001$<br/>
+	Acknowledgment: $1053$<br/>
+	Window size: $2000$<br/>
+	[TCP Payload Size: $1000]$<br/>
+	 </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>Sequence: $1053$<br/>
+	Acknowledgment: $5001$<br/>
+	Window size: $3000$<br/>
+	[TCP Payload Size: $1000]$<br/>
+	 </p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>Sequence: $6001$<br/>
+	Acknowledgment: $1053$<br/>
+	Window size: $2000$<br/>
+	[TCP Payload Size: $1000]$<br/>
+	 </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>Sequence: $8001$<br/>
+	Acknowledgment: $1053$<br/>
+	Window size: $2000$<br/>
+	[TCP Payload Size: $1000]$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A, C</p><p><a href="https://gateoverflow.in/421144" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

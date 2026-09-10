@@ -1,0 +1,7 @@
+<div><div id="playerQText"><p>
+	In a K-class dataset, you decide to use a Naive Bayes classifier. The dataset contains N points, each described using D features, where each feature is categorical and can take V values. If you merge two of the K classes into a single class, how does this affect the number of parameters to estimate?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><b>A.</b> The number of parameters increases.</span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>B.</b> The number of parameters decreases.</span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>C.</b> The number of parameters remains the same.</span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>D.</b> The number of parameters depends on D.</span></label></div><div class="psb-details"><p>
+	(b)<br/>
+	If you merge two classes, the total number of classes K decreases by 1, which reduces the number of parameters that need to be estimated. Specifically, for the Naive Bayes classifier.<br/>
+	• Class Priors: The number of class priors decreases from K to K – 1.<br/>
+	• Conditional Probabilities: The number of conditional probabilities decreases from K × D × V to (K – 1) × D × V.<br/>
+	The correct answer is option (b).</p></div></div>

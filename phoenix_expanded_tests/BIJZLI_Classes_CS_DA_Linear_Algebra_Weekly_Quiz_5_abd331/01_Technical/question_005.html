@@ -1,0 +1,30 @@
+<div><div id="playerQText"><p>Let $\mathbf{x}$ and $\mathbf{y}$ be two non-zero $n \times 1$ column vectors. Let $A=\mathbf{x} \mathbf{y}^{T}$ be an $n \times n$ matrix. What are the eigenvalues of $A$ ?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>All eigenvalues are zero.<br/> </p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>Exactly one eigenvalue is $\mathbf{y}^{T} \mathbf{x}$, and the rest are zero.<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>All eigenvalues are equal to $\mathbf{y}^{T} \mathbf{x}$.<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>The eigenvalues are $\|\mathbf{x}\|\|\mathbf{y}\|$ and $n-1$ zeros.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 6)</small></h4><a name="477724"></a><div itemprop="text">Here's a breakdown of how to find the eigenvalues of \( A = \mathbf{xy}^T \):<br/>
+<br/>
+Let \( \mathbf{x} \) and \( \mathbf{y} \) be non-zero \( n \times 1 \) column vectors.<br/>
+\( A = \mathbf{xy}^T \) is an \( n \times n \) matrix.<br/>
+<br/>
+First, let's consider the rank of \( A \). Since \( \mathbf{x} \) and \( \mathbf{y} \) are non-zero vectors, the outer product \( \mathbf{xy}^T \) will have a rank of 1.<br/>
+A matrix with rank 1 has only one non-zero eigenvalue, and all other eigenvalues are zero. This immediately tells us that options A and C are incorrect.<br/>
+<br/>
+Now, let's find that non-zero eigenvalue.<br/>
+Consider applying \( A \) to the vector \( \mathbf{x} \):<br/>
+\( A\mathbf{x} = (\mathbf{xy}^T)\mathbf{x} \)<br/>
+Since matrix multiplication is associative, we can write this as:<br/>
+\( A\mathbf{x} = \mathbf{x}(\mathbf{y}^T\mathbf{x}) \)<br/>
+<br/>
+Notice that \( \mathbf{y}^T\mathbf{x} \) is a scalar (the dot product of \( \mathbf{y} \) and \( \mathbf{x} \)). Let's call this scalar \( \lambda \).<br/>
+So, \( A\mathbf{x} = \lambda\mathbf{x} \), where \( \lambda = \mathbf{y}^T\mathbf{x} \).<br/>
+<br/>
+This equation \( A\mathbf{x} = \lambda\mathbf{x} \) is the definition of an eigenvalue problem. Since \( \mathbf{x} \) is a non-zero vector, \( \mathbf{x} \) is an eigenvector of \( A \) and \( \lambda = \mathbf{y}^T\mathbf{x} \) is the corresponding eigenvalue.<br/>
+<br/>
+Given that the rank of \( A \) is 1, we know there's only one non-zero eigenvalue. We've just found it to be \( \mathbf{y}^T\mathbf{x} \). All other \( n-1 \) eigenvalues must be zero.<br/>
+<br/>
+Therefore, the correct option is B.<br/>
+<br/>
+The final answer is \(\boxed{B}\)</div></section><section><h4>Source solution 2 <small>(score: 1)</small></h4><a name="535808"></a><div itemprop="text">A = ${xy^T_{n.n}}$<br/>
+<br/>
+if we look at  ${y^Tx_{1.1}}$,<br/>
+<br/>
+And we know that AB and BA share the same non xero eignvalues , so 1 eigenvalue will be ${y^Tx_{1.1}}$ itself and rest will be zeroes.<br/>
+<br/>
+Finally answer (b) is correct.</div></section><section><h4>Source solution 3 <small>(score: 0)</small></h4><a name="542334"></a><div itemprop="text"><p>x and y are both non zero column vectors.</p><p>xy^T will be a nxn matrix. It will have 3 eigen values.</p><p>but y^Tx is a scalar. y^Tx will be 1x1, it will have only one eigen value which will be y^Tx itself and it is non zero. </p><p>Since AB and BA share same non zero eigen values.</p><p>xy^T <span class="math-tex" data-latex="\Rightarrow">$\Rightarrow$</span>    __<span class="math-tex" data-latex="\lambda">$\lambda$</span>__   ___0__   __0___</p><p>                   <span class="math-tex" data-latex="\uparrow">$\uparrow$ just copy non zero eigen value </span><br/>y^Tx <span class="math-tex" data-latex="\Rightarrow">$\Rightarrow$    </span>__<span class="math-tex" data-latex="\lambda">$\lambda$</span>__</p><p>Hence A = xy^T will have one eigen value that will be y^Tx and rest will be zero.</p></div></section></div><p><a href="https://gateoverflow.in/474196" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

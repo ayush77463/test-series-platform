@@ -1,0 +1,18 @@
+<div><div id="playerQText"><p>Consider the following snapshot of a system with five processes $\text{(P10, P11, P12, P13, P14)}$ and four resources $\text{(R1, R2, R3, R4). R1, R2, R3,}$ and $\text{R4}$ have a total of $6, 7, 14,$ and $12$ resources, respectively. There are no current outstanding queued unsatisfied requests.<br/>
+$$\text{Table 1: Allocation}$$$$\begin{array}{c|c|c|c|c} <br/>
+\text{PID} &amp; \mathrm{R} 1 &amp; \mathrm{R} 2 &amp; \mathrm{R} 3 &amp; \mathrm{R} 4 \\<br/>
+\hline 10 &amp; 0 &amp; 0 &amp; 1 &amp; 2 \\<br/>
+11 &amp; 2 &amp; 0 &amp; 0 &amp; 0 \\<br/>
+12 &amp; 0 &amp; 0 &amp; 3 &amp; 4 \\<br/>
+13 &amp; 2 &amp; 3 &amp; 5 &amp; 4 \\<br/>
+14 &amp; 0 &amp; 3 &amp; 3 &amp; 2<br/>
+\end{array}$$<br/>
+$$\text{Table 2: Max Need}$$$$\begin{array}{c|c|c|c|c} <br/>
+\text{PID} &amp; \text{R1} &amp; \text{R2} &amp; \text{R3} &amp; \text{R4} \\<br/>
+\hline 10 &amp; 0 &amp; 0 &amp; 3 &amp; 2 \\<br/>
+11 &amp; 2 &amp; 7 &amp; 5 &amp; 0 \\<br/>
+12 &amp; 6 &amp; 6 &amp; 5 &amp; 6 \\<br/>
+13 &amp; 4 &amp; 3 &amp; 5 &amp; 6 \\<br/>
+14 &amp; 0 &amp; 6 &amp; 5 &amp; 2<br/>
+\end{array}$$<br/>
+From the perspective of deadlock avoidance, which one of the following is true?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>The system is in safe state</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>The system is not in safe state, but would be if one more instance of $\text{R1}$ were available</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>If a request from process $\text{P14}$ arrives for $(0, 2, 2, 0),$ the request can be immediately granted.</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>If a request from process $\text{P14}$ arrives for $(0, 2, 2, 0),$ the request cannot be immediately granted.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A, D</p><p><a href="https://gateoverflow.in/384366" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

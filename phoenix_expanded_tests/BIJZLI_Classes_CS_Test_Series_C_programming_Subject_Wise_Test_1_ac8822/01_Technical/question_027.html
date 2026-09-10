@@ -1,0 +1,15 @@
+<div><div id="playerQText"><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">#include&lt;stdio.h&gt;
+int bar(int data[], int i, int a, int x) {
+    if (x&lt;0) return 0;
+    x--;
+    int b = a + data[i];
+    if(data[i] &gt;0) return bar(data, i+1, b, x);
+    if(data[i] == 0 || i ==x-1) return a;
+    return -a;
+}
+int main()
+{
+    int data[5] = {1,2,3, -1};
+    int x = (int *)(&amp;data+1)-data;
+    printf("%d", bar(data, 0, 0, x) );
+}</pre><p>What will be the output of a given program?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$6$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$-6$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$0$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$5$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><p><a href="https://gateoverflow.in/373489" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

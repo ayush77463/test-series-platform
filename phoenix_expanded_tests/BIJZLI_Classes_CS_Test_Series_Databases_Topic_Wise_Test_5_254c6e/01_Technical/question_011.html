@@ -1,0 +1,18 @@
+<div><div id="playerQText"><p>Consider the following schedule:<br/>
+$$<br/>
+\begin{gathered}<br/>
+\text{S = (2, W, x),(1, W, z),(1, W, x), C1,(2, W, y),(2, R, y)}<br/>
+\text{(3, W, z),(3, W, m), C3,(2, R, m), C2}.<br/>
+\end{gathered}<br/>
+$$<br/>
+Where $\text{Ci}$ means commit of $\text{i}^{\text{th}}$ transaction. Triple $\text{(i, W / R, x)}$ means Transaction $\text{i}$ writes/reads item $\text{x}.$<br/>
+Which of the following statements is/are true for $\text{S}?$</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$\text{S}$ is conflict serializable.</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\text{S}$ is view serializable but not conflict serializable.</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$\text{S}$ is not view serializable.</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>None</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 21)</small></h4><a name="385418"></a><div itemprop="text"><p><strong>Check for View serializability :</strong><br/>
+<br/>
+Transaction $2$ is reading item $m$ which is written by trans $3,$ hence, in the view equivalent serial schedule, Trans $2$ must appear after (not necessarily immediately) Trans $3.\; (3 \rightarrow 2)$<br/>
+<br/>
+Transaction $1$ is doing the final write of item $x$ which is also written by trans $2,$ hence, in the view equivalent serial schedule, Trans $1$ must appear after(not necessarily immediately) Trans $2. \;(2\rightarrow 1)$<br/>
+<br/>
+Transaction $3$ is doing the final write of item $z$ which is also written by trans $1,$ hence, in the view equivalent serial schedule, Trans $3$ must appear after(not necessarily immediately) Trans $1. \;(1\rightarrow 3)$<br/>
+<br/>
+But now we have a contradiction.  $3 \rightarrow 2 \rightarrow 1$ But also $1 \rightarrow 3.$</p>
+<p>Hence, Not view serializable.</p></div></section><section><h4>Source solution 2 <small>(score: 5)</small></h4><a name="482518"></a><div itemprop="text"><p><strong>Answer = C (Not view)</strong></p><p><strong><img alt="" height="1572" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=4922936144517129574" width="1153"/></strong></p><p> </p></div></section></div><p><a href="https://gateoverflow.in/385417" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,11 @@
+<div><div id="playerQText"><p>Consider two database items $\mathbf{A}$ and $\mathbf{B}$, with initial values:<br/>$$A=25, B=25$$<br/>Two transactions $T_1$ and $T_2$ execute concurrently under an unspecified concurrency control protocol, following the interleaved schedule shown below.<br/>Transaction $T_1$</p><pre class="prettyprint linenums lang-text" data-pbcklang="text" data-pbcktabsize="4">READ(A, t)
+t := t + 100
+WRITE(A, t)
+READ(B, t)
+t := t + 100
+WRITE(B, t)</pre><p><br/>Transaction $T_2$</p><pre class="prettyprint linenums lang-text" data-pbcklang="text" data-pbcktabsize="4">READ(A, s)
+s := s * 2
+WRITE(A, s)
+READ(B, s)
+s := s * 2
+WRITE(B, s)</pre><p><br/>Assume:</p><ul><li>All read and write operations occur exactly in the order shown.</li><li>No transaction aborts.</li><li>There is no crash.</li><li>The DBMS does not enforce serializability.</li><li>All writes overwrite the previous value immediately.</li></ul><p>Let $S=A+B$ be the final sum of database values after both transactions are complete.<br/><br/>What is the value of $S$ ?</p></div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><p><a href="https://gateoverflow.in/507927" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,16 @@
+<div><div id="playerQText"><p>Consider the following two threads, to be run concurrently in a shared memory (all variables are shared between the two threads):<br/>
+$$<br/>
+\begin{array}{|c|c|}<br/>
+\hline \textbf{Thread A} &amp; \textbf{Thread B} \\\hline <br/>
+\textsf{for (i=0 ; i&lt;5 ; i++)} \quad\{ \quad &amp; \textsf{for (j=0 ; j&lt;5 ; j++)} \quad\{ \quad \\<br/>
+\quad \textsf{x = x + 1;} &amp; \quad \textsf{x = x + 2;} \\<br/>
+ \}\qquad \qquad \qquad \qquad \qquad  &amp; \} \qquad \qquad \qquad \qquad \qquad \\\hline<br/>
+\end{array}<br/>
+$$<br/>
+Assume a single-processor system, that load and store are atomic, that $\mathrm{x}$ is initialized to $0$ <em>before either thread starts</em>, and that $\mathrm{x}$ must be loaded into a register before being incremented (and stored back to memory afterwards).<br/>
+Consider two statements given below.</p>
+<ul>
+<li>$\text{S1 : } \mathrm{x} \leq 15$ when both threads have completed.</li>
+<li>$\text{S2 : } \mathrm{x} \neq 1$ when both threads have completed.</li>
+</ul>
+<p>Which of the following option is true?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$\text{S1}$ is correct but $\mathrm{S} 2$ is incorrect</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\text{S1}$ is incorrect but $\mathrm{S} 2$ is correct</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>Both are correct</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Both are incorrect</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C</p><p><a href="https://gateoverflow.in/384879" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

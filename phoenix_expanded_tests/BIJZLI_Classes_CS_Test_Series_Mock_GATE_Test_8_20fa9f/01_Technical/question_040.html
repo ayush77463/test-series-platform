@@ -1,0 +1,22 @@
+<div><div id="playerQText"><p>Consider the following C-like pseudo-code-</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+ swapK(Queue q, int k) {
+    if (k &gt; q.size())
+        print("k cannot be more than queue size");
+ for (int i = 0; i &lt; k / 2; i++) {
+    int elem1 = q.dequeue();
+    int elem2 = q.dequeue();
+    q.enqueue(elem2);
+    q.enqueue(elem1);
+ }
+     
+ for (int i = 0; i &lt; q.size() - k; i++) {
+    q.enqueue(q.dequeue());
+}
+     
+}
+
+</pre>
+<p>$\textsf{enqueue, dequeue}$ and $\textsf{size}$ are standard queue operations.</p>
+<p>Let a queue $\textsf{Q}$ contain elements  $1, 2, 3, 4, 5, 6, 7, 8$ in that order where $1$ is on front. What will be the output of $\textsf{swapK(Q,6)}?$</p>
+<p>(In all the options leftmost number is front of the queue and the rightmost is rear of the queue).</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>${2, 1, 4, 3, 5, 6, 7, 8}$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>${2, 1, 4, 3, 6, 5, 7, 8}$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>${ 7, 8, 2, 1, 4, 3, 6, 5}$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>${2, 1, 4, 3, 6, 5, 8, 7}$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><p><a href="https://gateoverflow.in/398117" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

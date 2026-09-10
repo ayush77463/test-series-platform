@@ -1,0 +1,12 @@
+<div><div id="playerQText"><p>Which of the following statements is/are correct?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>A.</b> IDA* reduces memory usage compared to A*.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>B.</b> IDA* may re-expand nodes multiple times.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>C.</b> A heuristic is admissible if it never overestimates the true cost.</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>D.</b> Greedy Best-First Search is always guaranteed to find the optimal solution.</span></label></div><div class="psb-details"><p>(a, b, c)<br/>
+• IDA* uses depth-first searches with increasing f-cost thresholds and does not store the full<br/>
+frontier/closed set; space is linear in depth Ο(d) versus A*’s worst-case exponential memory<br/>
+Ο(bd). So, option (a) is correct.<br/>
+• IDA* restarts DFS from the root for each higher threshold, so the same nodes are regenerated<br/>
+and expanded across iterations, causing multiple re-expansions. So, option (b) is correct.<br/>
+• Formally, an admissible heuristic satisfies h(n) ≤ h * (n) for every node n, where h * (n) is the<br/>
+true minimal cost to a goal; this property prevents overestimation and preserves A*’s<br/>
+optimality. So, option (c) is correct.<br/>
+• Greedy Best-First uses only h(n) (ignores path cost g(n)), so it can choose nodes that look<br/>
+promising by heuristic but lead to suboptimal solutions; hence it is not guaranteed optimal.<br/>
+So, option (d) is incorrect.</p></div></div>

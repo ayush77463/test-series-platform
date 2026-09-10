@@ -1,0 +1,9 @@
+<div><div id="playerQText"><p>Let \( R = (A, B, C) \) and let \( r_1 \) and \( r_2 \) both be relations on schema \( R \).</p><p>Consider the following SQL expression:</p><pre>        SELECT *
+        FROM r1
+        WHERE (A, B, C) IN
+              ( SELECT * FROM r2 )
+</pre><p>This SQL expression is equivalent to which of the following relational algebra expressions?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><pre>r1 − r2
+</pre></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><pre>r1 ∩ r2
+</pre></span></label><label class="player-opt"><input name="opt" type="radio"/><span><pre>r1 ∪ r2
+</pre></span></label><label class="player-opt"><input name="opt" type="radio"/><span><pre>r2 − r1
+</pre></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><p><a href="https://gateoverflow.in/514775" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

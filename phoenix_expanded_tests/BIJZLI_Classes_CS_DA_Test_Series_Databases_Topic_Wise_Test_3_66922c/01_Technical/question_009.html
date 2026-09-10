@@ -1,0 +1,37 @@
+<div><div id="playerQText"><p>Consider the following schema:<br/>$$\begin{array} {l} \text{Sailors}(\; \underline{\textit{sid: } \textsf{integer}}, \textit{ sname: } \textsf{string}, \textit{ rating: } \textsf{integer}, \textit{ age: } \text{real}) \\ \text{Boats}(\; \underline{\textit{bid: } \textsf{integer}}, \textit{ bname: } \textsf{string}, \textit{ color: } \textsf{string)} \\ \text{Reserves}(\;\underline{\textit{sid: } \textsf{integer}, \textit{ bid: } \textsf{integer}, \textit{ day: } \textsf{date}}\;)\end{array} $$<br/>The primary key fields are underlined, and the domain of each field is listed after the field name. Assume there are no NULL values in any column of any relation and every relation has at least one tuple. $\textsf{“Sid"}$ of Reserves is foreign key to $\textsf{Sailor.sid}.$<br/>Assume that there exists a sailor who has reserved a boat with $\textsf{bid 104}$ in the reserves table.</p><p>Consider the following query :</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">SELECT S.sid
+FROM Sailors S, Reserves R
+WHERE S.rating =10 OR R.bid =104
+</pre><p>What is the output of the above query?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>All sids of sailors who have a rating of $10$ AND have reserved boat $104.$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>All sids of sailors who have a rating of $10$ OR have reserved boat $104.$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>All sids of sailor table</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Empty set.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 25)</small></h4><a name="384734"></a><div itemprop="text">Since there exists a sailor who has reserved a boat with bid $104$ in the reserves table, The query will return ALL sids of sailors table because, for every tuples of sailors table, we will have a tuple in the cross product of Sailors and Reserves tables, with $\textsf{reserves.bid = 104.}$ So, ALL said of sailor table will be in the output.<br/>
+Take for example the following relation instance for $\textsf{sailor :}$<br/>
+$$\begin{array}{|c|l|c|c|}<br/>
+\hline \textbf{sid} &amp; \textbf{sname} &amp; \textbf{rating} &amp; \textbf{age} \\<br/>
+\hline \hline 22 &amp; \text{Dustin} &amp; 7 &amp; 45.0 \\<br/>
+\hline 29 &amp; \text{Brutus} &amp; 1 &amp; 33.0 \\<br/>
+\hline 31 &amp; \text{Lubber} &amp; 8 &amp; 55.5 \\<br/>
+\hline 32 &amp; \text{Andy} &amp; 8 &amp; 25.5 \\<br/>
+\hline 58 &amp; \text{Rusty} &amp; 10 &amp; 35.0 \\<br/>
+\hline 64 &amp; \text{Horatio} &amp; 7 &amp; 35.0 \\<br/>
+\hline 71 &amp; \text{Zorba} &amp; 10 &amp; 16.0 \\<br/>
+\hline 74 &amp; \text{Horatio} &amp; 9 &amp; 35.0 \\<br/>
+\hline 85 &amp; \text{Art} &amp; 3 &amp; 25.5 \\<br/>
+\hline 95 &amp; \text{Bob} &amp; 3 &amp; 63.5 \\<br/>
+\hline<br/>
+\end{array}<br/>
+$$<br/>
+The following relation instance for $\textsf{reserves :}$<br/>
+$$\begin{array}{|c|c|c|}<br/>
+\hline \textbf{sid} &amp; \textbf{bid} &amp; \textbf{day} \\<br/>
+\hline \hline 22 &amp; 101 &amp; 10 / 10 / 98 \\<br/>
+\hline 22 &amp; 102 &amp; 10 / 10 / 98 \\<br/>
+\hline 22 &amp; 103 &amp; 10 / 8 / 98 \\<br/>
+\hline 22 &amp; 104 &amp; 10 / 7 / 98 \\<br/>
+\hline 31 &amp; 102 &amp; 11 / 10 / 98 \\<br/>
+\hline 31 &amp; 103 &amp; 11 / 6 / 98 \\<br/>
+\hline 31 &amp; 104 &amp; 11 / 12 / 98 \\<br/>
+\hline 64 &amp; 101 &amp; 9 / 5 / 98 \\<br/>
+\hline 64 &amp; 102 &amp; 9 / 8 / 98 \\<br/>
+\hline 74 &amp; 103 &amp; 9 / 8 / 98 \\<br/>
+\hline<br/>
+\end{array}<br/>
+$$<br/>
+Run the query for this instance, the output will be ALL sids of sailors.</div></section></div><p><a href="https://gateoverflow.in/384733" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

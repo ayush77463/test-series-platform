@@ -1,0 +1,13 @@
+<div><div id="playerQText"><p>
+	Let <em>G</em> = (<em>V</em>, <em>E</em>) be a connected undirected graph with n vertices and n edges. And each edge e of G carry a positive cost (or weight). Consider the following statements for finding MST of <em>G</em>:<br/>
+<em>S</em><sub>1</sub> : Can find MST in θ(n) using DFS.<br/>
+<em>S</em><sub>2</sub> : Can find MST in θ(n log n) using Prim’s algorithm.<br/>
+<em>S</em><sub>3</sub> : only one edge from cycle of G need to remove to find MST.<br/>
+	Which of the above statements are correct?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><b>A.</b> <p>
+	Only <em>S</em><sub>2</sub></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>B.</b> <p>
+	Only <em>S</em><sub>3</sub> and <em>S</em><sub>2</sub></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>C.</b> <p>
+	Only <em>S</em><sub>1</sub></p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><b>D.</b> <p>
+<em>S</em><sub>1</sub>, <em>S</em><sub>2</sub> and <em>S</em><sub>3</sub></p></span></label></div><div class="psb-details"><p>
+	(d)<br/>
+	Here DFS can be used to find the cycle, as only one cycle available in G and then remove the most weighted edge of cycle from graph. This can be done in θ(n).<br/>
+	So <em>S</em><sub>1</sub> is correct.</p></div></div>

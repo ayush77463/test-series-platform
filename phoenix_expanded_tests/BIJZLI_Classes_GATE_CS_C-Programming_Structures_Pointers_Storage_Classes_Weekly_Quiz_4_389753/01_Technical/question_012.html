@@ -1,0 +1,47 @@
+<div><div id="playerQText"><p>Consider the following declaration of $a$.</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">int a[100][200][30];
+</pre><p>What will be the integer value of $a[50][300] - a[10][500]?$</p></div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 35)</small></h4><a name="374323"></a><div itemprop="text"><p>1) Solving by counting no of elements between both pointers (addresses) -</p>
+<p>int a[100][200][30];</p>
+<p>a[50][300] – a[10][500] = (50 *  200 * 30 + 300 * 30) – (10 * 200 * 30 + 500 * 30) = <strong>234000.</strong></p>
+<hr/>
+<p>2) Solving by rules of pointer arithmetic -</p>
+<p>Let b be the base address of a.</p>
+<p>a[50][300] – a[10][500] = [ ( b + (50 *  200 * 30 + 300 * 30) * 4 ) – ( b + (10 * 200 * 30 + 500 * 30) * 4 ) ] / 4 = <strong>234000.</strong></p>
+<hr/>
+<p><strong>Answer :- 234000.</strong></p>
+<p><a href="https://onlinegdb.com/99kC3BmCZ2" rel="nofollow" target="_blank">https://onlinegdb.com/99kC3BmCZ2</a></p></div></section><section><h4>Source solution 2 <small>(score: 11)</small></h4><a name="374474"></a><div itemprop="text"><p>Here, we know that,</p>
+<p> <strong>a is a pointer to 6000 Integers (or 200x30 array).</strong></p>
+<p><strong>*a means it is a pointer to 30 integers.</strong></p>
+<p><strong>**a is a pointer to integer.</strong></p>
+<p>we know that “element” in pointer arithmetic depends on type of pointers.</p>
+<p>So, basically element here is just an integer.</p>
+<p>Now come to the arithmetic….</p>
+<p><strong>a[50][300]</strong></p>
+<p><strong>a+1 = 1000+6000 =7000</strong></p>
+<p>a+50 = 1000+ (50x6000) = 301000 </p>
+<p>*(a+50) = 301000 but now it’s pointer to 30 int.</p>
+<p>*(a+50)+300 = 301000 + (30x300) = <strong>310000</strong></p>
+<p>Same for <strong>a[10][500]</strong></p>
+<p>a+10 = 1000 +  (10x6000) = 61000</p>
+<p> *(a+10) = 61000 now it’s also pointer to 30 int.</p>
+<p>*(a+10)+500 = 61000 + (30x500) = <strong>76000 </strong></p>
+<p><strong>So, finally , </strong></p>
+<p> </p>
+<p><strong>a[50][300]−a[10][500] </strong>= 310000 – 76000 = 234000</p>
+<p>So, the answer is <strong>234000</strong></p></div></section><section><h4>Source solution 3 <small>(score: 1)</small></h4><a name="490812"></a><div itemprop="text">To understand this 1st you need to understand how to calculate address of 3d array, given 3d array is a[100][200][30] - it means 100 arrays have there own 2d arrays of sizees a[200][30], which have there own 1d array of size a[30]...<br/>
+The address in c are kept in row major format, okay,<br/>
+So to know the address of any element in 3d array , for example a[10][100][20],<br/>
+<br/>
+address of a[10][100][20] is the simply 10 x 200 x 30 (as each of these 10 arrays have 2d arrays [200][30] ) + 100 x 30 (as each of these 100 arrays have there own 30 sized array) + 20 (individual 20 elements address)<br/>
+<br/>
+So address of a[10][100][20] = (10 x 200 x 30) + (100 x 30 + 20).<br/>
+<br/>
+Now coming on to question - we need to find the difference of a[50][300] - a[10][500] ??<br/>
+Difference between the arrays tells us the number of elements between them, and also the third dimension is not mentioned the question so we will assume it is talking about the 1st element of the array so the actual question is a[50][300[0] - a[10][500][0] ?<br/>
+<br/>
+so difference = a[50][300][0] - a[10][500][0]<br/>
+                            ☝                  ☝<br/>
+                             x            -         y<br/>
+x = 50 x 200 x 30 (same logic as before ) + 300 x 30 + 0 = 3,00,000 + 9,000 = 309,000  <br/>
+y = (10 x 200 x 30) + (500 x 30) + 0 = 60,000 + 15,000 = 75,000<br/>
+<br/>
+So, finally x - y = 309,000 - 75,000 = 234,000. (which denotes the number of elements between them)</div></section><section><h4>Source solution 4 <small>(score: 0)</small></h4><a name="532990"></a><div itemprop="text"><p data-path-to-node="4">The declaration is $\texttt{int\ a[100][200][30];}$. This means $\texttt{a}$ is a 3D array.</p><ul data-path-to-node="5"><li><p data-path-to-node="5,0,0">$\texttt{a[i]}$ represents a 2D array of size $\texttt{[200][30]}$.</p></li><li><p data-path-to-node="5,1,0">$\texttt{a[i][j]}$ represents a 1D array of $30$ integers, that is $\texttt{int[30]}$.</p></li></ul><div><p style="text-align:center"><img alt="" height="235" src="https://cdn.mathpix.com/snip/images/sN6kHhl11o2Z0B-37KMlzw2NHhBg_qUFxvP_ZSFgiL8.original.fullsize.png" width="640"/></p><p><br/>In C, when an array is used in an expression like subtraction, it "decays" into a pointer to its first element. Therefore, both $\texttt{a[50][300]}$ and $\texttt{a[10][500]}$ decay from type $\texttt{int[30]}$ to type $\texttt{int*}$, which is a pointer to an integer.</p></div><p data-end="775" data-start="521">When you subtract two $\texttt{int*}$ pointers, the compiler calculates the memory distance between them and divides it by $\texttt{sizeof(int)}$. This means the result is simply the difference in the number of integer elements between the two addresses.</p><p data-end="775" data-start="521"> </p><p data-end="775" data-start="521">Now, we'll calculate the Offsets</p><p data-path-to-node="8">Although the indices $300$ and $500$ exceed the declared bound of $200$, C pointer arithmetic treats the multi-dimensional array as a flat, contiguous block of memory. It simply calculates the total offset from the base address.</p><p data-end="1152" data-start="1039">The formula to find the offset of $\texttt{a[i][j]}$ in terms of the number of integers from the base address is:</p><p data-path-to-node="10,0">$$\text{Offset} = i \times (\text{Elements per 2D block}) + j \times (\text{Elements per 1D row})$$</p><p data-path-to-node="10,0">$$\text{Offset} = i \times (200 \times 30) + j \times (30)$$</p><p data-path-to-node="11">Applying the Formula :</p><ul data-path-to-node="12"><li><p data-path-to-node="12,0,0">For $\texttt{a[50][300]}$:</p><p data-path-to-node="12,0,0">$\text{Offset}_1 = 50 \times (200 \times 30) + 300 \times 30$</p><p data-path-to-node="12,0,0">$\text{Offset}_1 = 50 \times 6000 + 9000$</p><p data-path-to-node="12,0,0">$\text{Offset}_1 = 300000 + 9000 = 309000$</p></li><li><p data-path-to-node="12,1,0">For $\texttt{a[10][500]}$:</p><p data-path-to-node="12,1,0">$\text{Offset}_2 = 10 \times (200 \times 30) + 500 \times 30$</p><p data-path-to-node="12,1,0">$\text{Offset}_2 = 10 \times 6000 + 15000$</p><p data-path-to-node="12,1,0">$\text{Offset}_2 = 60000 + 15000 = 75000$</p></li></ul><p data-path-to-node="13"><br/>Now, we subtract the two offsets to find the number of integers between the two pointers:</p><p data-path-to-node="13">$\text{Result} = 309000 - 75000 = 234000$</p><p data-path-to-node="13"><strong>Final answer: </strong>$\boxed{\mathbf{234000}}$</p></div></section><section><h4>Source solution 5 <small>(score: 0)</small></h4><a name="533161"></a><div itemprop="text"><p><a href="https://tinyurl.com/3D-array-GO" rel="nofollow" target="_blank">pdf solution</a></p><p><strong>Note:</strong> To simplify the Method 2 calculation, we can assume ( a = 0 ).</p><p><strong>Recommendation:</strong> I would suggest following Method 1, as it does not involve the use of <code dir="ltr">sizeof()</code>. Also, make sure to review the silly mistake.</p></div></section></div><p><a href="https://gateoverflow.in/374314" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

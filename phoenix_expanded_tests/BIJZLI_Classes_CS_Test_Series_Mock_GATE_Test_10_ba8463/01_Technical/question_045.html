@@ -1,0 +1,13 @@
+<div><div id="playerQText"><p>What should be the output of the following C program?</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+#include &lt;stdio.h&gt;
+int main(void) {
+ int my_array[] = {1, 5, 10, 15};
+ int *an_array[] = {&amp;my_array[2], &amp;my_array[0]};
+ int *p = my_array;
+ int **pp = &amp;an_array[0];
+ (*p)++;
+ pp++;
+ printf("%d", **pp);
+}
+</pre></div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> 2</p><p><a href="https://gateoverflow.in/417442" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

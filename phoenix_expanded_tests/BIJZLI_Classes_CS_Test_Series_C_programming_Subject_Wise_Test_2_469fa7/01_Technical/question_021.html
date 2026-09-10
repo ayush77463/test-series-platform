@@ -1,0 +1,15 @@
+<div><div id="playerQText"><p>What will be the output of the following C program?</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">void count(int n)
+{
+    static int d = 1;
+    printf("%d", n);
+    printf("%d", d);
+    d++;
+    if (n&gt;1)
+        count(n-1);
+    printf("\n");
+}
+void main()
+{
+    count (3);
+}
+</pre></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$312213$<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$312111$<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$312213$<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$312111$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><p><a href="https://gateoverflow.in/475370" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,36 @@
+<div><div id="playerQText"><p>Assume a system with:</p><ul><li>$8$-bit memory addresses<br/> </li><li>direct-mapped cache<br/> </li><li>$2$-byte cache block size<br/> </li><li>$4$ cache lines</li></ul><p>Which of the following pairs of memory addresses belong to different memory blocks but map to the same cache line? (Addresses are specified in base-$2$.)</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$00000000$ and $00001000$<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$00100101$ and $01100101$<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$01010010$ and $01010011$<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$01101010$ and $01101100$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 2)</small></h4><a name="488136"></a><div itemprop="text">Number of byte offset bits = 1<br/>
+<br/>
+Number of index bits = 2<br/>
+<br/>
+Number of tag bits = 5<br/>
+<br/>
+Address format = [tag (5 bits)][index (2 bits)][offset (1 bit)]<br/>
+<br/>
+Method:<br/>
+<br/>
+Breakdown each 8-bit address into [tag (5) | index (2) | offset (1)])<br/>
+<br/>
+<br/>
+NOTE that two memory addresses belong to the same block if and only if they have the same index \&amp; same tag.<br/>
+<br/>
+Different blocks but same line $\rightarrow$ same index, different tag.<br/>
+<br/>
+<ol style="list-style-type:upper-alpha"><li> $00000000 \rightarrow \operatorname{tag}=00000$, index $=00$, offset $=0$<br/>
+$00001000 \rightarrow$ tag=00001, index=00, offset=0<br/>
+<br/>
+$\rightarrow$ same index (00) but different tags $\rightarrow$ different blocks mapping to the same line.<br/>
+<br/> </li><li> $00100101 \rightarrow \operatorname{tag}=00100$, index $=10$, offset $=1$<br/>
+$01100101 \rightarrow$ tag $=01100$, index $=10$, offset $=1$<br/>
+<br/>
+$\rightarrow$ same index (10) but different tags $\rightarrow$ different blocks mapping to the same line.<br/>
+<br/> </li> <li>$01010010 \rightarrow$ tag=01010, index=01, offset=0<br/>
+$01010011 \rightarrow$ tag $=01010$, index $=01$, offset $=1$<br/>
+<br/>
+<br/>
+$\rightarrow$ same index (01) and same tags $\rightarrow$ same blocks (mapping to same line, obviously)<br/>
+<br/>
+$01101010$<br/>
+<br/> </li> <li>$01101010 \rightarrow$ tag=01101, index=01, offset=0<br/>
+$01101100 \rightarrow$ tag=01101, index=10, offset=0<br/>
+<br/>
+$\rightarrow$ different index $\rightarrow$ different blocks mapping to different lines.  </li></ol></div></section></div><p><a href="https://gateoverflow.in/488135" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

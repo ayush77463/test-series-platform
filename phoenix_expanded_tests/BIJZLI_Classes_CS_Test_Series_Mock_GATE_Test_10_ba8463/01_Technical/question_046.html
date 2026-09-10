@@ -1,0 +1,26 @@
+<div><div id="playerQText"><p>Consider the given C program -</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int mystery(int z, int* ans){
+*ans = z;
+return z/2;
+}
+
+int* g(int z) {
+ int* ans = (int*)malloc(z*sizeof(int));
+ int ok = mystery(z,ans);
+ if(ok)
+ return ans;
+ else
+ return g(z*2); 
+}
+
+int main(){
+ free(g(1));
+}
+</pre>
+<p><br/>
+Assume $\textsf{sizeof(int) = 4}$ bytes and malloc is always succesfull.</p>
+<p>Which of the following is TRUE?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>The program has a memory leak of $4$ bytes</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>The program has a memory leak of $8$ bytes</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>The program has a memory leak of $12$ bytes</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>The program does not have a memory leak</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><p><a href="https://gateoverflow.in/417441" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

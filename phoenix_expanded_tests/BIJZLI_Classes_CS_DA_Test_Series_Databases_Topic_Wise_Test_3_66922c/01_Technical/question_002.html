@@ -1,0 +1,24 @@
+<div><div id="playerQText">Consider the following relation schemas: $\textsf{r(A, B), t(B, C)}$ and their instances :<br/>
+$$<br/>
+\begin{aligned}<br/>
+&amp;\textsf{r(A, B)}=\{\langle a, b\rangle,\langle a, c\rangle,\langle c, d\rangle,\langle b, e\rangle\}\\<br/>
+&amp;\textsf{t(B, C)}=\{\langle b, e\rangle,\langle d, h\rangle,\langle b, f\rangle,\langle a, d\rangle,\langle a, e\rangle\}<br/>
+\end{aligned}<br/>
+$$<br/>
+How many rows are present in the result of the following relational algebra expression using left-outer-natural-join :<br/>
+$$<br/>
+\pi_{\textsf{A, C}}\left(\textsf{r} \bowtie_{\;\textsf{LEFT}} \textsf{t}\right)<br/>
+$$</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 17)</small></h4><a name="384749"></a><div itemprop="text">A left outer join returns a result set that includes all rows that satisfy the join condition and rows from the left table that do not match the join condition.<br/>
+This natural join joins the tables on matching values in the common column. In Left Outer Natural Join, first we apply natural join. Since in table $\textsf{r, s},$ the common field is $\textsf{B},$ so, we take the tuples of $\textsf{r}$ that match with tuples of $\textsf{s}$ in the value of column $\textsf{B}$. After that, since it is Left Outer Natural join, so, we take the tuples of $\textsf{r}$ that do not match with any tuple of $\textsf{s}.$ So, for<br/>
+$$\left(\textsf{r} \bowtie_{\;\textsf{LEFT}} \textsf{t}\right)$$<br/>
+we get the following output:<br/>
+<br/>
+$$r$$$$\begin{array}{c|c}\text{A} &amp; \text{B} \\\hline a&amp; b \\ a &amp; c \\ c &amp; d \\ b &amp; e \end{array}$$<br/>
+<br/>
+$$t$$$$\begin{array}{c|c}\text{B} &amp; \text{C} \\\hline b&amp; e \\ d &amp; h \\ b &amp; f \\ a &amp; d \\ a &amp; e \end{array}$$<br/>
+<br/>
+$$r \Join_{\text{left}} t $$$$\begin{array}{|ccc|}\hline\text{A} &amp; \text{B} &amp; \text{C} \\\hline a &amp; b &amp; e \\ a&amp; b &amp; f \\ a &amp; c &amp; \text{NULL} \\ c &amp; d &amp; h \\ b &amp; e &amp; \text{NULL} \\\hline\end{array}$$<br/>
+<br/>
+Now we project the attributes $\text{A, C}.$<br/>
+<br/>
+$$\begin{array}{|cc|}\hline\text{A} &amp; \text{C} \\\hline a &amp; e \\ a &amp; f \\ c &amp; h \\ a &amp; \text{NULL} \\ b &amp; \text{NULL} \\\hline \end{array}$$</div></section></div><p><a href="https://gateoverflow.in/384748" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

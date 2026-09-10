@@ -1,0 +1,27 @@
+<div><div id="playerQText"><p>Which of the following prints the last node of a circular (non empty) linked list?</p><p>In all options, head is pointing to the first node of the circular (non empty) linked list.</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p> &lt;pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4"&gt;struct node *current = head;
+while(current-&gt;next!=head)
+current=current-&gt;next;
+printf("%d", current-&gt;value);
+&lt;/pre&gt;</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p> &lt;pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4"&gt;struct node *current = head-&gt;next;
+while(current-&gt;next!=head)
+current=current-&gt;next;
+printf("%d", current-&gt;value);
+&lt;/pre&gt;</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p> &lt;pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4"&gt;struct node *current = head;
+while(current!=head-&gt;next)
+current=current-&gt;next;
+printf("%d", current-&gt;value);
+&lt;/pre&gt;</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p> &lt;pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4"&gt;struct node *current = head;
+while(current-&gt;data!=head-&gt;data)
+current=current-&gt;next;
+printf("%d", current-&gt;value);
+&lt;/pre&gt;</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 2)</small></h4><a name="375182"></a><div itemprop="text">In the question, it is given that it is a circular linked list.<br/>
+<br/>
+Option A: Current points to head of linked list. The while loop goes till the current points to  last node of the list which points to the first node thus making the condition false.Thus the print statement prints the value of the last node.<br/>
+<br/>
+Option B:Current points to next node of the linked list.The while loop goes till the current points to  last node of the list which points to the first node thus making the condition false.Thus the print statement prints the value of the last node.<br/>
+<br/>
+Option C: Current points to the head of the linked list.Let’s say there are 3 nodes in the linked list. Initially, the condition is true so statement inside while loop is executed and  current points to 2nd element of linked list. Then the condition becomes false and so it prints the data pointed by this linked list which is not the last value.<br/>
+<br/>
+Option D: Current points to the head of the linked list.Let’s say there are 3 nodes in the linked list. Value of data pointed by current is equal to value of data pointed by head so while condition becomes false and it prints the first value that is the head value of the linked list and obviously its not the last value.<br/>
+<br/>
+So A,B.</div></section></div><p><a href="https://gateoverflow.in/375095" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

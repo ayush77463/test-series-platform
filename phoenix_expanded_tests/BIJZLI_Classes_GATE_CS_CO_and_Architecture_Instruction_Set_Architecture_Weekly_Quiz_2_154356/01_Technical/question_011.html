@@ -1,0 +1,25 @@
+<div><div id="playerQText">An $8$-bit microprocessor with a $16$-bit address bus interfaces with a $32$ KB block of ROM mapped contiguously starting from memory address $0000_{16}$. The ROM block is composed of four $8$ KB chips (designated Chip $0$ to Chip $3$ in contiguous order).<br/>
+<br/>
+A $2$-to-$4$ line decoder is utilized to generate the active-low Chip Select $(\overline{CS})$ signals for the four chips. Address lines $A_{14}$ (connected to the MSB select input) and $A_{13}$ (connected to the LSB select input) of the CPU are routed to the decoder.<br/>
+<br/>
+If the microprocessor executes a read operation to fetch data from the hexadecimal address $6F3A_{16}$, what is the decimal value of the decoder output line (from $0$ to $3$) that becomes active?</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 3)</small></h4><a name="531683"></a><div itemprop="text">First, convert the target hexadecimal address $6F3A_{16}$ into its $16$ -bit binary equivalent to inspect the individual address lines:<br/>
+<br/>
+$$<br/>
+6 F3A_{16}=\underbrace{0110}_{6} \underbrace{1111}_{\mathrm{F}} \underbrace{0011}_{3} \underbrace{1010}_{\mathrm{A}}<br/>
+$$<br/>
+<br/>
+The address lines are numbered $A_{15}$ (leftmost bit) down to $A_{0}$ (rightmost bit). Let's identify the states of the topmost bits:<br/>
+<br/>
+$A_{15}=0$<br/>
+<br/>
+$A_{14}=1$<br/>
+<br/>
+$A_{13}=1$<br/>
+<br/>
+The problem states that the $2$-to-$4$ decoder's select inputs are driven by $A_{14}$ and $A_{13}$, where $A_{14}$ is the Most Significant Bit (MSB).<br/>
+<br/>
+Therefore, the input to the decoder is the binary value $A_{14} A_{13}=11_{2}$.<br/>
+<br/>
+Converting the binary input $11_{2}$ to decimal gives 3.<br/>
+<br/>
+Thus, decoder output line $\mathbf{3}$ will be activated, selecting Chip 3 (which handles the memory range $6000_{16}$ to $7 FFF_{16}$, perfectly containing the target address $6F3A_{16}$ ).</div></section></div><p><a href="https://gateoverflow.in/531682" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

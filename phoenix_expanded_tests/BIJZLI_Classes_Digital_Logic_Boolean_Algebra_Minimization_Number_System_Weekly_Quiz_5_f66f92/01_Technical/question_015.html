@@ -1,0 +1,26 @@
+<div><div id="playerQText"><p>Consider the Boolean function $F(w,x,y,z) = wy + xy + \overline{w}\:xyz + \overline{w}\:\overline{x}\:y + xz + \overline{x}\:\overline{y}\:\overline{z}.$ Which one of  the following is the complete set of essential prime implicants?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$w,y,xz,\overline{x}\:\overline{z}$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$w,y,xz$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$y, \overline{x}\:\overline{y}\:\overline{z}$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$y,xz,\overline{x}\:\overline{z}$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> D</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Selected solution <small>(score: 9)</small></h4><a name="412908"></a><div itemprop="text"><p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=6037325943438993334"/><br/>
+D) y, xz, x’z'</p></div></section><section><h4>Source solution 2 <small>(score: 5)</small></h4><a name="412650"></a><div itemprop="text">Given Boolean function $F(w,x,y,z)= wy+xy+\overline{w}\;xyz+\overline{w}\;\overline{x}\;y+xz+\overline{x}\;\overline{y}\;\overline{z}$<br/>
+<br/>
+$= wy + xy+\overline{w}y(xz+\overline{x}) + xz+\overline{x}\;\overline{y}\;\overline{z}$<br/>
+<br/>
+Using Absorption law  $(xz + \overline{x} = z+ \overline{x})$,<br/>
+<br/>
+$= wy+xy+\overline{w}yz+\overline{w}y\overline{x}+xz+\overline{x}\;\overline{y}\;\overline{z}$<br/>
+<br/>
+$=y(w+\overline{w}z+\overline{w}\;\overline{x})+xy+xz+\overline{x}\;\overline{y}\;\overline{z}$<br/>
+<br/>
+Again after applying Absorption law,<br/>
+<br/>
+$=wy+yz+\overline{x}y+xy+xz+\overline{x}\;\overline{y}\;\overline{z}$<br/>
+<br/>
+$=wy+yz+(\overline{x}+x)y + xz+\overline{x}\;\overline{y}\;\overline{z}$<br/>
+<br/>
+$=wy +yz+y+xz+\overline{x}\;\overline{y}\;\overline{z}$   $(\because \overline{x}+x = 1)$<br/>
+<br/>
+$=y + xz+\overline{x}\;\overline{y}\;\overline{z}$   $(\because 1+w+z = 1)$<br/>
+<br/>
+$=y+xz+\overline{x}\;\overline{z}$   $(\text{Absorption law}:   y+\overline{x}\;\overline{y}\;\overline{z} = y + \overline{x}\;\overline{z})$<br/>
+<br/>
+So, essential prime implicants are $y,xz,\overline{x}\;\overline{z}$<br/>
+<br/>
+$\color{Green}Ans: D$</div></section><section><h4>Source solution 3 <small>(score: 3)</small></h4><a name="427595"></a><div itemprop="text"><p><strong><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=3422187851283063440"/>option D</strong></p></div></section></div><p><a href="https://gateoverflow.in/412475" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

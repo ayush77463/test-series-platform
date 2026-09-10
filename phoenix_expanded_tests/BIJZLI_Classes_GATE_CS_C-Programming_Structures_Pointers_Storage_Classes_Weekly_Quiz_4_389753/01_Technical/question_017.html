@@ -1,0 +1,52 @@
+<div><div id="playerQText"><p>After executing following lines of C code, $\mathbf{\&amp;arr[1][2]}$ is same as:  </p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">int (*a)[3];
+int arr[2][3];
+a = arr+1;
+</pre></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">&amp;a[0][2]
+</pre></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">(*a+2)
+</pre></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">(int *)(&amp;arr+1)-1
+</pre></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">*(a+2)
+</pre></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A, B, C</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 27)</small></h4><a name="373538"></a><div itemprop="text"><table border="1" cellpadding="1" style="width:500px; border-spacing: 1px;">
+<tbody>
+<tr>
+<td><em>0988</em></td>
+<td><em>0992</em></td>
+<td><em>0996</em></td>
+</tr>
+<tr>
+<td><strong>1000</strong></td>
+<td><strong>1004</strong></td>
+<td><strong>1008</strong></td>
+</tr>
+<tr>
+<td><strong>1012</strong></td>
+<td><strong>1016</strong></td>
+<td><strong>1020</strong></td>
+</tr>
+<tr>
+<td><em>1024</em></td>
+<td><em>1028</em></td>
+<td><em>1032</em></td>
+</tr>
+<tr>
+<td><em>1036</em></td>
+<td><em>1040</em></td>
+<td><em>1044</em></td>
+</tr>
+</tbody>
+</table>
+<p>Suppose (for visualization), int takes 4B and above is a snapshot of memory (addresses only).</p>
+<p><strong>int arr[2][3] </strong>→ arr is a 2x3 array of int. suppose base address of arr is 1000 (arr = 1000).<strong> arr</strong> acts as a pointer to int array of size 3. <strong>&amp;arr</strong> acts as a pointer to int array of size 2x3.</p>
+<p><strong>&amp;arr[1][2]</strong> → this is address of arr[1][2]. <strong>&amp;arr[1][2] points to int located at 1020. </strong></p>
+<p>{ &amp;arr[1][2] ≡ *(arr + 1) + 2; arr + 1 = 1000 + 1 * sizeof(*arr) = 1012 and *(arr + 1) + 2 = 1012 + 2 * sizeof(int) = 1020 }</p>
+<p><strong>int (*a)[3] </strong>→ a is a pointer to int array of size 3. <strong>a = arr + 1 </strong>= 1000 + 1 * sizeof(*arr) =<strong> 1012.</strong></p>
+<hr/>
+<p><strong>&amp;a[0][2] </strong>→ this is same as &amp;(*(*(a + 0) + 2)), which is same as <strong>*a + 2</strong>. *a is an int pointer. Thus, the address equates to 1012 + 2 * sizeof(int) = 1020. <strong>(*a + 2) and &amp;a[0][2]</strong><strong> points to int located at 1020.</strong></p>
+<hr/>
+<p><strong>(int *)(&amp;arr + 1) – 1</strong> →  &amp;arr + 1 equates to 1000 + 1 * sizeof(arr) = 1024. Now, (int *)(&amp;arr+1) is pointer to int. Thus, (int *)(&amp;arr+1) – 1 = 1024 – 1 * sizeof(int) = 1020. <strong>(int *)(&amp;arr + 1) – 1 points to int located at 1020.</strong></p>
+<hr/>
+<p><strong>*(a + 2) → </strong>a + 2 = 1012 + 2 * sizeof(*a) = 1036. <strong>*(a + 2) points to int located at 1036.</strong></p>
+<hr/>
+<p><strong>Answer :- A, B, C.</strong></p></div></section><section><h4>Source solution 2 <small>(score: 2)</small></h4><a name="502900"></a><div itemprop="text"><p data-path-to-node="12"><strong><i>Correct Answer: A,B,C.</i></strong></p><p data-path-to-node="13"><b>Analysis:</b> The code is:</p><p>C</p><p><button aria-label="Copy code"></button></p><pre><code data-test-id="code-content" role="text">int (*a)[3];      // Pointer to an array of 3 integers
+int arr[2][3];    // 2D array
+a = arr + 1;      // 'a' points to the second row (arr[1])
+</code></pre><p data-path-to-node="15">We need to find the expression equivalent to <code>&amp;arr[1][2]</code>.</p><ol data-path-to-node="16" start="1"><li><p data-path-to-node="16,0,0"><b>Understanding <code>a</code>:</b></p><ul data-path-to-node="16,0,1"><li><p data-path-to-node="16,0,1,0,0"><code>arr</code> decays to a pointer to its first row.</p></li><li><p data-path-to-node="16,0,1,1,0"><code>arr + 1</code> points to the second row (<code>arr[1]</code>).</p></li><li><p data-path-to-node="16,0,1,2,0">So, <code>a</code> holds the address of the array <code>arr[1]</code>.</p></li><li><p data-path-to-node="16,0,1,3,0"><code>*a</code> effectively gives us the array <code>arr[1]</code> (which decays to a pointer to <code>arr[1][0]</code>).</p></li></ul></li><li><p data-path-to-node="16,1,0"><b>Evaluating the Target <code>&amp;arr[1][2]</code>:</b></p><ul data-path-to-node="16,1,1"><li><p data-path-to-node="16,1,1,0,0">This is the address of the element at index 2 of the second row.</p></li></ul></li><li><p data-path-to-node="16,2,0"><b>Evaluating the Options:</b></p><ul data-path-to-node="16,2,1"><li><p data-path-to-node="16,2,1,0,0"><b>A. <code>&amp;a[0][2]</code></b>: <code>a[0]</code> is <code>*(a+0)</code> which is <code>*a</code> (the array <code>arr[1]</code>). <code>a[0][2]</code> accesses the element at index 2. <code>&amp;</code> takes the address. This is valid and correct.</p></li><li><p data-path-to-node="16,2,1,1,0"><b>B. <code>(*a+2)</code></b>: <code>*a</code> is the array <code>arr[1]</code>. In an expression, it decays to a pointer to the first integer (<code>&amp;arr[1][0]</code>). Adding 2 (<code>+2</code>) moves the pointer forward by 2 integers. This results in the address of <code>arr[1][2]</code>. This is also valid and correct.</p></li><li><p data-path-to-node="16,2,1,2,0"><b>C. <code>(int *)(&amp;arr+1)-1</code></b>: <code>&amp;arr+1</code> points to the memory immediately after the entire 2D array. Casting to <code>int*</code> and subtracting 1 moves back one integer, which is the last element of the array (<code>arr[1][2]</code>). This is also numerically correct.</p></li><li><p data-path-to-node="16,2,1,3,0"><b>D. <code>*(a+2)</code></b>: This would point to a row 2 steps ahead of <code>a</code>, which is out of bounds.</p></li></ul></li></ol><p data-path-to-node="17"> </p></div></section><section><h4>Source solution 3 <small>(score: 1)</small></h4><a name="532992"></a><div itemprop="text"><p style="text-align:center"><img alt="" height="567" src="https://cdn.mathpix.com/snip/images/qj-LZRzeEtS4XF7PG06wgHhrhYo92CB8FX5LCvjIJKM.original.fullsize.png" width="769"/></p><p><br/>Now, $\texttt{\&amp;arr[1][2]}$ means the address of the last element of the array.</p><ul><li><strong>A. </strong>$\texttt{\&amp;a[0][2]}$<br/><strong>Correct.</strong> Since $\texttt{a}$ points to $\texttt{arr[1]}$, $\texttt{a[0][2]}$ is the same as $\texttt{arr[1][2]}$.<br/>So $\texttt{\&amp;a[0][2]}$ is the same as $\texttt{\&amp;arr[1][2]}$.<br/> </li><li><strong>B.</strong> $\texttt{(*a+2)}$<br/><strong>Correct.</strong> $\texttt{*a}$ refers to the row $\texttt{arr[1]}$.<br/>So $\texttt{*a+2}$ points to the third element of that row, which is $\texttt{\&amp;arr[1][2]}$.<br/> </li><li><strong>C.</strong> $\texttt{(int\ *)\ (\&amp;arr+1)-1}$<br/><strong>Correct.</strong> $\texttt{\&amp;arr+1}$ points just after the whole 2D array.<br/>After casting it to $\texttt{int\ *}$ and subtracting $1$, it points to the last integer element of the array.<br/>So it points to $\texttt{\&amp;arr[1][2]}$.<br/> </li><li><strong>D.</strong> $\texttt{*(a+2)}$<br/><strong>Incorrect.</strong> Since $\texttt{a}$ already points to $\texttt{arr[1]}$, $\texttt{a+2}$ moves beyond the valid rows of the array. So this is not the same as $\texttt{\&amp;arr[1][2]}$.</li></ul><p>Final answer: <strong>A, B, C</strong></p></div></section><section><h4>Source solution 4 <small>(score: 0)</small></h4><a name="543568"></a><div itemprop="text"><p><strong>NICE AND INTUTIVE QUESTION.</strong></p><blockquote><p><span style="color:#ffffff;"><strong><span style="background-color:#8e44ad;">IMG SOLUTION:-</span></strong></span></p></blockquote><p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=17751039875600160610"/></p></div></section></div><p><a href="https://gateoverflow.in/373507" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

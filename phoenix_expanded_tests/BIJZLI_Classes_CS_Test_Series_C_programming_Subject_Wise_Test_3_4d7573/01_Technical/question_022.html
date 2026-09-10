@@ -1,0 +1,14 @@
+<div><div id="playerQText"><p>What will be the output of the following program?</p><pre class="prettyprint linenums lang-" data-pbcklang="" data-pbcktabsize="">void g(int **x, int *y, int *z) {
+    **x = 10;
+    *x = z;
+    printf("%d %d %d", **x, *y, *z);
+}
+void f(int *q, int n, int *p) {
+    n = n + 2;
+    *p = *p * *q;
+    g(&amp;q, &amp;n, p);
+}
+int main() {
+    int a = 7, b = 2;
+    f(&amp;a, b, &amp;b);
+}</pre></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$14$  $4$  $14$<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$10$  $4$  $14$<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$14$  $2$  $14$<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$10$  $2$  $14$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><p><a href="https://gateoverflow.in/476672" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

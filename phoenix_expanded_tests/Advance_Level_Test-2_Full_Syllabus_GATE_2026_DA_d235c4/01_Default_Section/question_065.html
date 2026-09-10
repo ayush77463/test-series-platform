@@ -1,0 +1,13 @@
+<div><div id="playerQText"><p>Which of the following statements is/are correct?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>A.</b> A Star Schema organizes data into a central fact table connected to multiple dimension tables,making it suitable for OLAP workloads.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>B.</b> Roll-Up is an OLAP operation that summarizes data by moving up a hierarchy or reducing the level of detail.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>C.</b> OLTP systems are optimized for transactional workloads rather than analytical queries.</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>D.</b> In a Star Schema, dimension tables are always fully normalized to reduce redundancy.</span></label></div><div class="psb-details"><p>(a, b, c)<br/>
+(a) A star schema uses one fact table linked to several denormalized dimension tables. The structure<br/>
+supports fast query performance and efficient aggregation for analytical tasks. Its simplicity<br/>
+reduces join complexity, making it ideal for OLAP. So, option (a) is correct.<br/>
+(b) Roll-up aggregates values from a lower level to a higher level, such as days → months<br/>
+→ years. It helps in viewing summarized patterns and reduces the level of granularity. So,<br/>
+option (b) is correct.<br/>
+(c) OLTP systems handle frequent inserts, updates, and deletes with low latency. They ensure<br/>
+consistency and concurrency for business transactions. Thus, they are not intended for analytical<br/>
+workloads. So, option (c) is correct.<br/>
+(d) Star schemas intentionally use denormalized dimension tables. Denormalization improves<br/>
+performance by reducing the number of joins needed in OLAP queries. Therefore, fully<br/>
+normalizing them would defeat the purpose of a star schema. So, option (d) is incorrect.</p></div></div>

@@ -1,0 +1,12 @@
+<div><div id="playerQText"><p>Let <em>N</em> distinct integers be stored in an unordered list<br/>
+What is the minimum number of comparisons required to find any element that is neither the largest nor the smallest?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><b>A.</b> 1</span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><b>B.</b> 2</span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>C.</b> <em>N</em> – 2</span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>D.</b> log <em>N</em></span></label></div><div class="psb-details"><p>(b)<br/>
+Take 3 elements:<br/>
+Compare two → find largest and smallest among them (1 comparison).<br/>
+Compare the extreme (largest or smallest) with the third → identify largest and smallest<br/>
+(2nd comparison).<br/>
+The remaining element is guaranteed neither largest nor smallest.<br/>
+By using example:<br/>
+List [1, 2, 3] → pick [1, 3] and compare (1 comparison) → we get 1 and 3, but 2 (middle element)<br/>
+is missed.<br/>
+Hence 1 comparison is not enough.<br/>
+Answer is 2 comparisons.</p></div></div>

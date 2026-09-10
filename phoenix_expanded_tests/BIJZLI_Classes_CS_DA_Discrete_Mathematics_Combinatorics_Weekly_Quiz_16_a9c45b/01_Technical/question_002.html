@@ -1,0 +1,12 @@
+<div><div id="playerQText">A byte is a bit string of length $8$. How many bytes contain at least six $1's$?</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 1)</small></h4><a name="468925"></a><div itemprop="text">Interpret "at least six $1's$": \\<br/>
+We're looking for the number of $8-bit$ binary strings that have:\\<br/>
+- exactly $6$ ones\\<br/>
+- exactly $7$ ones\\<br/>
+- exactly $8$ ones\\<br/>
+<br/>
+We use combinations: \\<br/>
+The number of $8-bit$ strings with exactly $k$ ones is: $\binom{8}{k}$ \\<br/>
+Add them up:\\<br/>
+$$<br/>
+\binom{8}{6}+\binom{8}{7}+\binom{8}{8}=28+8+1=37<br/>
+$$</div></section></div><p><a href="https://gateoverflow.in/468924" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

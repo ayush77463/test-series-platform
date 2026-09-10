@@ -1,0 +1,9 @@
+<div><div id="playerQText"><p>Consider the following statements:<br/>
+<em>S</em><sub>1</sub>: Depth-Limited Search (DLS) uses less space than Breadth-First Search (BFS).<br/>
+<em>S</em><sub>2</sub> : Breadth-First Search (BFS) has a space complexity of Ο(<em>b<sup>d</sup></em>), as it stores all nodes at each level until the goal is found.<br/>
+Which of the above statements are correct?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><b>A.</b> Only <em>S</em><sub>1</sub></span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>B.</b> Only <em>S</em><sub>2</sub></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><b>C.</b> Both <em>S</em><sub>1</sub> and <em>S</em><sub>2</sub></span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>D.</b> None of these</span></label></div><div class="psb-details"><p>(c)<br/>
+• DLS, like DFS, only needs to store nodes along a single path of depth l, giving a space complexity<br/>
+of Ο(<em>l</em>). BFS must store all nodes at the current frontier, which grows exponentially. Therefore,<br/>
+DLS uses far less space than BFS. So, S<sub>1</sub> is correct.<br/>
+• BFS expands level by level and keeps every generated node in memory. With branching<br/>
+factor b and solution depth <em>d</em>, storing all nodes leads to Ο(<em>b<sup>d</sup></em>). So, S<sub>2</sub> is also correct.</p></div></div>

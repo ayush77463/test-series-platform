@@ -1,0 +1,5 @@
+<div><div id="playerQText"><p>Consider the following C code snippet:</p><pre class="prettyprint linenums lang-" data-pbcklang="" data-pbcktabsize="">char *p = malloc(10);
+if (x &gt;= 10)
+    free(p);
+if (x &lt; 11)
+    free(p);</pre><p>Which of the following combinations of <code>x</code> value and bug name correctly describes the dangerous behavior in this code?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><code>x = 9</code>, Bug: Memory Leak<br/></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><code>x = 10</code>, Bug: Double Free (i.e., the pointer <code>p</code> is freed twice)<br/></span></label><label class="player-opt"><input name="opt" type="radio"/><span><code>x = 11</code>, Bug: Dangling Pointer<br/></span></label><label class="player-opt"><input name="opt" type="radio"/><span><code>x = 5</code>, Bug: Invalid Allocation</span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><p><a href="https://gateoverflow.in/476671" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

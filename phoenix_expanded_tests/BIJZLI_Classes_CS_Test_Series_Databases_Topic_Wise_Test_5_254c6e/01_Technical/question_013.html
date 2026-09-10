@@ -1,0 +1,27 @@
+<div><div id="playerQText"><p>Consider the following schedule $\mathrm{S}$ :<br/>
+$$<br/>
+\begin{array}{llllllll}<br/>
+T_1: &amp; &amp; &amp; r_1(A) &amp; &amp; w_1(B) &amp; &amp; \\<br/>
+T_2: &amp; r_2(B) &amp; w_2(A) &amp; &amp; &amp; &amp; w_2(B) &amp; \\<br/>
+T_3: &amp; &amp; &amp; &amp; r_3(A) &amp; &amp; &amp; w_3(B) \\<br/>
+\end{array}<br/>
+$$<br/>
+Which of the following is/are true for this schedule?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>It is conflict serializable but not view serializable.</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>It is view serializable but not conflict serializable.</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>It is neither conflict nor view serializable.</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>It is both conflict and view serializable.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 6)</small></h4><a name="385414"></a><div itemprop="text"><p>The precedence graph is as following :<br/>
+ </p>
+<p style="text-align:center"><img alt="" height="134" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=5873828176097032254" width="148"/></p>
+<p><br/>
+<strong>For view serializability :</strong><br/>
+<br/>
+Imagine that there is a hypothetical transaction $\text{T}_0$ that wrote initial values for each database element read by any transaction in the schedules, and another hypothetical transaction $\text{T}_f$ that reads every element written by one or more transactions after each schedule ends.<br/>
+<br/>
+Now, In $\text{S},$ both $\text{T}_1$ and $\text{T}_2$ write values of $\text{B}$ that are lost; only the value of $\text{B}$ written by $\text{T}_3$ survives to the end of the schedule  and is “read" by the hypothetical transaction $\text{T}_f .\; \text{S}$ is not conflict-serializable. To see why, first note that $\text{T}_2$ writes $\text{A}$ before $\text{T}1$ reads $\text{A},$ so $\text{T}_2$ must precede $\text{T}_1$ in a hypothetical conflict-equivalent serial schedule. The fact that the action $w_1\text{(B)}$ precedes $w_2\text{(B)}$ also forces $\text{T}_1$ to precede $\text{T}_2$ in any conflict-equivalent serial schedule. Yet neither $w_1\text{(B)}$ nor $w_2\text{(B)}$ has any long-term affect on the database. It is these sorts of irrelevant writes that view-serializability is able to ignore, when determining the true constraints on an equivalent serial schedule.<br/>
+<br/>
+More precisely, let us consider the sources of all the reads in $\text{S:}$</p>
+<ol>
+<li>The source of $r_2\text{(B)}$ is $\text{T}_0,$ since there is no prior write of $\text{B}$ in $\text{S}.$</li>
+<li>The source of $r_1\text{(A)}$ is $\text{T}_2,$ since $\text{T}_2$ most recently wrote A before the read.</li>
+<li>Likewise, the source of $r_3\text{(A)}$ is $\text{T}_2.$</li>
+<li>The source of the hypothetical read of $\text{A}$ by $\text{T}_f$ is $\text{T}_2.$</li>
+<li>The source of the hypothetical read of $\text{B}$ by $\text{T}_f$ is $\text{T}_3,$ the last writer of $\text{B}.$</li>
+</ol>
+<p>Of course, $\text{T}_0$ appears before all real transactions in any schedule, and $\text{T}_f$ appears after all transactions. If we order the real transactions $(\text{T}_2; \text{T}_1; \text{T}_3),$ then the sources of all reads are the same as in schedule $\text{S}.$ That is, $\text{T}_2$ reads $\text{B},$ and surely $\text{T}_0$ is the previous “writer." $\text{T}_1$ reads $\text{A},$ but $\text{T}_2$ already wrote $\text{A},$ so the source of $r_1\text{(A)}$ is $\text{T}2,$ as in $\text{S. T}_3$ also reads $\text{A},$ but since the prior $\text{T}_2$ wrote $\text{A},$ that is the source of $r_3\text{(A)},$ as in $\text{S}.$ Finally, the hypothetical $\text{T}_f$ reads $A$ and $B,$ but the last writers of $\text{A}$ and $\text{B}$ in the schedule $(\text{T}_2; \text{T}_1; \text{T}_3)$ are $\text{T}_2$ and $\text{T}_3$ respectively, also as in $\text{S}.$ We conclude that $\text{S}$ is a view-serializable schedule, and the schedule represented by the order $\text{(T}_2; \text{T}_1; \text{T}_3)$ is a view-equivalent schedule.</p></div></section></div><p><a href="https://gateoverflow.in/385413" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

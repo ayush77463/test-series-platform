@@ -1,0 +1,25 @@
+<div><div id="playerQText"><p>Imagine $\mathbf{n}$ people standing in a straight line, each holding a card with a number on it.<br/>They follow the following method to sort the cards:</p><ul><li>In the first round, every even-positioned person (2nd, 4th, 6th, ...) compares with their right neighbor and keeps the smaller number on the left, larger on the right.<br/> </li><li>In the next round, every odd-positioned person (1st, 3rd, 5th, ...) does the same.<br/> </li><li>Rounds alternate until the line is fully sorted.</li></ul><p>In the worst case, how many rounds are required?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$n \log n$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$n^{2}$<br/> </p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$n$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$n^{1.5}$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 5)</small></h4><a name="495141"></a><div itemprop="text">Answer : (C) <br/>
+<br/>
+In  each round Each element go closer to it's correct postion <br/>
+<br/>
+Lets understand by example  : <br/>
+<br/>
+n= 5 , and consider worst case [5,4,3,2,1]<br/>
+<br/>
+Round 1 (even position): 5 3 4 1 2 <br/>
+<br/>
+Round 2 (odd position):   3 5 1 4 2 <br/>
+<br/>
+Round 3 (even position) : 3 1 5 2 4 <br/>
+<br/>
+Round 4 (odd position):  1 3 2 5 4<br/>
+<br/>
+Round 5 (even position): 1 2 3 4 5 <br/>
+<br/>
+ <br/>
+<br/>
+Hence answer : n</div></section><section><h4>Source solution 2 <small>(score: 4)</small></h4><a name="497130"></a><div itemprop="text"><p>Each round, a number can swap with only one neighbor, so it can move at most one position.<br/>In the worst case (reversed order), the smallest number must travel from the far right to the far left. <img alt="" height="470" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=7345902120734794844" width="473"/><br/><br/>Answer: C<br/>As there will be n steps</p></div></section><section><h4>Source solution 3 <small>(score: 1)</small></h4><a name="489271"></a><div itemprop="text">In every step, a number can move only one position closer to its correct place (since it only swaps with its immediate neighbor).<br/>
+<br/>
+In the worst case, the smallest number may start at the far right and must travel all the way to the far left, which takes about $\mathbf{n}$ steps.<br/>
+<br/>
+So, the total number of steps needed in the worst case is $\mathbf{n}$.</div></section></div><p><a href="https://gateoverflow.in/489270" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

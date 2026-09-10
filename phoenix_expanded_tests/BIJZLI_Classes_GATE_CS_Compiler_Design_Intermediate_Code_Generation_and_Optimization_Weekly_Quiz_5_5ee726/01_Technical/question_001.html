@@ -1,0 +1,67 @@
+<div><div id="playerQText"><p>Consider the following high-level code snippet:<br/> </p><p>if $(a &lt; b + c)$<br/> $a = a - c;$<br/>$c = b \times c;$</p><p>Which of the following represents the correct and valid Three-Address Code (TAC) translation for the given snippet?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$-t1=b+c;$<br/>$-t2=a&lt;-t1;$<br/>$IFZ\ -t2\ Goto\ L0;$<br/>$-t3=a-c;$<br/>$a=-t3;$<br/>$L0:\ -t4=b*c;$<br/>$c=-t4;$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$-t1=b+c;$<br/>$-t2=a&lt;-t1;$<br/>$IFNZ\ -t2\ Goto\ L0;$<br/>$-t3=a-c;$<br/>$a=-t3;$<br/>$L0:\ -t4=b*c;$<br/>$c=-t4;$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$-t1=b+c;$<br/>$-t2=a&lt;-t1;$<br/>$IFZ\ -t2\ Goto\ L0;$<br/>$-t3=a-c;$<br/>$a=-t3;$<br/>$-t4=b*c;$<br/>$c=-t4;$<br/>$L0:$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\_t1 = a &lt; b + c;$<br/>IfZ $\_t1$ Goto $\_L0;$<br/>$\_t2 = a - c;$<br/>$a = \_t2;$<br/>$\_L0:$ $\_t3 = b \times c;$<br/>$c = \_t3;$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 0)</small></h4><a name="532388"></a><div itemprop="text">Lets systematically convert the high-level code into Three-Address Code (TAC).<br/>
+<br/>
+A key rule of TAC is that each instruction can have at most one operator on the right-hand side.<br/>
+<br/>
+$\textbf{Step\ 1:\ Evaluate\ the\ conditional\ expression\ } (a&lt;b+c)$<br/>
+<br/>
+$\bullet$ We cannot evaluate $a&lt;b+c$ in a single step because it contains two operations $(+ \text{ and } &lt;)$.<br/>
+<br/>
+$\bullet$ First, we compute the addition:<br/>
+<br/>
+$$<br/>
+-t1=b+c;<br/>
+$$<br/>
+<br/>
+$\bullet$ Next, we evaluate the relational operator:<br/>
+<br/>
+$$<br/>
+-t2=a&lt;-t1;<br/>
+$$<br/>
+<br/>
+$\textbf{Step\ 2:\ Handle\ the\ control\ flow\ } (\text{the if statement})$<br/>
+<br/>
+$\bullet$ If the condition is false (i.e., zero), the program should skip the if block.<br/>
+<br/>
+$\bullet$ We use an $IFZ$ jump to a label $(L0)$ placed immediately after the if block:<br/>
+<br/>
+$$<br/>
+IFZ\ -t2\ Goto\ L0;<br/>
+$$<br/>
+<br/>
+$\textbf{Step\ 3:\ Translate\ the\ if\ block\ } (a=a-c;)$<br/>
+<br/>
+$\bullet$ Compute the subtraction into a temporary variable:<br/>
+<br/>
+$$<br/>
+-t3=a-c;<br/>
+$$<br/>
+<br/>
+$\bullet$ Assign it to $a$:<br/>
+<br/>
+$$<br/>
+a=-t3;<br/>
+$$<br/>
+<br/>
+$\textbf{Step\ 4:\ Translate\ the\ code\ following\ the\ if\ block}$<br/>
+<br/>
+$\bullet$ The target label $L0$ is placed here.<br/>
+<br/>
+$\bullet$ Compute the multiplication:<br/>
+<br/>
+$$<br/>
+-t4=b*c;<br/>
+$$<br/>
+<br/>
+$\bullet$ Assign it to $c$:<br/>
+<br/>
+$$<br/>
+c=-t4;<br/>
+$$<br/>
+<br/>
+Combining these steps yields the exact sequence found in Option A.<br/>
+<br/>
+$\bullet$ $\textbf{Option\ B:}$ Uses $IFNZ$ (If Not Zero). This would incorrectly skip the if body when the condition is true.<br/>
+<br/>
+$\bullet$ $\textbf{Option\ C:}$ Places the label $L0$ at the very end of the snippet. If the condition is false, it skips both the if body and the subsequent $(c=b*c;)$ assignment, altering the program's logic.<br/>
+<br/>
+$\bullet$ $\textbf{Option\ D:}$ Violates the fundamental structure of TAC in its first line $(-t1=a&lt;b+c;)$, which contains two operators on the right-hand side.</div></section><section><h4>Source solution 2 <small>(score: 0)</small></h4><a name="534007"></a><div itemprop="text">If Zero flag is set then execute c=b x c else go with normal flow</div></section></div><p><a href="https://gateoverflow.in/532387" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

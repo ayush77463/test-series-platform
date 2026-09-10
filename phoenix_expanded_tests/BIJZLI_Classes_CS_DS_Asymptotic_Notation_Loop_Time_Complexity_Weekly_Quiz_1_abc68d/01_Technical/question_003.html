@@ -1,0 +1,71 @@
+<div><div id="playerQText"><p>What will be the time complexity of $\text{function()}?$</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">function(int n) {
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = i; j &lt; i * i; j++) {
+            if (j % i == 0) {
+                for (int k = 0; k &lt; j; k++) {
+                    printf("*");
+                }
+            }
+        }
+    }
+}    
+</pre></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$\Theta \left(n^{3}\right)$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$\Theta\left(n^{4}\right)$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\Theta\left(n^{5}\right)$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\Theta\left(n^{2} \log n\right)$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Selected solution <small>(score: 11)</small></h4><a name="375616"></a><div itemprop="text"><p><small>Let us first analyze for how many times the given if condition gets true and enters into the $k^{th}$ loop :-</small></p>
+<div style="background:#eeeeee;border:1px solid #cccccc;padding:5px 10px;">                                                                        if (j % i == 0)</div>
+<p> </p>
+<table border="1" cellpadding="1" style="width:533px">
+<tbody>
+<tr>
+<td style="width:129px">$i^{th}$ value</td>
+<td style="width:50px">     0</td>
+<td style="width:53px">     1</td>
+<td style="width:50px">     2</td>
+<td style="width:51px">     3</td>
+<td style="width:47px">     -</td>
+<td style="width:52px">      -</td>
+<td style="width:56px">      n</td>
+</tr>
+<tr>
+<td style="width:129px">range for which $j^{th}$loop will get executed</td>
+<td style="width:50px">     0</td>
+<td style="width:53px">  1 to 1</td>
+<td style="width:50px">  2 to 4</td>
+<td style="width:51px"> 3 to 9</td>
+<td style="width:47px">     -</td>
+<td style="width:52px">      -</td>
+<td style="width:56px">  n to $n^{2}$</td>
+</tr>
+<tr>
+<td style="width:129px">number of times the if condition gets true</td>
+<td style="width:50px">     0</td>
+<td style="width:53px">     0 </td>
+<td style="width:50px">     1</td>
+<td style="width:51px">     2</td>
+<td style="width:47px">     -</td>
+<td style="width:52px">      -</td>
+<td style="width:56px">     n-1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>NOTE :- in the $j^{th}$ loop the condition does not involve $”=”$ therefore “if condition” is true for exactly $(i-1)$ times.</strong></p>
+<p>So as we analyzed for $i^{th}$ iteration the if condition will be true for exactly $(i-1)$ times.</p>
+<p>now lets analyze the $k^{th}$ loop :-</p>
+<p>TC of $j^{th}$ loop will be =$\theta(j)$</p>
+<p>Now lets analyze the $j^{th}$ and $k^{th}$ loops combinely :-</p>
+<p>The if condition will be true when the value of $j$ will be $= i,2i,3i,4i,------,(i-1)i$</p>
+<p>Which means when $j=i$ the condition got true and the $k^{th}$ loop will run for $i$ times as $j=i$ and we know that $k^{th}$ loop runs for $\theta(j)$ so it will run for $i$ times.Similarly for $j=2i$ when condition got true the $k^{th}$ loop will run for $2i$ times and so on….</p>
+<p>              So combined TC of both $j^{th}$ and $k^{th}$ loops is  = $i+2i+3i+ – – – – –  +(i-1)i$</p>
+<p>                                                                               = $i(1+2+3+ – – – – – + (i-1))$</p>
+<p>                                                                               = $i(\frac{(i^{2}-i)}{2})$</p>
+<p>                                                                               = $\theta(i^{3})$</p>
+<p>so the TC for $j^{th}$ and $k^{th}$ combined is $\theta(i^{3})$</p>
+<p>Now lets analyze the $i^{th}$loop:-</p>
+<p>$i^{th}$ loop runs for $\theta(n)$ times and we just calculate the combined TC of of both $j^{th}$ and $k^{th}$ loops which is $\theta(i^{3})$ so these both combined $j^{th}$ and $k^{th}$ loop will run for $n$ times.</p>
+<p>$\therefore$ So overall TC for the code will be =$1^{3}+2^{3}+3^{3}+ – – – – – +n^{3}$</p>
+<p>                                                                      =$(\frac{n(n+1)}{2})^{2}$</p>
+<p>                                                                      =$\theta(n^{4})$</p>
+<p> </p>
+<p>$\therefore$    Final TC of the code is = $\theta(n^{4})$</p>
+<p> </p></div></section><section><h4>Source solution 2 <small>(score: 16)</small></h4><a name="375746"></a><div itemprop="text"><p>Answer to this question is option B</p>
+<p>we will see why</p>
+<p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=7136311234234896000"/></p>
+<p> </p></div></section><section><h4>Source solution 3 <small>(score: 2)</small></h4><a name="493856"></a><div itemprop="text"><p>Let me know is it right?   <img alt="" height="900" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=15022681118191584197" width="1200"/></p></div></section><section><h4>Source solution 4 <small>(score: 0)</small></h4><a name="494789"></a><div itemprop="text"><p><br/>Hope this helps <br/><img alt="" height="667" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=10911704592848252065" width="1200"/></p></div></section><section><h4>Source solution 5 <small>(score: 0)</small></h4><a name="499304"></a><div itemprop="text"><p data-path-to-node="0">To calculate the time complexity of the given function, let's analyze the loops and their execution costs step-by-step.</p><p data-path-to-node="1"><b>1. Analyze the Loop Structure</b></p><p data-path-to-node="2">The code consists of three nested parts:</p><ul data-path-to-node="3"><li><p data-path-to-node="3,0,0"><b>Outer Loop:</b> <code>for (int i = 0; i &lt; n; i++)</code></p><ul data-path-to-node="3,0,1"><li><p data-path-to-node="3,0,1,0,0">Variable <code>i</code> runs from 0 to <code>n-1</code>. (We can effectively treat it as 1 to <code>n</code> for asymptotic analysis, avoiding the division by zero case at <code>i=0</code>).</p></li></ul></li><li><p data-path-to-node="3,1,0"><b>Middle Loop:</b> <code>for (int j = i; j &lt; i * i; j++)</code></p><ul data-path-to-node="3,1,1"><li><p data-path-to-node="3,1,1,0,0">Variable <code>j</code> runs from <code>i</code> up to <code>i*i</code>.</p></li></ul></li><li><p data-path-to-node="3,2,0"><b>Condition:</b> <code>if (j % i == 0)</code></p><ul data-path-to-node="3,2,1"><li><p data-path-to-node="3,2,1,0,0">The code inside the <code>if</code> block only runs when <code>j</code> is a multiple of <code>i</code>.</p></li></ul></li><li><p data-path-to-node="3,3,0"><b>Innermost Loop:</b> <code>for (int k = 0; k &lt; j; k++)</code></p><ul data-path-to-node="3,3,1"><li><p data-path-to-node="3,3,1,0,0">This loop performs <code>j</code> operations (printing <code>*</code>).</p></li></ul></li></ul><p data-path-to-node="4"><b>2. Calculate the Work for a Single Iteration of <code>i</code></b></p><p data-path-to-node="5">Let's fix the value of <code>i</code> and calculate the total work done.</p><ul data-path-to-node="6"><li><p data-path-to-node="6,0,0">The middle loop iterates <code>j</code> from <code>i</code> to <code>i*i</code>.</p></li><li><p data-path-to-node="6,1,0">The condition <code>j % i == 0</code> means we only care about values of <code>j</code> that are multiples of <code>i</code>.</p></li><li><p>In the range $[i, i^2)$, the multiples of i are:</p><p> </p><p>$$1 \cdot i, \quad 2 \cdot i, \quad 3 \cdot i, \quad \dots, \quad (i-1) \cdot i$$</p><p> </p><p>(Note: The loop condition is j &lt; i*i, so the last multiple is $(i-1)i$, not $i^2$.)</p></li><li><p>For each of these valid j values, the innermost loop runs j times. So, we sum up these values:</p><p> </p><p>$$Work(i) = (1 \cdot i) + (2 \cdot i) + (3 \cdot i) + \dots + ((i-1) \cdot i)$$</p></li><li><p>Factor out i:</p><p> </p><p>$$Work(i) = i \cdot [1 + 2 + 3 + \dots + (i-1)]$$</p></li><li><p>The sum inside the brackets is the sum of the first $i-1$ integers, which is approximately $\frac{i^2}{2}$.</p><p> </p><p>$$Work(i) \approx i \cdot \frac{i^2}{2} = \frac{i^3}{2}$$</p></li></ul><p data-path-to-node="7">So, for each <code>i</code>, the complexity is roughly <b>$\Theta(i^3)$</b>.</p><p data-path-to-node="8"><b>3. Calculate Total Complexity</b></p><p data-path-to-node="9">Now, we sum this work across the outer loop as <code>i</code> goes from 1 to <code>n</code>.</p><p>$$Total\ Time = \sum_{i=1}^{n} Work(i)$$</p><p>$$Total\ Time \approx \sum_{i=1}^{n} \frac{i^3}{2}$$</p><p>$$Total\ Time \approx \frac{1}{2} \sum_{i=1}^{n} i^3$$</p><p data-path-to-node="13">We know that the sum of cubes $\sum_{i=1}^{n} i^3$ is proportional to $n^4$ (specifically, it equals $(\frac{n(n+1)}{2})^2$).</p><p>$$Total\ Time \approx \frac{1}{2} \cdot \Theta(n^4) = \Theta(n^4)$$</p><p data-path-to-node="15"><b>Conclusion</b></p><p data-path-to-node="16">The dominant term is $n^4$. Therefore, the time complexity is $\Theta(n^4)$.</p><p>Correct Option:</p><p>B. $\Theta(n^4)$</p></div></section></div><p><a href="https://gateoverflow.in/375590" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

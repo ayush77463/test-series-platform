@@ -1,0 +1,6 @@
+<div><div id="playerQText"><p>Consider an ∈-free CFG. If for every pair of productions A → u and A → v</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>A.</b> FIRST(u) ∩ FIRST(v) is empty, then the CFG has to be LL(1).</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>B.</b> CFG is LL(1) then FIRST(u) ∩ FIRST(v) has to be empty.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>C.</b> Both (a) and (b)</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>D.</b> None of these</span></label></div><div class="psb-details"><p>(c)<br/>
+In the given grammar, there is no FIRST/FIRST conflict, hence it is LL(1). Now for a LL(1) grammar,<br/>
+if FIRST(u) ∩ FIRST(v) is non-empty, there is more than one entry in the corresponding cell of the<br/>
+parsing table.<br/>
+Hence this contradicts the fact that it is a LL(1) grammar.<br/>
+Both (a) and (b) are true.</p></div></div>

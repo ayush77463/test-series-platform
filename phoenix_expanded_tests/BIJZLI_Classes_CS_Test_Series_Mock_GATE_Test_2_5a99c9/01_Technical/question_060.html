@@ -1,0 +1,17 @@
+<div><div id="playerQText"><p>Assume the following code is compiled and run on a modern linux machine (assume any irrelevant details have been omitted).</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+main() {
+    int a = 0;
+    int rc = fork();
+    a++;
+    if (rc == 0) {
+        rc = fork();
+        a++;
+    } 
+    else {
+        a++;
+    }
+    printf("a is %d\n", a);
+}
+</pre>
+<p>Assuming $\textsf{fork()}$ never fails, What will be the largest value of $\text{“a”}$ displayed by the program?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>Due to race conditions, $\text{“a”}$ may have different values on different runs of the program.</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$2$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$3$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$5$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><p><a href="https://gateoverflow.in/394515" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

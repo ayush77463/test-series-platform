@@ -1,0 +1,10 @@
+<div><div id="playerQText"><p>Consider the following process states in an operating system. New, Ready, Running, Blocked, Terminated.<br/>
+Consider the following statements:<br/>
+1. A process in the running state may voluntarily give up the CPU when time slice expires and transition to ready state.<br/>
+2. A blocked process can transition to ready state once the resource becomes available.<br/>
+3. Process move from running state to blocked state if it requests an I/O operation.<br/>
+4. A process can not move from blocked state to running state without transitioning through the ready state.<br/>
+Which of the following is not false?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><b>A.</b> 1, 2 and 4</span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>B.</b> 2 and 3</span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>C.</b> 1 and 2</span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><b>D.</b> All of the statements</span></label></div><div class="psb-details"><p>(d)<br/>
+• A process voluntarily give up the CPU e.g.: when its finishes time slice or calls a system call.<br/>
+• Preemption does not change process state from running to block, it requires system call and<br/>
+interrupt. Preemption means forcibly taking CPU away from a process, usually by the schedules.</p></div></div>

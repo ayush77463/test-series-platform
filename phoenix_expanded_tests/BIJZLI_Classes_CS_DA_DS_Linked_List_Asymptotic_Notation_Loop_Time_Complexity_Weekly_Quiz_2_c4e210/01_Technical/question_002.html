@@ -1,0 +1,15 @@
+<div><div id="playerQText"><p>Consider a linked list given in the figure below.</p><p>What is the value of $\textsf{n} \rightarrow \textsf{next}\rightarrow \textsf{next}\rightarrow \textsf{next}\rightarrow \textsf{data}?$</p><p>Where $n$ and head are pointers to the following struct type and intitallised as per the figure shown.</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">struct node{
+    int data;
+    struct node *next;
+};
+</pre><p><strong><img alt="" height="192" src="https://lh5.googleusercontent.com/z9V5D16dKRZFPEuremLeAuNCOHWlEBHfxr4JFEgkLvqwqqgVcl0DcI7XMqFCNkal28wlxgDuMWqy6EbLjzM9Puc85M02GIPQKpcag2Y_6QOERouNqk-n7BnQjLKgRNaKuqNUQdURFngBlnZZ7w" width="546"/></strong></p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$10$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$20$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$30$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$40$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 1)</small></h4><a name="375137"></a><div itemprop="text"><p><strong>Answer: C</strong></p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">n -&gt; next-&gt; next-&gt; next-&gt; data;</pre><p>n is the pointer to node containing the value 40.</p><p>n → next → next → next is the pointer to node containing the value 30.</p><p>node(30) → data = 30.</p></div></section><section><h4>Source solution 2 <small>(score: 1)</small></h4><a name="406213"></a><div itemprop="text"><p>Answer: <strong>Option C 30</strong></p>
+<p>In the given linked list there are two pointers: head and <strong>n</strong>.</p>
+<p><strong>head points to the node </strong><strong>with a data value of 10, and n points to the node with a data value of</strong><strong> 40.</strong></p>
+<p>now in the question it is asking n→ next→ next→ next→ data</p>
+<p>let’s break down the question,</p>
+<p>In step 1:-  n $=$ n → next   // at this step n will point to where the head is pointing as it is a circular singly linked list i.e. at 10.</p>
+<p>step 2:-   n $=$ n → next  // at this step n will point to the node containing data value as 20.</p>
+<p>step 3:-  n $=$ n → next  // at this step n will point to the node containing data value as 30</p>
+<p>so in the above three steps, all three next operations have been done</p>
+<p>step 4:- n → data since n is pointing to the node which contains data 30 so n → data =30.</p>
+<p> </p></div></section></div><p><a href="https://gateoverflow.in/375115" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,50 @@
+<div><div id="playerQText"><p>The statement</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">while ( --counter &gt;= 1 )
+counter % 2 ? printf("A") : printf("B");</pre><p>can $\text{NOT}$ be rewritten as</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p> &lt;pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4"&gt;while ( --counter &gt;= 1 )
+    if ( counter % 2 )
+        printf("A");
+    else
+        printf("B");&lt;/pre&gt;</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p> &lt;pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4"&gt;while ( counter &gt;= 1 )
+    if (counter % 2)
+        printf("A");
+    else
+        printf("B");
+--counter;&lt;/pre&gt;</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p> &lt;pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4"&gt;while ( counter &gt; 1 )
+{
+    --counter;
+    if ( counter % 2 )
+        printf("A");
+    else
+        printf("B");
+}&lt;/pre&gt;</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p> &lt;pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4"&gt;do
+{
+    --counter;
+    printf( counter % 2 ? "A" : "B" );
+} while ( counter &gt;= 2 );&lt;/pre&gt;</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B, D, A</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 31)</small></h4><a name="373114"></a><div itemprop="text"><p>Answer : <strong>B, D</strong></p>
+<p><strong>Option A :</strong> while comparing given code and option A code, we can observe only the conditional operator statement is changed with if-else construct and rest is same. Even the if-else construct is doing same job as that of conditional operator statement.</p>
+<p> </p>
+<p><strong>Option B : </strong>In option B, we can observe the decrement operation is being done in last (and outside the loop body) as compared to original code where decrement is done in the beginning. This will produce different result, eg when counter is initialized to 2 given code will produce "A" as output whereas option B code will produce infinite loop.</p>
+<p> </p>
+<p><strong>Option C :</strong> In option C, we can observe the decrement operation is being done in the beginning of the loop body (which produces same effect). Also, the while condition is changed, so we need to check if both codes produces same result for all initialisations of counter.</p>
+<p>For counter = 1; given code does not enter the loop and option C code also does not enter the loop.</p>
+<p>For counter = 2; given code produces "A" as output and option C code also produces "A" as output.</p>
+<p>For counter = 3; given code produces "BA" as output and option C code also produces "BA" as output.</p>
+<p> </p>
+<p><strong>Option D : </strong>In option D, we can observe while loop (entry controlled) is changed to do while loop (exit controlled). Here, the loop body is same as that of option C code, except the if-else construct is converted into valid conditional operator.Also, the while condition is changed, so we need to check if both codes produces same result for all initialisations of counter.</p>
+<p>For counter = 3; given code produces "BA" as output and option D code also produces "BA" as output.</p>
+<p>For counter = 2; given code produces "A" as output and option D code also produces "A" as output.</p>
+<p>For counter = 1; given code does not enter the loop and option D code produces "B" as output.</p>
+<p>We can observe, option D code, for counter value less than equal to 1, will enter loop once.</p></div></section><section><h4>Source solution 2 <small>(score: 2)</small></h4><a name="373185"></a><div itemprop="text"><p><strong>B,D</strong> is the answer</p>
+<p style="text-align:center"><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=17950757890081157538"/></p>
+<p><br/>
+ </p></div></section><section><h4>Source solution 3 <small>(score: 0)</small></h4><a name="480579"></a><div itemprop="text"><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4"> 
+</pre><p>Answer should be B,C,D</p><p>You can check why B,D are correct in above/below explanations.</p><p>C is also Correct.</p><p>When counter = 2, </p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">while ( --counter &gt;= 1 )
+    counter % 2 ? printf("A") : printf("B");
+</pre><p>when the above code is executed, after the loop ends the value of counter is 0</p><p>but after the following code is excuted, at the end of the loop, the value of counter is 1</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">while ( counter &gt; 1 )
+{
+    --counter;
+    if ( counter % 2 )
+        printf("A");
+    else
+        printf("B");
+}
+</pre><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4"></pre><p>Therefore they are not same.<span class="pupi_dm_user_mention" data-pupi_dm_user_id="6166"><a class="pupi_dm_user_mention" href="https://gateoverflow.in/user/Sachin%20Mittal%201" rel="nofollow" target="_blank">@Sachin Mittal 1</a></span></p></div></section><section><h4>Source solution 4 <small>(score: 0)</small></h4><a name="493167"></a><div itemprop="text"><p><em>Just take 2 counter values that satisfies the given stmt and then compare it with given options and you </em></p><p><em>can easily eliminate right ones and choose wrong ones AS ANSWER as asked in the Qs.</em></p><p> </p><p>eg.<strong> counter = 2 enters the loop and executes else part prints B</strong></p><p><strong>    counter = 1 cannot enter the loop.</strong></p><p>this is <em>satisfied by options A,C </em></p><p>therefore <em><strong>Ans is B,D </strong></em></p><p><em><strong>p.s you can see B,D allows counter = 1 to enter the loop which can't be the case.</strong></em></p></div></section><section><h4>Source solution 5 <small>(score: 0)</small></h4><a name="533836"></a><div itemprop="text"><p><span style="background-color:#2ecc71;">Answer: $B$,$D$</span></p><p>Detailed analysis:</p><p><img alt="" height="550" src="denied:blob:https://gateoverflow.in/9e863ec4-2df4-4cdc-94dc-7e4dbe157119" style="max-width: 100%;" width="286"/></p></div></section></div><p><a href="https://gateoverflow.in/373096" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

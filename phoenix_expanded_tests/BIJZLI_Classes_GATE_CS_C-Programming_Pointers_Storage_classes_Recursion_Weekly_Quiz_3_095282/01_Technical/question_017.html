@@ -1,0 +1,125 @@
+<div><div id="playerQText"><p>Based on the struct alignment discussed in class,</p><p>What are the sizes of $\textsf{foo1, foo2, foo3}$ and $\textsf{foo4}$ respectively?</p><p>Sizes of primitive data types are given below.</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">sizeof(int) = 4 bytes
+sizeof(short) = 2 bytes
+sizeof(char) = 1 byte
+</pre><p> </p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">struct foo1 {
+    int d1;
+    char c1;
+    int d2;
+};
+
+struct foo2 {
+    int d1;
+    char c1;
+    int d2;
+    char c2;
+    short s;
+};
+
+struct foo3 {
+    int d1;
+    int d2;
+    char c1;
+    char c2;
+    short s;
+};
+
+struct foo4 {
+    char c1;
+    int d1;
+    short s;
+    int d2;
+    char c2;
+};
+</pre></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$9,\; 12,\; 12,\; 12$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$9,\; 12,\;16,\; 20$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$12,\; 16,\; 12,\; 20$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$12,\; 20,\; 20,\; 20$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C, A</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 19)</small></h4><a name="374347"></a><div itemprop="text"><p><strong>Answer: C</strong></p>
+<p>Each variable of “type” must be stored at a location divisible by “sizeof(type)”.</p>
+<p>Ints must be stored at locations 0, 4, 400, 256, 1024 etc.</p>
+<p>chars can be stored anywhere since sizeof(char) = 1B and 1|anything.</p>
+<p>To solve these types of questions first make a structure as wide as its largest sized element, then grow it in either upwards or downwards direction without altering the order of elements of structure.</p>
+<hr/>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">int d1; char c1; int d2;</pre>
+<table border="1" cellpadding="1" style="height:79px; width:497px">
+<tbody>
+<tr>
+<td colspan="2" style="width:489px">int d1: size 4B: location 0 – 3</td>
+</tr>
+<tr>
+<td style="width:489px">char c1: size 1B: location 4 – 4</td>
+<td style="background-color:yellow; width:489px">3B padded: location 5 – 7</td>
+</tr>
+<tr>
+<td colspan="2" style="width:489px">int d2: size 4B: location 8 – 11</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Width: 4B. Total size = 12B</strong></p>
+<hr/>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">int d1; char c1; int d2; char c2; short s;</pre>
+<table border="1" cellpadding="1" style="width:500px">
+<tbody>
+<tr>
+<td colspan="3">int d1: size 4B: location 0 – 3</td>
+</tr>
+<tr>
+<td colspan="2" style="width:282px">char c1: size 1B: location 4 – 4</td>
+<td style="background-color:yellow; width:206px">3B padded: location 5 – 7</td>
+</tr>
+<tr>
+<td colspan="3">int d2: size 4B: location 8 – 11</td>
+</tr>
+<tr>
+<td>char c2: size 1B: location 12 – 12</td>
+<td style="background-color:yellow; width:102px">
+<p>1B padded: location 13 – 13</p>
+</td>
+<td style="width:206px">short s: size 2B: location 14 – 15</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Width: 4B. Total size = 16B</strong></p>
+<hr/>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">int d1; int d2; char c1; char c2; short s;</pre>
+<table border="1" cellpadding="1" style="width:500px">
+<tbody>
+<tr>
+<td colspan="3">int d1: size 4B: location 0 – 3</td>
+</tr>
+<tr>
+<td colspan="3">int d2: size 4B: location 4 – 7</td>
+</tr>
+<tr>
+<td>char c1: size 1B: location 8 – 8 </td>
+<td>char c2: size 1B: location 9 –   9</td>
+<td>shot s: size 2B: location 10 – 11</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Width: 4B. Total size = 12B</strong></p>
+<hr/>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">char c1; int d1; short s; int d2; char c2;</pre>
+<table border="1" cellpadding="1" style="width:500px">
+<tbody>
+<tr>
+<td>char c1: size 1B: location 0 – 0</td>
+<td style="background-color:yellow">3 bytes padded: location 1 – 3</td>
+</tr>
+<tr>
+<td colspan="2">int d1: size 4B: location 4 – 7</td>
+</tr>
+<tr>
+<td>short s: size 2B: location 8 – 9</td>
+<td style="background-color:yellow">2 bytes padded: location 10 -11</td>
+</tr>
+<tr>
+<td colspan="2">int d2: size 4B: location 12 – 15</td>
+</tr>
+<tr>
+<td>char c2: size 1B: location 16 – 16</td>
+<td style="background-color:yellow">3 bytes padded: location 17  – 19</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Width: 4B. Total size = 20B</strong></p></div></section><section><h4>Source solution 2 <small>(score: 6)</small></h4><a name="412050"></a><div itemprop="text"><p><strong>Structure Padding</strong><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=4836889632665041694"/><br/>
+<br/>
+<br/>
+ </p>
+<p> </p></div></section></div><p><a href="https://gateoverflow.in/374310" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

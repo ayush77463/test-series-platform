@@ -1,0 +1,23 @@
+<div><div id="playerQText"><p>Consider a database $\textsf{COMPANY}.$ The following two tables in this database store the data of employees and their dependents.<br/>
+ <br/>
+$\textsf{Employee (Fname, Lname}, \underline{\textsf{Ssn}}, \textsf{Sex, Dno)}$<br/>
+$\textsf{Dependent} (\underline{\textsf{Essn, Dependent_name}}, \textsf{Sex, Relationship)}$</p>
+<p>Now consider the following two SQL queries.<br/>
+$\textsf{Q1:}$</p>
+<pre class="prettyprint linenums lang-sql" data-pbcklang="sql" data-pbcktabsize="4">
+SELECT E.Fname, E.Lname
+FROM EMPLOYEE AS E
+WHERE E.Ssn IN ( SELECT Essn
+            FROM DEPENDENT AS D
+            WHERE E.Fname=D.Dependent-name AND E.Sex=D.Sex );
+</pre>
+<p><br/>
+$\textsf{Q2 :}$</p>
+<pre class="prettyprint linenums lang-sql" data-pbcklang="sql" data-pbcktabsize="4">
+SELECT E.Fname, E.Lname
+FROM EMPLOYEE AS E, DEPENDENT AS D
+WHERE E.Ssn=D.Essn AND E.Sex=D.Sex AND E.Fname=D.Dependent-name;
+</pre>
+<p><br/>
+We want to Retrieve the name of each employee who has a dependent with the same first name and is the same sex as the employee.</p>
+<p>Which of the following is true?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$\textsf{Q1}$ produces the desired result, $\textsf{Q2}$ does not.</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\textsf{Q2}$ produces the desired result, $\textsf{Q1}$ does not.</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>Both $\textsf{Q1, Q2}$ produce the desired result.</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Neither $\textsf{Q1}$ nor $\textsf{Q2}$ produces the desired result.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C</p><p><a href="https://gateoverflow.in/394142" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

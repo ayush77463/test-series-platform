@@ -1,0 +1,33 @@
+<div><div id="playerQText"><p>All digital circuits can be realized using only</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>XOR gates</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>Multiplexers</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>Half adders</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>OR gates</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 6)</small></h4><a name="413794"></a><div itemprop="text"><p>Since circuit given it means implicitly we can use logic-0 and logic-1.<br/>
+Here we try to prove given circuit as Functionally complete.<br/>
+if we find given circuit is functionally complete, we will abe to say that it will realize all the circuits.</p>
+<hr/>
+<p>a) XOR = a’b+ab’  <br/>
+      if b=1, we get a’ which is “NOT” function.<br/>
+      And we will not able to make either ‘OR’ function nor ‘AND’ function.<br/>
+      So it is not Functionally complete. Therefore it cannot realize all digital circuits.</p>
+<hr/>
+<p><br/>
+b) Multiplexers:<br/>
+     From 2*1 MUXwe can realize any boolean function.<br/>
+     So to realize “NOT” gate from 2*1 MUX put a as select line.<br/>
+<br/>
+<br/>
+     <img alt="" height="304" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=12965873879878605002" width="325"/><br/>
+   </p>
+<hr/>
+<p>c) Half Adder:<br/>
+    In this circuit, from carry we get “AND” gate and from sum we get “NOT” gate.Therefore they are also Functionally complete.<br/>
+  <br/>
+​​​​​​​<img alt="" height="254" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=2742030603368401124" width="350"/><br/>
+  <br/>
+ </p>
+<hr/>
+<p>​​​​​​​d) OR= a+b<br/>
+     Since we cannot make “NOT” function. Therefore it is not Functionally Complete.</p></div></section><section><h4>Source solution 2 <small>(score: 0)</small></h4><a name="489836"></a><div itemprop="text">For half adder we have inputs by default ={a xor b , ab , 0, 1} <br/>
+<br/>
+now a xor 1 = a'  that is not gate and gate hai hi bs ho gya <br/>
+<br/>
+bec not gate +and gate =nand =universal gate <br/>
+<br/>
+ </div></section><section><h4>Source solution 3 <small>(score: 0)</small></h4><a name="542312"></a><div itemprop="text"><p>In detail By Emil post theorem</p><p style="text-align:center"><img alt="" height="532" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=5822864405812576649" width="1200"/></p><p> </p></div></section></div><p><a href="https://gateoverflow.in/413718" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

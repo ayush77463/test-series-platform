@@ -1,0 +1,15 @@
+<div><div id="playerQText"><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">main()
+{
+    char s[]= "jjtd\0abc", *p;
+
+    for (p = s; *p; p++) 
+    {
+      --(*p);
+    }
+
+    printf("%s", s);
+}</pre><p>What will be the output of a given program?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>iitb abc</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>iisc abc</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>iisc</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>iitb</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 11)</small></h4><a name="373544"></a><div itemprop="text"><p><strong>Answer: C</strong></p>
+<p>Every character is stored based on their ascii value. </p>
+<p>In the for loop in every iteration the ascii value of the current char is reduced by 1 i.e. ‘j’ will be replaced by ‘i’, ‘t’ will be replaced by ‘s’ and ‘d’ will be replaced by ‘c’. For loop will run untill we get ‘\0’ since ascii value of ‘\0’ is 0 so condition will be false and for loop terminates.</p>
+<p>After for loop s will be s[ ] = “iisc\0abc”</p>
+<p>Now we print the string, %s will print the string untill we get ‘\0’ so iisc will be printed.</p></div></section><section><h4>Source solution 2 <small>(score: 2)</small></h4><a name="498584"></a><div itemprop="text"><p><img alt="" height="500" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=1136499583983979405" width="805"/></p><p><strong>Answer is iisc  :)</strong></p><p> </p></div></section></div><p><a href="https://gateoverflow.in/373485" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

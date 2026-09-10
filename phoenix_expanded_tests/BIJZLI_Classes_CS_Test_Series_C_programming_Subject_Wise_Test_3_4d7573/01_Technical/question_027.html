@@ -1,0 +1,22 @@
+<div><div id="playerQText"><p>The following C program compiles and runs without errors. What is the output?</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">#include&lt;stdio.h&gt;
+void swap(int count, int A[], int B[])
+{
+    int i, temp;
+    for (i = 0; i &lt; count; ++i)
+    {
+        temp = A[i];
+        A[i] = B[i];
+        B[i] = temp;
+    }
+}
+int main(void)
+{
+    int A[5] = {1, 6, 4, 5, 9};
+    int B[5] = {2, 7, 11, 14, 3};
+    int C[7] = {1, 8, 15, 22, 29, 2, 9};
+    swap(3, A, B);
+    swap(4, B, C);
+    swap(5, A, C);
+    printf("%d %d %d\n", A[3], B[4], C[5]);
+    return;
+}</pre></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p> $4\quad22\quad9$<br/></p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p> $14\quad3\quad2$<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p> $5\quad3\quad2$<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p> $14\quad29\quad2$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><p><a href="https://gateoverflow.in/476658" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,25 @@
+<div><div id="playerQText"><p>Consider the following $\text{C}$ function:</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">int  fun1 (int  n)
+{ 
+    int  i, j, k, p, q =  0;
+    for (i = 1; i&lt;n; ++i)
+    { 
+        p =  0;
+        for (j=n; j&gt;1; j=j/2) ++p;
+        for (k=1; k&lt;p; k=k*2) ++q;
+    }
+
+    return q;
+}</pre>
+<p>Which one of the following most closely approximates the return value of the function $\text{fun1}?$</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$n^3$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$n(\log n)^{2}$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$n\log n$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$n \log (\log n)$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 31)</small></h4><a name="375513"></a><div itemprop="text"><p><strong>Return value of q = Θ(n log log n) and Time Complexity = Θ( n log n).</strong></p>
+<p>Explanation: Outer for loop will run for 'n' times.</p>
+<p>For every value of i, the inner loop <code>for  (j=n; j&gt;1; j=j/2) ++p; </code>will run for (log n) times.</p>
+<p>Now the value of 'p' will be approximately log n.</p>
+<p>So the other for loop <code>for  (k=1; k&lt;p; k=k*2) ++q; </code>will run for (log log n) times.</p>
+<p>Note: <code>for  (k=1; k&lt;p; k=k*2) ++q; </code>is not nested loop of<code> for  (j=n; j&gt;1; j=j/2) ++p;.</code></p>
+<p>As the outer loop is running for almost n times.</p>
+<p><strong>Time Complexity = Θ( n log n   +   n log log n) = Θ(n log n).</strong></p>
+<p><strong>But the return value of q will be (n log log n).</strong></p>
+<p> </p>
+<p><a href="https://stackoverflow.com/questions/30810928/why-does-this-loop-return-a-value-thats-on-log-log-n-and-not-on-log-n" rel="nofollow" target="_blank">https://stackoverflow.com/questions/30810928/why-does-this-loop-return-a-value-thats-on-log-log-n-and-not-on-log-n</a></p></div></section><section><h4>Source solution 2 <small>(score: 5)</small></h4><a name="407580"></a><div itemprop="text"><p style="text-align:center"><img alt="" height="400" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=7025313068754279525" width="500"/></p>
+<p>ans</p></div></section></div><p><a href="https://gateoverflow.in/375442" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

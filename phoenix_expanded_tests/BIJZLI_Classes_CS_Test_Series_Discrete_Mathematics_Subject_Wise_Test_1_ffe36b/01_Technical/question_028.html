@@ -1,0 +1,62 @@
+<div><div id="playerQText">Given that $\forall x \exists y P(x, y)$ is true on a non-empty domain of discourse, which of the following statements is/are true?<br/></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\exists y \forall x P(x, y)$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$\exists x \exists y P(x, y)$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\forall x \forall y P(x, y)$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\exists x \forall y \sim P(x, y)$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 2)</small></h4><a name="444926"></a><div itemprop="text"><p>We can check using example , will be much simpler.</p><p><br/><img alt="" height="563" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=676844755708759608" style="float:left" width="800"/></p></div></section><section><h4>Source solution 2 <small>(score: 0)</small></h4><a name="504622"></a><div itemprop="text">\[<br/>
+\textbf{Assume:}<br/>
+\]<br/>
+\[<br/>
+\text{Domain} = \mathbb{Z}\ (\text{non-empty})<br/>
+\]<br/>
+\[<br/>
+P(x,y) : x + y = 10<br/>
+\]<br/>
+<br/>
+\[<br/>
+\textbf{Option A: } \exists y\, \forall x\, P(x,y)<br/>
+\]<br/>
+<br/>
+\[<br/>
+\text{There exists a fixed } y \text{ such that } \forall x,\ x + y = 10<br/>
+\]<br/>
+<br/>
+\[<br/>
+\text{False. If } y \text{ is fixed, then } x = 10 - y \text{ is fixed,}<br/>
+\]<br/>
+\[<br/>
+\text{but } x \text{ must range over all integers.}<br/>
+\]<br/>
+<br/>
+---<br/>
+<br/>
+\[<br/>
+\textbf{Option B: } \exists x\, \exists y\, P(x,y)<br/>
+\]<br/>
+<br/>
+\[<br/>
+\text{There exist some } x,y \in \mathbb{Z} \text{ such that } x + y = 10<br/>
+\]<br/>
+<br/>
+\[<br/>
+\text{True. Example: } x = 3,\ y = 7 \Rightarrow x + y = 10.<br/>
+\]<br/>
+---<br/>
+\[<br/>
+\textbf{Option C: } \forall x\, \forall y\, P(x,y)<br/>
+\]<br/>
+<br/>
+\[<br/>
+\text{False. Counterexample: } x = 1,\ y = 1 \Rightarrow x + y = 2 \neq 10.<br/>
+\]<br/>
+<br/>
+---<br/>
+<br/>
+\[<br/>
+\textbf{Option D: } \exists x\, \forall y\, \neg P(x,y)<br/>
+\]<br/>
+<br/>
+\[<br/>
+\text{False. For any } x \in \mathbb{Z}, \text{ choosing } y = 10 - x<br/>
+\text{ makes } P(x,y) \text{ true.}<br/>
+\]<br/>
+---<br/>
+\[<br/>
+\boxed{\text{Correct answer: Option B}}<br/>
+\]<br/>
+ </div></section></div><p><a href="https://gateoverflow.in/433256" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

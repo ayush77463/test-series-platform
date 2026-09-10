@@ -1,0 +1,23 @@
+<div><div id="playerQText"><p>Let transactions $\text{T1, T2}$ and $\text{T3}$ be defined to perform the following operations :</p>
+<ul>
+<li>$\text{T1} :$ Add one to $\text{A}$</li>
+<li>$\text{T2} :$ Double $\text{A}$</li>
+<li>$\text{T3} :$ Display $\text{A}$ on the screen and then set it to $1$ ie. $\text{A} = 1.$</li>
+</ul>
+<p>(where $\text{A}$ is some item in the database)<br/>
+Suppose transactions $\text{T1, T2}$ and $\text{T3}$ are allowed to execute concurrently. If $\text{A}$ has initial value zero, report the possible values of final value of $\text{A}$ and the displayed value of $\text{A}.$</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$1,2$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$2,1$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$3,0$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$4,0$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 11)</small></h4><a name="429257"></a><div itemprop="text"><table border="1" cellpadding="1" style="width: 500px; margin: auto; border-spacing: 1px;"><caption>Total 6 Order Possible</caption><thead><tr><th scope="col">Order Of Execution</th><th scope="col">(Final Value, Display Value)</th></tr></thead><tbody><tr><td style="text-align: center;">T1, T2, T3</td><td style="text-align: center;">(1,2)</td></tr><tr><td style="text-align: center;">T1, T3, T2</td><td style="text-align: center;">(2,1)</td></tr><tr><td style="text-align: center;">T2, T3, T1</td><td style="text-align: center;">(2,0)</td></tr><tr><td style="text-align: center;">T2, T1, T3</td><td style="text-align: center;">(1,1)</td></tr><tr><td style="text-align: center;">T3, T2, T1</td><td style="text-align: center;">(3,0)</td></tr><tr><td style="text-align: center;">T3, T1, T2</td><td style="text-align: center;">(4,0)</td></tr></tbody></table><p> </p><div>Hence, Correct Options are <strong>A,B,C,D.</strong></div></div></section><section><h4>Source solution 2 <small>(score: 3)</small></h4><a name="385412"></a><div itemprop="text">$\text{A- T1, T2, T3, B - T1, T3, T2, D- T3, T2, T1, C - T3, T1, T2}$</div></section><section><h4>Source solution 3 <small>(score: 3)</small></h4><a name="439413"></a><div itemprop="text">T1:                          T2:                           T3:<br/>
+R(A)                         R(A)                         R(A)<br/>
+A=A+1                      A=A*2                      Display(A)<br/>
+W(A)                         W(A)                        W(A) \\ it is dirty write as A=1<br/>
+<br/>
+option a)  to print 1,2<br/>
+schedule:  T1 T2 T3<br/>
+<br/>
+option b)  to print 2,1<br/>
+schedule: T1 T3 T2<br/>
+<br/>
+option c) to print 3,0<br/>
+schedule: T3 T2 T1<br/>
+<br/>
+option d) to print 4,0<br/>
+schedule: T3 T1 T2</div></section></div><p><a href="https://gateoverflow.in/385411" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

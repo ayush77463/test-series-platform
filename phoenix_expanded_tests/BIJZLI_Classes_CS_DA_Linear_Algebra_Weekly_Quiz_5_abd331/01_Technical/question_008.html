@@ -1,0 +1,73 @@
+<div><div id="playerQText">Let $A$ be a real $3 \times 3$ upper triangular matrix with diagonal entries $1,2,-3$.<br/>
+Suppose $A^{-1}$ can be written as a linear combination of $I, A, A^{2}$, i.e.,<br/>
+$$<br/>
+A^{-1}=\alpha I+\beta A+\gamma A^{2}<br/>
+$$<br/>
+Find the value of $12(\alpha+\beta+\gamma)$.</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 7)</small></h4><a name="477274"></a><div itemprop="text">The **characteristic equation** is:<br/>
+<br/>
+$$<br/>
+\lambda^3 - 7\lambda + 6 = 0<br/>
+$$<br/>
+<br/>
+Replacing $\lambda$ with matrix $A$, we get:<br/>
+<br/>
+$$<br/>
+A^3 - 7A + 6I = 0<br/>
+$$<br/>
+<br/>
+Now, taking the inverse:<br/>
+<br/>
+\[<br/>
+A^3 - 7A = -6I \Rightarrow A(A^2 - 7I) = -6I<br/>
+\]<br/>
+<br/>
+Dividing both sides by 6:<br/>
+<br/>
+\[<br/>
+A \cdot \frac{(7I - A^2)}{6} = I \Rightarrow A^{-1} = \frac{(7I - A^2)}{6}<br/>
+\]<br/>
+<br/>
+Now, comparing with the general form:<br/>
+<br/>
+\[<br/>
+A^{-1} = \alpha I + \beta A + \gamma A^2<br/>
+\]<br/>
+<br/>
+We get:<br/>
+<br/>
+- $\alpha = \frac{7}{6}$<br/>
+- $\beta = 0$<br/>
+- $\gamma = \frac{-1}{6}$<br/>
+<br/>
+Now compute:<br/>
+<br/>
+\[<br/>
+12\left( \frac{7}{6} + 0 + \frac{-1}{6} \right) = 12 \cdot \left( \frac{6}{6} \right) = 12 \cdot 1 = \boxed{12}<br/>
+\]<br/>
+<br/>
+---<br/>
+<br/>
+### ✅ Final Answer: $\boxed{12}$</div></section><section><h4>Source solution 2 <small>(score: 4)</small></h4><a name="535811"></a><div itemprop="text"><p>We know that for upper triangular  matrix, lower triangular matrix, and diagonal matrix, eigen values are its daigonal enteries only,</p><p>=&gt; $\lambda$ = 1,2,-3</p><p>Using the cayley hamilton theorem, a matrix satisfies its own characteristic equation;</p><p><span class="math-tex" data-latex="A^{-1} = \alpha I + \beta A +\gamma A^{2}  = 1/\lambda = \alpha I + \beta \lambda +\gamma \lambda^{2}">$A^{-1} = \alpha I + \beta A +\gamma A^{2} =&gt; 1/\lambda = \alpha I + \beta \lambda +\gamma \lambda^{2}$</span></p><p><span class="math-tex" data-latex="A^{-1} = \alpha I + \beta A +\gamma A^{2}  = 1/\lambda = \alpha I + \beta \lambda +\gamma \lambda^{2}">Quickly put  $\lambda$ = 1 =&gt; $\alpha + \beta + \gamma$ = 1</span></p><p><span class="math-tex" data-latex="A^{-1} = \alpha I + \beta A +\gamma A^{2}  = 1/\lambda = \alpha I + \beta \lambda +\gamma \lambda^{2}">12(1) = 12</span></p><p><span class="math-tex" data-latex="A^{-1} = \alpha I + \beta A +\gamma A^{2}  = 1/\lambda = \alpha I + \beta \lambda +\gamma \lambda^{2}">Answer is 12</span></p></div></section><section><h4>Source solution 3 <small>(score: 3)</small></h4><a name="474187"></a><div itemprop="text">We are given that $A$ is a $3 \times 3$ upper triangular matrix with diagonal entries $1,2,-3$. The eigenvalues of $A$ are the diagonal entries: $1,2,-3$, which are real, distinct, and non-zero. Hence, $A$ is invertible and diagonalizable.<br/>
+<br/>
+The characteristic polynomial of $A$ is:<br/>
+$$<br/>
+(\lambda-1)(\lambda-2)(\lambda+3)=\lambda^{3}-7 \lambda+6<br/>
+$$<br/>
+<br/>
+By the Cayley-Hamilton theorem, the matrix satisfies its own characteristic equation:<br/>
+$$<br/>
+A^{3}-7 A+6 I=0<br/>
+$$<br/>
+<br/>
+Multiplying both sides by $A^{-1}$, we get:<br/>
+$$<br/>
+A^{2}-7 I+6 A^{-1}=0 \Rightarrow A^{-1}=-\frac{1}{6}\left(A^{2}-7 I\right)<br/>
+$$<br/>
+<br/>
+Comparing with $A^{-1}=\alpha I+\beta A+\gamma A^{2}$, we get:<br/>
+$$<br/>
+\begin{gathered}<br/>
+\alpha=\frac{7}{6}, \quad \beta=0, \quad \gamma=-\frac{1}{6} \\<br/>
+\alpha+\beta+\gamma=\frac{6}{6} \Rightarrow 12(\alpha+\beta+\gamma)=12<br/>
+\end{gathered}<br/>
+$$</div></section></div><p><a href="https://gateoverflow.in/474186" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

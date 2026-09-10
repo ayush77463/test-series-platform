@@ -1,0 +1,20 @@
+<div><div id="playerQText"><p><img alt="" src="https://cms-cdn.classplus.co/parserImages/3daee3a0-6079-4247-944e-c2ee0a6f87a6.png"/></p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>a</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>b</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>c</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>d</p></span></label></div><div class="psb-details"><p></p>
+<p><img alt="" height="416" src="https://cms-cdn.classplus.co/parserImages/da8670ce-9f98-4496-a952-07621a88ccbd.png" width="429"/></p>
+<p data-end="685" data-start="598"><span style="font-size: 14pt;">Now check whether A → ε also goes into M[A, e]. That happens only if <strong data-end="684" data-start="667">e ∈ FOLLOW(A)</strong>.</span></p>
+<p data-end="713" data-start="687"><span style="font-size: 14pt;">Compute FOLLOW(A) quickly:</span></p>
+<ul data-end="1193" data-start="714">
+<li data-end="777" data-start="714">
+<p data-end="777" data-start="716"><span style="font-size: 14pt;">From <strong data-end="736" data-start="721">S → b S d A</strong>, A is at the end ⇒ FOLLOW(A) ⊇ FOLLOW(S)</span></p>
+</li>
+<li data-end="982" data-start="778">
+<p data-end="982" data-start="780"><span style="font-size: 14pt;">FOLLOW(S) contains <strong data-end="804" data-start="799">$</strong> (start symbol) and also from <strong data-end="847" data-start="834">A → e S c</strong>, S is followed by <code data-end="869" data-start="866">c</code> ⇒ <code data-end="887" data-start="872">c ∈ FOLLOW(S)</code>, and from <strong data-end="913" data-start="898">S → b S d A</strong>, S is followed by <code data-end="935" data-start="932">d</code> ⇒ <code data-end="953" data-start="938">d ∈ FOLLOW(S)</code></span><br/><span style="font-size: 14pt;"> So FOLLOW(S) = { $, c, d }</span></p>
+</li>
+<li data-end="1037" data-start="983">
+<p data-end="1037" data-start="985"><span style="font-size: 14pt;">From <strong data-end="1000" data-start="990">B → bA</strong>, A is at end ⇒ FOLLOW(A) ⊇ FOLLOW(B)</span></p>
+</li>
+<li data-end="1193" data-start="1038">
+<p data-end="1193" data-start="1040"><span style="font-size: 14pt;">From <strong data-end="1060" data-start="1045">S → a B c d</strong>, B is followed by <code data-end="1082" data-start="1079">c</code> ⇒ <code data-end="1100" data-start="1085">c ∈ FOLLOW(B)</code>; from <strong data-end="1120" data-start="1107">B → b B a</strong>, B is followed by <code data-end="1142" data-start="1139">a</code> ⇒ <code data-end="1160" data-start="1145">a ∈ FOLLOW(B)</code></span><br/><span style="font-size: 14pt;"> So FOLLOW(B) includes { c, a }</span></p>
+</li>
+</ul>
+<p></p>
+<p data-end="1305" data-start="1195"><span style="font-size: 14pt;">Hence:</span><br/><span style="font-size: 14pt;"> FOLLOW(A) includes { $, c, d, a }</span><br data-end="1238" data-start="1235"/><span style="font-size: 14pt;"> So <strong data-end="1258" data-start="1241">e ∉ FOLLOW(A)</strong>, therefore <strong data-end="1304" data-start="1270">A → ε is NOT placed in M[A, e]</strong>.</span></p></div></div>

@@ -1,0 +1,7 @@
+<div><div id="playerQText">Consider the following recurrence relation which is applicable on two arrays $x$ and $y.\; x_i$ and $y_i$ are the $i^{\text{th}}$ elements of $x$ and $y$ array respectively.
+$$
+c(i, j)= \begin{cases}0 &amp; \text { if } i=0 \text { or } j=0 \\
+c(i-1, j-1)+1 &amp; \text { if } i, j&gt;0 \text { and } x_{i}=y_{j}\\
+\min (c(i-1, j), c(i, j-1)) &amp; \text { if } i, j&gt;0 \text { and } x_{i} \neq y_{j}\end{cases}
+$$
+Suppose each array is of $n$ size and time complexity to compute $c(n, n)$ using dynamic programming is $ O\left(n^{a}(\log n)^{ b}\right)$ then what will be value of $a+b?$</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> 2</p><p><a href="https://gateoverflow.in/380695" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

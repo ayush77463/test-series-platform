@@ -1,0 +1,76 @@
+<div><div id="playerQText"><p>The following operations are performed on an initially empty queue of ints. What is the contents of the queue afterwards? The queue is displayed with the front to the right.</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">q.enqueue (1)
+q.enqueue (2)
+i=q.getfront ()
+q.enqueue (3)
+q.enqueue (4)
+q.enqueue (5)
+i=q.dequeue ()
+q.enqueue (6)</pre><p><br/>Notes: getfront operates analogously to the stack method "top()".</p><p>enqueue and dequeue operate as one would expect standard queue operations with those names.</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$1\;2\;3\;4\;5\;6$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$6\;5\;4\;3\;1$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$2\;3\;4\;5\;6$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$1\;2\;3\;4\;6$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 7)</small></h4><a name="377474"></a><div itemprop="text"><p> </p>
+<p><strong>Answer: C</strong></p>
+<p> </p>
+<p><code>q.enqueue (1)</code></p>
+<p><code>q.enqueue (2)</code></p>
+<p>After enqueing 1, 2 we get 1 at front and 2 at rear.</p>
+<table border="1" cellpadding="1" style="width:500px">
+<tbody>
+<tr>
+<td>1</td>
+<td>2</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<p><code>i=q.getfront ()</code></p>
+<p>We perform getfront() we just store the value 1 to variable <strong>i</strong>. So, <strong>i=1.</strong></p>
+<p>Three more enqueues.</p>
+<p><code>q.enqueue (3)</code></p>
+<p><code>q.enqueue (4)</code></p>
+<p><code>q.enqueue (5)</code></p>
+<table border="1" cellpadding="1" style="width:500px">
+<tbody>
+<tr>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<p><code>i=q.dequeue()</code></p>
+<p>Variable <strong>i</strong> gets the <strong>dequeued </strong>variable 1, So <strong>i=1.</strong></p>
+<p><code>q.enqueue (6)</code></p>
+<p>Final queue:</p>
+<table border="1" cellpadding="1" style="width:500px">
+<tbody>
+<tr>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+<td> </td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<p>Hence, option C: 2 3 4 5 6 is the correct answer.</p></div></section><section><h4>Source solution 2 <small>(score: 0)</small></h4><a name="380333"></a><div itemprop="text"><p><span style="text-decoration: line-through;">1</span> 2 3 4 5 6</p>
+<p>OUTPUT : 2 3 4 5 6</p></div></section></div><p><a href="https://gateoverflow.in/377451" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

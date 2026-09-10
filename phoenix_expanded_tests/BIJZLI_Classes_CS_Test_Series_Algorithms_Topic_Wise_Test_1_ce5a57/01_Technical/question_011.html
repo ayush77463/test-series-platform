@@ -1,0 +1,26 @@
+<div><div id="playerQText"><p>Consider an array of $n$ distinct integers. An array element is a peak if it is greater than its neighbors.<br/>
+For corner elements, we need to consider only one neighbor. The corner element is peak only when it's greater than its neighbors.<br/>
+If there are more than one peak item, simply return one of them.</p>
+<p>Example:</p>
+<ul>
+<li>Input $: [1, 5, 3, 2, 4, 0]$ Output $: 4$</li>
+<li>Input $: [1, 2, 3, 4, 5, 6]$ Output $: 6$</li>
+<li>Input $: [7, 6, 5, 4, 3, 2]$ Output $: 7$</li>
+</ul>
+<p>We design a divide-and-conquer algorithm that solves this problem. The incomplete pseudo-code is given below.</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+findPeak(A, i, j){
+    if(i==j) //one element
+        return i 
+    if(i==j-1) //two elements
+        if(A[i]&gt; A[j] ) return i
+        else return j
+    mid = (i+j)/2
+    if (A[mid]&gt; A[mid-1] and A[mid]&gt; A[mid+1]) return mid
+    if (A[mid-1]&gt; A[mid])
+    //line X
+    if (A[mid+1]&gt; A[mid])
+    //line Y
+}
+</pre>
+<p>Fill in the blanks for lines $X$ and $Y$.</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>Line $X$ is return findPeak $(A, i,$ mid$-1)$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>Line $Y$ is return findPeak( $A$, mid $+1, j)$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>Line $X$ is return findPeak $(A$, mid $+1, j)$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>Line $Y$ is return findPeak $(A, i,$ mid$-1)$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A, B</p><p><a href="https://gateoverflow.in/376690" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

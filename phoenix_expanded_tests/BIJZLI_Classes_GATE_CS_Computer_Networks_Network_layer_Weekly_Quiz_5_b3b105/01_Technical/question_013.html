@@ -1,0 +1,79 @@
+<div><div id="playerQText"><p>A sender is transmitting $7$ packets using the Go-Back-N protocol with a window size of $3$, an RTT of $200$ ms, and a retransmission timeout of $500$ ms. If ONLY the $5th$ packet is lost, how long does it take for all packets to be correctly received and acknowledged?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$600$ ms<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$700$ ms<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$900$ ms<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$1000$ ms</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 8)</small></h4><a name="499166"></a><div itemprop="text"><p style="text-align:center"><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=13885722108101384338"/></p><p> </p></div></section><section><h4>Source solution 2 <small>(score: 4)</small></h4><a name="479632"></a><div itemprop="text"><p style="text-align:center"><img alt="" height="421" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=12453671175089972012" width="574"/></p></div></section><section><h4>Source solution 3 <small>(score: 0)</small></h4><a name="531348"></a><div itemprop="text">Go-Back-N (Window Size = 3)<br/>
+<br/>
+RTT = 200 ms<br/>
+Timeout = 500 ms<br/>
+Packet 5 is lost<br/>
+<br/>
+Time →<br/>
+────────────────────────────────────────────────────────────<br/>
+<br/>
+t = 0<br/>
+<br/>
+Sender sends:<br/>
+1 ───────────────►<br/>
+2 ───────────────►<br/>
+3 ───────────────►<br/>
+<br/>
+(timer running for packet 1)<br/>
+<br/>
+t = 200 ms<br/>
+<br/>
+ACK1 ◄──────────────<br/>
+ACK2 ◄──────────────<br/>
+ACK3 ◄──────────────<br/>
+<br/>
+Window slides<br/>
+<br/>
+Sender sends:<br/>
+4 ───────────────►<br/>
+5 ─────X  (LOST)<br/>
+6 ───────────────►<br/>
+<br/>
+(timer for packet 5 effectively matters now)<br/>
+<br/>
+Receiver:<br/>
+4 received<br/>
+5 missing<br/>
+6 discarded<br/>
+<br/>
+t = 400 ms<br/>
+<br/>
+ACK4 ◄──────────────<br/>
+<br/>
+Sender window partially moves<br/>
+<br/>
+Sender sends:<br/>
+7 ───────────────►<br/>
+<br/>
+Receiver still waiting for 5<br/>
+7 discarded<br/>
+<br/>
+t = 600 ms<br/>
+<br/>
+Duplicate ACK4 ◄──────────────<br/>
+<br/>
+No ACK5 received<br/>
+<br/>
+Sender waits for timeout<br/>
+<br/>
+Timeout for packet 5:<br/>
+200 + 500 = 700 ms<br/>
+<br/>
+t = 700 ms<br/>
+<br/>
+Retransmit:<br/>
+5 ───────────────►<br/>
+6 ───────────────►<br/>
+7 ───────────────►<br/>
+<br/>
+t = 900 ms<br/>
+<br/>
+ACK5 ◄──────────────<br/>
+ACK6 ◄──────────────<br/>
+ACK7 ◄──────────────<br/>
+<br/>
+Final transmission sequence:<br/>
+<br/>
+1,2,3,4,5(lost),6,7,5,6,7<br/>
+<br/>
+Total time = 900 ms</div></section></div><p><a href="https://gateoverflow.in/479631" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

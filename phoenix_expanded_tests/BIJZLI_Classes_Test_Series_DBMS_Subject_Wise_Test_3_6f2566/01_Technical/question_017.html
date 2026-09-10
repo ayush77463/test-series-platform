@@ -1,0 +1,11 @@
+<div><div id="playerQText"><p>Consider a relation $R(A, B)$ with the following multiset (bag) of tuples:<br/>$$<br/>\begin{aligned}<br/>&amp;(1,10)\\<br/>&amp;(2,\mathrm{NULL})\\<br/>&amp;(3,\mathrm{NULL})\\<br/>&amp;(4,10)\\<br/>&amp;(5,\mathrm{NULL})<br/>\end{aligned}<br/>$$<br/>Assume that the SQL system strictly follows the SQL standard regarding NULL values and aggregate function semantics.<br/>Now consider the following SQL queries executed independently on relation R:</p><pre class="prettyprint linenums lang-sql" data-pbcklang="sql" data-pbcktabsize="4">Q1: SELECT COUNT(*) FROM R;
+
+Q2: SELECT COUNT(B) FROM R;
+
+Q3: SELECT COUNT(DISTINCT B) FROM R;
+
+Q4: SELECT SUM(B) FROM R;
+
+Q5: SELECT AVG(B) FROM R;
+
+Q6: SELECT SUM(DISTINCT B) FROM R;</pre><p><br/>Which of the following options gives the CORRECT ordered result<br/>$$(\mathrm{Q} 1, \mathrm{Q} 2, \mathrm{Q} 3, \mathrm{Q} 4, \mathrm{Q} 5, \mathrm{Q} 6) ?$$</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$(5,2,1,20,10,10)$<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$(5,2,1,20,20,10)$<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>( $5,5,2$, NULL, NULL, NULL)<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$(5,2,2,20,10,20)$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><p><a href="https://gateoverflow.in/507934" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

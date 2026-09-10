@@ -1,0 +1,10 @@
+<div><div id="playerQText"><p>Let $\Sigma$ be the input alphabet, $a \in \Sigma$, and $w, x \in \Sigma^{\ast} . \epsilon$ is the empty string. Recall that the ' $w \bullet x$ ' or ' $w x$ ' denotes the concatenation of two strings $w, x,$ and $|w|$ is the length of string $w$.</p>
+<p>Consider the following pair of mutually recursive functions:<br/>
+$$<br/>
+\operatorname{evens}(w):=\left\{\begin{array}{ll}<br/>
+\varepsilon &amp; \text { if } w=\varepsilon \\<br/>
+\operatorname{odds}(x) &amp; \text { if } w=a x<br/>
+\end{array} \quad \operatorname{odds}(w):= \begin{cases}\varepsilon &amp; \text { if } w=\varepsilon \\<br/>
+a \cdot \operatorname{evens}(x) &amp; \text { if } w=a x\end{cases}\right.<br/>
+$$<br/>
+Which of the following identities hold for all strings $w$ and $x?$</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$\operatorname{evens}(w \bullet x)=\operatorname{evens}(w) \bullet \operatorname{evens}(x)$ if $|w|$ is even.</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>evens $(w \bullet x)=\operatorname{odds}(w) \bullet \operatorname{odds}(x)$ if $|w|$ is odd.</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>odds $(w \bullet x)=\operatorname{odds}(w) \bullet \operatorname{evens}(x)$ if $|w|$ is even.</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$\operatorname{odds}(w \bullet x)=\operatorname{odds}(w) \bullet \operatorname{evens}(x)$ if $|w|$ is odd.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A, D</p><p><a href="https://gateoverflow.in/398080" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

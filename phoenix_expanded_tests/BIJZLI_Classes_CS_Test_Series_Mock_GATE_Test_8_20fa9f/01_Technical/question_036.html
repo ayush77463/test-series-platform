@@ -1,0 +1,15 @@
+<div><div id="playerQText">A node $x$ is part of a network running distance vector routing protocol. $x$ has three entries in its routing table:
+$$
+\begin{array}{c|c|c}
+\text{Destination} &amp; \text{Cost} &amp; \text{Next Hop} \\
+\hline w &amp; 4 &amp; w \\
+y &amp; \alpha &amp; z \\
+z &amp; \beta &amp; w
+\end{array}
+$$
+$\alpha$ and $\beta$ are two unknown values (unknown to you, but not to $x).$  Assume that the distance vector routing protocol has converged and the minimum cost path from $x$ to every other node has been found. The given table contains the costs after the convergence of the algorithm.
+We denote $c(x, y)$ as the direct link cost between $x$ and $y$, and $d_x(y)$ as the cost of the minimum cost path from $x$ to $y$. The link cost is a positive integer. Also, assume link costs are symmetric in both directions.
+
+We know that $c(x, w)$ is $4,$ and $c(x, z)$ is $10.$
+
+What is the maximum possible value for $d_w(z)?$</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> 6</p><p><a href="https://gateoverflow.in/398151" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,12 @@
+<div><div id="playerQText"><p>
+	Consider the following statements:<br/>
+	(a) Dijkstra’s algorithm works on any graph without negative cycles.<br/>
+	(b) Dijkstra’s algorithm shortest path may relax an edge more than once in a graph with a cycle.<br/>
+	(c) Every directed acyclic graph has exactly one topological ordering.<br/>
+	(d) Any dynamic programming algorithm with n subproblems will run in Ο(n) time.<br/>
+	Which of the above statements is incorrect?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>A.</b> a</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>B.</b> b</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>C.</b> c</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>D.</b> d</span></label></div><div class="psb-details"><p>
+	(a, b, c, d)<br/>
+	• Dijkstra’s Algorithm a single negative edges makes false the assumption that when you expand a node, you have already found the shortest path to that node. So, option (a) is incorrect.<br/>
+	• Dijkstra’s algorithm always visit each nodes at most once, this is why it produces an incorrect result in the presence of negative weight edges. So, option (b) is incorrect.<br/>
+	• Some directed acyclic graph can have multiple topological ordering. So, option (c) is incorrect.<br/>
+	• The sub problem may take longer than constant time to compute, as was the case with longest increasing subsequence. So, option (d) is incorrect.</p></div></div>

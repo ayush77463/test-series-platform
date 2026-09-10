@@ -1,0 +1,33 @@
+<div><div id="playerQText"><meta/><p>Assume a variant of <b>Quicksort</b> in which, at every recursive step, the input array of size \(n\) is deterministically partitioned into two subproblems:</p><p style="text-align:center; font-size: 18px;">\[ \boxed{\;\;\;\underbrace{\phantom{xxxxxxxx}}_{\alpha n}\;\;\;\;\;\underbrace{\phantom{xxxxxxxxxxxxxxxx}}_{(1-\alpha)n}\;\;\;} \]</p><p>where \(0 &lt; \alpha \leq \tfrac{1}{2}\).</p><p>What is the asymptotic expression for the <b>maximum depth</b> of the recursion tree in terms of \(n\) and \(\alpha\)?</p><div class="options"></div></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>\(-\dfrac{\lg n}{\lg (1-\alpha)}\)<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p> \(\dfrac{\lg n}{\lg (1-\alpha)}\)<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>\(-\dfrac{\lg n}{\lg \alpha}\)<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>\(\dfrac{\lg n}{\lg \alpha}\)</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 3)</small></h4><a name="489273"></a><div itemprop="text">$$<br/>
+n \rightarrow(1-\alpha) n \rightarrow(1-\alpha)^{2} n \rightarrow(1-\alpha)^{3} n \rightarrow \ldots<br/>
+$$<br/>
+<br/>
+Recursion continues until the subproblem size becomes at most 1.<br/>
+<br/>
+$$<br/>
+\begin{aligned}<br/>
+&amp; (1-\alpha)^{k} \cdot n \leq 1 \\<br/>
+&amp; (1-\alpha)^{k} \leq \frac{1}{n} \\<br/>
+&amp; k \cdot \lg (1-\alpha) \leq-\lg n<br/>
+\end{aligned}<br/>
+$$<br/>
+<br/>
+Since $0&lt;1-\alpha&lt;1$, we know:<br/>
+$$<br/>
+\lg (1-\alpha)&lt;0<br/>
+$$<br/>
+<br/>
+Dividing both sides by a negative flips the inequality:<br/>
+$$<br/>
+k \geq-\frac{\lg n}{\lg (1-\alpha)}<br/>
+$$</div></section><section><h4>Source solution 2 <small>(score: 2)</small></h4><a name="499788"></a><div itemprop="text"><p data-path-to-node="0"> </p><p> </p><p>Problem Statement Analysis:</p><p>We have a QuickSort variant where every step partitions an array of size $n$ into two parts:</p><ol data-path-to-node="4" start="1"><li><p data-path-to-node="4,0,0">A smaller part of size $\alpha n$ (since $0 &lt; \alpha \le 1/2$).</p></li><li><p data-path-to-node="4,1,0">A larger part of size $(1-\alpha)n$.</p></li></ol><p data-path-to-node="5">We need to find the <b>maximum depth</b> of the recursion tree.</p><p data-path-to-node="6"><b>Step-by-Step Solution:</b></p><ol data-path-to-node="7" start="1"><li><p data-path-to-node="7,0,0"><b>Understanding Tree Depth:</b> The recursion tree branches out at each step. One branch processes the left partition, and the other processes the right. The "depth" of a specific leaf node is the number of splits (recursive calls) made to reach a subarray of size 1.</p></li><li><p data-path-to-node="7,1,0"><b>Identifying the Longest Path:</b> The maximum depth corresponds to the "worst-case" branch of the tree where the problem size decreases the <b>slowest</b>.</p><ul data-path-to-node="7,1,1"><li><p data-path-to-node="7,1,1,0,0">The problem size decreases faster along the branch of size $\alpha n$ (since $\alpha$ is the smaller fraction).</p></li><li><p data-path-to-node="7,1,1,1,0">The problem size decreases slower along the branch of size $(1-\alpha)n$ (the larger fraction).</p></li></ul></li><li><p>Formulating the Equation: To find the maximum depth $d$, we assume we always take the largest branch. We stop when the array size reduces to 1.</p><p> </p><p>$$n \cdot (1 - \alpha)^d = 1$$</p></li><li><p>Solving for $d$:</p><p>Take the logarithm (base 2, denoted as $\lg$) on both sides:</p><p> </p><p>$$\lg(n \cdot (1-\alpha)^d) = \lg(1)$$</p><p>$$\lg n + d \cdot \lg(1-\alpha) = 0$$</p><p>$$d \cdot \lg(1-\alpha) = -\lg n$$</p><p>$$d = \frac{-\lg n}{\lg(1-\alpha)} = -\frac{\lg n}{\lg(1-\alpha)}$$</p><p data-path-to-node="7,3,5"><i>Note: Since $(1-\alpha)$ is less than 1, $\lg(1-\alpha)$ is a negative number. The negative sign in front makes the final depth positive, which is correct.</i></p></li></ol><p>Correct Option:</p><p>A. $-\frac{\lg n}{\lg(1-\alpha)}$</p><p data-path-to-node="10"> </p></div></section><section><h4>Source solution 3 <small>(score: 2)</small></h4><a name="517207"></a><div itemprop="text"><p>Sol:<img alt="" height="1240" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=16637469967631261782" width="1038"/></p></div></section><section><h4>Source solution 4 <small>(score: 0)</small></h4><a name="497127"></a><div itemprop="text"><p>Maximum depth is achieved at the end of the part with the larger ratio.<br/>Here, it will be (1−α) since 0 &lt; α ≤ 1/2.<br/>Example: if α=1/4 → the maximum depth will be at the end of 1−α, that is 3/4.</p><pre>Now, T(n) = (1−α)n
+T((1−α)n) = (1−α)(1−α)n   ....(replace n with (1−α)n),
+and so on: T((1−α)^{k−1} n) = (1−α)^k n
+
+So it will stop when (1−α)^k n &lt;= 1,
+i.e., (1−α)^k = 1/n.
+
+Take logs on both sides. To find the depth, we need k:
+k = log(1/n) / log(1−α)
+  = log(n^{−1}) / log(1−α)
+  = − log(n) / log(1−α).</pre><h3>Answer: A</h3></div></section></div><p><a href="https://gateoverflow.in/489272" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

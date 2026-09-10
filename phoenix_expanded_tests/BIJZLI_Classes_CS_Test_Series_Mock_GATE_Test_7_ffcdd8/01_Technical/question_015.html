@@ -1,0 +1,14 @@
+<div><div id="playerQText"><p>A farmer must take a lion, a rabbit, and a cabbage across a river.</p><p>If the farmer is not present on a side of the river:</p><ul><li>Lion with rabbit → the rabbit is eaten<br/> </li><li>Rabbit with cabbage → the cabbage is eaten<br/> </li></ul><p>In a C program, the variables <code>lion</code>, <code>rabbit</code>, and <code>cabbage</code> are:</p><ul><li>$1$ → the item is on the side without the farmer<br/> </li><li>$0$ → the item is with the farmer<br/> </li></ul><p>The variable <code>safe</code> should be set to $1$ if nothing gets eaten, and $0$ otherwise.<br/> </p><p>Which of the following C code is correct?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><pre>if ((lion &amp;&amp; rabbit) || (rabbit &amp;&amp; cabbage))
+    safe = 0;
+else
+    safe = 1;
+</pre></span></label><label class="player-opt"><input name="opt" type="radio"/><span><pre>if ((lion || rabbit) &amp;&amp; cabbage)
+    safe = 0;
+else
+    safe = 1;
+</pre></span></label><label class="player-opt"><input name="opt" type="radio"/><span><pre>if (lion &amp;&amp; (rabbit || cabbage))
+    safe = 0;
+else
+    safe = 1;
+</pre></span></label><label class="player-opt"><input name="opt" type="radio"/><span><pre>safe = !(lion || rabbit || cabbage);
+</pre></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><p><a href="https://gateoverflow.in/511929" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

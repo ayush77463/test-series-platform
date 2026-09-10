@@ -1,0 +1,7 @@
+<div><div id="playerQText"><p><strong><img alt="" height="237" src="https://lh4.googleusercontent.com/kxNNNuM4EUVUj7iVHCiTSSCJ6RAmE7-xwCUL_7QwR7LMOR4xQLicUuKpXxwvuooN8fa3BwLhLxmn51HnLGrUJhYQpchRbWvt7Yj-jzzZaHxgmlETiRYt-5MfS0at4G1zU5ebZrRdSLO_xcxlMw" width="262"/></strong><br/>
+The figure above shows part of a CPU with parallel data paths $A, B, F, G$ and $H$. The information on these paths is interpreted as integers in two's complement number notation. The four control signals $x, y, z$, and (the low-order carry-in) $c_{0}$, come from a control unit and cause the boxes in the figure to implement the following functions:<br/>
+$$<br/>
+F=\overline{x} A \vee x B ; G=y B \oplus z ; H=F+G+c_{0}<br/>
+$$<br/>
+Where $V$ is bitwise $OR, \oplus$ is bitwise exclusive $O R$, the bitwise AND is denoted by juxtaposition, and $+$ is arithmetic plus.<br/>
+Which of the following values of $H$ CANNOT be realized by some combination of the control signals and $c_{0}$?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$A$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$A+B+1$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$A-B$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$A-B+1$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> D</p><p><a href="https://gateoverflow.in/375946" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

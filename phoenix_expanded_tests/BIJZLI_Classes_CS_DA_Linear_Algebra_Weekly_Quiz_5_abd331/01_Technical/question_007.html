@@ -1,0 +1,24 @@
+<div><div id="playerQText">Let $A$ be a $3 \times 3$ matrix with eigenvalues $-1,1,2$.<br/>
+Suppose there exist real scalars $\alpha, \beta, \gamma$ such that:<br/>
+$$<br/>
+A^{-1}=\alpha A^{2}+\beta A+\gamma I<br/>
+$$<br/>
+Then find the value of:<br/>
+$$<br/>
+\alpha+\beta+\gamma=?<br/>
+$$</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 9)</small></h4><a name="474189"></a><div itemprop="text">By the Cayley-Hamilton Theorem, every square matrix satisfies its own characteristic polynomial. This means that powers of the matrix (and even its inverse, if it exists) can be expressed as a linear combination of $A^{2}, A$, and $I$ when the matrix is $3 \times 3$.<br/>
+<br/>
+So instead of solving the matrix equation:<br/>
+$$<br/>
+A^{-1}=\alpha A^{2}+\beta A+\gamma I<br/>
+$$<br/>
+we reduce the problem to a scalar equation that must hold true for each eigenvalue $\lambda$ of $A$.<br/>
+Since the eigenvalues of $A$ are $-1,1,2$, we require:<br/>
+$$<br/>
+\frac{1}{\lambda}=\alpha \lambda^{2}+\beta \lambda+\gamma \quad \text { for } \lambda=-1,1,2<br/>
+$$<br/>
+<br/>
+Now plug in $\lambda=1$ to quickly find:<br/>
+$$<br/>
+\frac{1}{1}=\alpha(1)^{2}+\beta(1)+\gamma \Rightarrow \alpha+\beta+\gamma=1<br/>
+$$</div></section><section><h4>Source solution 2 <small>(score: 2)</small></h4><a name="537948"></a><div itemprop="text"><p data-path-to-node="3">We are given that the eigenvalues of the $3 \times 3$ matrix $A$ are $\lambda_1 = -1$, $\lambda_2 = 1$, and $\lambda_3 = 2$.</p><p data-path-to-node="4">The characteristic polynomial $p(\lambda)$ is given by:</p><p> </p><p>$$(\lambda + 1)(\lambda - 1)(\lambda - 2) = 0$$</p><p data-path-to-node="9">Expanding the first two terms</p><p>$$(\lambda^2 - 1)(\lambda - 2) = 0$$</p><p>$$\lambda^3 - 2\lambda^2 - \lambda + 2 = 0$$</p><p data-path-to-node="14"><span style="background-color:#f1c40f;">Replacing the scalar variable $\lambda$ with the matrix $A$ and the constant term with the identity matrix $I$: (Cayley-Hamilton Theorem)</span></p><p>$$A^3 - 2A^2 - A + 2I = \mathbf{0}$$</p><p data-path-to-node="18">To find an expression for $A^{-1}$, multiply the entire matrix equation by $A^{-1}$:</p><p>$$A^{-1}(A^3 - 2A^2 - A + 2I) = A^{-1}(\mathbf{0})$$</p><p>$$A^2 - 2A - I + 2A^{-1} = \mathbf{0}$$</p><p>$$2A^{-1} = -A^2 + 2A + I$$</p><p data-path-to-node="23">Divide the entire equation by 2:</p><p>$$A^{-1} = -\frac{1}{2}A^2 + 1A + \frac{1}{2}I$$</p><p data-path-to-node="27">We are given the relation:</p><p>$$A^{-1} = \alpha A^2 + \beta A + \gamma I$$</p><p data-path-to-node="29">By comparing the coefficients from our derived equation with the given relation, we get:</p><ul data-path-to-node="30"><li><p data-path-to-node="30,0,0">$\alpha = -\frac{1}{2}$</p></li><li><p data-path-to-node="30,1,0">$\beta = 1$</p></li><li><p data-path-to-node="30,2,0">$\gamma = \frac{1}{2}$</p></li></ul><p data-path-to-node="31">We need to calculate the value of $\alpha + \beta + \gamma$:</p><p>$$\alpha + \beta + \gamma = \left(-\frac{1}{2}\right) + 1 + \left(\frac{1}{2}\right) = 1$$</p></div></section></div><p><a href="https://gateoverflow.in/474188" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

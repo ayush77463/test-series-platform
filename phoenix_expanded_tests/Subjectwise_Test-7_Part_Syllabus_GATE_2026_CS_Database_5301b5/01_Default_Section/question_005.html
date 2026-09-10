@@ -1,0 +1,9 @@
+<div><div id="playerQText"><p>Consider two relations Department and Employee:<br/>
+Dept(DID, DName)<br/>
+Emp(EID, EName, DID)<br/>
+Where DID and EID are the primary key in Dept and Emp relation respectively. Assume DID in Emp referencing to Dept DID.<br/>
+Which of the following operations will not violate referential integrity.</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>A.</b> Inserting a new Department with DID = 5.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>B.</b> Deleting an Employee with DID = 5.</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>C.</b> Updating a Department with DID = 5.</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>D.</b> Inserting an Employee with DID = 5.</span></label></div><div class="psb-details"><p>(a, b)<br/>
+(a) Violates primary key constraint if DID = 5 exist.<br/>
+(b) Does not affect Dept and Emp relations.<br/>
+(c) May violates if DID referenced by Employee.<br/>
+(d) May violates if no DID exist in Department.</p></div></div>

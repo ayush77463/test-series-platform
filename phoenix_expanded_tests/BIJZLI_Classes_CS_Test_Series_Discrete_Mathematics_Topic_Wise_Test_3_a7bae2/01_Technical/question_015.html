@@ -1,0 +1,78 @@
+<div><div id="playerQText"><p>Let $\text{S}$ be the set of all functions $f : \text{R} \rightarrow \text{R}.$ Consider the two binary operations $+$ and $\ast$ on $\text{S}$ defined as pointwise addition and composition of functions, as follows.</p><ul><li>$(f + g)(x) = f (x) + g(x)$</li><li>$(f \ast g)(x) = f (g(x))$</li></ul><p>Which of the following statements are true?</p><ol style="list-style-type:upper-roman"><li>$\ast$ is commutative.</li><li>$+$ and $\ast$ satisfy the left distributive law i.e. $f \ast (g + h) = (f \ast g) + (f \ast h).$</li><li>$+$ and $\ast$ satisfy the right distributive law i.e. $(g + h)\ast f = (g \ast f)+ (h \ast f).$</li></ol><p> </p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>All</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>II only</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>Ill only</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>II and III only</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 20)</small></h4><a name="445118"></a><div itemprop="text"><ul><li><pre>(f+g)(x) = f(x) + g(x) ..... (i)</pre></li><li><pre>(f*g)(x) = f(g(x)) ..... (ii)</pre></li></ul><pre><b>1] * is commutative. i.e. we need to prove that, </b><strong>(f*g)(x) = (g*f)(x)</strong>
+
+<b>Proof: </b>L.H.S. = (f*g)(x) = f(g(x)) ; 
+
+       R.H.S. = (g*f)(x) = g(f(x)) _using (ii)
+
+       ∴ 1] is <span style="color:#e74c3c;"><strong><em>FALSE</em></strong></span> since L.H.S. ≠ R.H.S. 
+
+<b>2] f * (g+h) = (f*g) + (f*h) ; i.e. [f * (g+h)](x) = (f*g)(x) + (f*h)(x)</b>
+
+<b>Proof: </b>L.H.S. = [f*(g+h)](x) = f((g+h)(x)) _using (ii) = f(g(x)+h(x)) _using (i) ; 
+
+       R.H.S. = (f*g)(x) + (f*h)(x) = f(g(x)) + f(h(x)) _using (ii)
+
+       ∴ 2] is <span style="color:#e74c3c;"><strong><em>FALSE</em></strong></span> since L.H.S. ≠ R.H.S.
+
+<b>3] (g+h) * f = (g*f) + (h*f) ; i.e. [(g+h) * f](x) = (g*f)(x) + (h*f)(x)</b>
+
+<b>Proof: </b>L.H.S. = [(g+h) * f](x) = (g+h)(f(x)) _using (ii) = g(f(x)) + h(f(x)) _using (i); 
+
+       R.H.S. = (g*f)(x) + (h*f)(x) = g(f(x)) + h(f(x)) _using (ii)
+
+       ∴ 3] is <span style="color:#27ae60;"><strong><em>TRUE</em></strong></span> since L.H.S. = R.H.S.</pre></div></section><section><h4>Source solution 2 <small>(score: 19)</small></h4><a name="379330"></a><div itemprop="text"><p><strong>Answer: C</strong></p>
+<p> </p>
+<p><strong>I) $*$ is commutative:</strong></p>
+<blockquote>
+<p>Function composition is associative but not commutative.</p>
+</blockquote>
+<p>Take for example $f(x) = x^2$ and $g(x) = x + 2$.</p>
+<p><strong>LHS</strong>: $fog(x) = f(g(x)) = f(x + 2) = (x + 2)^2$, whereas,</p>
+<p><strong>RHS</strong>: $gof(x) = g(x^2) = x^2 + 2$.</p>
+<p>$fog(x) \neq gof(x)$.</p>
+<hr/>
+<p> </p>
+<p><strong>II) $+$ and $∗$ satisfy the left distributive law i.e. $f∗(g+h)=(f∗g)+(f∗h)$.</strong></p>
+<p>Similar to above proof take some function $h(x) = x/2$.</p>
+<p><strong>LHS</strong>: $f * (g + h) = f[g(x) + h(x)] = f(x + 2 + x/2) = (x + 2 + x/2)^2$, whereas,</p>
+<p><strong>RHS</strong>: $(f ∗ g) + (f ∗ h) = f(g(x)) + f(h(x)) = f(x + 2) + f(x/2) = (x + 2)^2 + (x/2)^2$.</p>
+<p>$f * (g + h) \neq (f * g) + (f * h)$.</p>
+<hr/>
+<p> </p>
+<p><strong>III) $+$ and $∗$ satisfy the right distributive law i.e. $(g + h) ∗ f = (g ∗ f) + (h ∗ f)$. </strong></p>
+<p><strong>LHS</strong>: $(g + h) ∗ f = (g + h)(f(x)) = (g + h)(x^2) = x^2 + 2 + x^2/2$.</p>
+<p><strong>RHS</strong>: $(g ∗ f) + (h ∗ f) = g(f(x)) + h(f(x)) = g(x^2) + h(x^2) = x^2 + 2 + x^2/2$.</p>
+<p>So $(g + h) ∗ f = (g ∗ f) + (h ∗ f)$</p></div></section><section><h4>Source solution 3 <small>(score: 6)</small></h4><a name="442142"></a><div itemprop="text">I. Consider $\mathrm{f(x) = -x}\text{ and g(x) = abs(x) or |x|}$.<br/>
+<br/>
+The operation * is commutative iff for every  $\mathrm{f,g} \in S$,  $ \mathrm{(f* g) =(g * f)}.$<br/>
+<br/>
+Now $\mathrm{(f * g)(x) = f(g(x)) = f(|x|)  = -|x|} $ and $\mathrm{(g *f)(x)  = g(f(x)) = g(-x) = |-x| = |x|}$<br/>
+<br/>
+just for an example pick ur $\mathrm{x = 2}$ then $\mathrm{(f*g)(x) = -2 }\text{ and} \mathrm{(g*f)(x) = 2}$.<br/>
+So clearly option I is false.<br/>
+<br/>
+ <br/>
+<br/>
+II. By Definition, $\mathrm{(f*(g+h))(x) = (f((g+h)(x)) = f(g(x) + h(x)) }$<br/>
+<br/>
+Consider $f(x) = x^2$ and $g(x) = h(x) = x $ then for any $y \in \mathrm{R}$, $\mathrm{(f*(g+h))(y)) = f(y+y) = f(2y)  =4y^2}$ and<br/>
+<br/>
+ $\mathrm{((f*g) + (f*h))(y) = (f*g)(y) + (f*h)(y) = f(g(y)) + f(h(y))}$<br/>
+<br/>
+                                                                                          $\mathrm{= f(y) + f(y) = y^2 + y^2 = 2y^2}$.<br/>
+<br/>
+Pick our $y = 1 $, then $\mathrm{(f*(g+h))(y) = 4 }$ and $\mathrm{((f*g) + (f*h))(y) = 2}$.<br/>
+<br/>
+So clearly Option II is False.<br/>
+<br/>
+ <br/>
+<br/>
+III. Suppose u be arbitrary in $\mathrm{R}$ and let $f , g, h$ be arbitrary in S.<br/>
+<br/>
+Then By definition $\mathrm{((g+h)*f)(u) = ((g+h)(f(u))  = g(f(u)) + h(f(u)).}$<br/>
+<br/>
+Since u is arbitrary in R, we can conclude that the function $\mathrm{(g+h)*f }$ and $\mathrm{(g*f) + (h*f)}$ are equal.<br/>
+<br/>
+Hence Option III is correct.<br/>
+<br/>
+So Option C is the corret one.</div></section></div><p><a href="https://gateoverflow.in/374566" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

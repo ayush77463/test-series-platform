@@ -1,0 +1,12 @@
+<div><div id="playerQText"><p>Which statements are correct regarding Bayesian network inference algorithms?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><b>A.</b> Exact inference is always polynomial in the number of variables.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>B.</b> Variable elimination is exact but can be exponential in the worst case.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>C.</b> Sampling-based methods are always approximate.</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>D.</b> Belief propagation can provide exact results for loopy networks.</span></label></div><div class="psb-details"><p>(b, c)<br/>
+• Exact inference can be exponentially complex in networks with many variables or loops,<br/>
+because intermediate factors in algorithms like variable elimination can grow very large. So, option (a) is incorrect.<br/>
+• It computes exact conditional probabilities by summing out hidden variables, but the size of<br/>
+intermediate factors can become exponential in densely connected networks. So, option (b) is<br/>
+correct.<br/>
+• Methods like Gibbs sampling, rejection sampling, and likelihood weighting generate finite<br/>
+samples, so they provide approximate probabilities, converging to exact results only<br/>
+asymptotically. So, option (c) is correct.<br/>
+• Belief propagation is exact only for tree-structured networks; in networks with loops, it<br/>
+becomes loopy belief propagation, which is approximate and may not converge. So,<br/>
+option (d) is incorrect.</p></div></div>

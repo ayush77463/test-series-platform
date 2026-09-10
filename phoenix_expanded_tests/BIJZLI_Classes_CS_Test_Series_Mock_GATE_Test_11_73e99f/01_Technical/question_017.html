@@ -1,0 +1,8 @@
+<div><div id="playerQText"><p>Consider an instance of the relation <i>Sailors</i> shown below:</p><table border="1" cellpadding="6" style="border-spacing: 0px;"><tbody><tr><th>sid</th><th>Name</th><th>Rating</th><th>Age</th></tr><tr><td>16</td><td>jones</td><td>3</td><td>20.0</td></tr><tr><td>32</td><td>jonah</td><td>4</td><td>56.0</td></tr><tr><td>24</td><td>ahab</td><td>7</td><td>43.0</td></tr><tr><td>65</td><td>moby</td><td>6</td><td>15.0</td></tr></tbody></table><p>What does the following query return?</p><pre>SELECT S.Name
+FROM Sailors S
+WHERE S.rating &gt; ANY (
+    SELECT S1.Rating
+    FROM Sailors S1
+    WHERE S1.age &lt; 21
+)
+</pre></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>ahab<br/></p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>ahab, jonah, moby<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>ahab, jonah<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>moby</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><p><a href="https://gateoverflow.in/514865" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

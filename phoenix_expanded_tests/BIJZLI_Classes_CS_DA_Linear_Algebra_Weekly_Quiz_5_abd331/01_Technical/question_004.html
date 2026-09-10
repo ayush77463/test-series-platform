@@ -1,0 +1,34 @@
+<div><div id="playerQText"><p>Let $x \in \mathbb{R}^{n}$ be a non-zero column vector, and define<br/>$$<br/>A=x x^{T}<br/>$$<br/>What is the necessary and sufficient condition for the matrix<br/>$$<br/>Q=I-2 A<br/>$$<br/>to be an orthogonal matrix?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$x$ is an eigenvector of $A$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$x$ is a unit vector (i.e., $\|x\|=1$ )</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$x$ has all entries equal to $1$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\|x\|=0$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 18)</small></h4><a name="474198"></a><div itemprop="text">We want:<br/>
+$$<br/>
+Q^{T} Q=I<br/>
+$$<br/>
+<br/>
+Since $A=x x^{T}$ is symmetric, we have:<br/>
+$$<br/>
+Q^{T}=(I-2 A)^{T}=I-2 A<br/>
+$$<br/>
+<br/>
+Now compute:<br/>
+$$<br/>
+Q^{T} Q=(I-2 A)(I-2 A)=I-2 A-2 A+4 A^{2}=I-4 A+4 A^{2}<br/>
+$$<br/>
+<br/>
+Now simplify $A^{2}$ :<br/>
+$$<br/>
+A^{2}=\left(x x^{T}\right)\left(x x^{T}\right)=x\left(x^{T} x\right) x^{T}=\left(x^{T} x\right)\left(x x^{T}\right)=\|x\|^{2} A<br/>
+$$<br/>
+<br/>
+Substitute back:<br/>
+$$<br/>
+Q^{T} Q=I-4 A+4\|x\|^{2} A=I+\left(4\|x\|^{2}-4\right) A<br/>
+$$<br/>
+<br/>
+For $Q^{T} Q=I$, we must have:<br/>
+$$<br/>
+\left(4\|x\|^{2}-4\right) A=0<br/>
+$$<br/>
+<br/>
+Since $x \neq 0, A=x x^{T} \neq 0$, hence:<br/>
+$$<br/>
+4\|x\|^{2}-4=0 \Rightarrow\|x\|^{2}=1<br/>
+$$</div></section><section><h4>Source solution 2 <small>(score: 4)</small></h4><a name="533440"></a><div itemprop="text"><p><img alt="" height="310" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=3347821835402078887" width="466"/></p><p><img alt="" height="301" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=11941082093588582141" width="468"/></p><p><img alt="" height="306" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=13469259031328836288" width="466"/></p><p><img alt="" height="235" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=14277601109094603461" width="460"/></p><p>Correct Option B </p></div></section><section><h4>Source solution 3 <small>(score: 0)</small></h4><a name="541019"></a><div itemprop="text"><p><img alt="" height="1280" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=2514037029815038528" width="942"/></p><p> </p><p>SO Option B is the correct answer, Analysis of other options has been done <a href="https://gateoverflow.in/474197/go-classes-cs-da-linear-algebra-weekly-quiz-5-question-5?show=537939#c537939" rel="nofollow" target="_blank">here</a></p><p> </p></div></section></div><p><a href="https://gateoverflow.in/474197" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

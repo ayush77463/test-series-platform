@@ -1,0 +1,10 @@
+<div><div id="playerQText"><p>Consider the following basic block :</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+// live { ? }
+a = b + 1
+c = a - b
+d = d + c
+e = a - c
+f = d + e
+// live {f,e}</pre>
+<p>At the bottom of the basic block, variables $\textsf{f, e}$ are live. What will be the variables that will be live at the beginning of the basic block i.e. what belongs to $\textsf{Live \{ ? \}} ?$</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\textsf{a}$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$\textsf{b}$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\textsf{c}$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$\textsf{d}$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B, D</p><p><a href="https://gateoverflow.in/386920" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

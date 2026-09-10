@@ -1,0 +1,12 @@
+<div><div id="playerQText"><p>
+	Consider the following statements :<br/>
+	(a) Privileged instruction cannot be executed in Kernel mode.<br/>
+	(b) If a Kernel is single threaded, system call from any thread can block the entire task.<br/>
+	(c) Demand paging requires more main memory than normal paging.<br/>
+	(d) Continuous file allocation leads to external fragmentation.<br/>
+	Which of the above is/are correct?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><b>A.</b> a</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>B.</b> b</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>C.</b> c</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>D.</b> d</span></label></div><div class="psb-details"><p>
+	(b, d)<br/>
+	• The instruction that can run only in kernel mode are called privileged instruction. So, option (a) in incorrect.<br/>
+	• Use of threads provides concurrency with in a process. The major disadvantage if the kernel is single threaded, a system call of one thread will block the whole process and CPU may be idle during blocking period. So, option (b) is correct.<br/>
+	• Process larger than main memory can be executed because of demand paging. The OS itself loads pages of a process in main memory as required. So, option (c) is incorrect.<br/>
+	• Continuous file allocation leads to external fragmentation because whenever a file is deleted a hole is created. So, option (d) is correct.</p></div></div>

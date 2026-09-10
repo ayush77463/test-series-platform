@@ -1,0 +1,10 @@
+<div><div id="playerQText"><p><strong>The following <code>C</code>program compiles and runs without errors. What is the output the program produces?</strong></p><pre class="prettyprint linenums lang-" data-pbcklang="" data-pbcktabsize="">#include &lt;stdio.h&gt;
+int main(void)
+{
+    char test_str[50] = "1010_fighting";
+    char *str_ptr = &amp;test_str[2];
+    while (*str_ptr != '\0')
+    {
+        printf("%c", *(str_ptr++));
+    }
+}</pre></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$0$_fighting<br/></p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$10$_fighting<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><span style="font-family: sans-serif, Arial, Verdana, Trebuchet MS, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol;">$1$</span><br/></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$1010$_fighting</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><p><a href="https://gateoverflow.in/476667" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

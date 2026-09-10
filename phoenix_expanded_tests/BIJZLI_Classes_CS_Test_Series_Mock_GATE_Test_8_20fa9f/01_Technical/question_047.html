@@ -1,0 +1,16 @@
+<div><div id="playerQText"><p>Consider the following (already augmented) grammars for the language $\text{a}^+:$<br/>
+<br/>
+$\begin{array}{ll}<br/>
+\text { Grammar G1: } &amp; \mathrm{S} \rightarrow \mathrm{A} \\<br/>
+&amp; \mathrm{A} \rightarrow \mathrm{Aa} \mid \mathrm{a}<br/>
+\end{array}$<br/>
+and<br/>
+<br/>
+$\begin{array}{ll}<br/>
+\text { Grammar G2: } &amp; \mathrm{S} \rightarrow \mathrm{A} \\<br/>
+&amp; \mathrm{A} \rightarrow \mathrm{aA} \mid \mathrm{a}<br/>
+\end{array}$<br/>
+<br/>
+Both of these grammars are $\text{SLR(1)}$.<br/>
+<br/>
+Which of the following is TRUE when we run both $\text{SLR(1)}$ parsers on the string $a^{n}?$</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$\text{SLR(1)}$ parser for the grammar $\text{G1}$ will take $\Theta(n)$ space in its parsing stack and $\text{SLR(1)}$ parser for the grammar $\text{G2}$ will take $\Theta(1)$ space in its parsing stack</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$\text{SLR(1)}$ parser for the grammar $\text{G1}$ will take $\Theta (1)$ space in its parsing stack and $\text{SLR(1)}$ parser for the grammar $\text{G2}$ will take $\Theta(n)$ space in its parsing stack</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Both of the grammar will take $\Theta (1)$ stack space while parsing $a^{n}$ using their respective $\text{SLR(1)}$ parsers.</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Both of the grammar will take $\Theta(n)$ stack space while parsing $a^{n}$ using their respective $\text{SLR(1)}$ parsers</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><p><a href="https://gateoverflow.in/398109" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

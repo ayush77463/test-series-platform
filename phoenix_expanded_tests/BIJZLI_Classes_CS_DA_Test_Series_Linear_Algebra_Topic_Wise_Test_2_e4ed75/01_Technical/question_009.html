@@ -1,0 +1,49 @@
+<div><div id="playerQText"><p>Consider the vectors $\mathbf{u}=\left[\begin{array}{l}1\\<br/>1\end{array}\right], \mathbf{v}=\left[\begin{array}{c}1\\<br/>c^{2}\end{array}\right], \mathbf{b}=\left[\begin{array}{l}1\\<br/>c\end{array}\right]$, where $c$ is a constant.<br/>Consider two statements.</p><ul><li>$\mathrm{S} 1: \;c=1$ is the ONLY possibility where $b$ is a linear combination of $u$ and $v$.</li><li>$\mathrm{S} 2:\; c=-1$ is the ONLY possibility where $b$ is NOT a linear combination of $u$ and $v$.</li></ul><p>Which of the following is/are true?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$\mathrm{S} 1$ is correct but $\mathrm{S} 2$ is incorrect</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$\mathrm{S} 1$ is incorrect but $\mathrm{S} 2$ is correct</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Both are correct</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Both are incorrect</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Selected solution <small>(score: 77)</small></h4><a name="380415"></a><div itemprop="text">To find out if $\mathbf{b}$ is a linear combination of $\mathbf{u}$ and $\mathbf{v}$ we have to check if there are numbers $x_{1}, x_{2}$, such that $x_{1} \mathbf{u}+x_{2} \mathbf{v}=\mathbf{b}$.<br/>
+We can check if this system of linear equations has a solution by looking at the echelon form of the augmented matrix $[\mathbf{u}, \mathbf{v} \mid \mathbf{b}]$.<br/>
+After Row operations on this matrix we obtain -<br/>
+$$<br/>
+[\mathbf{u}, \mathbf{v} \mid \mathbf{b}]=\left[\begin{array}{cc|c}<br/>
+1 &amp; 1 &amp; 1 \\<br/>
+1 &amp; c^{2} &amp; c<br/>
+\end{array}\right]\overset{-R 1+R 2}{\longrightarrow}\left[\begin{array}{cc|c}<br/>
+1 &amp; 1 &amp; 1 \\<br/>
+0 &amp; c^{2}-1 &amp; c-1<br/>
+\end{array}\right] .<br/>
+$$<br/>
+We know that solution will not exist if we have $[0,0 \mid$ NonZero $]$ as any row. Otherwise, solutions will always exist.<br/>
+<br/>
+We want $c^{2}-1$ to be zero and $c-1$ to be nonzero. This is possible only when $c=-1$.<br/>
+<br/>
+This means, that only at $c=-1$ the solution doesn't exist otherwise always exists.</div></section><section><h4>Source solution 2 <small>(score: 27)</small></h4><a name="384184"></a><div itemprop="text">Say $b$ is linear combination of $u$ and $v$ .So we can write ,<br/>
+<br/>
+$c_{1}u+c_{2}v=b$<br/>
+<br/>
+$c1\begin{pmatrix} 1\\ 1\\ \end{pmatrix}$+$c_{2}\begin{pmatrix} 1\\ c^{2}\\ \end{pmatrix}$=$\begin{pmatrix} 1\\ c\\ \end{pmatrix}$<br/>
+<br/>
+$\begin{pmatrix} c_{1}+c_{2}\\ c_{1}+c_{2}c^{2}\\ \end{pmatrix}$=$\begin{pmatrix} 1\\ c\\ \end{pmatrix}$<br/>
+<br/>
+So we can write ,<br/>
+<br/>
+$c_{1}+c_{2}=1$<br/>
+<br/>
+So ,$c_{1}=1-c_{2}$  --------------------------(1)<br/>
+<br/>
+$c_{1}+c_{2}c^{2}=c$-----------------(2)<br/>
+<br/>
+Putting (1) in (2) we get ,<br/>
+<br/>
+$1-c_{2}+c_{2}c^{2}=c$<br/>
+<br/>
+or,$1-c_{2}(1-c^{2})=c$<br/>
+<br/>
+or,$c_{2}=\frac{1}{1+c}$<br/>
+<br/>
+$c_{1}=\frac{c}{1+c}$<br/>
+<br/>
+So for any $c$ except $c=-1$ we can get coefficients such that $b$ is linearly combination of $u$ and $v$.<br/>
+<br/>
+So correct answer is (B) .</div></section><section><h4>Source solution 3 <small>(score: 0)</small></h4><a name="411187"></a><div itemprop="text">Counter example for First Part<br/>
+<br/>
+for c = 2<br/>
+<br/>
+b = (2/3)u + (1/3)v</div></section></div><p><a href="https://gateoverflow.in/380414" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

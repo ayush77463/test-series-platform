@@ -1,0 +1,19 @@
+<div><div id="playerQText"><p>Which of the following statements is/are correct?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><b>A.</b> Variable ordering has no effect on the complexity of inference algorithms.</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>B.</b> The optimal variable ordering minimizes the size of intermediate factors.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>C.</b> Junction tree construction is independent of variable ordering.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>D.</b> Identifying relevant variables before inference can reduce computation.</span></label></div><div class="psb-details"><p>(b, d)<br/>
+• Variable ordering has a major impact on inference complexity in algorithms like variable<br/>
+elimination and junction tree.<br/>
+A poor ordering can result in large intermediate factors, increasing time and space requirements.<br/>
+So, option (a) is incorrect.<br/>
+• The size of intermediate factors created during variable elimination depends on the variable<br/>
+elimination order.<br/>
+An optimal ordering minimizes these sizes, improving computational efficiency.<br/>
+This is key to keeping inference tractable in large graphs. So, option (b) is correct.<br/>
+• Junction Tree construction involves moralization and triangulation, which are affected by the<br/>
+elimination order.<br/>
+Different orderings can result in different tree widths, impacting the efficiency of message<br/>
+passing.<br/>
+So, variable ordering does influence junction tree construction. So, option (c) is incorrect.<br/>
+• If a variable is irrelevant (i.e., conditionally independent of the query given evidence), it<br/>
+doesn’t affect the result.<br/>
+Removing such variables reduces the number of nodes in the graph.<br/>
+This simplifies the model and saves computational effort during inference. So, option (d) is<br/>
+correct.</p></div></div>

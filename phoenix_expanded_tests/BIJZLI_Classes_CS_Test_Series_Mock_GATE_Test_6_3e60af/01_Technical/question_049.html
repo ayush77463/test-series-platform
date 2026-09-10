@@ -1,0 +1,19 @@
+<div><div id="playerQText"><p>Consider the following code and corresponding graph labeled with probabilities. For example, the Boolean expression $\textsf{if_condition}$ evaluates to true on one-half of the executions of that expression</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+do
+{
+    U;
+    if (if_condition)
+    {
+        V;
+        if (break_condition)
+            break;
+    }
+    else
+        W;
+    X;
+}   while (loop_condition);
+Y;</pre>
+<p style="text-align:center"><img alt="" height="236" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=1383151611056993554" width="206"/></p>
+<p>Similarly, the Boolean expression $\textsf{break_condition}$ evaluates to true with $\dfrac{1}{2}$ probability and $\textsf{loop_condition}$ evaluates to true with $\dfrac{2}{3}$ probability .</p>
+<p>What is the expected number of times that $\textsf{U}$ executes?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$0.5$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$1$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$1.5$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$2$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> D</p><p><a href="https://gateoverflow.in/396684" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

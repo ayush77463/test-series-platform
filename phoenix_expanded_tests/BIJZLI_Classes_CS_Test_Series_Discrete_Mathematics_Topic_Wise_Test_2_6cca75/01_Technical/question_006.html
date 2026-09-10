@@ -1,0 +1,42 @@
+<div><div id="playerQText">Let $\mathrm{A}=\{\mathrm{a}, \mathrm{b}, \mathrm{c}\}$. How many different binary relations are there over $\mathrm{A}$ that are partial orders?</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 47)</small></h4><a name="467561"></a><div itemprop="text"><p>I found the total number of possible Hasse diagram structures (i.e., partial orders) for 3 elements. It lists 5 distinct poset shapes and calculates how many ways each can be labeled with 3 elements, considering symmetry. For example, in structure 2 (a V-shape), although there are 6 total labelings, only 3 are distinct due to symmetry between the two upper elements. After accounting for such cases in all structures, the total number of distinct posets is <strong data-end="474" data-start="468">19</strong>.</p><p><br/><img alt="" height="500" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=15676158937357602245" width="352"/></p></div></section><section><h4>Source solution 2 <small>(score: 11)</small></h4><a name="469872"></a><div itemprop="text">For A={a,b,c} .<br/>
+<br/>
+RXR = {(a,a),(b,b),(c,c)}<br/>
+<br/>
+For partial order relation:<br/>
+<br/>
+1) Reflexive:<br/>
+<br/>
+R = {(a,a),(b,b),(c,c), _} (Fixed for any POR)<br/>
+<br/>
+2) AntiSymmetric: We can satisy Antisymmetry for POR as follows<br/>
+<br/>
+(a,b) or (b,a) or nothing = 3<br/>
+<br/>
+(b,c) or (c,b) or nothing = 3<br/>
+<br/>
+(a,c) or (c,a) or nothing = 3<br/>
+<br/>
+Total choices =3X3X3= 27<br/>
+<br/>
+3) Transitive: After adding antisymmetry we might have added invalid transitive cases so we need to remove those cases.<br/>
+<br/>
+(a,b) --- (b,c) --- (c,a) or nothing<br/>
+<br/>
+1  x   1   x   2 = 2<br/>
+<br/>
+similarly for (a,c) = 2 cases and (b,c) .= 2 cases<br/>
+<br/>
+Total invalid transitive cases = 2 x 2x 2 = 8<br/>
+<br/>
+Total POR possible = 27 -8 = 19.</div></section><section><h4>Source solution 3 <small>(score: 5)</small></h4><a name="466672"></a><div itemprop="text">Hint: It might be useful to draw some pictures.<br/>
+<br/>
+Create different cases &amp; count each case.</div></section><section><h4>Source solution 4 <small>(score: 5)</small></h4><a name="483996"></a><div itemprop="text"><blockquote><p>may be this is helpful for you</p><p><br/><img alt="......" height="1280" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=7878479210018251024" width="963"/></p></blockquote></div></section><section><h4>Source solution 5 <small>(score: 1)</small></h4><a name="467679"></a><div itemprop="text">With 3 elements, we can draw 5 non‑isomorphic Hasse diagrams:<br/>
+<br/>
+Diagram       arrangements of a,b,c<br/>
+No edges      1<br/>
+One edge      6<br/>
+V‑shape        3<br/>
+Λ‑shape        3<br/>
+Chain            6<br/>
+<br/>
+Total: 19</div></section><section><h4>Source solution 6 <small>(score: 1)</small></h4><a name="475569"></a><div itemprop="text"><p>This question is easy to understand like this ,<br/>Partial = Reflexive , antisymmetric , transitive .</p><hr/><p>A={a,b,c}<br/> \begin{bmatrix}<br/>(a,a) &amp;(a,b)  &amp;(a,c)  \\<br/>(b,a) &amp;(b,b)  &amp; (b,c) \\<br/> (c,a)&amp; (c,b) &amp;(c,c) <br/>\end{bmatrix}<br/>we want diagonal in all cases , now just see upper triangle and lower traiangle,<br/>3 elements we can get $2^3 $ subsets <br/>so $2^3 + 2^3 -1 +(cross triangle elements)$<br/>cross triangle elements $ (b,a)(b,c) , (b,a)(a,c)(b,c)$ and similarly for c,b total 4<br/>16-1+4=19<br/>answer.<br/><br/> </p></div></section></div><p><a href="https://gateoverflow.in/466671" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,12 @@
+<div><div id="playerQText"><p>What will be the output of the following C program?<br/> </p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">void update(int **q) {
+    *q = (int *)malloc(sizeof(int));
+    **q = 50;
+}
+int main() {
+    int *p = (int *)malloc(sizeof(int));
+    *p = 10;
+    update(&amp;p);
+    printf("%d\n", *p);
+    return 0;
+}
+</pre></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$10$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$50$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>The value depends on system architecture ($32$-bit vs $64$-bit)</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Program compiles but prints a garbage value</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><p><a href="https://gateoverflow.in/475350" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

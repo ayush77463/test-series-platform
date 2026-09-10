@@ -1,0 +1,33 @@
+<div><div id="playerQText"><p>A Boolean function $f(A, B, C, D) = \prod  (1,5,12,15)$ is to be implemented using an $8 \times 1$ multiplexer ($A$ is $MSB$). The inputs $ABC$ are connected to the select inputs $S_{2} S_{1} S_{0}$ of the multiplexer respectively.</p><p style="text-align:center"><img alt="" height="283" src="http://ee.gateoverflow.in//?qa=blob&amp;qa_blobid=16061961923932784370" width="403"/></p><p>Which one of the following options gives the correct inputs to pins $0,1,2,3,4,5,6,7$ in order?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$D, 0, D, 0, 0, 0, \overline{D}, D$ </p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$\overline{D}, 1, \overline{D}, 1, 1, 1, D, \overline{D}$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$D, 1, D, 1, 1, 1, \overline{D}, D$ </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\overline{D}, 0, \overline{D}, 0, 0, 0,D, \overline{D}$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Selected solution <small>(score: 18)</small></h4><a name="413178"></a><div itemprop="text">We know that the general equation for the output($Z$) of an $8 \times 1 \ Mux$ is<br/>
+<br/>
+\[ \large Z = \sum_{k=0}^{7} m_kI_k  \]<br/>
+<br/>
+where $m_k$ is the minterm of the $3$ select variables (here $A, B, C$) and $I_k$ is the corresponding data input.<br/>
+<br/>
+$\begin{align*}<br/>
+f(A,B,C,D) &amp;= \prod (1,5,12,15) \\<br/>
+\\ &amp;= \sum(0,2,3,4,6,7,8,9,10,11,13,14) = \sum_{k=0}^{7} m_kI_k \\<br/>
+\\ &amp;= \sum(\underbrace{\mathbf{000}0}_{\underset{\LARGE{I_0 = \bar D}}{\large{m_0\bar D}}},<br/>
+\underbrace{\mathbf{001}0, \mathbf{001}1}_{\underset{\LARGE{I_1 = 1}}{\large{m_1(\bar D+D)}}},<br/>
+\underbrace{\mathbf{010}0}_{\underset{\LARGE{I_2 = \bar D}}{\large{m_2\bar D}}},<br/>
+\underbrace{\mathbf{011}0, \mathbf{011}1}_{\underset{\LARGE{I_3 = 1}}{\large{m_3(\bar D+D)}}},<br/>
+\underbrace{\mathbf{100}0, \mathbf{100}1}_{\underset{\LARGE{I_4 = 1}}{\large{m_4(\bar D+D)}}},<br/>
+\underbrace{\mathbf{101}0, \mathbf{101}1}_{\underset{\LARGE{I_5 = 1}}{\large{m_5(\bar D+D)}}},<br/>
+\underbrace{\mathbf{110}1}_{\underset{\LARGE{I_6 = D}}{\large{m_6 D}}},<br/>
+\underbrace{\mathbf{111}0}_{\underset{\LARGE{I_7 = \bar D}}{\large{m_7\bar D}}}) \\<br/>
+<br/>
+\end{align*}$<br/>
+<br/>
+$\therefore Ans\ - B.$<br/>
+<br/>
+Here the shorter way would be to directly find out the four pins for which output of $f$ will depend on $D$ by the $CPOS$ form given, since there are only four inputs for which $f$ is $0$.</div></section><section><h4>Source solution 2 <small>(score: 26)</small></h4><a name="413468"></a><div itemprop="text"><p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=17813821377476497771"/></p>
+<p>So Ans is option B</p>
+<p> </p></div></section><section><h4>Source solution 3 <small>(score: 3)</small></h4><a name="413095"></a><div itemprop="text"><p>Given boolean function $f(A,B,C,D)= \Pi(1,5,12,15)$ this is for maxterms.</p>
+<p>So, let’s see the function in different manner.</p>
+<p>$\therefore$ The function for minterms will be $f(A,B,C,D)=\sum(0,2,3,4,6,7,8,9,10,11,13,14)$</p>
+<p>So, w.r.t. $A,B,C,D$ it will be:</p>
+<p>$\overline{A}\;\overline{B}\;\overline{C}\;\overline{D}+\overline{A}\;\overline{B}C\overline{D}+\overline{A}\;\overline{B}CD+\overline{A}B\;\overline{C}\;\overline{D}+\;\overline{A}\;B\;C\;\overline{D}+\overline{A}\;B\;C\;D+A\;\overline{B}\;\overline{C}\;\overline{D}+A\;\overline{B}\;\overline{C}\;D+A\overline{B}C\overline{D}+A\overline{B}\;CD+AB\overline{C}D+ABC\overline{D}$</p>
+<p>$=\overline{A}\;\overline{B}\;\overline{C}\;\overline{D}+\;\overline{A}\;\overline{B}C+\overline{A}B\;\overline{C}\;\overline{D}+\overline{A}BC+A\overline{B}\;\overline{C}+A\overline{B}C+AB\;\overline{C}D+ABC\overline{D}$</p>
+<p>If the input pins $0,1,2,3,4,5,6,7$ have $\overline{D},1,\overline{D},1,1,1,D,\overline{D}$ as inputs then we will get above expression.</p>
+<p style="text-align:center"><img alt="" height="321" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=8262393275399588423" width="498"/></p>
+<p>$\color{Green}Ans: B$</p></div></section></div><p><a href="https://gateoverflow.in/412952" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

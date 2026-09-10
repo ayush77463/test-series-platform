@@ -1,0 +1,22 @@
+<div><div id="playerQText"><p>Consider a hard disk that has $500$ GB of hard disk space. It has the following performance characteristics:</p><ul><li>$5000$ RPM rotation rate<br/> </li><li>$200$ cylinders, numbered from $1$ to $200$<br/> </li><li>Takes $1 + (\tau/20)$ milliseconds to move heads across $\tau$ cylinders (e.g., from $i$ to $i+\tau$)<br/> </li><li>A constant transfer rate of $100$ MB/s on all tracks</li></ul><p>Calculate the average time taken to read a $1$ MB block from the hard disk. Assume that, for an average read, the head travels half the cylinders and half a revolution.</p></div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 0)</small></h4><a name="534961"></a><div itemprop="text">$1+((200 / 2) / 20)=6 \mathrm{~ms}$ to move to the right cylinder<br/>
+<br/>
+$(0.5 \mathrm{rev} / 5000 \mathrm{rev}) * 60000 \mathrm{~ms}=6 \mathrm{~ms}$ to move to right track<br/>
+<br/>
+$1 / 100$ seconds to read $1 \mathrm{MB}=10 \mathrm{~ms}$<br/>
+<br/>
+Total: $22$ ms</div></section><section><h4>Source solution 2 <small>(score: 0)</small></h4><a name="535754"></a><div itemprop="text">As Written:<br/>
+<br/>
+Assume that,<br/>
+For an average read, the head travels half the cylinders and half a revolution.<br/>
+<br/>
+so,<br/>
+<br/>
+1. We need to travel across 100 cylinders =&gt; 1+100/20 msec = 1+5 = 6 msec.<br/>
+<br/>
+2. 1 full rotation time = (60000/5000) msec =&gt; 12 msec (as given 5000 rpm)<br/>
+<br/>
+but here is the requirement of half rotation =&gt; 6 ms<br/>
+<br/>
+3. Now we have reached the exact location and need to transfer 1 MB, so transfer time = 1 MB/100 MBps =&gt; 1/100 sec =&gt; 10 msec.<br/>
+<br/>
+Total time = 6 + 6 + 10 =&gt; 22 ms</div></section><section><h4>Source solution 3 <small>(score: 0)</small></h4><a name="536132"></a><div itemprop="text"><p data-path-to-node="0,0,0"><b data-index-in-node="0" data-path-to-node="0,0,0">Average Seek Time ($\text{Time}_{\text{seek}}$):</b></p><blockquote><p data-path-to-node="0,0,0"> Assume that, for an average read, the head travels half the cylinders</p></blockquote><p data-path-to-node="0,0,1,0,0">Average cylinders traveled ($\tau$) = $\frac{200}{2} = 100 \text{ cylinders}$</p><p data-path-to-node="0,0,1,1,0">$\text{Time}_{\text{seek}} = 1 + \left(\frac{100}{20}\right) = 1 + 5 = 6 \text{ ms}$</p><p data-path-to-node="0,1,0"><b data-index-in-node="0" data-path-to-node="0,1,0">Average Rotational Latency ($\text{Time}_{\text{rot}}$):</b></p><p data-path-to-node="0,1,1,0,0">$5000 \text{ revolutions} \rightarrow 1 \text{ min } (60 \text{ sec})$</p><p data-path-to-node="0,1,1,1,0">$1 \text{ revolution} = \frac{60 \text{ sec}}{5000} = 0.012 \text{ sec} = 12 \text{ ms}$</p><blockquote><p data-path-to-node="0,1,1,1,0"> Assume that, for an average read, the head travels half the revolution</p></blockquote><p data-path-to-node="0,1,1,2,0">$\text{Time}_{\text{rot}} = \text{Half a revolution} = \frac{12 \text{ ms}}{2} = 6 \text{ ms}$</p><p data-path-to-node="0,2,0"><b data-index-in-node="0" data-path-to-node="0,2,0">Data Transfer Time ($\text{Time}_{\text{trans}}$):</b></p><p data-path-to-node="0,2,1,0,0">$100 \text{ MB} \rightarrow 1 \text{ sec } (1000 \text{ ms})$</p><p data-path-to-node="0,2,1,1,0">$1 \text{ MB} = \frac{1000 \text{ ms}}{100} = 10 \text{ ms}$</p><p data-path-to-node="0,3,0"><b data-index-in-node="0" data-path-to-node="0,3,0">Total Average Access Time:</b></p><p>$$\text{Total Time} = \text{Time}_{\text{seek}} + \text{Time}_{\text{rot}} + \text{Time}_{\text{trans}}$$</p><p>$$\text{Total Time} = 6 \text{ ms} + 6 \text{ ms} + 10 \text{ ms} = \mathbf{22 \text{ ms}}$$</p></div></section></div><p><a href="https://gateoverflow.in/534960" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

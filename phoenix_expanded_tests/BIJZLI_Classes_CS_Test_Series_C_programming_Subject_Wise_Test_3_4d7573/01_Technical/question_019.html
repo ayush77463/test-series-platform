@@ -1,0 +1,11 @@
+<div><div id="playerQText"><p>Consider the following two blocks of code, which are contained in separate files:</p><p><strong>main.c </strong></p><pre class="prettyprint linenums lang-" data-pbcklang="" data-pbcktabsize="">
+void foo(); 
+
+int i = 0;
+int main() {
+    foo();
+    return 0;
+}</pre><p><strong>foo.c </strong></p><pre class="prettyprint linenums lang-" data-pbcklang="" data-pbcktabsize="">int i = 1;
+void foo() {
+    printf("%d", i);
+}</pre><p>What will happen when you attempt to compile, link, and run this code?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>It will fail to compile.<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>It will fail to link.<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>It will print "$0$".<br/></p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>It will print "$1$".</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> D</p><p><a href="https://gateoverflow.in/476685" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,20 @@
+<div><div id="playerQText"><p><img alt="" src="https://cms-cdn.classplus.co/parserImages/f4a00d8e-9bf5-4909-829d-833f8bd48ee0.png"/></p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>a</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>b</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>c</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>d</p></span></label></div><div class="psb-details"><p> Answer: (b), (c) and (d).</p>
+<p>Solution:</p>
+<p>First classify the transactions with respect to the checkpoint at t₁ and the crash at t₂:</p>
+<p>• T1: started and committed before the checkpoint.</p>
+<p>• T3: started before t₁, committed after t₁ but before t₂.</p>
+<p>• T2: started after t₁, committed before t₂.</p>
+<p>• T4, T5: not committed when the crash occurs at t₂.</p>
+<p>With immediate database modification and a simple checkpointing protocol:</p>
+<p>• Transactions committed before the checkpoint (T1) neither need UNDO nor REDO.</p>
+<p>• Transactions committed after the checkpoint but before the crash (T2, T3) must be REDO-ne to ensure their effects are on disk. REDO is done by scanning the log forward.</p>
+<p>• Transactions active at the time of crash (T4, T5) must be UNDO-ne, scanning the log backward.</p>
+<p>• The typical order is UNDO first, then REDO, not the other way around.</p>
+<p>Now check the options:</p>
+<p>(a) T1, T2, T3 redone in the forward direction – wrong transactions list (T1 is not redone).</p>
+<p>(b) T4, T5 undone in the forward direction – correct.</p>
+<p>(c) First UNDO then REDO – correct.</p>
+<p>(d) Transactions committed before the checkpoint (T1) neither need UNDO nor REDO – correct.</p>
+<p>So, the correct statement is:</p>
+<p>(b), (c) and (d).</p>
+<p></p></div></div>

@@ -1,0 +1,21 @@
+<div><div id="playerQText"><p>Consider the following schedule:<br/>
+$$\begin{array}{|c|c|}<br/>
+\hline \text{T}_1 &amp; \text{T}_2 \\<br/>
+\hline \operatorname{Read}(\mathrm{A}) &amp; \\<br/>
+\hline \text{Read(B)} &amp; \\<br/>
+\hline &amp; \operatorname{Read}(\mathrm{A}) \\<br/>
+\hline &amp; \operatorname{Read}(\mathrm{B}) \\<br/>
+\hline \mathrm{A}=\mathrm{A}+\mathrm{B} &amp; \\<br/>
+\hline &amp; \mathrm{c}=\operatorname{MIN}(\mathrm{A}, \mathrm{B}) \\<br/>
+\hline &amp; \mathrm{d}=\operatorname{MAX}(\mathrm{A}, \mathrm{B}) \\<br/>
+\hline \mathrm{B}=\mathrm{A}-\mathrm{B} &amp; \\<br/>
+\hline \mathrm{A}=\mathrm{A}-\mathrm{B} &amp; \\<br/>
+\hline &amp; \mathrm{A}=\mathrm{c} \\<br/>
+\hline &amp; \mathrm{B}=\mathrm{d} \\<br/>
+\hline \text{Write} (\mathrm{A}) &amp; \\<br/>
+\hline &amp; \text{Write} (\mathrm{A}) \\<br/>
+\hline \text{Write} (\mathrm{B}) &amp; \\<br/>
+\hline &amp; \text{Write(B)} \\<br/>
+\hline<br/>
+\end{array}$$<br/>
+Which of the following describes this schedule?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>Serializable but not view serializable</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>View serializable but not conflict serializable</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Conflict serializable</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>None</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><p><a href="https://gateoverflow.in/394527" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

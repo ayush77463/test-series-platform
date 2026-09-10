@@ -1,0 +1,10 @@
+<div><div id="playerQText"><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+int findHeight(aNode) {
+    if (aNode == null)
+    //Line1
+    int lefth = findHeight(aNode → left);
+    int righth = findHeight(aNode → right);
+    if (lefth &gt; righth) return lefth + 1;
+    else return righth + 1;
+}</pre>
+<p>Which of the following should replace the $\textsf{Line1}$ to find the height of the subtree for the given node?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>return $-1$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>return $0$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>return $1$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>return $\textsf{max(findHeight(aNode → left), findHeight(aNode → right))}$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><p><a href="https://gateoverflow.in/383527" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

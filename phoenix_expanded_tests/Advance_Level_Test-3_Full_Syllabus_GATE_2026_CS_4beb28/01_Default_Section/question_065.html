@@ -1,0 +1,9 @@
+<div><div id="playerQText"><p>Consider the following grammar and semantic rules: A → X Y Z<br/>
+X.val = f(A.in)<br/>
+Y.val = g(X.val)<br/>
+Z.val = h(Y.val)<br/>
+A.out = k(Z.val) and A → M N<br/>
+M.in = N.out Which of the following statements is TRUE?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><b>A.</b> Both productions are S-attributed</span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>B.</b> Both productions are L-attributed but not S-attributed</span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><b>C.</b> First production is L-attributed, second violates the L-attributed rule</span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>D.</b> First production is S-attributed, second is L-attributed</span></label></div><div class="psb-details"><p>(c)<br/>
+• In the first production, each attribute depends only on the parent or left siblings — this is<br/>
+L-attributed.<br/>
+• In the second, M.in = N.out depends on the right sibling (N), violating L-attributed definition.</p></div></div>

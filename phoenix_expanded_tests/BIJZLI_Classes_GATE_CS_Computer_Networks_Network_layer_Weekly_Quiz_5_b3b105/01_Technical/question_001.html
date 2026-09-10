@@ -1,0 +1,7 @@
+<div><div id="playerQText"><p>What happens when a source sends an IP packet larger than the MTU of a router along the path and the DF (Don't Fragment) bit is set?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>The packet is silently dropped<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>The packet is fragmented by the router<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>The destination host discards the packet<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>An ICMP error message is sent back to the source</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 3)</small></h4><a name="484849"></a><div itemprop="text">A. False  (It will be true in some cases, for example when there is an Error in Header Checksum, in that case packet will be dropped silently).<br/>
+<br/>
+B. False  (Its not possible since DF is set)<br/>
+<br/>
+C. False  (Router will Drop the packet bcoz DF=1 so fragments even cant reach to the Destination).<br/>
+<br/>
+D. True (ICMP Error message is send back to the source and again the complete Packet will be Retransmitted by the source)</div></section></div><p><a href="https://gateoverflow.in/479646" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

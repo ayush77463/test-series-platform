@@ -1,0 +1,15 @@
+<div><div id="playerQText"><p><span id="docs-internal-guid-bb985802-7fff-dca7-8527-c745e0c2419c" style="font-size:11pt;font-family:Arial,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">A queue of int is implemented using a circular array as the following class:</span><br/><span style="font-size:11pt;font-family:Arial,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">Fill up the missing codes in the IsEmpty and IsFull operations of the Queue. q-&gt;front and q-&gt;rear both have been initialized to $-1.$</span></p><p> </p><pre class="prettyprint linenums lang-python" data-pbcklang="python" data-pbcktabsize="4">class Queue: 
+        def __init__(self): 
+                self.SIZE = 20 
+                self.data = [None] * self.SIZE 
+                self.front = -1
+                self.rear = -1 
+
+
+        def is_empty(self): 
+                      # Line X 
+
+
+        def is_full(self): 
+                     # Line Y return 
+</pre></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><pre class="prettyprint linenums lang-python" data-pbcklang="python" data-pbcktabsize="4">Line X is return self.front == self.rear</pre></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><pre class="prettyprint linenums lang-python" data-pbcklang="python" data-pbcktabsize="4">Line X is return self.front == -1</pre></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><pre class="prettyprint linenums lang-python" data-pbcklang="python" data-pbcktabsize="4">Line X is return self.rear == -1</pre></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><pre class="prettyprint linenums lang-python" data-pbcklang="python" data-pbcktabsize="4">Line Y is return (self.rear + 1) % self.SIZE == self.front</pre></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 3)</small></h4><a name="435113"></a><div itemprop="text">Condition written in option A is also true when the queue has just one element.</div></section></div><p><a href="https://gateoverflow.in/435085" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

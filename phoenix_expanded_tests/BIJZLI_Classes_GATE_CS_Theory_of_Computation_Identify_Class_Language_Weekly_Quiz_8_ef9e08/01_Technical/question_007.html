@@ -1,0 +1,71 @@
+<div><div id="playerQText"><p>Which of the following languages over the alphabet $\Sigma = \{0,1\}$ is/are <strong>regular</strong>?<br/><em>(Select all that apply)</em></p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\{x \mid x \in (0+1)^*, \text{ number of}$  "$01$"$\text{s in } x = \text{number of }$ "$10$"$\text{s in } x\}$<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$L^*$ where $L = \{0^{i^2} \mid i \ge 1\}$<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\{wxx^Ry \mid w,x,y \in (0+1)^+\}$, where $x^R$ is the string $x$ reversed<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\{x \mid x \in (0+1)^*, x \ne x^R\}$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 2)</small></h4><a name="532138"></a><div itemprop="text"><p><strong>A is regular.</strong><br/>In any binary string, the number of $01$ transitions equals the number of $10$ transitions exactly when the first and last symbols are the same. That condition is regular.<br/><br/><br/><strong>B is regular.</strong><br/>$L = \{0^{i^2} \mid i \ge 1\}$ contains $0^1 = 0$. So $L^* = 0^*$, which is regular.<br/><br/><br/><strong>C is regular.</strong><br/>Since $x$ can be any nonempty string, taking $x$ of length $1$ means $xx^R$ is either $00$ or $11$. So the language is essentially strings containing an internal $00$ or $11$, with at least one symbol before and after. This is regular.<br/><br/><br/><strong>D is not regular.</strong><br/>$\{x \mid x \ne x^R\}$ is the set of non-palindromes. If this were regular, then its complement, the set of palindromes, would also be regular. But palindromes over $\{0,1\}$ are not regular.</p></div></section><section><h4>Source solution 2 <small>(score: 0)</small></h4><a name="535028"></a><div itemprop="text">\[<br/>
+A=\{x \mid \#01(x)=\#10(x)\}.<br/>
+\]<br/>
+A.<br/>
+<br/>
+For any binary string,<br/>
+<br/>
+\[<br/>
+\#01(x)-\#10(x)=<br/>
+\begin{cases}<br/>
+1, &amp; \text{if } x \text{ starts with }0\text{ and ends with }1,\\<br/>
+-1, &amp; \text{if } x \text{ starts with }1\text{ and ends with }0,\\<br/>
+0, &amp; \text{otherwise}.<br/>
+\end{cases}<br/>
+\]<br/>
+<br/>
+Therefore, \(\#01(x)=\#10(x)\) if and only if the first and last symbols are the same (or \(|x|&lt;2\)). A DFA can recognize this language. Hence, \(A\) is regular.<br/>
+<br/>
+B.<br/>
+<br/>
+\[<br/>
+L=\{0^{2^i}\mid i\ge 1\}.<br/>
+\]<br/>
+<br/>
+Although \(L\) is not regular, we are asked about \(L^*\).<br/>
+<br/>
+Since \(2=2^1\in L\), every even length can be expressed as a sum of powers of \(2\). Thus,<br/>
+<br/>
+\[<br/>
+L^*=\{0^{2k}\mid k\ge 0\}=(00)^*.<br/>
+\]<br/>
+<br/>
+Hence, \(B\) is regular.<br/>
+<br/>
+C.<br/>
+<br/>
+\[<br/>
+C=\{wxx^Ry \mid w,x,y\in (0+1)^+\}.<br/>
+\]<br/>
+<br/>
+Choose \(x\) to be a single symbol. Then \(x^R=x\), and so<br/>
+<br/>
+\[<br/>
+xx^R=00 \quad \text{or} \quad 11.<br/>
+\]<br/>
+<br/>
+The strings \(w\) and \(y\) can contain the remaining symbols before and after this pair. Therefore, every binary string of length at least \(4\) can be written in the required form.<br/>
+<br/>
+Hence,<br/>
+<br/>
+\[<br/>
+C=\{z\in\{0,1\}^* \mid |z|\ge 4\}.<br/>
+\]<br/>
+<br/>
+This language is regular. Therefore, \(C\) is regular.<br/>
+<br/>
+D.<br/>
+<br/>
+\[<br/>
+D=\{x \mid x\neq x^R\}.<br/>
+\]<br/>
+<br/>
+This is the complement of the language of palindromes.<br/>
+<br/>
+The language of palindromes over \(\{0,1\}\) is not regular. If \(D\) were regular, then its complement would also be regular, which is a contradiction.<br/>
+<br/>
+Therefore, \(D\) is not regular.<br/>
+<br/>
+\[<br/>
+\boxed{\text{A, B, and C are regular, while D is not regular.}}<br/>
+\]</div></section></div><p><a href="https://gateoverflow.in/532137" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

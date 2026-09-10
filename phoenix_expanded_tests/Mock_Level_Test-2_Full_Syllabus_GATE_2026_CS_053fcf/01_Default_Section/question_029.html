@@ -1,0 +1,11 @@
+<div><div id="playerQText"><p>Consider the relation:<br/>
+Exam(eid, marks)<br/>
+Assume that marks take not null integers only. Also, marks takes distinct values and the number<br/>
+of tuples are odd.<br/>
+Select marks from Exam E where (select Count(*) from Exam where marks &lt; E.marks) = (select<br/>
+Count(*) from Exam where marks &gt; E.marks)<br/>
+What does the above SQL query print?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><b>A.</b> Mean of the marks</span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><b>B.</b> Median of the marks</span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>C.</b> Mode of the marks</span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>D.</b> Average of the marks</span></label></div><div class="psb-details"><p>(b)<br/>
+First subquery is counting marks which are less than E.marks, second one is counting which are<br/>
+greater than E.marks. If both of these are equal, then it means that this value of E.marks lies<br/>
+exactly in the middle. It is given that the number of tuples is odd, so there will be exactly one<br/>
+middle. And the value of the marks is unique. So, we will get the median.</p></div></div>

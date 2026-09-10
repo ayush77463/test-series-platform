@@ -1,0 +1,11 @@
+<div><div id="playerQText"><p>Consider two languages, $L_1$ and $L_2$, containing encodings of Turing machines:<br/>$$<br/>\begin{aligned}<br/>L_1 &amp;= \{\langle M\rangle \mid M \text{ halts on a blank tape within at most 20 steps}\} \\<br/>L_2 &amp;= \{\langle M\rangle \mid \forall w\in\Sigma^{*},\, M \text{ halts on input } w \text{ within at most 20 steps}\}<br/>\end{aligned}<br/>$$<br/>Which of the following is correct regarding the decidability of language $L_1$ and language $L_2$?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>Both $L_{1}$ and $L_{2}$ are decidable.<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$L_{1}$ is decidable, but $L_{2}$ is undecidable.<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$L_{1}$ is undecidable, but $L_{2}$ is decidable.<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Neither $L_{1}$ nor $L_{2}$ is decidable.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 2)</small></h4><a name="531157"></a><div itemprop="text">ALL Step Based GATE PYQs of Turing Machines: <a href="https://youtu.be/tOgk0g5Xv1Q" rel="nofollow" target="_blank">https://youtu.be/tOgk0g5Xv1Q</a> <br/>
+<br/>
+<br/>
+$L_1$ is decidable. We can build a TM that decides it; this machine will take in an input TM, and simulate it on a blank tape for 20 transitions, and check if it halts. If it does, it accepts, else it rejects.<br/>
+<br/>
+<br/>
+<br/>
+$L_2$ is also decidable. Deciding whether a TM halts in 20 steps on all inputs first seems hard because one has to go through all inputs, which is an infinite set. However, note that a TM in 20 steps can read only the first 20 symbols of the input; hence testing whether the TM accepts all strings of length at most 20 in 20 steps is equivalent.<br/>
+<br/>
+<br/>
+We can build a TM that simulates an input TM on all these inputs for 20 steps.</div></section></div><p><a href="https://gateoverflow.in/531156" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,68 @@
+<div><div id="playerQText">An IP router uses longest prefix matching and has the following forwarding table:<br/>
+<br/>
+$$<br/>
+\begin{array}{l}<br/>
+ \\<br/>
+\begin{array}{|c|c|}<br/>
+\hline<br/>
+\text{Prefix} &amp; \text{Interface} \\<br/>
+\hline<br/>
+128.2.0.0/24 &amp; \text{Interface 1} \\<br/>
+128.2.1.0/24 &amp; \text{Interface 2} \\<br/>
+128.2.2.0/24 &amp; \text{Interface 2} \\<br/>
+128.2.3.0/24 &amp; \text{Interface 3} \\<br/>
+\hline<br/>
+\end{array} \\<br/>
+\\<br/>
+\text{The router can only store $3$ prefix entries.} \\<br/>
+\text{Which of the following options gives a functionally equivalent forwarding table?} \\<br/>
+\\<br/>
+\text{A.} \\<br/>
+\begin{array}{|c|c|}<br/>
+\hline<br/>
+\text{Prefix} &amp; \text{Interface} \\<br/>
+\hline<br/>
+128.2.0.0/24 &amp; \text{Interface 1} \\<br/>
+128.2.1.0/23 &amp; \text{Interface 2} \\<br/>
+128.2.3.0/24 &amp; \text{Interface 3} \\<br/>
+\hline<br/>
+\end{array} \\<br/>
+\\<br/>
+\text{B.} \\<br/>
+\begin{array}{|c|c|}<br/>
+\hline<br/>
+\text{Prefix} &amp; \text{Interface} \\<br/>
+\hline<br/>
+128.2.0.0/24 &amp; \text{Interface 1} \\<br/>
+128.2.1.0/24 &amp; \text{Interface 2} \\<br/>
+128.2.2.0/24 &amp; \text{Interface 2} \\<br/>
+\hline<br/>
+\end{array} \\<br/>
+\\<br/>
+\text{C.} \\<br/>
+\begin{array}{|c|c|}<br/>
+\hline<br/>
+\text{Prefix} &amp; \text{Interface} \\<br/>
+\hline<br/>
+128.2.0.0/22 &amp; \text{Interface 2} \\<br/>
+128.2.0.0/24 &amp; \text{Interface 1} \\<br/>
+128.2.3.0/24 &amp; \text{Interface 3} \\<br/>
+\hline<br/>
+\end{array} \\<br/>
+\\<br/>
+\text{D.} \\<br/>
+\begin{array}{|c|c|}<br/>
+\hline<br/>
+\text{Prefix} &amp; \text{Interface} \\<br/>
+\hline<br/>
+128.2.0.0/22 &amp; \text{Interface 1} \\<br/>
+128.2.1.0/24 &amp; \text{Interface 2} \\<br/>
+128.2.3.0/24 &amp; \text{Interface 3} \\<br/>
+\hline<br/>
+\end{array}<br/>
+\end{array}<br/>
+$$</div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>Option A</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Option B</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>Option C</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Option D</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 3)</small></h4><a name="479625"></a><div itemprop="text">$128.2.0.0/22$ covers the range $128.2.0.0 - 128.2.3.255$, so it broadly defaults to Interface 2.<br/>
+<br/>
+More specific entries like $/24$ for $128.2.0.0$ and $128.2.3.0$ override it using longest prefix match.<br/>
+<br/>
+Thus, routing behavior remains consistent with the original $4$-entry table.</div></section><section><h4>Source solution 2 <small>(score: 1)</small></h4><a name="500349"></a><div itemprop="text"><p data-path-to-node="0">Based on the principles of <b>Longest Prefix Matching</b>, here is the step-by-step solution to find the functionally equivalent forwarding table.</p><p data-path-to-node="1"> </p><h3><b>Analysis of the Original Table</b></h3><p> </p><p data-path-to-node="2">The router has four contiguous Class C (/24) subnets:</p><ol data-path-to-node="3" start="1"><li><p data-path-to-node="3,0,0"><b><code>128.2.0.0/24</code></b> $\rightarrow$ <b>Interface 1</b></p></li><li><p data-path-to-node="3,1,0"><b><code>128.2.1.0/24</code></b> $\rightarrow$ <b>Interface 2</b></p></li><li><p data-path-to-node="3,2,0"><b><code>128.2.2.0/24</code></b> $\rightarrow$ <b>Interface 2</b></p></li><li><p data-path-to-node="3,3,0"><b><code>128.2.3.0/24</code></b> $\rightarrow$ <b>Interface 3</b></p></li></ol><p data-path-to-node="4">We need to compress this into <b>3 entries</b>. The standard way to do this is to create a "default" aggregate route that covers all four subnets and points to the most common interface, then add specific entries for the exceptions.</p><p data-path-to-node="5"> </p><h3><b>Aggregation Strategy</b></h3><p> </p><ol data-path-to-node="6" start="1"><li><p>Identify the Supernet:</p><p>The four subnets 0.0, 1.0, 2.0, and 3.0 can be aggregated into a single /22 block: 128.2.0.0/22. This block covers the range 128.2.0.0 to 128.2.3.255.</p></li><li><p>Identify the "Majority" Interface:</p><p>Interface 2 is the destination for two of the subnets (1.0 and 2.0). This makes it the best candidate for the aggregate route.</p><ul data-path-to-node="6,1,1"><li><p data-path-to-node="6,1,1,0,0"><b>Proposed Rule 1:</b> <code>128.2.0.0/22</code> $\rightarrow$ <b>Interface 2</b></p></li></ul></li><li><p>Identify Exceptions:</p><p>Now we need to add specific rules for the subnets that should not go to Interface 2.</p><ul data-path-to-node="6,2,1"><li><p data-path-to-node="6,2,1,0,0">Subnet <code>0.0</code> needs to go to Interface 1.</p><ul data-path-to-node="6,2,1,0,1"><li><p data-path-to-node="6,2,1,0,1,0,0"><b>Proposed Rule 2:</b> <code>128.2.0.0/24</code> $\rightarrow$ <b>Interface 1</b></p></li></ul></li><li><p data-path-to-node="6,2,1,1,0">Subnet <code>3.0</code> needs to go to Interface 3.</p><ul data-path-to-node="6,2,1,1,1"><li><p data-path-to-node="6,2,1,1,1,0,0"><b>Proposed Rule 3:</b> <code>128.2.3.0/24</code> $\rightarrow$ <b>Interface 3</b></p></li></ul></li></ul></li></ol><p data-path-to-node="7"> </p><h3><b>Verification of Option C</b></h3><p> </p><p data-path-to-node="8">Let's test Option C against our requirements using <b>Longest Prefix Match</b>:</p><ul data-path-to-node="9"><li><p data-path-to-node="9,0,0"><b>Packet to <code>128.2.0.x</code>:</b></p><ul data-path-to-node="9,0,1"><li><p data-path-to-node="9,0,1,0,0">Matches <code>128.2.0.0/22</code> (Interface 2).</p></li><li><p data-path-to-node="9,0,1,1,0">Matches <code>128.2.0.0/24</code> (Interface 1).</p></li><li><p data-path-to-node="9,0,1,2,0"><b>Result:</b> Longest match is <b>/24</b>. Goes to <b>Interface 1</b>. (Correct)</p></li></ul></li><li><p data-path-to-node="9,1,0"><b>Packet to <code>128.2.1.x</code>:</b></p><ul data-path-to-node="9,1,1"><li><p data-path-to-node="9,1,1,0,0">Matches <code>128.2.0.0/22</code> (Interface 2).</p></li><li><p data-path-to-node="9,1,1,1,0">Does not match any specific /24 entry.</p></li><li><p data-path-to-node="9,1,1,2,0"><b>Result:</b> Goes to <b>Interface 2</b>. (Correct)</p></li></ul></li><li><p data-path-to-node="9,2,0"><b>Packet to <code>128.2.2.x</code>:</b></p><ul data-path-to-node="9,2,1"><li><p data-path-to-node="9,2,1,0,0">Matches <code>128.2.0.0/22</code> (Interface 2).</p></li><li><p data-path-to-node="9,2,1,1,0">Does not match any specific /24 entry.</p></li><li><p data-path-to-node="9,2,1,2,0"><b>Result:</b> Goes to <b>Interface 2</b>. (Correct)</p></li></ul></li><li><p data-path-to-node="9,3,0"><b>Packet to <code>128.2.3.x</code>:</b></p><ul data-path-to-node="9,3,1"><li><p data-path-to-node="9,3,1,0,0">Matches <code>128.2.0.0/22</code> (Interface 2).</p></li><li><p data-path-to-node="9,3,1,1,0">Matches <code>128.2.3.0/24</code> (Interface 3).</p></li><li><p data-path-to-node="9,3,1,2,0"><b>Result:</b> Longest match is <b>/24</b>. Goes to <b>Interface 3</b>. (Correct)</p></li></ul></li></ul><p data-path-to-node="10"> </p><h3><b>Why other options fail:</b></h3><p> </p><ul data-path-to-node="11"><li><p data-path-to-node="11,0,0"><b>A:</b> The entry <code>128.2.1.0/23</code> is problematic. In CIDR, a /23 block starting at <code>.1</code> is invalid (it would start at <code>.0</code>). Even if interpreted loosely, this table structure doesn't correctly cover the <code>2.0</code> subnet or misdirects others.</p></li><li><p data-path-to-node="11,1,0"><b>B:</b> This table is missing an entry for the <code>128.2.3.0</code> subnet entirely. Packets for <code>3.0</code> would be dropped.</p></li><li><p data-path-to-node="11,2,0"><b>D:</b> The aggregate route points to <b>Interface 1</b>. This means <code>128.2.2.0</code> (which has no specific entry) would default to Interface 1, which is <b>incorrect</b> (it should go to Interface 2).</p></li></ul><p data-path-to-node="12"> </p><h3><b>Correct Answer</b></h3><p> </p><p data-path-to-node="13"><b>Option C</b></p></div></section></div><p><a href="https://gateoverflow.in/479624" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

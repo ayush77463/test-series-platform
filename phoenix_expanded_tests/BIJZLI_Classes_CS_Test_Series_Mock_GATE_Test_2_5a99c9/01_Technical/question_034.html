@@ -1,0 +1,20 @@
+<div><div id="playerQText"><p>What will be the output printed by the following program?</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+#include&lt;stdio.h&gt;
+int func(int v[3], int n)
+{
+    static int s = 0;
+    if(n == 1) return n;
+    int m = func(v, n-1);
+    s++;
+    if(v[n-1] &gt; m) return v[n-1];
+    else return m;
+}
+    
+int main()
+{
+    int v[5] = {1, 4, 3, 6, 2};
+    printf("%d", func(v, 5));
+    return 0;
+}
+</pre></div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> 6</p><p><a href="https://gateoverflow.in/394559" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

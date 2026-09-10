@@ -1,0 +1,9 @@
+<div><div id="playerQText"><meta/><p>Consider the following C program. Assume that the size of an <code>int</code> is \(4\) bytes and the size of a <code>char</code> is \(1\) byte. The program compiles successfully.</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">#include &lt;stdio.h&gt;
+int main(void)
+{
+    char arr[] = "MachineOrganization";
+    int *ptr = (int *)(&amp;arr[1]);
+    ptr++;
+    printf("value is %c\n", *((char *)ptr));
+    return 0;
+}</pre><p>What will be the output of the program?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>value is c<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>value is h<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>value is i<br/></p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>value is n</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> D</p><p><a href="https://gateoverflow.in/509098" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

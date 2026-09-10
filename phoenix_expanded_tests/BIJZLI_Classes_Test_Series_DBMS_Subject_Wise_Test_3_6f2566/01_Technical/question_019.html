@@ -1,0 +1,21 @@
+<div><div id="playerQText"><p>Consider the following relation:<br/>$$\mathrm{Scores(Team, Day, Opponent, Runs)}$$<br/>Given that:</p><ul><li>Each tuple represents the number of runs scored by Team against Opponent on a given Day.</li><li>A team plays at most one match per day.</li><li>The attribute Runs is an integer and never NULL.</li><li>There are multiple matches on the same day.</li></ul><p>Query Q1</p><pre class="prettyprint linenums lang-sql" data-pbcklang="sql" data-pbcktabsize="4">SELECT S1.Team, S1.Day
+FROM Scores S1
+WHERE S1.Runs &lt;= ALL (
+        SELECT S2.Runs
+        FROM Scores S2
+        WHERE S2.Day = S1.Day
+    );</pre><p><br/>Query Q2</p><pre class="prettyprint linenums lang-sql" data-pbcklang="sql" data-pbcktabsize="4">SELECT S1.Team, S1.Day
+FROM Scores S1
+WHERE NOT EXISTS (
+        SELECT *
+        FROM Scores S2
+        WHERE S2.Day = S1.Day
+            AND S2.Runs &lt; S1.Runs
+    );</pre><p><br/>Query Q3</p><pre class="prettyprint linenums lang-sql" data-pbcklang="sql" data-pbcktabsize="4">SELECT S1.Team, S1.Day
+FROM Scores S1
+WHERE S1.Runs = (
+        SELECT MIN(S2.Runs)
+        FROM Scores S2
+        WHERE S2.Day = S1.Day
+    );
+</pre><p><br/>Which of the following statements are CORRECT?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>Query Q1 and Query Q2 always produce identical results.</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>Query Q1 and Query Q3 always produce identical results.</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>Query Q2 and Query Q3 always produce identical results.</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>For a given day, if multiple teams have the same minimum runs, all such teams appear in the output of all three queries.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A, B, C, D</p><p><a href="https://gateoverflow.in/507932" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

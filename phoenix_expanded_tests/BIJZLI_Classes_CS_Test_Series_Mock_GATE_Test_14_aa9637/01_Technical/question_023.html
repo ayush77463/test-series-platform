@@ -1,0 +1,19 @@
+<div><div id="playerQText"><p>What will be the output of following program ?</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+#include &lt;stdio.h&gt;
+int thefunction(int a) {
+    static int b = 0;
+    b++;
+    a = a + b;
+    return a;
+}
+int main() {
+    int b = 0;
+    int i;
+    for (i = 1; i &lt;= 3; i++) {
+        b = b + thefunction(i);
+    }
+    printf("%d\n", b);
+    return 0;
+}
+</pre></div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><p><a href="https://gateoverflow.in/420259" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

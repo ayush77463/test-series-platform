@@ -1,0 +1,26 @@
+<div><div id="playerQText"><p>Consider a standard Dijkstra algorithm that works as follows: </p>
+<p>The queue is initialized with the usual initial values.</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+While Queue is not empty
+
+    Step 1: Extract the minimum distance vertex u 
+            from the priority queue,
+    
+    Step2: add vertex u to the tree
+    
+    Step3: relax all edges u → v (and update parent 
+           if relaxation decreases cost/distance).
+    
+</pre>
+<p>If after relaxation distance get change to lesser value then update parent$[v] = u.$</p>
+<p>Suppose that you are running Dijkstra's algorithm on the edge-weighted digraph below, starting from vertex $0.$</p>
+<p><br/>
+ </p>
+<p style="text-align:center"><img alt="" height="239" src="https://lh3.googleusercontent.com/sr3VUO0DTiwcdZK9vu8hUXE7GCWrjax_WvT3BjErHvou_3DQ7LX5MHiOTa8mROnG9Y8o9irzXtsHnwjyB_5-ow4EgDy3UUMxhLNm0pxU9Ia8HDql-mTxuc2EPUGUNBiTvL7Uj5nZVm-k4WMDTw" width="424"/></p>
+<p><br/>
+The table below gives values immediately after Step 3 when vertex $4$ has been deleted from the priority queue in Step 1.</p>
+<p><br/>
+ </p>
+<p style="text-align:center"><img alt="" height="389" src="https://lh3.googleusercontent.com/zWBYRixFXtk7uwbJGa49CeIFzukuD3hwu50CPHdi0aEJCFOSg7JLfTyQ9MnF0z72L2q5FSNf0HmugdeZDkWoN2f5YFGbe2l7wngsDUPIOkESdBPP_YhwkXb8StZinm_AB9FjpF70eMRO-OcLcQ" width="407"/></p>
+<p><br/>
+Based on the state of priority queue (given in table), what is the condition that $x$ and $y$ must satisfy?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$x=8.0$ and $y\geq12.0$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$x&gt;8.0$ and $y=11.0$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$x=7.0$ and $y=11.0$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$x&gt;8.0$ and $y=12.0$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><p><a href="https://gateoverflow.in/377208" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

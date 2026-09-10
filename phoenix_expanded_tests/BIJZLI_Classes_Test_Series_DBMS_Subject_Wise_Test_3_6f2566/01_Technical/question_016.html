@@ -1,0 +1,9 @@
+<div><div id="playerQText"><p>Consider a relation $\mathrm{R}(\mathrm{A}, \mathrm{B})$ where:</p><ul><li>Attribute A may contain duplicate values,<br/> </li><li>Attribute B may contain duplicate values as well as NULLs.</li></ul><p>Assume that the SQL engine strictly follows the SQL standard.<br/>Let the following SQL queries be executed on relation R:</p><pre class="prettyprint linenums lang-sql" data-pbcklang="sql" data-pbcktabsize="4">Q1: SELECT COUNT(*) FROM R;
+
+Q2: SELECT COUNT(DISTINCT A) FROM R;
+
+Q3: SELECT COUNT(DISTINCT B) FROM R;
+
+Q4: SELECT COUNT(DISTINCT *) FROM R;
+
+Q5: SELECT MAX(DISTINCT A) FROM R;</pre><p><br/>Which of the following statements is CORRECT?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>Queries Q1, Q2, Q3, and Q5 are valid SQL queries, but Q4 is syntactically invalid.<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Queries Q2, Q3, and Q5 are valid SQL queries, but Q1 and Q4 are syntactically invalid.<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Queries Q1, Q2, Q3, and Q4 are valid SQL queries, but Q5 is syntactically invalid.<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Only queries Q1, Q2, and Q3 are valid SQL queries.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><p><a href="https://gateoverflow.in/507935" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

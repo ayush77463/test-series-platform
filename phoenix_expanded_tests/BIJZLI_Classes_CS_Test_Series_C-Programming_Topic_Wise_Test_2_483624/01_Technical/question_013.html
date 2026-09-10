@@ -1,0 +1,25 @@
+<div><div id="playerQText"><p>What will be the output of the following program?</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">#include&lt;stdio.h&gt;
+int y = 20;
+int fun()
+{
+    int static x = 22;
+    return x -= 2;
+}
+int GOClasses(int n)
+{
+    if (n % 5)
+    {
+        y += n+fun();
+        return y;  
+    }
+    else  return GOClasses (n+3);
+}
+int main()
+{
+    int p;
+    for (int i =0; i &lt;2; i++)
+    p = GOClasses(GOClasses(i));
+    printf("%d", p);
+    return 0;
+}
+</pre></div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><p><a href="https://gateoverflow.in/374436" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

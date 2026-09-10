@@ -1,0 +1,17 @@
+<div><div id="playerQText"><p>You are given the following network prefixes:<br/>$$<br/>\begin{aligned}<br/>&amp; 171.64 .121 .0 / 24 \\<br/>&amp; 171.64 .180 .0 / 24 \\<br/>&amp; 171.64 .18 .0 / 24 \\<br/>&amp; 171.64 .181 .0 / 24 \\<br/>&amp; 171.64 .19 .0 / 24 \\<br/>&amp; 171.64 .187 .0 / 24<br/>\end{aligned}<br/>$$<br/>You are to aggregate the prefixes together into the smallest possible number of shorter prefixes such that you do not cover any extra IPs.<br/>What is the smallest number of prefixes, and what are they?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$1$ prefix; $171.64 .179 .0 / 21$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$2$ prefixes; $171.64 .180 .0 / 20,171.64 .18 .0 / 21$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$4$ prefixes; $171.64 .180 .0 / 23,171.64 .187 .0 / 24,171.64 .121 .0 / 24,171.64 .18 .0 / 23$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$2$ prefixes; $171.64 .179 .0 / 22,171.64 .183 .0 / 24$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 7)</small></h4><a name="412226"></a><div itemprop="text">Not so brief answer:<br/>
+<br/>
+121 in Binary = 0111 1001<br/>
+180 in Binary = 1011 0100<br/>
+18 in Binary = 0001 0010<br/>
+181 in Binary = 1011 0101<br/>
+19 in Binary = 0001 0011<br/>
+187 in Binary = 1011 1011<br/>
+<br/>
+If we try to combine them, we can combine these,<br/>
+<br/>
+18 and 19 as: 0001 001x, so 171.64.18.0/23.<br/>
+121 cannot be combined so, 171.64.121.0/24.<br/>
+180 and 181 as: 1011 010x, so 171.64.180.0/23.<br/>
+187 cannot be combined so, 171.64.187.0/24.<br/>
+<br/>
+So 4 prefixes.</div></section><section><h4>Source solution 2 <small>(score: 1)</small></h4><a name="487782"></a><div itemprop="text"><p>Keep it simple and eliminate the options</p><p>Answer= $C$</p><p><img alt="" height="780" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=16208524322769674684" width="648"/></p></div></section></div><p><a href="https://gateoverflow.in/412068" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,56 @@
+<div><div id="playerQText"><p>Consider the following program. printlist() is a function that takes the head of a linked list and prints all nodes values separated by comma. Node is typedefed singly linked list type struct.</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">void insert1(Node *head,int data)
+{
+    Node *NewNode= (Node *)malloc(sizeof(Node));
+    NewNode-&gt;value=data;
+    NewNode-&gt;next=head;
+    head=NewNode;
+}
+void insert2(Node **head_ref,int data)
+{
+    Node *NewNode= (Node *)malloc(sizeof(Node));
+    NewNode-&gt;value=data;
+    NewNode-&gt;next=*(head_ref);
+    *(head_ref)=NewNode;
+}
+int main()
+{
+    /* create a linked list 1-&gt;2-&gt;3-&gt;4-&gt;5 
+and head points to the first node.*/
+    insert1(head,9);
+    printlist(head); //Line X
+
+    //The list is restored to its initial state
+
+    insert2(&amp;head,9);
+    printlist(head); //Line Y
+}
+</pre>
+<p>Which of the following is/are true about the above program?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>Line $\text{X}$ prints $9,1,2,3,4,5$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>Line $\text{Y}$ prints $9,1,2,3,4,5$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>Line $\text{X}$ prints $1,2,3,4,5$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>Line $\text{Y}$ prints $1,2,3,4,5$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B, C</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Selected solution <small>(score: 85)</small></h4><a name="375020"></a><div itemprop="text"><p>Answers are option B and option C</p>
+<p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=15629866519650069167"/></p></div></section><section><h4>Source solution 2 <small>(score: 4)</small></h4><a name="405389"></a><div itemprop="text"><pre data-pbcklang="c_cpp" data-pbcktabsize="4"><strong>if the program was edited like below then the output of Line x will have output 9 1 2 3 4 5</strong>
+</pre>
+<pre data-pbcklang="c_cpp" data-pbcktabsize="4">Node * insert1(Node *head,int data)</pre>
+<ol>
+<li>{</li>
+<li>Node *NewNode= (Node *)malloc(sizeof(Node));</li>
+<li>NewNode-&gt;value=data;</li>
+<li>NewNode-&gt;next=head;</li>
+<li>head=NewNode;</li>
+<li>return head;</li>
+<li>}<br/>
+	 </li>
+</ol>
+<ol>
+<li>int main()</li>
+<li>{</li>
+<li>/* create a linked list 1-&gt;2-&gt;3-&gt;4-&gt;5</li>
+<li>and head points to the first node.*/</li>
+<li><strong>head = insert1(head,9);</strong></li>
+<li>printlist(head); //Line X</li>
+<li> </li>
+<li>//The list is restored to its initial state</li>
+<li> </li>
+<li>insert2(&amp;head,9);</li>
+<li>printlist(head); //Line Y</li>
+<li>}</li>
+</ol></div></section></div><p><a href="https://gateoverflow.in/374988" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,11 @@
+<div><div id="playerQText"><p>Consider the following $\text{ER}$ diagram:</p><p style="text-align:center"><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=2012151280126508130"/></p><p><br/>There is One-to-one mapping between customers, loans.</p><p>Assume that the Participation of loan in borrower is total.</p><p>We convert this ER diagram into the relational model. What will be the correct relational model design for this ER diagram, if we do not want null values in our database?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><pre class="prettyprint linenums lang-sql" data-pbcklang="sql" data-pbcktabsize="4">customer(*cust_id, name, street_address, city) ;
+loan (*loan_id, amount ) ;
+borrower(*cust_id, loan_id ) ;
+</pre></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><pre class="prettyprint linenums lang-sql" data-pbcklang="sql" data-pbcktabsize="4">customer(*cust_id, name, street_address, city) ; 
+loan (*loan_id, cust_id, amount ) ;
+</pre></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><pre class="prettyprint linenums lang-sql" data-pbcklang="sql" data-pbcktabsize="4">customer(*cust_id, name, street_address, city) ;
+loan (*loan_id, amount ) ;
+borrower(cust_id, *loan_id ) ;
+</pre></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><pre class="prettyprint linenums lang-sql" data-pbcklang="sql" data-pbcktabsize="4">customer(*cust_id, loan_id, name, street_address, city) ; 
+loan (*loan_id, amount ) ;
+</pre></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A, B, C</p><p><a href="https://gateoverflow.in/383255" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

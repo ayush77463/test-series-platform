@@ -1,0 +1,29 @@
+<div><div id="playerQText"><p>We begin with a computer implemented in single-cycle implementation. When the stages are split by functionality, the stages do not require exactly the same amount of time. The original machine had a clock cycle time of $7\ \text{ns}$. After the stages were split, the measured times were $\text{IF, }1\ \text{ns}; \text{ ID, } 1.5\ \text{ns}; \text{ EX, } 1\ \text{ns}; \text{ MEM, } 2\ \text{ns};$ and $\text{WB, } 1.5\ \text{ns}$. The pipeline register delay is $0.1\ \text{ns}$.<br/>If there is a stall every $4$ instructions, what is the speedup of the new pipelined machine over the single-cycle machine? <em>(Round off to two decimal places)</em></p></div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 1)</small></h4><a name="531729"></a><div itemprop="text"><p data-path-to-node="0"><b data-index-in-node="0" data-path-to-node="0">1. Single-Cycle Machine Execution Time:</b></p><ul data-path-to-node="1"><li><p data-path-to-node="1,0,0">Clock cycle time $(T_{\text{single}}) = 7\ \text{ns}$</p></li><li><p data-path-to-node="1,1,0">Cycles Per Instruction $(\text{CPI}_{\text{single}}) = 1$</p></li><li><p data-path-to-node="1,2,0">Execution time per instruction $= 7\ \text{ns}$<br/> </p></li></ul><p data-path-to-node="2"><b data-index-in-node="0" data-path-to-node="2">2. Pipelined Machine Clock Cycle Time:</b> The clock cycle time of a pipelined machine is determined by the slowest stage plus the pipeline register delay.</p><ul data-path-to-node="3"><li><p data-path-to-node="3,0,0">Slowest stage time $= \max(1, 1.5, 1, 2, 1.5) = 2\ \text{ns}$ (MEM stage)</p></li><li><p data-path-to-node="3,1,0">Pipeline register delay $= 0.1\ \text{ns}$</p></li><li><p data-path-to-node="3,2,0">$T_{\text{pipe}} = 2 \text{ ns} + 0.1 \text{ ns} = 2.1 \text{ ns}$<br/> </p></li></ul><p data-path-to-node="4"><b data-index-in-node="0" data-path-to-node="4">3. Pipelined Machine CPI:</b></p><ul data-path-to-node="5"><li><p data-path-to-node="5,0,0">Ideal CPI $= 1$</p></li><li><p data-path-to-node="5,1,0">The problem states there is a stall every $4$ instructions. This equates to $\frac{1}{4}$ or $0.25 $stalls per instruction.</p></li><li><p data-path-to-node="5,2,0">$\text{CPI}_{\text{pipe}} = 1 + 0.25 = 1.25$<br/> </p></li></ul><p data-path-to-node="6"><b data-index-in-node="0" data-path-to-node="6">4. Pipelined Machine Execution Time:</b></p><ul data-path-to-node="7"><li><p data-path-to-node="7,0,0">Execution time per instruction = $\text{CPI}_{\text{pipe}} \times T_{\text{pipe}}$</p></li><li><p data-path-to-node="7,1,0">Execution time = $1.25 \times 2.1 \text{ ns} = 2.625 \text{ ns}$<br/> </p></li></ul><p data-path-to-node="8"><b data-index-in-node="0" data-path-to-node="8">5. Speedup Calculation:</b></p><p>$$\text{Speedup} = \frac{\text{Execution time of single-cycle machine}}{\text{Execution time of pipelined machine}}$$</p><p>$$\text{Speedup} = \frac{7 \text{ ns}}{2.625 \text{ ns}}$$</p><p>$$\text{Speedup} = \frac{7}{2.625} \approx 2.666...$$</p><p data-path-to-node="12">Rounding to two decimal places, the speedup is $\mathbf{2.67}$.</p></div></section><section><h4>Source solution 2 <small>(score: 0)</small></h4><a name="535162"></a><div itemprop="text">Assuming there are (N) instructions, the number of stall cycles is  <br/>
+<br/>
+$$ \frac{N}{4}. $$<br/>
+<br/>
+Hence, the total number of cycles is<br/>
+<br/>
+$$<br/>
+(N+K-1)+\frac{N}{4}<br/>
+$$<br/>
+<br/>
+For \(N \gg K\),<br/>
+<br/>
+$$<br/>
+\text{Total Cycles} \approx N+\frac{N}{4}=\frac{5N}{4}<br/>
+$$<br/>
+<br/>
+Therefore,<br/>
+<br/>
+$$<br/>
+ET_{pipeline}=\frac{5N}{4}\times 2.1,\qquad ET_{single}=7N<br/>
+$$<br/>
+<br/>
+Thus,<br/>
+<br/>
+$$<br/>
+\text{Speedup}=\frac{7N}{\left(\frac{5N}{4}\right)\times2.1}<br/>
+=\frac{28}{10.5}<br/>
+\approx 2.67<br/>
+$$</div></section></div><p><a href="https://gateoverflow.in/531728" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

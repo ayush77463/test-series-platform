@@ -1,0 +1,13 @@
+<div><div id="playerQText"><p>As shown below, the file $f.c$ defines a function f whose code refers to the variable $x$ that is not a local variable or a parameter. The file $g.c$ defines a function $g$ whose code refers to the variable $x$ that is not a local variable or a parameter.</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">// file f.c
+// declaration for x
+
+void f(int a){
+    ...
+    x = ...
+}</pre><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">// file g.c
+// declaration for x
+
+void g(char* p){
+    ...
+    x = ...
+}</pre><p><br/>The following table below shows how the variable x is defined in each file. For each row in the table, indicate in Column (c) whether the two functions at run-time refer to the SAME identifier (memory location) or to DIFFERENT identifiers (memory locations)<br/>$$\begin{array} {|l|l|c|} \hline \qquad \textbf{Column A} &amp; \qquad \textbf{Column B} &amp; \textbf{Column C} \\ \textbf{declaration in f.c} &amp; \textbf{declaration in g.c} &amp; \textbf{SAME or DIFFERENT} \\\hline  \text{int x;} &amp; \text{extern int x;} &amp; {\color{Red} {\textbf{SAME}}} \\\hline   \text{int x = 0;} &amp; \text{static int x;} &amp; \\\hline \text{static int x;} &amp; \text{static int x;} &amp; \\\hline \text{static int x;} &amp; \text{extern int x = 0;} &amp; \\\hline  \end{array}$$</p><p>The first row of column C has been filled for hints. What will be in the $2$nd, $3$rd, and $4$th row of Column C, respectively?<br/> </p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>SAME, DIFFERENT, DIFFERENT</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>SAME, SAME, SAME</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>DIFFERENT, DIFFERENT, DIFFERENT</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>DIFFERENT, SAME, DIFFERENT</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C</p><p><a href="https://gateoverflow.in/374454" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

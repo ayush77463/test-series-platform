@@ -1,0 +1,21 @@
+<div><div id="playerQText">Consider the following schedule $S$ of transactions $T_1$ and $T_2$:<br/>
+<br/>
+\[<br/>
+\begin{array}{l|l}<br/>
+\mathbf{T_{1}} &amp; \mathbf{T_{2}} \\ \hline<br/>
+\text{Read}(A) &amp; \\<br/>
+A = A - 10 &amp; \\<br/>
+&amp; \text{Read}(A) \\<br/>
+&amp; \text{Temp} = 0.2 * A \\<br/>
+&amp; \text{Write}(A) \\<br/>
+&amp; \text{Read}(B) \\<br/>
+\text{Write}(A) &amp; \\<br/>
+\text{Read}(B) &amp; \\<br/>
+B = B + 10 &amp; \\<br/>
+\text{Write}(B) &amp; \\<br/>
+&amp; B = B + \text{Temp} \\<br/>
+&amp; \text{Write}(B)<br/>
+\end{array}<br/>
+\]<br/>
+<br/>
+Assume that the initial values of $A=100$ and $B=200$ before the schedule starts executing. What will be the value of $A+B$ after the schedule executes successfully?</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 1)</small></h4><a name="537033"></a><div itemprop="text"><p style="text-align:center"><img alt="" height="346" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=17083325525191509173" width="413"/></p><p><img alt="" src="denied:blob:https://gemini.google.com/792a42e5-5c94-4e34-806f-c9f5c38c963f"/>$$<br/>\begin{array}{|c|c|c|c|c|c|}<br/>\hline<br/>\text{T1} &amp;<br/>\text{\color{green}{T1}} &amp;<br/>\text{T2} &amp;<br/>\text{\color{green}{T2}} &amp;<br/>\text{\color{blue}{A=100}} &amp;<br/>\text{\color{blue}{B=200}} \\<br/>\hline<br/><br/>\text{Read(A)} &amp; \text{\color{green}{A=100}} &amp; &amp; &amp; &amp; \\<br/>\text{A=A-10} &amp; \text{\color{green}{A=90}} &amp; &amp; &amp; &amp; \\<br/>&amp; &amp; \text{Read(A)} &amp; \text{\color{green}{A=100}} &amp; &amp; \\<br/>&amp; &amp; \text{Temp=0.2*A} &amp; \text{\color{green}{Temp=20}} &amp; &amp; \\<br/>&amp; &amp; \text{Write(A)} &amp; &amp; \text{\color{blue}{A=100}} &amp; \\<br/>&amp; &amp; \text{Read(B)} &amp; \text{\color{green}{B=200}} &amp; &amp; \\<br/>\text{Write(A)} &amp; &amp; &amp; &amp;\text{\color{blue}{A=90}} &amp; \\<br/>\text{Read(B)} &amp; \text{\color{green}{B=200}} &amp; &amp; &amp; &amp; \\<br/>\text{B=B+10} &amp; \text{\color{green}{B=210}} &amp; &amp; &amp; &amp; \\<br/>\text{Write(B)} &amp; &amp; &amp;  &amp; &amp; \text{\color{blue}{B=210}} \\<br/>&amp; &amp; \text{B=B+\text{Temp}} &amp; \text{\color{green}{B=220}} &amp; &amp; \\<br/>&amp; &amp; \text{Write(B)} &amp; &amp; &amp; \text{\color{blue}{B=220}} \\<br/>\hline<br/><br/>&amp; &amp; &amp; &amp; \text{\color{red}{A=90}} &amp; \text{\color{red}{B=220}} \\<br/>\hline<br/>\end{array}<br/>$$<br/>After the schedule executes successfully, value of $A+B = 90 + 220 = \boxed{310}$</p></div></section></div><p><a href="https://gateoverflow.in/535218" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

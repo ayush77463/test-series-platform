@@ -1,0 +1,53 @@
+<div><div id="playerQText">Suppose $A$ and $B$ are independent events. Consider the following probabilities.<br/>
+$$<br/>
+\begin{aligned}<br/>
+&amp; P(A, B)=0.15 \\<br/>
+&amp; P\left(A, B^c\right)=0.45 \\<br/>
+&amp; P\left(A^c, B\right)=x \\<br/>
+&amp; P\left(A^c, B^c\right)=y<br/>
+\end{aligned}<br/>
+$$<br/>
+What will be the value of $x+y?$</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> 4</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Selected solution <small>(score: 75)</small></h4><a name="401973"></a><div itemprop="text"><p> </p>
+<p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=10743168049619334083"/></p>
+<p>For each level in the tree diagram the Sum of all  Node probability should be sum to 1 . </p>
+<p>0.15 + x + 0.45 + y = 1 ;</p>
+<p>x+y = 0.4 </p></div></section><section><h4>Source solution 2 <small>(score: 60)</small></h4><a name="401917"></a><div itemprop="text"><p>$A$ and $B$ are independent boolean variables.</p>
+<p>Using the $total$ $probability$,</p>
+<p>$P(A) = P(A,B^{C}) + P(A,B) = 0.15 + 0.45 = 0.6$</p>
+<p>$P(A^{C}) = P(A^{C},B) + P(A^{C},B^{C}) = x + y$</p>
+<p>$\therefore x + y = P(A^{c}) = 1 – P(A) = 1- 0.6 = 0.4$</p>
+<p><span class="marker">$Ans: 0.4$</span></p></div></section><section><h4>Source solution 3 <small>(score: 9)</small></h4><a name="401904"></a><div itemprop="text">solving first two equations we get P(B)=0.25 and P(A) = 0.6<br/>
+<br/>
+x+y = $P(A^{C},B) + P(A^{{C}},B^{{C}})$ <br/>
+<br/>
+x+y = $P(A^{^{C^{}}})P(B)+P(A^{^{C^{}}})P(B^{^{C}})$<br/>
+<br/>
+x+y = $P(A^{^{C^{}}})[P(B)+P(B^{^{C}})]$<br/>
+<br/>
+x+y = $P(A^{C})$    <br/>
+<br/>
+x+y = 0.4</div></section><section><h4>Source solution 4 <small>(score: 0)</small></h4><a name="402441"></a><div itemprop="text">P(A|B)=P(A∩B)/P(B),  P(A’|B)=1-P(A|B)=1-{P(A∩B)/P(B)}<br/>
+<br/>
+ <br/>
+<br/>
+ <br/>
+<br/>
+ <br/>
+<br/>
+          A<br/>
+<br/>
+                        =&gt;P(A’∩B)/P(B)={P(B)-P(A∩B)}/P(B) =&gt;P(A’∩B)=P(B)-P(A∩B)...(i)<br/>
+B                      P(A|B’)=P(A∩B’)/P(B’), P(A’|B’)=1-P(A|B’)=1-{P(A∩B’)/P(B’)}<br/>
+<br/>
+                        =&gt;P(A’∩B’)/P(B’)={P(B’)-P(A∩B’)}/P(B’) =&gt;P(A’∩B’)=P(B’)-P(A∩B’)...(ii)<br/>
+          A’           From (i)+(ii) we get that<br/>
+<br/>
+ <br/>
+<br/>
+ <br/>
+<br/>
+          A           P(B)+P(B’)=P(A’∩B)+P(A∩B)+P(A’∩B’)+P(A∩B’)=P(A’,B)+P(A,B)+P(A’,B’)+P(A,B’)=x+0.15+y+0.45=x+y+0.6<br/>
+<br/>
+B’                    1=x+y+0.6 =&gt;x+y=0.4<br/>
+<br/>
+          A’</div></section><section><h4>Source solution 5 <small>(score: 0)</small></h4><a name="528806"></a><div itemprop="text"><p><img alt="" height="455" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=14158256444717078945" width="777"/><br/>Answer: 0.4</p></div></section><section><h4>Source solution 6 <small>(score: 0)</small></h4><a name="530634"></a><div itemprop="text"><p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=11691420095700454467"/></p><p>Answer 0.40</p></div></section></div><p><a href="https://gateoverflow.in/401873" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

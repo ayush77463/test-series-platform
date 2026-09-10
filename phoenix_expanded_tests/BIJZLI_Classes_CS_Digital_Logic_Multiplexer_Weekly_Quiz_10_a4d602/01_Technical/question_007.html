@@ -1,0 +1,13 @@
+<div><div id="playerQText"><p>A four-variable Boolean function is realized using $4\times 1$ multiplexers as shown in the figure.</p><p><img alt="" src="https://ec.gateoverflow.in/?qa=blob&amp;qa_blobid=10431157514134928214" width="640"/></p><p>The minimized expression for $\text{F(U,V,W,X)}$ is </p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$\left ( UV+\overline{U}\:\overline{V}\right )\overline{W}$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\left ( UV+\overline{U}\:\overline{V}\right )\left (\overline{W}\: \overline{X}+\overline{W}\:X\right )$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$\left ( U\:\overline{V}+\overline{U}\:V\right )\overline{W}$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\left ( U\:\overline{V}+\overline{U}\:V\right )\left (\overline{W}\: \overline{X}+\overline{W}\:X\right )$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Selected solution <small>(score: 5)</small></h4><a name="412991"></a><div itemprop="text"><p>$V_{CC}$ is <strong><em>Voltage Common Collector,</em></strong> generally represents the Higher Voltage with respect to $GND$<em> (Ground)</em></p>
+<p>$GND$ (Ground) is usually a reference point ( $0V$) for a electronic circuits, and in general $Vcc$ is taken as $+5V.$</p>
+<p>So, due to higher voltage w.r.t Ground, $V_{CC} = 1$</p>
+<p>So, $I_{1}$ and $I_{2}$ is connected with $1$</p>
+<p> </p>
+<p>So, First MUX output will be: $U’V + UV’ $ and this is the Input of Second MUX’s $I_{0}$ and $I_{1}$</p>
+<p>Now, $F\ (U, V, W, X) = (U’V + UV’). W’X’ + (U’V + UV’). W’X $</p>
+<p>                                           $= (U’V + UV’).( W’X’  + W’X) $</p>
+<p>                                           $= (U’V + UV’).W’$ </p>
+<p> </p>
+<p><em>[</em> <strong><em><u>Note</u></em> </strong>$:$ $I_{0} , I_{3}$ MUX-1 and $I_{2} , I_{3}$ are connected with Ground i.e Voltage 0, so we didn’t include those in calculation<em>.]</em></p>
+<p> </p>
+<p>$Ans: Option \ C$</p></div></section></div><p><a href="https://gateoverflow.in/412956" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

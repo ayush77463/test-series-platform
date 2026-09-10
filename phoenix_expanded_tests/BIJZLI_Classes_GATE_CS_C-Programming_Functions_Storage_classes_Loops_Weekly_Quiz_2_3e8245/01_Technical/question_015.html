@@ -1,0 +1,90 @@
+<div><div id="playerQText"><p>Consider the following variable and function definitions:</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">int g=10;
+int q3() {
+    static int g=5;
+    return ++g;
+}
+int q4() {
+    extern int g;
+    return ++g;
+}
+int q5() {
+    int g=1;
+    return ++g;
+}</pre><p>What is the value of the expression $q3() + q3() + q4() + q4() + q5() + q5()?$</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$32$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$34$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$38$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$40$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> D</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 16)</small></h4><a name="373143"></a><div itemprop="text"><p><strong>Answer: 40</strong></p><p> </p><p>Points to note/remember:</p><ol style="list-style-type:decimal" type="1"><li>Static variables are stored in static memory and hence even if activation record of a function is popped the value of static variable persists Global variables are also stored in static memory.</li><li>Although associativity of addition operator is defined (L&gt;R) and</li></ol><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">q3()+q3()+q4()+q4()+q5()+q5()</pre><p>will be interpreted as</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">((((q3() + q3()) + q4()) + q4()) + q5()) + q5()</pre><p>the final addition can only be done after the values are returned, but the order in which the following functions are evaluated is not defined. So in (q3() + q4()) for example we can say for sure which among q3 and q4 which one is evaluated first. This could be concerning because of static variable since value of variable persists between function calls and it may lead to race condition (final result depends on order of evaluation). This however is not concerning in this question as we’re just adding the result and addition is commutative but if this were subtraction then the result may not be consistent among different compilers.</p><ol start="3" style="list-style-type:decimal" type="1"><li>Extern int g in function q4 refers to global int g.</li></ol><p>So,</p><p>q3 runs and initialize it’s local static int g to 5, make it 6 and returns (pre increment), now again when q3 runs, read the static value (static variables are initialized only once) as 6, make it 7 and returns.</p><p>q4 runs and does basically same but with global variable and 11 and 12.</p><p>q5 runs and initialize local int var g to 1 and make it 2 and returns. But since the variable was not static it was stored in the activation record of q5, which (AR) was destroyed/popped right when q5 returned. Now when q5 runs again repeats itself, initialize, add, returns 2.</p><p>Hence the expression</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">q3()+q3()+q4()+q4()+q5()+q5()
+</pre><p>becomes 6 + 7 + 11 + 12 + 2 + 2 = 40</p><p> </p></div></section><section><h4>Source solution 2 <small>(score: 10)</small></h4><a name="373115"></a><div itemprop="text"><p><strong>ANSWER : 40</strong></p>
+<p> </p>
+<p>Expression to evaluate : q3() + q3() + q4() + q4() + q5() + q5()<br/>
+<br/>
+given, global int g = 10<br/>
+<br/>
+now when q3() is called,<br/>
+<br/>
+static int g = 5 is defined, and return ++g will return 6 and increment static variable g of q3 to 6.<br/>
+<br/>
+so now our expression is : 6 + q3() + q4() + q4() + q5() + q5()<br/>
+<br/>
+ <br/>
+<br/>
+again, q3() is called,<br/>
+<br/>
+now since g inside of q3 is static it won’t be initialized again, therefore return ++g will return 7 and increment g of q3 to 7<br/>
+<br/>
+so now our expression is : 6 + 7 + q4() + q4() + q5() + q5()<br/>
+<br/>
+ <br/>
+now q4 is called,<br/>
+<br/>
+it has extern int g which will refer to global g which has value 10, return ++g will return 11 and increment global g to 11.<br/>
+<br/>
+so now our expression is : 6 + 7 + 11 + q4() + q5() + q5()<br/>
+<br/>
+and global g = 11<br/>
+<br/>
+  <br/>
+<br/>
+again q4 is called, and return ++g will return 12 and increment global g to 12.<br/>
+<br/>
+so now our expression is : 6 + 7 + 11 + 12 + q5() + q5()<br/>
+<br/>
+and global g = 12<br/>
+<br/>
+ <br/>
+<br/>
+now q5 is called,<br/>
+<br/>
+it has local g = 1, return ++g will return 2 and increment g to 2 but it will be destroyed as end of function is reached.<br/>
+<br/>
+so now our expression is : 6 + 7 + 11 + 12 + 2 + q5()<br/>
+<br/>
+ <br/>
+<br/>
+again q5 is called,<br/>
+<br/>
+again g = 1 will be initialized as it is local variable and ++g will return 2 and g becomes 2 and get destroyed.<br/>
+<br/>
+so now our expression is : 6 + 7 + 11 + 12 + 2 + 2<br/>
+<br/>
+ <br/>
+therefore, our expression becomes : 6 + 7 + 11 + 12 + 2 + 2 = 40 ( ANSWER)<br/>
+<br/>
+ <br/>
+NOTE : the order in which functions are called here does not matter, the answer remains same.</p></div></section><section><h4>Source solution 3 <small>(score: 1)</small></h4><a name="377321"></a><div itemprop="text"><p><em>q</em>3( ) :</p>
+<p>static int g = 5 // This will create it’s own local static copy of g</p>
+<p>return ++g // Uses it’s own static local copy. So, first the value will be incremented and then returned i.e = 6</p>
+<p><em>q</em>3( ) :</p>
+<p>static int g = 5 // This doesn’t gets executed as static variables are executed only once.</p>
+<p>return ++g // It uses the local copy of g which was executed in the first call i.e = 7</p>
+<p><em>q</em>4( ) :</p>
+<p>extern int g; // It simply references to a global variable created at the beginning of program.</p>
+<p>return ++g; // The global g is accessed and pre incremented i.e = 11</p>
+<p><em>q</em>4( ) :</p>
+<p>extern int g; // Again it simply references to a global variable created at the beginning of program.</p>
+<p>return ++g; // The global g is accessed and pre incremented i.e = 12</p>
+<p><em>q</em>5( ) :</p>
+<p>int g = 1; // It creates its own local copy the value of g is initialized to 1. So, here g = 1</p>
+<p>return ++g; // It uses the local copy of g and returns pre incremented value i.e = 2</p>
+<p><em>q</em>5( ) :</p>
+<p>int g = 1; // Again it creates its own local copy the value of g is again initialized to 1. So, here again g = 1</p>
+<p>return ++g; // It uses the local copy of g and returns pre incremented value i.e = 2</p>
+<p> </p>
+<p><strong><em>q</em>3()+<em>q</em>3()+<em>q</em>4()+<em>q</em>4()+<em>q</em>5()+<em>q</em>5()  = 6 + 7 + 11 + 12 + 2 + 2 = 40 (Ans)</strong></p></div></section></div><p><a href="https://gateoverflow.in/373089" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

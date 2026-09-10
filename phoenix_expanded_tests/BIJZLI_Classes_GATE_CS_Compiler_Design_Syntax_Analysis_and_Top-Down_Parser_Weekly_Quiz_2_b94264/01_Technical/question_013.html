@@ -1,0 +1,41 @@
+<div><div id="playerQText"><p>Consider the following context-free grammar:<br/>$$<br/>\begin{aligned}<br/>&amp; S \rightarrow A \mathbb{S} \\<br/>&amp; A \rightarrow x A x \mid C \\<br/>&amp; B \rightarrow y B y \mid C \\<br/>&amp; C \rightarrow z B z|w A w| \epsilon<br/>\end{aligned}<br/>$$<br/>Which of the following statements correctly describes the LL(1) parsing property of the given grammar?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>The grammar is $\mathrm{LL}(1)$ because the FIRST sets of all right-hand side alternatives for every non-terminal are mutually disjoint.<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>The grammar is not $\mathrm{LL}(1)$ because it contains left recursion, which violates the $\mathrm{LL}(1)$ property.<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>The grammar is not LL(1) because there are FIRST-FOLLOW conflicts caused by nullable productions (e.g., for non-terminal $A$ on lookahead $x$ ).<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>The grammar is $\mathrm{LL}(1)$ because it is left-factored and unambiguous.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 0)</small></h4><a name="532242"></a><div itemprop="text">To determine if the grammar is LL(1), we must compute the FIRST and FOLLOW sets and construct the predictive parsing table.<br/>
+<br/>
+$\textbf{FIRST and FOLLOW Sets:}$<br/>
+$$<br/>
+\begin{aligned}<br/>
+&amp; \operatorname{First}(S)=\{x, z, w, \$\} \\<br/>
+&amp; \operatorname{First}(A)=\{x, z, w, \epsilon\} \\<br/>
+&amp; \operatorname{First}(B)=\{y, z, w, \epsilon\} \\<br/>
+&amp; \operatorname{First}(C)=\{z, w, \epsilon\}<br/>
+\end{aligned}<br/>
+$$<br/>
+$$<br/>
+\begin{aligned}<br/>
+&amp; \operatorname{Follow}(S)=\{ \} \\<br/>
+&amp; \operatorname{Follow}(A)=\{\$, x, w\} \\<br/>
+&amp; \operatorname{Follow}(B)=\{y, z\} \\<br/>
+&amp; \operatorname{Follow}(C)=\{\$, x, y, z, w\}<br/>
+\end{aligned}<br/>
+$$<br/>
+<br/>
+Let us number the productions for the parsing table: 1) $S \rightarrow A \$  2) A \rightarrow x A x$ 3) $A \rightarrow C$ 4) $B \rightarrow y B y$ 5) $B \rightarrow C$ 6) $C \rightarrow z B z$ 7) $C \rightarrow w A w$ 8) $C \rightarrow \epsilon$<br/>
+<br/>
+$\textbf{LL(1) Parsing Table:}$<br/>
+<br/>
+$$<br/>
+\begin{array}{|c|c|c|c|c|c|}<br/>
+\hline<br/>
+ &amp; x &amp; y &amp; z &amp; w &amp; \$ \\<br/>
+\hline<br/>
+S &amp; \begin{array}{c}1\end{array} &amp;  &amp; \begin{array}{c}1\end{array} &amp; \begin{array}{c}1\end{array} &amp; \begin{array}{c}1\end{array} \\<br/>
+\hline<br/>
+A &amp; \begin{array}{c}2,3\end{array} &amp;  &amp; \begin{array}{c}3\end{array} &amp; \begin{array}{c}3\end{array} &amp; \begin{array}{c}3\end{array} \\<br/>
+\hline<br/>
+B &amp;  &amp; \begin{array}{c}4,5\end{array} &amp; \begin{array}{c}5\end{array} &amp; \begin{array}{c}5\end{array} &amp;  \\<br/>
+\hline<br/>
+C &amp; \begin{array}{c}8\end{array} &amp; \begin{array}{c}8\end{array} &amp; \begin{array}{c}6,8\end{array} &amp; \begin{array}{c}7,8\end{array} &amp; \begin{array}{c}8\end{array} \\<br/>
+\hline<br/>
+\end{array}<br/>
+$$<br/>
+<br/>
+This is not an $\mathrm{LL}(1)$ grammar, because there are conflicts in the parse table (e.g., multiple entries in $M[A, x], M[B, y], M[C, z]$, and $M[C, w]$ ). These are FIRST-FOLLOW conflicts arising because non-terminals like $A, B$, and $C$ are nullable (they can derive $\epsilon$ ), and their FIRST sets intersect with their FOLLOW sets.</div></section></div><p><a href="https://gateoverflow.in/532241" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,59 @@
+<div><div id="playerQText"><p>An attribute $A$ is called prime if $A$ is in any of the candidate keys. Assume in the following statements, $\mathrm{A}$ is an attribute $\&amp;\;\mathcal{X}$ is a set of attributes.</p><p>Consider the following statements:</p><ol start="1" style="list-style-type:upper-alpha"><li>Domain of each attribute is an elementary type; that is, not a set or a record structure.<br/> </li><li>Whenever $\mathcal{X} \mapsto A$ is a functional dependency that holds in relation $\mathbf{R}$ and $A \notin \mathcal{X}$, then either<ul><li>$A$ is prime, or</li><li>$\quad \mathcal{X}$ is a key or a super-key for $\mathbf{R}$.<br/> </li></ul></li><li>Whenever $\mathcal{X} \mapsto A$ is a functional dependency that holds in relation $\mathbf{R}$ and $A \notin \mathcal{X}$, then either<ul><li>$A$ is prime, or</li><li>$\mathcal{X}$ is not a proper subset of any key for $\mathbf{R}$.<br/> </li></ul></li><li>Whenever $\mathcal{X} \mapsto A$ is a functional dependency that holds in relation $\mathbf{R}$ and $A \notin \mathcal{X}$, then<ul><li>$\mathcal{X}$ is a key or a super-key for $\mathbf{R}$.</li></ul></li></ol><p>Which of the following is a correct match??</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$\text{A – 1NF, B – 2NF, C – 3NF, D – BCNF}$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\text{A – 1NF, B – BCNF, C – 2NF, D – 3NF}$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$\text{A – 1NF, B – 3NF, C – 2NF, D – BCNF}$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\text{A – BCNF, B – 3NF, C – 2NF, D – 1NF}$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C, A</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Selected solution <small>(score: 6)</small></h4><a name="414738"></a><div itemprop="text">Answer is option $\boxed{C}$<br/>
+<br/>
+(A)<br/>
+<br/>
+Its talking about $1NF$.<br/>
+<br/>
+--------------------------------------------------<br/>
+<br/>
+(B)<br/>
+<br/>
+$X \rightarrow A$<br/>
+<br/>
+Here, either<br/>
+<br/>
+1) $A$ is prime, so here $X \rightarrow A$ can be of type<br/>
+<br/>
+   (i) $C_k \rightarrow prime$  $\Rightarrow$ in 3NF  <br/>
+   (ii) $prime \rightarrow prime$  $\Rightarrow$ in 3NF  <br/>
+<br/>
+or<br/>
+<br/>
+2) $X$ is $C_k$ or $S_k$, so here $X \rightarrow A$ can be of type<br/>
+<br/>
+   (i) $C_k \rightarrow prime$  $\Rightarrow$ in 3NF  <br/>
+   (ii) $C_k \rightarrow non\text{-}prime$  $\Rightarrow$ in 3NF  <br/>
+<br/>
+So B is in 3NF (basically the cases don’t provide any counter eg).<br/>
+<br/>
+--------------------------------------------------<br/>
+<br/>
+(C)<br/>
+<br/>
+$X \rightarrow A$<br/>
+<br/>
+Here, either<br/>
+<br/>
+1) $A$ is prime, so here $X \rightarrow A$ can be of type<br/>
+<br/>
+   (i) $C_k \rightarrow prime$  $\Rightarrow$ in 3NF  <br/>
+   (ii) $prime \rightarrow prime$  $\Rightarrow$ in 3NF  <br/>
+<br/>
+or<br/>
+<br/>
+2) $X$ is not proper subset of any key of $R$,<br/>
+<br/>
+so here $X$ is either non prime, then $X \rightarrow A$ can be of type<br/>
+<br/>
+   (i) $nonprime \rightarrow nonprime $ only  $\Rightarrow$ in 3NF violation!!!<br/>
+<br/>
+or<br/>
+<br/>
+   $X$ is candidate key itself<br/>
+<br/>
+   (i) $C_k \rightarrow prime$  $\Rightarrow$ in 3NF  <br/>
+   (ii) $C_k \rightarrow non\text{-}prime$  $\Rightarrow$ in 3NF  <br/>
+<br/>
+So C is not in 3NF, BUT is in 2NF.<br/>
+<br/>
+ </div></section></div><p><a href="https://gateoverflow.in/414596" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

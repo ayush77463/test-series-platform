@@ -1,0 +1,50 @@
+<div><div id="playerQText"><p>Consider a function ReverseList() which has following protype -</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">Node *ReverseList(Node *p)</pre><p>Function reverse the nodes in a given linked list.</p><p>That is, head = ReverseList(head); will take a list held by head, reverse it and put back to head.</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">Node * ReverseList(Node * p) {
+    if (!p) return NULL;
+    if (p -&gt; next) {
+        Node * q = ReverseList(p -&gt; next);
+        p -&gt; next -&gt; next = p;
+        p -&gt; next = 0;
+        return ______; //Line X
+    }
+    return ______; //Line Y
+}
+</pre><p><br/>Fill in the blanks for Line X and Line Y. If we say Line X is filled by $p$ then we consider Line X as $\textbf{return p;}$ after filling the blank.<br/>Line X and Line Y should be filled by which values respectively such that the function correctly reverses the given linked list.</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$p$ and $p \rightarrow $ next</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$p$ and $q$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$q \rightarrow$ next and $p$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$q$ and $p$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> D</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Selected solution <small>(score: 5)</small></h4><a name="376332"></a><div itemprop="text"><p>This is bit lengthy explanation, Please bear with me till end.<br/>
+<br/>
+Before everything draw recursive calls and see where $p, p \rightarrow n, q $ is pointing.<br/>
+Let’s start by understanding the function. Let SLL be $1 \rightarrow 2 \rightarrow 3 \rightarrow Null$<br/>
+In if condition there are line 1,2,3,X.<br/>
+<br/>
+We will go inside if loop only if $p \rightarrow n$ is not null i.e. is pointing $3$ in $3 \rightarrow 4\rightarrow Null$.<br/>
+In last recursive call p will be pointing last node i.e. 3 and if condition is false, line Y will be executed first.<br/>
+Here we have 3 options to return at line Y:</p>
+<ol>
+<li>p</li>
+<li>$p \rightarrow n$, which is Null</li>
+<li>q</li>
+</ol>
+<p>Notice that we are not going in if loop so local var q is not created. for sake of understanding, Lets take q as Null and use it instead of 2nd option.<br/>
+<br/>
+lets analyze line (2,3)<br/>
+suppose the p is pointing to 2 in LL $2 \rightarrow 3 \rightarrow Null$<br/>
+after line (2,3), Node 3 will point to Node 2 and Node 2 will point to Null. i.e. $3 \rightarrow 2 \rightarrow Null$ Note that p is still pointing to 2.</p>
+<p>At the end of recursion we saw line Y can return q(Null) or p which is being assigned to q.<br/>
+q is not being modified here and so in line X if we return q, then Null will be returned throughout the calls and sent to head. Which will not be peaceful :) So, line Y can only return p.<br/>
+<br/>
+Now about line X, our objective is $1 \rightarrow 2 \rightarrow 3 \rightarrow Null$ to $3 \rightarrow 2 \rightarrow 1 \rightarrow Null$.<br/>
+Draw recursion call, See that in second last recursive call q has address of Node 3 and p is pointing to Node 2.<br/>
+now as per analysis of line (2,3), it will manipulate pointer, now comes line X. Again Two choices :</p>
+<ol>
+<li>if we return p, it will be assigned to q. However p value is different in each call and last node address will be lost. i.e. if IP $6 \rightarrow 7 \rightarrow 8$ then OP $6$.</li>
+<li>if we return q then we have last node address in q and as mentioned earlier q is not being modified hence we will return it to head and we will have reversed list.</li>
+</ol></div></section><section><h4>Source solution 2 <small>(score: 8)</small></h4><a name="378350"></a><div itemprop="text"><p>We can also think by eliminating the options and then checking what will reverse the list.</p>
+<p><strong>options A and B can be eliminated like this</strong> : </p>
+<p>think of minimal case when list has one element, in that case the head should point to the single element only just like original list.  <em><strong>A → NULL   ( p points to A )</strong></em></p>
+<p>so since <em><strong>p-&gt;next = NULL</strong></em> in this case, we won’t enter the if block . It is obvious that now line Y should return p only ( because in case of single element the list remains unchanged. )</p>
+<p> </p>
+<p><strong>Now consider options C and D :</strong></p>
+<p>again think of a small list of 2 elements :</p>
+<p>suppose   <em><strong>A → B→ NULL</strong></em></p>
+<p>here we enter if block as <em><strong>p → next is not NULL</strong></em> and q will point to B only as we recursively call <em><strong>reverselist( p-&gt;next )</strong></em> and inside that <em><strong>B → next is NULL</strong></em> so pointer to B is returned ( it is the same case of single element list as above )</p>
+<p>now after two lines of pointer manipulation , list will be :    <em><strong>  NULL ← A ← B </strong></em></p>
+<p>it is mentioned in the question we return a pointer to head of the list after reversing it so, pointer to B is returned which is actually q only . ( q –&gt; next that is A is not the head after reversing )</p>
+<p><strong>therefore, option D is correct.</strong></p></div></section><section><h4>Source solution 3 <small>(score: 2)</small></h4><a name="499323"></a><div itemprop="text"><p data-path-to-node="0">Based on the recursive logic for reversing a linked list, let's analyze the code step-by-step to fill in the blanks.</p><p data-path-to-node="1"> </p><h3>1. Understanding the Base Case (Line Y)</h3><p> </p><ul data-path-to-node="2"><li><p data-path-to-node="2,0,0">The function first checks <code>if (!p) return NULL;</code>.</p></li><li><p data-path-to-node="2,1,0">Then it enters the <code>if (p -&gt; next)</code> block only if there is a next node.</p></li><li><p data-path-to-node="2,2,0">If <code>p -&gt; next</code> is <code>NULL</code> (meaning <code>p</code> is the last node of the list), the <code>if</code> block is skipped, and execution goes directly to <b>Line Y</b>.</p></li><li><p data-path-to-node="2,3,0">When reversing a list, the last node of the original list becomes the <b>head</b> of the reversed list. Therefore, the function must return a pointer to this node.</p></li><li><p data-path-to-node="2,4,0">So, <b>Line Y</b> must be <b><code>p</code></b>.</p></li></ul><p data-path-to-node="3"> </p><h3>2. Understanding the Recursive Step (Line X)</h3><p> </p><ul data-path-to-node="4"><li><p data-path-to-node="4,0,0">Inside the <code>if</code> block, the function calls itself recursively: <code>Node * q = ReverseList(p -&gt; next);</code>.</p></li><li><p data-path-to-node="4,1,0">The variable <code>q</code> stores the result of this call. In a correct implementation, the recursive call returns the <b>new head</b> of the reversed sub-list.</p></li><li><p data-path-to-node="4,2,0">The lines <code>p -&gt; next -&gt; next = p;</code> and <code>p -&gt; next = 0;</code> perform the actual reversal of the link for the current node <code>p</code>.</p></li><li><p data-path-to-node="4,3,0">After reversing the current node's link, the function needs to return the head of the <i>entire</i> reversed list to its caller.</p></li><li><p data-path-to-node="4,4,0">The head of the reversed list is the same node that was returned by the recursive call (the original tail of the list). This node is pointed to by <code>q</code>. The node <code>p</code> has simply been attached to the end of the chain headed by <code>q</code>.</p></li><li><p data-path-to-node="4,5,0">Therefore, to propagate the new head up the recursion stack, <b>Line X</b> must return <b><code>q</code></b>.</p></li></ul><p data-path-to-node="5"> </p><h3>Conclusion</h3><p> </p><ul data-path-to-node="6"><li><p data-path-to-node="6,0,0"><b>Line X:</b> <code>return q;</code></p></li><li><p data-path-to-node="6,1,0"><b>Line Y:</b> <code>return p;</code></p></li></ul><p>Comparing this with the given options:</p><p>A. p and p -&gt; next</p><p>B. p and q (Incorrect: q is not defined in the scope of Line Y)</p><p>C. q -&gt; next and p</p><p>D. q and p</p><p data-path-to-node="8">The correct match is <b>D</b>.</p></div></section></div><p><a href="https://gateoverflow.in/375105" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

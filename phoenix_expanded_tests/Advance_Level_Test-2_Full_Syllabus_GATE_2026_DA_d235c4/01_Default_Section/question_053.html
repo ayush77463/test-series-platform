@@ -1,0 +1,12 @@
+<div><div id="playerQText"><p>Which of the following statements is/are correct?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><b>A.</b> K-Fold Cross-Validation requires the dataset to be shuffled before splitting.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>B.</b> A smaller value of K (e.g., K = 3) usually increases the bias of the performance estimate.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>C.</b> K-Fold Cross-Validation reduces the effect of data splitting randomness.</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>D.</b> Hold-Out method performs training K times for K folds.</span></label></div><div class="psb-details"><p>(b, c)<br/>
+• Shuffling is recommended, especially for ordered data, but not a requirement.<br/>
+K-Fold can still run even without shuffling, though accuracy may be biased. So, option (a) is<br/>
+incorrect.<br/>
+• When K is small, each fold has less training data, causing the performance estimate to become<br/>
+more biased.<br/>
+This is a well-known bias-variance behavior of K-Fold. So, option (b) is correct.<br/>
+• K-Fold averages performance across multiple train-test splits.<br/>
+This reduces dependence on any single random split, giving a more stable estimate. So, option<br/>
+(c) is correct.<br/>
+• Hold-Out uses only one train-test split and trains the model only once.<br/>
+Training K times is done in K-Fold, not in Hold-Out. So, option (d) is incorrect.</p></div></div>

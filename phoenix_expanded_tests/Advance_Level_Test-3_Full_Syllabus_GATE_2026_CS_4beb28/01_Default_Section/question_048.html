@@ -1,0 +1,20 @@
+<div><div id="playerQText"><p>A directed graph G(V, E) with |V| = 6 and |E| = 9 contains a few negative-weight edges but no negative-weight cycles.<br/>
+The graph is represented using an adjacency list (V<sub>1</sub> → V<sub>2</sub>, wt). A variant of the Bellman-Ford algorithm is run from a source vertex S = 0.<br/>
+After 5 full iterations of edge relaxations, the distance array dist[ ] contains final shortest path distances from S to all other nodes.<br/>
+Suppose the edge list is as follows:<br/>
+(0 → 1, 4), (0 → 2, 5),<br/>
+(1 → 2, –3), (2 → 3, 2),<br/>
+(3 → 1, 1), (1 → 4, 6),<br/>
+(2 → 5, 4), (5 → 3, –2),<br/>
+(4 → 5, –1)<br/>
+Based on this, which of the following statements are necessarily TRUE?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><b>A.</b> Bellman-Ford will update the distance to at least one vertex in every iteration, including the 5<sup>th</sup>.</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>B.</b> The presence of the cycle (1 → 2 → 3 → 1) with total weight 0 implies that Bellman-Ford may keep updating distances indefinitely.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>C.</b> The final distances will be accurate after at most 5 iterations.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>D.</b> If we add an edge (3 → 0, –10), Bellman-Ford will detect a negative-weight cycle in the 6<sup>th</sup> iteration.</span></label></div><div class="psb-details"><p>(c, d)<br/>
+• Bellman-Ford guarantees convergence in |V| – 1 = 5 iterations only if no shorter paths exist.<br/>
+If no update is made in the final iteration, the algorithm halts early. So, update is not necessarily<br/>
+made in the 5<sup>th</sup>.<br/>
+• A cycle with total weight 0 does not cause infinite updates. Only negative-weight cycles do.<br/>
+Hence, this does not make Bellman-Ford loop indefinitely.<br/>
+• Bellman-Ford always converges in at most |V| – 1 = 5 iterations if there is no negative cycle,<br/>
+which is stated in the question.<br/>
+• Adding an edge (3 → 0, –10) creates a cycle: 0 → 1 → 2 → 3 → 0<br/>
+Total weight: 4 – 3 + 2 – 10 = –7 ⇒ a negative-weight cycle, and Bellman-Ford will detect it in<br/>
+the 6<sup>th</sup> iteration.</p></div></div>

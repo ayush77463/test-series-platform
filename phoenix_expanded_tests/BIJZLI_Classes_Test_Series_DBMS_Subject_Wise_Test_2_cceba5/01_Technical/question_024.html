@@ -1,0 +1,8 @@
+<div><div id="playerQText">A database index is implemented using a B+ tree structure, where both the internal nodes and leaf nodes are stored on disk blocks. Each disk block is of size $4096$ bytes. Every key value is a $4$-byte integer, and every pointer (to a child block or to a record) occupies 8 bytes. There is no header information or other metadata stored in the block.
+
+In this B+ tree, each internal node stores a collection of key-pointer pairs in the format:
+$$\mathrm{P}_{1}, \mathrm{~K}_{1}, \mathrm{P}_{2}, \mathrm{~K}_{2}, \ldots, \mathrm{~K}_{n-1}, \mathrm{P_n}$$
+where each $K_{i}$ is a key and each $P_{i}$ is a pointer to a child node. The order ( $m$ ) of the $B+$ tree is defined as the maximum number of pointers that can fit in a single node. Assume that the leaf nodes follow the same structure but also include an extra pointer to the next leaf node for sequential access.
+
+Find the order ( $\mathbf{m}$ ) of the B+ tree, i.e., the maximum number of pointers that can fit in one node under these conditions.
+(Round down to the nearest integer if required.)</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><p><a href="https://gateoverflow.in/504092" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

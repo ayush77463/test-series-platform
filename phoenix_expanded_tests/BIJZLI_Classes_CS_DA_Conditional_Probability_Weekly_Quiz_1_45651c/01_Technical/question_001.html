@@ -1,0 +1,37 @@
+<div><div id="playerQText"><p>Which all of the following is true for the Venn diagram shown here:</p><p style="text-align:center"><img alt="" height="232" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=2543917805595315440" width="381"/></p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$P(E \cup G)=P(E)+P(G)$<br/> </p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$P(E \cup G)=P(E)+P(G)-P(E \cap G)$<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$P\left(E^C \cap F\right)=P\left(F^C\right)-P(E)$<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$P\left(E^C \cap F\right)=1-\left(P\left(F^C\right)-P(E)\right)$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A, B</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 24)</small></h4><a name="401914"></a><div itemprop="text"><p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=2321508436666947521"/></p>
+<p>$Red$ shaded area: $E \cap F^{c}$;</p>
+<p>$Yellow$ shaded area: $E \cap F$;</p>
+<p>$Orange$ shaded area: $F \cap E^{c}$;</p>
+<p>$Green$ shaded area: $G$</p>
+<p>Now, if $E$ &amp; $G$ are $independent$ $events$, So, <span class="marker">$P(E \cup G) = P(E) + P(G) – P(E \cap G)$ </span></p>
+<p>Where, $P(E \cap G) = P(E).P(G)$</p>
+<p>If these two events are $mutually$ $exclusive$ then $P(E \cap G) = 0$</p>
+<p>As two $mutually$ $exclusive$ events are $independent$ $iff$ $P(E) = 0$ or $P(G) = 0$</p>
+<p>Then we can write this also, <span class="marker">$P(E \cup G) = P(E) + P(G)$</span></p>
+<p>Remember: $Independent$ $\neq$ $mutually$ $exclusive$</p>
+<p> $E, G$ are $mutually$ $exclusive$ = $P(E \cap G) = 0$</p>
+<p>$E, G$ are $independent$ = $P(E \cap G) = P(E).P(G)$</p>
+<p><span class="marker">$Ans: A;B$</span></p></div></section><section><h4>Source solution 2 <small>(score: 14)</small></h4><a name="402215"></a><div itemprop="text">A. $P(E \cup G) = P(E) + P(G) – P(E \cap G)$ [Inclusion Exclusion Principle]. In diagram we can see, $E$ &amp; $G$ are mutually exclusive. So, $P(E \cap G) = 0$. Therefore, $P(E \cup G) = P(E) + P(G)$.<br/>
+<br/>
+B. $P(E \cup G) = P(E) + P(G) – P(E \cap G)$ [Inclusion Exclusion Principle].<br/>
+<br/>
+C. $RHS = P(F^{\mathsf{c}}) - P(E)$<br/>
+$= 1 - P(F) - P(E)$<br/>
+$= 1 - (P(F)+P(E))$<br/>
+$= 1 - (P(F \cap E) + P(F \cap E^{\mathsf{c}})+P(E \cap F)+P(E \cap F^{\mathsf{c}}))$<br/>
+$= 1 - (P(E \cap F^{\mathsf{c}})+2*P(E \cap F)+P(E^{\mathsf{c}} \cap F))$<br/>
+$= 1 - P(E \cap F^{\mathsf{c}}) - 2*P(E \cap F) - P(E^{\mathsf{c}} \cap F)$  [$(E \cap F^{\mathsf{c}}), (E \cap F), (E^{\mathsf{c}} \cap F)$ are all disjoint sets]<br/>
+<br/>
+$LHS = P(E^{\mathsf{c}} \cap F)$<br/>
+<br/>
+$LHS \neq RHS$<br/>
+<br/>
+D. $RHS = 1 – (P(F^{\mathsf{c}}) - P(E))$<br/>
+$= 1 - P(F^{\mathsf{c}}) + P(E)$<br/>
+$= P(F) + P(E)$<br/>
+$= P(E \cap F^{\mathsf{c}})+2*P(E \cap F)+P(E^{\mathsf{c}} \cap F)$  [$(E \cap F^{\mathsf{c}}), (E \cap F), (E^{\mathsf{c}} \cap F)$ are all disjoint sets]. <br/>
+<br/>
+$LHS = P(E^{\mathsf{c}} \cap F)$<br/>
+<br/>
+$LHS \neq RHS$</div></section><section><h4>Source solution 3 <small>(score: 2)</small></h4><a name="402377"></a><div itemprop="text"><p>Fo any two events E and G, P(E U G)=P(E)+P(G)-P(E∩ G).From the above Venn diagram (E∩G)=Φ So P(E∩ G)=0 From that P(E U G)=P(E)+P(G) Now P(E’∩F)=P(E U F) – P(E)=P(E)+P(F)-P(E∩F)-P(E)=P(F)-P(E∩F)<strong>≠ </strong>P(F’)-P(E) as P(F’)-P(E)=1-P(F)-P(E) and also P(E’∩F)<strong>≠ </strong>(1-(P(F’)-P(E))) as <strong> </strong>(1-(P(F’)-P(E)))=1-P(F’)+P(E)=P(F)+P(E)</p>
+<p>So Option A and B are correct .</p></div></section><section><h4>Source solution 4 <small>(score: 0)</small></h4><a name="528805"></a><div itemprop="text"><p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=17354292618724593168" style="max-width: 100%;" width="777"/><br/>Mistake on line 2: $P(E \cup G) = P(E) + P(G) - P(E \cap G)$, same result.<br/><br/>Answer: A, B.</p></div></section><section><h4>Source solution 5 <small>(score: 0)</small></h4><a name="540556"></a><div itemprop="text"><p>Solution using Area Concept (Venn Diagram)</p><p>Let's name all regions of the Venn diagram.</p><p>F</p><hr/><p>| Yellow |</p><p>| E ∩ F |</p><p>|-----------|</p><p>| Orange |</p><p>| Eᶜ ∩ F |</p><hr/><p>E contains:</p><p>Red + Yellow</p><p>F contains:</p><p>Yellow + Orange</p><p>Let:</p><p>Red area = a</p><p>Yellow area = b</p><p>Orange area = c</p><p>Green area = d</p><p>Therefore:</p><p>E = a + b</p><p>F = b + c</p><p>Eᶜ ∩ F = c</p><p>because Eᶜ ∩ F means inside F but outside E, which represents only the orange region.</p><hr/><p>Option A</p><p>P(E ∪ G) = P(E) + P(G)</p><p>From the diagram, E and G do not overlap.</p><p>Therefore:</p><p>E ∩ G = ϕ</p><p>or</p><p>P(E ∩ G) = 0</p><p>The general formula for union is:</p><p>P(E ∪ G) = P(E) + P(G) - P(E ∩ G)</p><p>Since the common area is zero:</p><p>P(E ∪ G) = P(E) + P(G)</p><p>Therefore,</p><p>Option A is correct ✅</p><hr/><p>Option B</p><p>P(E ∪ G) = P(E) + P(G) - P(E ∩ G)</p><p>This is the inclusion-exclusion formula.</p><p>It is always true for any two events.</p><p>Here:</p><p>P(E ∩ G) = 0</p><p>but the formula remains valid.</p><p>Therefore,</p><p>Option B is correct ✅</p><hr/><p>Option C</p><p>Given:</p><p>P(Eᶜ ∩ F) = P(Fᶜ) - P(E)</p><p>Left side:</p><p>Eᶜ ∩ F means:</p><ul><li>Outside E</li><li>Inside F</li></ul><p>So it represents the orange region.</p><p>Therefore:</p><p>LHS = c</p><p>Now find RHS.</p><p>Fᶜ means everything outside F.</p><p>Outside F contains:</p><ul><li>Red area</li><li>Green area</li></ul><p>Therefore:</p><p>Fᶜ = a + d</p><p>Also:</p><p>E = a + b</p><p>Now:</p><p>P(Fᶜ) - P(E)</p><p>= (a + d) - (a + b)</p><p>The red area a cancels:</p><p>= d - b</p><p>But:</p><p>d - b ≠ c</p><p>Therefore:</p><p>P(Eᶜ ∩ F) ≠ P(Fᶜ) - P(E)</p><p>Option C is wrong ❌</p><hr/><p>Option D</p><p>Given:</p><p>P(Eᶜ ∩ F) = 1 - (P(Fᶜ) - P(E))</p><p>Again:</p><p>LHS = Eᶜ ∩ F = c</p><p>From above:</p><p>P(Fᶜ) - P(E) = d - b</p><p>Therefore:</p><p>RHS = 1 - (d - b)</p><p>The total area is:</p><p>a + b + c + d = 1</p><p>So:</p><p>1 - (d - b)</p><p>= (a + b + c + d) - d + b</p><p>Cancel d:</p><p>= a + 2b + c</p><p>So RHS contains:</p><ul><li>Red area = a</li><li>Yellow area = 2b</li><li>Orange area = c</li></ul><p>But LHS contains only:</p><p>c</p><p>Therefore:</p><p>a + 2b + c ≠ c</p><p>Option D is wrong ❌</p><hr/><p>Important Concept:</p><p>The common confusion is with:</p><p>Eᶜ ∩ F</p><p>It does NOT mean:</p><p>"inside E and outside F"</p><p>The complement is applied only to E.</p><p>Therefore:</p><p>Eᶜ ∩ F = inside F but outside E</p><p>It represents only the orange region.</p><hr/><p>Final Answer:</p><p>Options A and B are correct ✅</p><p>Shortcut for Venn Diagram Probability Questions:</p><p>A ∩ B → Common area of A and B</p><p>Aᶜ ∩ B → Inside B but outside A</p><p>A ∪ B → Combined area of A and B</p><p>Aᶜ → Everything outside A</p></div></section></div><p><a href="https://gateoverflow.in/401882" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

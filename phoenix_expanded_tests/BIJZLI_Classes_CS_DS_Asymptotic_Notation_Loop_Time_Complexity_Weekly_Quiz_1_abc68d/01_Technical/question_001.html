@@ -1,0 +1,20 @@
+<div><div id="playerQText"><p>Consider a problem: Given an array, check whether the array is in sorted order or not. Suppose both iterative and recursive approaches are used to solve this problem.</p><p>Which of the following statements is/are correct?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>Recursive approach gives space complexity as $O(n)$ for recursive stack space.</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>Iterative approach gives Auxiliary space as $\Theta(n).$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>Time Complexity for recursive approach is $O(n).$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>Time Complexity for iterative approach is $\Theta(n \log n).$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 8)</small></h4><a name="377630"></a><div itemprop="text"><p>Option A</p>
+<p><em>For n elements,an recursive approach takes O(n) space complexity because of n function calls(or Recursive calls).</em></p>
+<p><em>Option B</em></p>
+<p><em>To check whether an array is sorted or not,an iterative approach just need space complexity of O(1),so no need for auxillary space of O(n)</em></p>
+<p>Option C</p>
+<p><em>This is just a simple checking problem,n recursive calls just take time complexity of O(n)</em></p>
+<p>Option D</p>
+<p><em>To check whether array is sorted or not(just checking,not sorting)  look at every element – O(n) </em></p>
+<p> </p>
+<p><em>Option A&amp;C are correct.</em></p></div></section><section><h4>Source solution 2 <small>(score: 2)</small></h4><a name="408485"></a><div itemprop="text"><p>Option A,C</p>
+<p><img alt="" height="1000" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=16218212192094975854" style="float:left" width="1000"/></p></div></section><section><h4>Source solution 3 <small>(score: 1)</small></h4><a name="493364"></a><div itemprop="text"><pre>def isSorted(arr, start=0, end=None):
+    if end is None:
+        end = len(arr)
+    if end - start &lt; 2:
+        return True
+    mid = (start + end) // 2
+    return (arr[mid - 1] &lt;= arr[mid]) and isSorted(arr, start, mid) and isSorted(arr, mid, end)
+ but this has a space complexity of logn</pre></div></section><section><h4>Source solution 4 <small>(score: 0)</small></h4><a name="376006"></a><div itemprop="text">why b and d option is wrong can anyone explain me</div></section><section><h4>Source solution 5 <small>(score: 0)</small></h4><a name="482536"></a><div itemprop="text">Hi<br/>
+One analysis made from this question:-<br/>
+This question is asking about tc/sc of wether array is sorted or not......it is not asking about tc/sc of sorting the array i mistakenly assumed the second one</div></section></div><p><a href="https://gateoverflow.in/375824" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

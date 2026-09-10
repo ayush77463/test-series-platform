@@ -1,0 +1,20 @@
+<div><div id="playerQText"><p>Assume we have two relations $\text{R(A, B)}$ and $\text{S(B, C)}$. All three attributes $\text{(A, B, C)}$ are integer attributes. Assume that Relation $\text{R}$ contains the following tuples: $(1,2),(2,3)$, and $(3,4)$. Assume that relation $\text{S}$ contains the following tuples $(2,2),(2,3)$, and $(5,1)$. Note that " $\times$ " is Natural join, in the following expressions.</p><p>Which of the following relational algebra expressions are equivalent, with respect to the above information?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\pi_\text{A}\left(\sigma_{\text{B=1}}(\text{R})\right)$ and $\sigma_{\text{B=1}}\left(\pi_\text{A}(\text{R})\right)$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\pi_\text{A}\left(\sigma_{\text{A=1}}(\text{R})\right)$ and $\sigma_{\text{A=1}}\left(\pi_\text{A}(\text{R})\right)$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\pi_{\text{A, B}}\text{(R} \times \text{S)}$ and $(\pi _{\text{A, B}}\text{(R))} \times \text{S}$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\sigma_{\text{B=1}}(\text{R} \times \text{S})$ and $\left(\sigma_{\text{B=1}}(\text{R})\right) \times \text{S}$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 31)</small></h4><a name="384732"></a><div itemprop="text"><p>Option A :</p>
+<ul>
+<li>$\pi_\text{A}\left(\sigma_{\text{B=1}}(\text{R})\right):$ will give output $\mathrm{R} \cdot \mathrm{A}()$ without any tuple.</li>
+<li>$\sigma_{\text{B=1}}\left(\pi_\text{A}(\text{R})\right)$ is invalid query.</li>
+</ul>
+<p>Option B :</p>
+<ul>
+<li>$\pi_\text{A}\left(\sigma_{\text{A=1}}(\text{R})\right):$ will give result $\mathrm{R} \cdot \mathrm{A}(1)$</li>
+<li>$\sigma_{\text{A=1}}\left(\pi_\text{A}(\text{R})\right):$ will give result $\mathrm{R} \cdot \mathrm{A}(1).$</li>
+</ul>
+<p>Option C :</p>
+<ul>
+<li>$\pi_{\text{A, B}}\text{(R} \times \text{S)}:$ will give two columns in result, that is $\text{(A, B)}$</li>
+<li>$(\pi _{\text{A, B}}\text{(R))} \times \text{S}:$  will give three columns in result, that is $\text{(A, B, C)}$</li>
+</ul>
+<p>Option D :</p>
+<ul>
+<li>$\sigma_{\text{B=1}}(\text{R} \times \text{S}):$ Will give empty result but three columns $\text{(A, B, C)}$</li>
+<li>$\left(\sigma_{\text{B=1}}(\text{R})\right) \times \text{S}:$ Will give empty result but three columns $\text{(A, B, C)}$.</li>
+</ul></div></section></div><p><a href="https://gateoverflow.in/384731" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

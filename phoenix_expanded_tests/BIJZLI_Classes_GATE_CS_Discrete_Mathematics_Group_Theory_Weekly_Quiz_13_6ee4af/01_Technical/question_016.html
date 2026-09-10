@@ -1,0 +1,45 @@
+<div><div id="playerQText"><p>Let $\mathrm{G}$ be a group. Let $\mathrm{a}, \mathrm{b} \in \mathrm{G}$.</p><p>Which of the following statements is/are true?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>The order of $a$ is the same as the order of $a^{-1}$.<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>For all $g \in G,|a|=\left|g^{-1} a g\right|$.<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>The order of $ab$ is the same as the order of $ba.$<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>In any group $\text{G},$ there is exactly one element of order $1.$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Selected solution <small>(score: 10)</small></h4><a name="404917"></a><div itemprop="text">Option A.<br/>
+<br/>
+$\lvert &lt;a&gt; \rvert = \lvert {a^0, a^{\pm1}, a^{\pm2}, a^{\pm3},...} \rvert$<br/>
+$\lvert &lt;a^{-1}&gt; \rvert = \lvert {a^0, a^{\pm1}, a^{\pm2}, a^{\pm3},...} \rvert$<br/>
+<br/>
+$\therefore \lvert &lt;a&gt; \rvert = \lvert &lt;a^{-1}&gt; \rvert$<br/>
+<br/>
+Option B.<br/>
+<br/>
+$&lt;a&gt; = {a^0, a^{\pm1}, a^{\pm2}, a^{\pm3},...}$<br/>
+<br/>
+$&lt;g^{-1}ag&gt; = \lbrace{(g^{-1}ag)^{^0}, (g^{-1}ag)^{\pm1}, (g^{-1}ag)^{\pm2}, (g^{-1}ag)^{\pm3},...}\rbrace$<br/>
+<br/>
+For each $(g^{-1}ag)^{n} = (g^{-1}ag)(g^{-1}ag)(g^{-1}ag)… n\ times = g^{-1}a^ng$<br/>
+<br/>
+If &lt;a&gt; is finite then by definition of order of an element there is a smallest positive integer n such that $a^n$ = e, then $ (g^{-1}ag)^{n} = g^{-1}a^ng = g^{-1}eg = e$<br/>
+<br/>
+$\therefore |(g^{-1}ag)^{n}| = n$<br/>
+<br/>
+If &lt;a&gt; is infinite then we can show a one to one correspondence for each element in $&lt;a&gt; to &lt;g^{-1}ag&gt;$<br/>
+<br/>
+$\therefore |a| = |g^{-1}ag|$<br/>
+<br/>
+Option C.<br/>
+<br/>
+$&lt;ab&gt; = \lbrace {(ab)^n | n \in \mathbb{Z}} \rbrace$<br/>
+$&lt;ba&gt; = \lbrace {(ba)^n | n \in \mathbb{Z}} \rbrace$<br/>
+<br/>
+$&lt;ba&gt; = \lbrace (ba)^0 , (ba)^{\pm1}, (ba)^{\pm2}, (ba)^{\pm3}...\rbrace $<br/>
+<br/>
+$every\ (ba)^n = (ba)(ba)(ba).... n\ times = b(ab)^{n-1}a$<br/>
+<br/>
+if &lt;ab&gt; is finite then there is a smallest positive n, $(ab)^n = e,\ then\ (ba)^{n+1} = b(ab)^na = bea = ba$,<br/>
+<br/>
+now if $(ba)^{n+1} = ba$, then $(ba)^nba = ba$<br/>
+<br/>
+$\therefore (ba)^n = e$<br/>
+<br/>
+Now, if &lt;ab&gt; is infinite then again we can show that for each element in &lt;ab&gt; there is a corresponding element in &lt;ba&gt;<br/>
+<br/>
+$\therefore |ab| = |ba|$<br/>
+<br/>
+Option D.<br/>
+<br/>
+Every group has an identity element and |&lt;e&gt;| = |{e}| = 1.</div></section></div><p><a href="https://gateoverflow.in/404871" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

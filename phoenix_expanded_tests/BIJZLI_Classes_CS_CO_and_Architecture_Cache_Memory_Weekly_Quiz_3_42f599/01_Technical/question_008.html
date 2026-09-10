@@ -1,0 +1,9 @@
+<div><div id="playerQText"><p>The following cache represents a $2$-way set associative cache, i.e., there are two lines per set. Notice that the set ID values start at $011011012$ and increment every other row. This is meant to imply that you are looking at a group of lines/sets toward the middle of the cache and not the entire cache. There are $14$ bits for the tag, $8$ bits for the set id, and $2$ bits for the word id.</p><p style="text-align:center"><img alt="" height="291" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=17638309194750271520" width="476"/></p><p><br/>A copy of the data from memory address $\text{7121C5}$ (hex) is contained in the portion of the cache shown above. Enter the value that was retrieved from that address as an eight-bit binary number with no base identification, e.g., $\text{0x4F}$ (hexadecimal 4F) should be entered as $01001111$.</p></div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 3)</small></h4><a name="487236"></a><div itemprop="text">$$<br/>
+7121 C 5_{16}=011100010010000111000101_{2}<br/>
+$$<br/>
+<br/>
+The last two bits, $01$ , identify the word position within the block. $01$ means that it is in the second column of data.<br/>
+<br/>
+The next eight bits, $01110001$ , should identify the set. $01110001$ identifies the set consisting of the third and fourth rows from the bottom.<br/>
+<br/>
+The fourth row from the bottom has the matching tag of $0111000100100$ . Therefore, the data is in the second column of the fourth row from the bottom, i.e., A5.</div></section></div><p><a href="https://gateoverflow.in/487235" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

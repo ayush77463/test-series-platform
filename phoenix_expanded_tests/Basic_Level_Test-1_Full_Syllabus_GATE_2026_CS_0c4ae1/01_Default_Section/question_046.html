@@ -1,0 +1,9 @@
+<div><div id="playerQText"><p>A multi-threaded application contains three threads <em>T</em><sub>1</sub>, <em>T</em><sub>2</sub> and <em>T</em><sub>3</sub> within a single process<br/>
+Consider the following events:<br/>
+I. <em>T</em><sub>1</sub> performs a blocking I/O operation.<br/>
+II. The operating system provides no kernel-level thread support (threads are entirely at user level).<br/>
+III. A thread scheduler is implemented within the process.<br/>
+Which of the following statements is correct?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><b>A.</b> T2 and T3 will continue executing while <em>T</em><sub>1</sub> waits for I/O completion.</span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><b>B.</b> All threads in the process will be blocked until <em>T</em><sub>1</sub>’s I/O completes.</span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>C.</b> The OS can directly switch from <em>T</em><sub>1</sub> to <em>T</em><sub>2</sub>.</span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>D.</b> The OS will preemptively schedule <em>T</em><sub>3</sub> when <em>T</em><sub>1</sub> is blocked.</span></label></div><div class="psb-details"><p>(b)<br/>
+• With user-level threads, the OS is unaware of the existence of threads — it only sees the process.<br/>
+• If one thread makes a blocking system call, the entire process blocks, causing all threads in<br/>
+that process to stop until the blocking operation finishes.</p></div></div>

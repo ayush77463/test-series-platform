@@ -1,0 +1,11 @@
+<div><div id="playerQText"><p>Consider the following sets of $\text{LR(1})$ items in the states of a $\text{LR(1)}$ parser.<br/>
+$$<br/>
+\begin{array}{ll}<br/>
+\text { State 0: } &amp; \text { State 2: } \\<br/>
+{[\mathrm{A} \rightarrow \bullet \mathrm{a}, \mathrm{b}]} &amp; {[\mathrm{A} \rightarrow \bullet \mathrm{a}, \mathrm{c}]} \\<br/>
+{[\mathrm{A} \rightarrow \mathrm{a} \bullet, \mathrm{c}]} &amp; {[\mathrm{A} \rightarrow \mathrm{a} \bullet, \mathrm{b}]} \\<br/>
+{[\mathrm{B} \rightarrow \mathrm{a} \bullet, \mathrm{b}]} &amp; {[\mathrm{B} \rightarrow \mathrm{a} \bullet, \mathrm{a}]}<br/>
+\end{array}<br/>
+$$<br/>
+$$\begin{array}{ll}\text { State 1: } &amp; \text { State } 3: \\ {[\mathrm{A} \rightarrow \bullet \mathrm{a}, \mathrm{a}]} &amp; {[\mathrm{A} \rightarrow \bullet \mathrm{a}, \mathrm{b}]} \\ {[\mathrm{A} \rightarrow \bullet \mathrm{a}, \mathrm{b}]} &amp; {[\mathrm{B} \rightarrow \bullet \mathrm{a}, \mathrm{b}]} \\ {[\mathrm{B} \rightarrow \mathrm{a} \bullet, \mathrm{b}]} &amp; \end{array}$$<br/>
+What states would be merged in a $\text{LALR(1)}$ parser?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>States $1$ and $2.$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>States $0$ and $1.$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>States $0$ and $2.$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>States $2$ and $3.$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C</p><p><a href="https://gateoverflow.in/386737" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

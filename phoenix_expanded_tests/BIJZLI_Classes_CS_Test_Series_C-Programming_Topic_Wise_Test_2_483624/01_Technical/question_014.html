@@ -1,0 +1,20 @@
+<div><div id="playerQText"><p>In C language, the Order of evaluation of any part of any expression is unspecified.</p><p>That means if we have two functions $f()$ and $g(),$ in a single expression, then it is unspecified which one will be called first.</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4"> int x = f(2) + g(3); 
+// unspecified whether f() or g() is called first
+</pre><p>Consider below the C program.</p><p>How many outcomes are possible if we execute the given program on different compilers?</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">#include&lt;stdio.h&gt; 
+int a() {
+    printf("a");
+    return 1;
+}
+int b() {
+    printf("b");
+    return 1;
+}
+int c() {
+    printf("c");
+    return 1;
+}
+main() {
+    a()+b()+c();
+}
+
+</pre></div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> 6</p><p><a href="https://gateoverflow.in/374434" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

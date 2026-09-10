@@ -1,0 +1,7 @@
+<div><div id="playerQText"><p>Let <em>R</em>(<em>A</em>) be a relation that contain both integer and NULL values in attribute <em>A</em>.<br/>
+Consider the following two queries:<br/>
+Query 1: SELECT FROM R WHERE A NOT IN (5, 10, NULL;)<br/>
+Query 2: SELECT FROM R WHERE A &lt;&gt; 5 AND A &lt;&gt; 10 AND A IS NOT NULL;<br/>
+Which of the following statements is/are false?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>A.</b> Query 1 and Query 2 return same tuples.</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>B.</b> Query 1 will not return any tuple for any value of A.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>C.</b> Query 1 returns rows where A is not NULL and is neither 5 nor 10.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>D.</b> Query 2 will return all rows where A is neither 5 nor 10.</span></label></div><div class="psb-details"><p>(a, c, d)<br/>
+• Query 1 always gives empty relation.<br/>
+• Query 2 return tuples where A is not NULL, neither 5 nor 10.</p></div></div>

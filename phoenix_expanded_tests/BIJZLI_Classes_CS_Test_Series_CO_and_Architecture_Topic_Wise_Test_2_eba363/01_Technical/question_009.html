@@ -1,0 +1,21 @@
+<div><div id="playerQText"><p>Assume the $5$-stage MIPS pipeline(IF, ID, EX, MEM, and WB) with no forwarding, and each stage takes $1$ cycle. Instead of inserting nops, you let the processor stall on hazards.<br/>
+The functionality of the five stages of this pipeline is as follows :</p>
+<ol>
+<li>Instruction fetch (IF) – get instruction from memory, increment PC</li>
+<li>Instruction Decode (ID) – translate opcode into control signals and read registers</li>
+<li>Execute (EX) – perform ALU operation, compute jump/branch targets</li>
+<li>Memory (MEM) – access memory if needed</li>
+<li>Writeback (WB) – update register file (write back to register file)</li>
+</ol>
+<p>The pipeline does not have other bypassing/forwarding hardware.<br/>
+All Instructions, including loads and stores, spend only one cycle in each stage. The register file can be written and then read in the same cycle.<br/>
+Consider the following sequence of instructions executed on this pipeline:</p>
+<ol>
+<li> lw $\$ s 2,0(\$ s 1) \quad ; \quad \mathrm{s} 2 \leftarrow \mathrm{M}[0+\mathrm{s} 1]$</li>
+<li>lw $\$ s 1,40(\$ s 6) \quad ; \quad s 1 \leftarrow M[40+s 6]$</li>
+<li>sub $\$s6, \$s1, \$ s 2\quad ; \quad s 6 \leftarrow s 1+s 2$</li>
+<li>add $\$ s 6, \$ s 2, \$ s 2 \quad ; \quad s 6 \leftarrow s 2+s 2$</li>
+<li>or $\$s3, \$s6, \$\text{zero}\quad ; \quad s3 \leftarrow s6\; v \;0$</li>
+<li>$\mathrm{sw} \;\$ \mathrm{~s} 6,50(\mathrm{\$} \mathrm{s} 1) \quad \quad ; \quad \mathrm{M}[50+\mathrm{s} 1] \leftarrow \mathrm{s} 6$</li>
+</ol>
+<p>What is the execution time (in cycles) for the whole program?</p></div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><p><a href="https://gateoverflow.in/381861" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

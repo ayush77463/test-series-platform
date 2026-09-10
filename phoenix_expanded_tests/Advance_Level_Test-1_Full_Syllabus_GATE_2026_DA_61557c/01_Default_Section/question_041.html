@@ -1,0 +1,9 @@
+<div><div id="playerQText"><p>There is an integer array nums sorted in ascending order (with distinct values). Prior to being passed to your function, nums is possibly rotated at an unknown pivot index k (1 ≤ <em>k</em> &lt; nums.length) such that the resulting array is [nums[<em>k</em>], nums[<em>k</em> + 1], ..., nums[<em>n</em> – 1], nums[0], nums[1], ...,<br/>
+nums[k – 1]] (0-indexed). For example, [0, 1, 2, 4, 5, 6, 7] might be rotated at pivot index 3 and become [4, 5, 6, 7, 0, 1, 2]. Given the array nums after the possible rotation and an integer target, return the index of target if it is in nums, or –1 if it is not in nums. Let the time complexity of the efficient algorithm to solve this problem be Ο(<em>n<sup>a</sup></em> log<em><sup>b</sup></em> <em>n</em>). Then the value of <em>a</em> + <em>b</em> is?</p></div><div id="playerOptions"></div><div class="psb-details"><p>1<br/>
+We can apply binary search, when the array is rotated:<br/>
+Case I: The MID is in the LEFT subarray<br/>
+The target is between the (MID, LEFT] → Only look at LEFT of MID → R = mid – 1<br/>
+Else only look at RIGHT of mid → L = mid + 1<br/>
+Case II: The MID is in the RIGHT subarray<br/>
+The target is between the (MID, RIGHT] → Only look at RIGHT of mid → L = mid + 1<br/>
+Else only look at LEFT of mid → R = mid-1</p></div></div>

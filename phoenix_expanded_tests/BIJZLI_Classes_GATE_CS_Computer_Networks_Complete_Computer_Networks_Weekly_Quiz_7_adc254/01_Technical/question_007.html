@@ -1,0 +1,40 @@
+<div><div id="playerQText"><p>Suppose a router receives an IP packet containing 600 data bytes and has to forward the packet to a network with a maximum transmission unit of $200$ bytes. Assume that the IP header is $20$ bytes long. What are fragment offset values for divided packets?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$22, 44, 66, 88$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$0, 22, 44$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$0, 22, 44, 66$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$22, 44, 66$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 0)</small></h4><a name="489072"></a><div itemprop="text">$\textbf{Step 1:}$ MTU = $200$ bytes, IP header = $20$ bytes.  <br/>
+<br/>
+So, maximum data per fragment $= 200 - 20 = 180$ bytes.<br/>
+<br/>
+ <br/>
+<br/>
+$\textbf{Step 2:}$ Total data = $600$ bytes.  <br/>
+<br/>
+Number of fragments $= \lceil 600 / 180 \rceil = 4$.<br/>
+<br/>
+ <br/>
+<br/>
+$\textbf{Step 3:}$ Fragment data distribution:  <br/>
+<br/>
+\[180,\ 180,\ 180,\ 60\]<br/>
+<br/>
+ <br/>
+<br/>
+$\textbf{Step 4:}$ Fragment offset is measured in units of $8$ bytes.  <br/>
+<br/>
+\[<br/>
+\begin{aligned}<br/>
+\text{Fragment 1:} &amp; \quad 0/8 = 0 \\<br/>
+\text{Fragment 2:} &amp; \quad 180/8 = 22.5 \;\Rightarrow\; 22 \\<br/>
+\text{Fragment 3:} &amp; \quad 360/8 = 45 \;\Rightarrow\; 44 \\<br/>
+\text{Fragment 4:} &amp; \quad 540/8 = 67.5 \;\Rightarrow\; 66<br/>
+\end{aligned}<br/>
+\]<br/>
+<br/>
+ <br/>
+<br/>
+$\textbf{Final Answer:}$ Offsets = $\{0, 22, 44, 66\}$<br/>
+<br/>
+ <br/>
+<br/>
+ <br/>
+<br/>
+ <br/>
+<br/>
+ </div></section></div><p><a href="https://gateoverflow.in/489057" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

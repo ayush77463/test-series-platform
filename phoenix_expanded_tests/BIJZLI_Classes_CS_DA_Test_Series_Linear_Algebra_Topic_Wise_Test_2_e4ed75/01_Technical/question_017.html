@@ -1,0 +1,34 @@
+<div><div id="playerQText"><p>For any real numbers $a, b, c$, let $A=\left[\begin{array}{ccc}1 &amp; a &amp; b\\<br/>
+-a &amp; 1 &amp; c\\<br/>
+-b &amp; -c &amp; 1\end{array}\right]$ and let $B=\left[\begin{array}{rrr}0 &amp; a &amp; b\\<br/>
+-a &amp; 0 &amp; c\\<br/>
+-b &amp; -c &amp; 0\end{array}\right]$. Which of the following is/are true ?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$A$ is invertible for all values of $a, b, c$.</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$B$ is not invertible for any values of $a, b, c$.</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$B$ is invertible for all values of $a, b, c$.</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$A$ is not invertible for any values of $a, b, c$.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B, A</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 12)</small></h4><a name="380395"></a><div itemprop="text"><p>Use the formula for the determinant of a $3 \times 3$ matrix.<br/>
+$$<br/>
+\operatorname{det}(A)=1-a b c+a b c+c^{2}+b^{2}+a^{2}=1+a^{2}+b^{2}+c^{2} \geq 1<br/>
+$$<br/>
+and<br/>
+$$<br/>
+\operatorname{det}(B)=0-a b c+a b c+0+0+0=0 .<br/>
+$$<br/>
+Thus</p>
+<ul>
+<li>$A$ is invertible for all values of $a, b, c$.</li>
+<li>$B$ is not invertible for any values of $a, b, c$.</li>
+</ul></div></section><section><h4>Source solution 2 <small>(score: 7)</small></h4><a name="384182"></a><div itemprop="text"><p>$B=\begin{bmatrix} 0 &amp;a &amp;b \\ -a&amp; 0 &amp;c \\ -b&amp; -c &amp; 0 \end{bmatrix}$</p>
+<p>$B^{T}=-\begin{bmatrix} 0 &amp;-a &amp;-b \\ a&amp; 0 &amp;-c \\ b&amp; c &amp; 0 \end{bmatrix}=-B$</p>
+<p>So B is skew symmetric matrix .</p>
+<p>Now, we know $\left | B \right |=\left | B^{T} \right |$</p>
+<p>So,   $\left | B \right |=\left |- B\right |$</p>
+<p>or, $\left | B \right |=(-1)^{3}\left |B\right|$</p>
+<p>or,$\left | B \right |=-\left | B \right |$</p>
+<p>or,2$\left | B \right |=0$</p>
+<p>or,$\left | B \right |=0$</p>
+<p>So ,$B$ is not invertible . (By looking we can answer as determinant of odd order skew symmetric matrix is $0$.)</p>
+<hr/>
+<p>$B=\begin{bmatrix} 1 &amp;a &amp;b \\ -a&amp; 1 &amp;c \\ -b&amp; -c &amp; 1 \end{bmatrix}$</p>
+<p>Try converting it in echelon form ,</p>
+<p>$B=\begin{bmatrix} 1 &amp;a &amp;b \\ 0&amp; 1+a^2 &amp;ab+c \\ 0&amp; ab-c &amp; 1+b^{2} \end{bmatrix}$     [ $R_{2}← R_{2}+aR_{1}$ ,$R_{3}← R_{3}+bR_{1}$]</p>
+<p>$B=\begin{bmatrix} 1 &amp;a &amp;b \\ 0&amp; 1+a^2 &amp;ab+c \\ 0&amp; 0 &amp; (1+b^{2})-\frac{a^{2}b^{2}-c^{2}}{1+a^{2}} \end{bmatrix}$ </p>
+<p>$B=\begin{bmatrix} 1 &amp;a &amp;b \\ 0&amp; 1+a^2 &amp;ab+c \\ 0&amp; 0 &amp; 1+a^{2}+b^{2}+c^{2} \end{bmatrix}$ </p>
+<p>Now as $1+a^2$  and $ 1+a^{2}+b^{2}+c^{2} $ can never be zero so rank of this matrix is $3$ . so this matrix is invertible .</p>
+<p>So correct answer is (A) and (B).</p></div></section></div><p><a href="https://gateoverflow.in/380394" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

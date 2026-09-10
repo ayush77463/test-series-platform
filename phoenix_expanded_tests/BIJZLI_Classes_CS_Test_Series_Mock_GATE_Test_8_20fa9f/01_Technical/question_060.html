@@ -1,0 +1,24 @@
+<div><div id="playerQText"><p>Given the following code fragment, what value is printed by $\textsf{main()}?$ </p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+int fiddle (int a) {
+    if (a == 1 || a == 2)
+        return a;
+    if (a &gt; 0)
+        return fiddle(a-2);
+    if (a &lt;= 0)
+        return fiddle(a+2);
+}
+
+foodle (int val) {
+    if (val &lt; 0)
+    return fiddle(val + 5);
+    else
+    return fiddle(val - 5);
+}
+
+ int main(void)
+ {
+    printf("%d", foodle(-9));
+    return 0;
+}
+</pre></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$2$ </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$-9$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$1$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>the program will loop forever and never display anything $9.$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><p><a href="https://gateoverflow.in/398082" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

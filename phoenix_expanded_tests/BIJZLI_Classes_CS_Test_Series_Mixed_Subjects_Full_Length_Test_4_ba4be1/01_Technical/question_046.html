@@ -1,0 +1,6 @@
+<div><div id="playerQText"><p>Consider the following function that takes the root of the binary tree. Which of the following is true about this function?</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+int complex(BTNode *r) {
+    return (r) ? (r-&gt;left || r-&gt;right) + complex(r-&gt;left) + complex(r-&gt;right) : 0;
+}
+</pre></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>Computes the number of all nodes in the Binary tree</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>Computes the number of all internal nodes in the Binary tree</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Computes the number of all leaf nodes in the Binary tree</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Always returns $0$ or $1$ depending root is null or not null</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><p><a href="https://gateoverflow.in/383533" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

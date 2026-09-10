@@ -1,0 +1,5 @@
+<div><div id="playerQText"><p>Which of the following(s) are true for following function?</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">int mystery(int a) {
+    if(a == 256) return 3;
+    return 1 + 2 * mystery(a*4); //line 3
+}
+</pre></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$\text{mystery(255)}$ is an example of infinite recursion</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>if we replace line $3$by following line return $1 +\text{ mystery(a*4)+ mystery(a*4)};$ then also output is same</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>Only possible outputs are $3, 7, 15, 31$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\text{mystery(i)}$ gives output if and only if $i$ is $1$ or multiple of $4$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A, B</p><p><a href="https://gateoverflow.in/374444" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

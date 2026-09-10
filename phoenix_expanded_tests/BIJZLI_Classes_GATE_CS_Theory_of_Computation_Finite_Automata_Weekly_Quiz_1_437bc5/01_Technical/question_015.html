@@ -1,0 +1,21 @@
+<div><div id="playerQText"><p>Let $\Sigma= {a, b}$ and language $\text{L} = {aa, bb}$. Then, the complement of $\text{L}$ is ________.</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$\left\{\lambda, a, b, ab, ba \right\} \cup \left\{w \in\left\{a, b\right\}^{*} | |w| &gt; 3 \right\}$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\left\{a, b, ab, ba \right\} \cup \left\{w  \in \left\{a, b\right\}^{*} | |w| \geq 3 \right\}$ </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\left\{w \in  \left\{a, b\right\}^{*} | |w| &gt; 3\right\} \cup \left\{a, b, ab, ba \right\}$ </p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$\left\{\lambda, a, b, ab, ba\right\} \cup \left\{w \in \left\{a, b\right\}^{*} | |w| \geq 3 \right\}$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> D</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 1)</small></h4><a name="407497"></a><div itemprop="text">Alphabet $\sum= a,b$  and language $L=aa,bb$.<br/>
+<br/>
+So, complement of language wil be  $L’ = \{w | w\in \{a,b\}^* where \ w \ \text{will not contain aa, bb}\}$<br/>
+<br/>
+So, $L’$ will contain $\{\lambda, a,b,ab,ba\}$ as they are not in $L$ and also the set of strings whose length is atleast $3$ which are also not in $L$.<br/>
+<br/>
+Finally, $L’=\{\lambda, a,b,ab,ba\} \cup \{w\in\{a,b\}^*||w|\geq3\}$<br/>
+<br/>
+$\color{Green}Ans: D$</div></section><section><h4>Source solution 2 <small>(score: 0)</small></h4><a name="407466"></a><div itemprop="text">L = {aa,bb}. So L’ = {w | w belongs to {a,b}* and w not equal to aa,bb}.<br/>
+<br/>
+So, L’ contains all strings of length atleast 3. Also, it contains strings of length 0 and 1 i.e {e,a,b}. It also contains ab and ba as they are not in L.<br/>
+<br/>
+So L’ = {e,a,b,ab,ba} U {w| w belongs to {a,b}* where |w|&gt;=3}</div></section><section><h4>Source solution 3 <small>(score: 0)</small></h4><a name="426165"></a><div itemprop="text">Checking optionwise:<br/>
+<br/>
+In option A, 3 length strings are not present<br/>
+<br/>
+In option B, empty string is not present<br/>
+<br/>
+In option C, empty string is not present<br/>
+<br/>
+So, option D is the correct complement of the given language</div></section></div><p><a href="https://gateoverflow.in/407351" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

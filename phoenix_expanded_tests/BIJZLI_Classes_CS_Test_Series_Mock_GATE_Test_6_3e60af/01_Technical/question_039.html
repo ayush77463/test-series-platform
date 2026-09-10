@@ -1,0 +1,10 @@
+<div><div id="playerQText"><p>A data structure is comprised of nodes each of which has exactly two pointers to other nodes, with no null pointers. The following $\mathrm{C}$ program is to be used to count the number of nodes accessible from a given node. It uses a mark field, assumed to be initially zero for all nodes. There is a statement missing from this code.</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+struct test {int info, mark; struct test *p, *q; }
+int nodecount (struct test *a)
+{
+    if (a → mark) return 0;
+    return nodecount (a → p) + nodecount (a → q) + 1;
+}</pre>
+<p>Which change should be made to make the program work properly?<br/>
+(It is useful to note that the data structure does not have to be a doubly-linked list )</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>Add $\textsf{“a} \rightarrow  \textsf{mark =1”,}$ as the first statement within nodecount function.</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>Add $\text{“a} \rightarrow \textsf{mark = 1”,}$ after the $\textsf{“ if ”}$ statement.</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Add $\textsf{“a”} \rightarrow  \textsf{mark = 1”,}$ as the last statement within nodecount function.</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Add $\textsf{"a} \rightarrow \textsf{mark = 0”,}$ after the $\textsf{“ if ”}$ statement.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><p><a href="https://gateoverflow.in/396698" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,10 @@
+<div><div id="playerQText"><p>Consider the following statements:<br/>
+<strong><em>S</em><sub>1</sub> :</strong> Beam search prunes nodes outside the beam at each level.<br/>
+<strong><em>S</em><sub>2</sub> :</strong> Beam search is a complete search algorithm.<br/>
+<strong><em>S</em><sub>3</sub> :</strong> Beam search with beam width = 1 behaves like Hill Climbing.<br/>
+Which of the above statements are correct?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><b>A.</b> Only <em>S</em><sub>1</sub> and <em>S</em><sub>2</sub></span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>B.</b> Only <em>S</em><sub>2</sub> and <em>S</em><sub>3</sub></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><b>C.</b> Only <em>S</em><sub>1</sub> and <em>S</em><sub>3</sub></span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>D.</b> All are correct</span></label></div><div class="psb-details"><p>(c)<br/>
+• Beam search keeps only a fixed number of top nodes (beam width) at each level.<br/>
+All other nodes are discarded, which helps reduce memory and computation. So, <em>S</em><sub>1</sub> is correct.<br/>
+• Since nodes outside the beam are discarded, some paths may never be explored. Therefore, it may fail to find a solution, so it is not complete. So, <em>S</em><sub>2</sub> is incorrect.<br/>
+• With beam width = 1, only the best node is selected at each step.<br/>
+This is exactly the behavior of greedy hill climbing, which always chooses the best immediate option. So, <em>S</em><sub>3</sub> is correct.</p></div></div>

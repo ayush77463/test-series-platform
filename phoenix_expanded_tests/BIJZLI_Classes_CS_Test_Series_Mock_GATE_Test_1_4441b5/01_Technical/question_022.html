@@ -1,0 +1,13 @@
+<div><div id="playerQText"><div style="font-family:Segoe UI, sans-serif; font-size:1.05em; line-height:1.7; color:#222; max-width:900px;"><p>Consider the following C program:</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">int* alpha(int *l, int *r) {
+    *l += *r;
+    return r;
+}
+
+int main() {
+    int x = 5, y = 7;
+    int *z = alpha(&amp;x, &amp;y);
+    *z += 3;
+    printf("%d %d", x, y);
+    return 0;
+}
+</pre><p><b>What will be the output of the program?</b></p></div></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>12 7<br/></p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>12 10<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>5 10<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>5 7</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><p><a href="https://gateoverflow.in/504763" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,15 @@
+<div><div id="playerQText"><p><span id="cke_bm_108S" style="display: none;"> </span> </p><p>Consider the following function foo() which takes the head pointer of two singly-linked lists.</p><pre class="prettyprint linenums lang-python" data-pbcklang="python" data-pbcktabsize="4">class Node:
+    def __init__(self, value=0, next=None):
+        self.value = value
+        self.next = next
+
+def foo(head1, head2):
+    if head1 is None:
+        return head2
+    if head2 is None:
+        return head1
+    temp = foo(head1.next, head2.next)
+    final = head1
+    head1.next = head2
+    head2.next = temp
+    return final</pre><p><br/>What will be the final linked list returned by foo() if executed upon following linked lists?</p><p><strong><strong><img alt="" height="43" src="https://lh6.googleusercontent.com/77vc76YU2XsivCfNo_9oLPh3-wy9gMdxzJ3MHG0LvFIBSzCXWkWQVXDQuJnu8f3cATsyEnH1JZVN5SxsnnKsTXKJYBgEJR3v6aWWSNjyoTFw_d4RD48ypwaRk6iGl4ulneXwCf_85pJroNRE7Q" width="624"/></strong></strong></p><p><strong><strong><img alt="" height="43" src="https://lh3.googleusercontent.com/6bGoQUB2SETmuz8EmIDLC_ys09NX-W8eNYKtbE9kfS5U8OmNB02qqTphTPVti1ZpNaEdfv5hPMmCByWwoBFjxJGj2txD_i4SK07o7BS-C-A2TTSDEBE7_ezYlCJdLgGHO3Bx-UuxGFW4G9W7Kg" width="407"/></strong></strong></p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$1,2,3,4,5,7,8,9,10$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$1,2,3,4,5,7,8,10,9,10$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$1,2,3,4,5,8,7,10,9,10$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>None of these</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 4)</small></h4><a name="439815"></a><div itemprop="text"><p>Answer:<strong> C</strong></p><p><img alt="" height="1361" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=5715708577721319906" width="1039"/></p></div></section></div><p><a href="https://gateoverflow.in/434000" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

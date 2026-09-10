@@ -1,0 +1,11 @@
+<div><div id="playerQText"><p>A pipelined processor uses a stage instruction pipeline with the following stages: Instruction fetch (IF), Instruction decode (ID), Execute (EX) and Writeback (WB). The arithmetic operations as well as the load and store operations are carried out in the EX stage.<br/>
+Consider the following sequence of instructions:</p>
+<ol>
+<li> lw $\$ s 2,0(\$ s 1) \quad ; \quad \mathrm{s} 2 \leftarrow \mathrm{M}[0+\mathrm{s} 1]$</li>
+<li>lw $\$ s 1,40(\$ s 6) \quad ; \quad s 1 \leftarrow M[40+s 6]$</li>
+<li>sub $\$s6, \$s1, \$ s 2\quad ; \quad s 6 \leftarrow s 1+s 2$</li>
+<li>add $\$ s 6, \$ s 2, \$ s 2 \quad ; \quad s 6 \leftarrow s 2+s 2$</li>
+<li>or $\$s3, \$s6, \$\text{zero}\quad ; \quad s3 \leftarrow s6\; v \;0$</li>
+<li>$\mathrm{sw} \;\$ \mathrm{~s} 6,50(\mathrm{\$} \mathrm{s} 1) \quad \quad ; \quad \mathrm{M}[50+\mathrm{s} 1] \leftarrow \mathrm{s} 6$</li>
+</ol>
+<p>The number of Read-After-Write (RAW) dependencies in the sequence of instructions are ________</p></div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> 6</p><p><a href="https://gateoverflow.in/381863" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

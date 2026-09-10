@@ -1,0 +1,16 @@
+<div><div id="playerQText"><p>Consider the following C declarations:</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+struct s {
+    int x, y;
+};
+struct s sarr[20];
+</pre>
+<p>Which of the following expressions is semantically equivalent to $\textsf{“sarr[10].x”}?$</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+(sarr + 10)→x
+</pre></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+(&amp;sarr + 10).x
+</pre></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+*(sarr + 10 * sizeof(struct s)).x
+</pre></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+((char *)sarr + 10 * sizeof(struct s))→x</pre>
+<p> </p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><p><a href="https://gateoverflow.in/394596" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

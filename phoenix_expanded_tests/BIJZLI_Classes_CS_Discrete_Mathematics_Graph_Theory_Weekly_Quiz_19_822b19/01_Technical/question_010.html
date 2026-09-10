@@ -1,0 +1,22 @@
+<div><div id="playerQText">If $G$ is a graph with $20$ vertices and $20$ edges with no vertices of degree $0$ or $1$ , then the degree of every vertex is ?</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 0)</small></h4><a name="531278"></a><div itemprop="text">We can prove that if $G$ is a graph with n vertices and n edges with no vertices of degree 0 or 1 , then the degree of every vertex is $2$ .<br/>
+<br/>
+Let $G$ be a graph with $n$ vertices and $n$ edges. By Euler's Theorem we know,<br/>
+$$<br/>
+\sum_{i=1}^{n} \operatorname{deg}\left(v_{i}\right)=2 \cdot|E(G)|=2 n .<br/>
+$$<br/>
+<br/>
+By assumption there are no vertices of degree 0 or 1 , so $\delta(G) \geq 2$.<br/>
+<br/>
+Suppose for contradiction that there is at least one vertex with degree more than $2$. By Euler's Theorem we see:<br/>
+$$<br/>
+\sum_{i=1}^{n} \operatorname{deg}\left(v_{i}\right) \geq 2(n-1)+3&gt;2 n<br/>
+$$<br/>
+a contradiction. Therefore we can conclude that the degree of every vertex must be exactly $2$.</div></section><section><h4>Source solution 2 <small>(score: 0)</small></h4><a name="532395"></a><div itemprop="text">The question is asking "degree of every vertex" , so the graph must be regular. (assume d-regular)<br/>
+<br/>
+nd = 2e<br/>
+<br/>
+d = 2e/n<br/>
+<br/>
+d = 2*20/20<br/>
+<br/>
+d = 2</div></section></div><p><a href="https://gateoverflow.in/531277" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

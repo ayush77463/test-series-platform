@@ -1,0 +1,20 @@
+<div><div id="playerQText"><p><span id="cke_bm_76S" style="display: none;"> </span> </p><p dir="ltr"><b id="docs-internal-guid-5a426627-7fff-5a72-d952-a2820a11721b">Consider the following code fragment.</b></p><pre class="prettyprint linenums lang-python" data-pbcklang="python" data-pbcktabsize="4">class Node:
+    def __init__(self, data, next=None):
+        self.data = data
+        self.next = next
+
+def invert_list(front):
+    curr = front
+    prev = None
+    next = curr.next
+    while curr is not None : 
+	(*)
+    front = prev
+    return front
+
+</pre><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4"> </pre><p>Which code must be added in the part marked (*) so the above code correctly inverts a non-empty singly linked list? See the figure to understand what ”invert” means.<br/> </p><p><strong><strong><img alt="" height="62" src="https://lh5.googleusercontent.com/ExMplg9UNY-Df-uR_21bRFcr2ebe_V0MpzLyk6rKzmuPhGTGCZ-Bae9rDxak9bucs4lZO7wDhHfUPY1035kA_lIjo8o8feu7hLWLuTmDxe_JRZESbSddAj-kJXTyavSHvkaDfULmuMtL-XJOSw" width="756"/></strong></strong></p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><pre class="prettyprint linenums lang-python" data-pbcklang="python" data-pbcktabsize="4">next.next = prev; prev = curr; curr = next; 
+if next is not None: next = next.next</pre><p> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><pre class="prettyprint linenums lang-python" data-pbcklang="python" data-pbcktabsize="4">curr.next = prev; prev = curr; curr = next_node; 
+if next is not None: next = next.next</pre><p> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><pre class="prettyprint linenums lang-python" data-pbcklang="python" data-pbcktabsize="4">next.next = curr; prev = curr; curr = next; 
+if next is not None: next = next.next</pre><p> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><pre class="prettyprint linenums lang-python" data-pbcklang="python" data-pbcktabsize="4">prev = curr; curr = next; curr.next = prev; 
+if next is not None: next = next.next</pre></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 3)</small></h4><a name="516466"></a><div itemprop="text">$ I\, think \, that \, is \, printing \, mistake.$<br/>
+$ if\, treated\, as \, next\, that\, is\, yeilding\, the \, Desired \, results.$</div></section></div><p><a href="https://gateoverflow.in/434007" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

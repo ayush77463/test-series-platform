@@ -1,0 +1,52 @@
+<div><div id="playerQText"><p>Consider a function is_greater() given below. Mark all option(s) which return $1$.</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">int is_greater(unsigned int x, unsigned int y)
+{
+    if(x-y &gt; 0)
+        return 1;
+    else 
+        return 0;
+}
+</pre></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>is_greater$(1, 2)$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>is_greater$(-1, -2)$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>is_greater$(-2, -1)$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>is_greater$(-1, 0)$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A, B, C, D</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Selected solution <small>(score: 47)</small></h4><a name="373133"></a><div itemprop="text"><h2 style="font-style:italic;"><strong>ans-A,B,C,D</strong></h2>
+<h2 style="font-style:italic;">given  x and y are unsigned  the difference between them is also unsigned</h2>
+<h2 style="font-style:italic;">and greater than 0;</h2></div></section><section><h4>Source solution 2 <small>(score: 21)</small></h4><a name="373142"></a><div itemprop="text"><p>All the options are correct .</p>
+<p>Now first try to learn how unsigned numbers are represented in the computer when we pass negative number as argument and it catch as an unsigned number.</p>
+<p>Say My computer is using 32 bit to store an integer datatype.</p>
+<p>now using 32 bits the largest unsigned number we can represent $2^{32}-1=4294967295$</p>
+<p>now signed number was represented 2’s complement form in computer.</p>
+<p>now 32 bit largest number we can represent :-$2^{31}-1=2147483647$</p>
+<p>now how -1 is represented in signed form ?</p>
+<p>=&gt;(11111111111111111111111111111111) which is in 2’s complement form evaluated to -1.</p>
+<p>now how -1 is evaluated in unsigned form?</p>
+<p>=&gt;(11111111111111111111111111111111) which evaluated to 4294967295.</p>
+<p>same how -2 is is evaluated in unsigned form?</p>
+<p>=&gt; (11111111111111111111111111111110) which evaluated to 4294967294.</p>
+<p>now one more point :-</p>
+<p>difference of two unsigned number:- </p>
+<p>the result of subtraction  is if comes negative we use modular arithmetic to convert it to unsigned </p>
+<p>by the following rule (a-b)mod $2^{32}$ .</p>
+<p>for example we have a=2,b=4 </p>
+<p>now a-b =-2 which will represent as $((-2)mod 2^{32})$=4294967294</p>
+<p> </p>
+<p>one might read this article for more info:- <a href="https://stackoverflow.com/questions/7221409/is-unsigned-integer-subtraction-defined-behavior" rel="nofollow" target="_blank">https://stackoverflow.com/questions/7221409/is-unsigned-integer-subtraction-defined-behavior</a></p>
+<p> </p>
+<p>now coming to the following question:- </p>
+<p>option a:-</p>
+<p>is_greater(1,2) is called. </p>
+<p>now </p>
+<p>x-y= -1 now result comes negative so it will represent as 4294967295.</p>
+<p>which is greater than 0 so 1 will be returned.</p>
+<p>option b:-</p>
+<p>is_greater(-1,-2) is called. </p>
+<p>now x=(-1) is represented as 4294967295.</p>
+<p>now y=(-2) is represented as 4294967294.</p>
+<p>the difference is 1 which is greater than 0. </p>
+<p>so 1 will be returned.</p>
+<p>option c:</p>
+<p>is_greater(−2,−1) is called.</p>
+<p>now x=(-2) is represented as 4294967294.</p>
+<p>now y=(-1) is represented as 4294967295.</p>
+<p>now x-y =-1 which again converted to $((-1)mod 2^{32})=4294967295.$ which is greater than 0 , so 1 will be returned.</p>
+<p>option D:-</p>
+<p>I believe now you can do it by yourself.</p>
+<p> </p>
+<p> </p></div></section><section><h4>Source solution 3 <small>(score: 4)</small></h4><a name="440800"></a><div itemprop="text"><ul><li> The thing is that (x - y) returns a unsigned integer. That's it.</li><li> Further, Explanation is that when you do a subtraction let's say (1,2) and you get "-1" this is implicitly converted to a unsigned integer cause of the expression (x-y) and this returns a implicit unsigned value.</li><li> So this -1 is converted to "1111 1111 1111 1111 1111 1111 1111 1111" which is the 2's complement of this but since it is unsigned it would return 2^32 - 1.</li><li> And since the only possible way for x - y = 0 is when x = y.</li><li> In all the other cases, due to the return of an unsigned value it will be always greater than zero.</li><li>So in all possible options the value of return in decimal is either negative or positive so it will always be something of big in the unsigned and a pattern of (a - b) mod 2^32</li></ul></div></section><section><h4>Source solution 4 <small>(score: 2)</small></h4><a name="373166"></a><div itemprop="text"><hr/>
+<p><a href="https://gateoverflow.in/?qa=blob&amp;qa_blobid=9247874147895723948" rel="nofollow" target="_blank">https://gateoverflow.in/?qa=blob&amp;qa_blobid=9247874147895723948</a></p></div></section><section><h4>Source solution 5 <small>(score: 0)</small></h4><a name="373141"></a><div itemprop="text">All coz in unsigned -1 is the largest value so obviously it would be greater than 0</div></section><section><h4>Source solution 6 <small>(score: 0)</small></h4><a name="437471"></a><div itemprop="text"><p>All options return 1 because the function uses unsigned integers, where negative values are treated as large positive numbers due to wrap-around. In unsigned arithmetic:</p><ul><li>is_greater(1, 2) results in a large positive value from 1 - 2.</li><li>is_greater(-1, -2) and is_greater(-2, -1) both involve large unsigned values (UINT_MAX and UINT_MAX - 1).</li><li>is_greater(-1, 0) similarly involves -1 treated as UINT_MAX.</li></ul><p><br/>In all cases, the subtraction yields a value greater than 0.</p></div></section></div><p><a href="https://gateoverflow.in/373103" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,21 @@
+<div><div id="playerQText"><p>Consider three concurrently executing threads in the same process using two semaphores $\text{s}1$ and $\text{s2}.$ Assume $\text{s1}$ has been initialized to $1$, while $\text{s2}$ has been initialized to $0.$ What are the possible values of the global variable $x,$ initialized to $0,$ after all three threads have terminated?</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+/* thread A */
+P(s2); 
+P(s1);
+x = x*2; 
+V(s1);
+</pre>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+/* thread B */
+P(s1); 
+x = x*x; 
+V(s1);
+</pre>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+/* thread C */ 
+P(s1); 
+x = x+3; 
+V(s2); 
+V(s1);
+</pre></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$6$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$12$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$18$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$36$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A, C, D</p><p><a href="https://gateoverflow.in/419256" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

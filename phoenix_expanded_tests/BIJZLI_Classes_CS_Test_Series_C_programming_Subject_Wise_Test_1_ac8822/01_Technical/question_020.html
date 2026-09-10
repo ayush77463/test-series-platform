@@ -1,0 +1,17 @@
+<div><div id="playerQText"><p>Consider two files given below.</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4"> 
+//file1.c
+#include&lt;stdio.h&gt;
+main ()
+{
+  extern int i;
+  printf("file1");
+}
+</pre><p> </p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4"> 
+//file2.c
+#include&lt;stdio.h&gt;
+main ()
+{
+  int i =1;
+  printf("file2");
+}
+</pre><p>We compile both files independently. And link them in case compilation is successful.</p><p>Which of the following is/are TRUE ?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>file$1$.c and file$2$.c can be compiled independently and linked together</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>file$1$.c has a compilation error since extern is a local variable</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>file$1$.c and file$2$.c can be compiled independently but can not be linked together</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>file$1$.c can be compiled and linked independently of file$2$.c.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C, D</p><p><a href="https://gateoverflow.in/374464" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

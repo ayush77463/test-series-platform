@@ -1,0 +1,5 @@
+<div><div id="playerQText"><p>Consider the given relation Student(SID, Name, Age) where not all students age known. What<br/>
+does the following SQL query returns?<br/>
+SELECT COUNT(∗) FROM Student WHERE Age &lt; &gt; 20;</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><b>A.</b> All students not aged 20.</span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><b>B.</b> All students age excluding NULL and 20.</span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>C.</b> All students not aged 20 including NULL.</span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>D.</b> Error due to NULL comparison.</span></label></div><div class="psb-details"><p>(b)<br/>
+NULL &lt; &gt; 20 is unknown, so such rows are not selected.<br/>
+SQL ignores NULLs in inequality comparisons unless explicitly handled.</p></div></div>

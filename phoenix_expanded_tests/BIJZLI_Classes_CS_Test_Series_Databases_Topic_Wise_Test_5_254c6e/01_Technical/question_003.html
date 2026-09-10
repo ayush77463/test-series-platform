@@ -1,0 +1,63 @@
+<div><div id="playerQText"><p>Assume by "Serializability", we mean "Conflict Serializability".<br/>
+For the given schedule, which of the following is TRUE?</p>
+<table border="1" cellpadding="1" style="width:500px">
+<tbody>
+<tr>
+<td>$\text{T}_1$</td>
+<td>$\text{T}_2$</td>
+<td>$\text{T}_3$</td>
+<td>$\text{T}_4$</td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td> </td>
+<td>Read(A)</td>
+</tr>
+<tr>
+<td> </td>
+<td>Read(A)</td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td>Read(A)</td>
+<td> </td>
+</tr>
+<tr>
+<td>Write(B)</td>
+<td> </td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td>Write(A)</td>
+<td> </td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td> </td>
+<td>Read(B)</td>
+<td> </td>
+</tr>
+<tr>
+<td> </td>
+<td>Write(B)</td>
+<td> </td>
+<td> </td>
+</tr>
+</tbody>
+</table></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>The above schedule is not serializable</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>The above schedule is equivalent to serial schedule $\text{T}_3, \text{T}_4, \text{T}_1, \text{T}_2$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>The above schedule is equivalent to serial schedule $\text{T}_1, \text{T}_4, \text{T}_3, \text{T}_2$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>The above schedule is equivalent to serial schedule $\text{T}_2, \text{T}_3, \text{T}_1, \text{T}_4$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 9)</small></h4><a name="385434"></a><div itemprop="text"><p>The precedence graph is shown below :<br/>
+ </p>
+<p style="text-align:center"><img alt="" height="137" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=12010746322752211331" width="371"/></p>
+<p><br/>
+For this precedence graph, the topological orders are :</p>
+<ul>
+<li>$\text{T}_1, \text{T}_4, \text{T}_3, \text{T}_2$</li>
+<li>$\text{T}_1, \text{T}_3, \text{T}_4, \text{T}_2$</li>
+<li>$\text{T}_4, \text{T}_1, \text{T}_3, \text{T}_2$</li>
+</ul></div></section><section><h4>Source solution 2 <small>(score: 0)</small></h4><a name="390520"></a><div itemprop="text">in precendence graph r4 and t1 should shart first there is no cycle in precedence graph so it is conflict serializable</div></section></div><p><a href="https://gateoverflow.in/385433" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

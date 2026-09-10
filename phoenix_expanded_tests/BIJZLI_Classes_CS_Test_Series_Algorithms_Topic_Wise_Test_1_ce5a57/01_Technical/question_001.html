@@ -1,0 +1,9 @@
+<div><div id="playerQText"><p>A lazy programmer thinks that implementing the procedure Merge (of the merge sort) is too complicated. To simplify merge sort he eliminates the merge all together, and only recursively "sorts" the two halves of the array. Here is his pseudo-code.</p>
+<p> </p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+procedure LAZYSORT(A[1..n])
+    if n&gt;1 then
+        m ←⌊n/2⌋
+        LAZYSORT(A[1..m])
+        LAZYSORT(A[m+1..n])</pre>
+<p>Which of the following is/are TRUE about LAZYSORT?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>The Time Complexity of LAZYSORT is $\theta(n \log n)$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>The Time Complexity of LAZYSORT is $\theta(n)$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>LAZYSORT changes the original array in such a way that it exchanges the first half of the array with the second half.</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>LAZYSORT does not change array elements at all</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B, D</p><p><a href="https://gateoverflow.in/407824" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

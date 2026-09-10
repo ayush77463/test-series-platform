@@ -1,0 +1,15 @@
+<div><div id="playerQText">Consider the following Syntax-Directed Definition $\text{(SDD)}$ for a simple desk calculator:<br/>
+$$\begin{array}{|cl|l|}<br/>
+\hline<br/>
+&amp; \text{PRODUCTION} &amp; \text{SEMANTIC RULES} \\<br/>
+\hline<br/>
+1. &amp; L \to E\ \textbf{n} &amp; L.val = E.val \\<br/>
+2. &amp; E \to E_1 + T &amp; E.val = E_1.val + T.val \\<br/>
+3. &amp; E \to T &amp; E.val = T.val \\<br/>
+4. &amp; T \to T_1 * F &amp; T.val = T_1.val \times F.val \\<br/>
+5. &amp; T \to F &amp; T.val = F.val \\<br/>
+6. &amp; F \to (E) &amp; F.val = E.val \\<br/>
+7. &amp; F \to \textbf{digit} &amp; F.val = \textbf{digit}.lexval\\<br/>
+\hline<br/>
+   \end{array}$$<br/>
+An annotated parse tree is constructed and evaluated bottom-up for the input string $\verb|1 * (2 + 3) * 4 n|$. What is the final evaluated value of the attribute $L.val$ at the root of the parse tree?</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 1)</small></h4><a name="532282"></a><div itemprop="text"><p><strong>Detailed Video Explanation of a Similar Question on the Same SDD:</strong> <a href="https://www.youtube.com/watch?v=lnVaIiuurko&amp;t=9347s" rel="nofollow" target="_blank">https://www.youtube.com/watch?v=lnVaIiuurko&amp;t=9347s</a></p><p><strong>Learn SDD, SDT - Fully - From this playlist:</strong> <a href="https://youtube.com/playlist?list=PLIPZ2_p3RNHjy3eH_qRImIs5dVUTpr9ga&amp;si=QAzDbSDuxlusg1GN" rel="nofollow" target="_blank">SDD, SDT ALL Lectures, GATE PYQs &amp; Practice Questions</a></p><p> </p><p style="text-align:center"><img alt="" src="https://cdn.mathpix.com/snip/images/-qy5D-CHmdsKzCZoWdZZFQDm4PMzt_U8nfBKYEp7bHw.original.fullsize.png" style="max-width: 100%;" width="276"/></p></div></section></div><p><a href="https://gateoverflow.in/532281" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

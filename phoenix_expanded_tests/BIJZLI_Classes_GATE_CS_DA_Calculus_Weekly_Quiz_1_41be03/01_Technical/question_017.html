@@ -1,0 +1,25 @@
+<div><div id="playerQText">$\displaystyle\lim _{x \rightarrow \infty}(x+\sin x)^{\dfrac{1}{x}}$</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 8)</small></h4><a name="421306"></a><div itemprop="text"><p>$\lim_{x\to\infty}(x+sinx)^{\frac{1}{x}}$, this is in form of $\infty^{0}$, so we have to do algebraic manipulations to get into either $\frac{\infty}{\infty}$ or $\frac{0}{0}$<br/><br/>Let $ y = \lim_{x\to\infty}(x+sinx)^{\frac{1}{x}}$<br/><br/>$\ln(y) = \lim_{x\to\infty}\frac{1}{x}\ln(x + sinx) = \dfrac{\ln(x+sinx)}{x}$<br/><br/>Now let’s evaluate  $\ln(y)$, so that if we get any finite value we take it as the power of $e$.<br/><br/>$\lim_{x\to\infty}\dfrac{\ln(x+\sin x)}{x}$  (this is in form of $\frac{\infty}{\infty}$, so apply L’Hopital Rule.)<br/><br/>= $\lim_{x\to\infty}\dfrac{1}{x+\sin x}(1+\cos x)$<br/><br/> =$\lim_{x\to\infty}\dfrac{1+\cos x}{x+\sin x}$<br/><br/> <br/><br/> = $\lim_{x\to\infty}\dfrac{1+\cos x}{x(1+\frac{\sin x}{x})}$<br/><br/> <br/><br/> =$\lim_{x\to\infty}\dfrac{1+\cos x}{x}.\dfrac{1}{(1+\frac{\sin x}{x})}$<br/><br/> <br/><br/>  =$\lim_{x\to\infty}\left(\dfrac{1}{x}+\dfrac{\cos x}{x}\right)\left(\dfrac{1}{1+\frac{\sin x}{x}}\right)$<br/><br/> <br/><br/>To evaluate $\dfrac{\sin x}{x}, \dfrac{\cos x}{x}$, we can use the squeeze theorem</p><p><strong>Squeeze Theorem:- If the function $g(x)$ is in between $f(x), h(x)$ and limit values of $f(x),h(x)$ are equal then limit value of $g(x)$ also be the same.</strong><br/><br/>We know that:- $-1 \leq \sin x \leq 1$, $\forall x \in \mathbb{R}$<br/>$$\implies-1 \leq \sin x \leq 1$$  <br/>$$\implies\dfrac{-1}{x} \leq \dfrac{\sin x}{x} \leq \dfrac{1}{x}$$$$\implies\lim_{x\rightarrow\infty}\dfrac{-1}{x} \leq \lim_{x\rightarrow\infty} \dfrac{\sin x}{x} \leq \lim_{x\rightarrow\infty}\dfrac{1}{x}$$</p><p>$$\implies 0\leq \lim_{x\rightarrow\infty} \dfrac{\sin x}{x} \leq 0$$</p><p>So by Squeeze Theorem $ \lim_{x\rightarrow\infty} \dfrac{\sin x}{x} = 0$</p><p>We know that:- $-1 \leq \cos x \leq 1$, $\forall x \in \mathbb{R}$<br/>$$\implies-1 \leq \cos x \leq 1$$  <br/>$$\implies\dfrac{-1}{x} \leq \dfrac{\cos x}{x} \leq \dfrac{1}{x}$$</p><p>$$\implies\lim_{x\rightarrow\infty}\dfrac{-1}{x} \leq \lim_{x\rightarrow\infty} \dfrac{\cos x}{x} \leq \lim_{x\rightarrow\infty}\dfrac{1}{x}$$</p><p>$$\implies 0\leq \lim_{x\rightarrow\infty} \dfrac{\cos x}{x} \leq 0$$</p><p>So by Squeeze Theorem $ \lim_{x\rightarrow\infty} \dfrac{\cos x}{x} = 0$</p><p>now substitute these values in the above expression,<br/><br/>$$=\lim_{x\to\infty}\left(\dfrac{1}{x}+\dfrac{cosx}{x}\right)\left(\dfrac{1}{1+\frac{sinx}{x}}\right)$$</p><p>$$=\lim_{x\to\infty}\left(\dfrac{1}{x}+\dfrac{cosx}{x}\right)\lim_{x\to\infty}\left(\dfrac{1}{1+\frac{sinx}{x}}\right)$$ $$= (0 + 0)(\dfrac{1}{1+0})$$$$=0 (1)$$ $$= 0$$<br/><br/>Don’t forget that this is the value of $\ln(y)$, to the get value of y take $e$ on both sides, so the final answer will be $e^0$ = 1.</p></div></section><section><h4>Source solution 2 <small>(score: 5)</small></h4><a name="404297"></a><div itemprop="text">$\begin{align*} {\lim_{x\rightarrow \infty}(x+sinx)^1/x} &amp;= \lim_{x \rightarrow \infty}e^{ln(x+sinx)^{1/x}} \\ &amp;= \lim_{x \rightarrow \infty}e^{\frac{ln(x+sinx)}{x}} \end{align*}$<br/>
+<br/>
+$e^{x}$ is continous for all $x$<br/>
+<br/>
+We can take limit inside<br/>
+<br/>
+$e^{\lim_{x \rightarrow \infty} \frac{ln(x+sinx)}{x}}$<br/>
+<br/>
+Consider only $\lim_{x \rightarrow \infty} \frac{ln(x+sinx)}{x}$<br/>
+<br/>
+This is in $\frac{\infty}{\infty}$ form<br/>
+<br/>
+Apply L’Hopital’s Rule<br/>
+<br/>
+$\lim_{x \rightarrow \infty} \frac{ln(x+sinx)}{x} = 0 $<br/>
+<br/>
+Finally<br/>
+<br/>
+$\lim_{x\rightarrow \infty}$ $(x+sinx)^{1/x} = e^{0}$ =$1$</div></section><section><h4>Source solution 3 <small>(score: 0)</small></h4><a name="502933"></a><div itemprop="text">1/x --&gt; 0   when x--&gt; infinity<br/>
+<br/>
+( x+ sinx) --&gt; infinity   when x --&gt;infinity<br/>
+<br/>
+(any larger number)^0 =1<br/>
+<br/>
+so function tents to 1</div></section></div><p><a href="https://gateoverflow.in/404227" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,18 @@
+<div><div id="playerQText"><p>Consider the following two blocks of code, found in separate files:</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+/* main.c */
+int main()
+{
+    int i=0;
+    foo();
+    return 0;
+}
+</pre>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+/* foo.c */
+int i=1;
+void foo()
+{
+    printf(“%d”, i);
+}</pre>
+<p>What will happen when you attempt to compile, link, and run this code?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>It will fail to compile.</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>It will fail to link.</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>It will print " $0$ ".</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>It will print " $1$ ".</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><p><a href="https://gateoverflow.in/419253" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

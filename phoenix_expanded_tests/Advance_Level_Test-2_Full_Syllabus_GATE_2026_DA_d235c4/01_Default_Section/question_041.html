@@ -1,0 +1,15 @@
+<div><div id="playerQText"><p>Depth-Limited Search (DLS) with depth limit L is executed on a search tree where:<br/>
+• the tree is infinite<br/>
+• branching factor is infinite at some levels<br/>
+• the goal is at depth ≤ <em>L</em><br/>
+Consider the statements:<br/>
+<em>S</em><sub>1</sub> : DLS may still be incomplete even if the goal lies within the depth limit.<br/>
+<em>S</em><sub>2</sub> : DLS becomes complete only if both depth and branching factor are finite.<br/>
+Which of the above is/are correct?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><b>A.</b> Only <em>S</em><sub>1</sub></span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>B.</b> Only <em>S</em><sub>2</sub></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><b>C.</b> Both <em>S</em><sub>1</sub> and S<sub>2</sub></span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>D.</b> Neither <em>S</em><sub>1</sub> nor <em>S</em><sub>2</sub></span></label></div><div class="psb-details"><p>(c)<br/>
+• Even if a goal exists at depth ≤ L, an infinite branching factor at a shallower depth can cause<br/>
+DLS to explore an infinite subtree before reaching the goal → incomplete. So, S<sub>1</sub> is correct.<br/>
+• DLS is complete only when<br/>
+(i) the tree depth is finite<br/>
+(ii) the branching factor is finite.<br/>
+for guaranteed completeness.<br/>
+So, <em>S</em><sub>2</sub> is correct.</p></div></div>

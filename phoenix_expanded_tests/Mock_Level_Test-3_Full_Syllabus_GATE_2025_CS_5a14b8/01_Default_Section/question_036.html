@@ -1,0 +1,11 @@
+<div><div id="playerQText"><p>
+	Consider the following statements :<br/>
+	(a) Every DCFL is unambiguous but every unambiguous is not DCFL.<br/>
+	(b) Language of grammar parsed by LR(2) parsers is a strict super set of the languages of grammars parsed by LR(1) parsers.<br/>
+	(c) A LR(0) parser can parse any regular grammar.<br/>
+	(d) A LR(0) configuration set cannot have both shift as well as reduce items.<br/>
+	Which of the above is/are true?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>A.</b> a</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>B.</b> b</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>C.</b> c</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>D.</b> d</span></label></div><div class="psb-details"><p>
+	(a, d)<br/>
+	• LR(0) CLR (1) = LR(2) ... LR(K) = LR(K + 1); for K &gt;= 1.<br/>
+	LR(K) = LR(K + 1) so, language of grammars parsed by LR(2) parsers is not a strict superset of the languages of grammar parsed by LR(1) parsers although they both are same. If you compare their grammar then LR(0) CLR(1) CLR(2) ... LR(K) CLR(K + 1). So, option (b) is false.<br/>
+	• No grammar with empty production can be LR(0). But empty rules allowed in regular grammar as the only condition for a grammar to be regular is to be left or right linear.</p></div></div>

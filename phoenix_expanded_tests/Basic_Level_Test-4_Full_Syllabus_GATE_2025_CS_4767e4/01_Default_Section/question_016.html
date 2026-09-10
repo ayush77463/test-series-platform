@@ -1,0 +1,16 @@
+<div><div id="playerQText"><p>
+	Consider two transactions <em>T</em><sub>1</sub> and <em>T</em><sub>2</sub> with timestamp 100 and 110 respectively.<br/>
+	It says <em>T</em><sub>2</sub> started after <em>T</em><sub>1</sub>.<br/>
+	Let <em>T</em><sub>2</sub> reads a data D. So, read timestamp of D is 110 i.e. Read_TS(D) = 110.<br/>
+	Now, <em>T</em><sub>1</sub> issues a write operation on data D.<br/>
+	Following are some outputs:<br/>
+<em>S</em><sub>1</sub> : If timestamps protocols is used then system rejects this write operation and rolls <em>T</em><sub>1</sub> back.<br/>
+<em>S</em><sub>2</sub> : If Thomas Write rule is used then system will ignore this write operation of <em>T</em><sub>1</sub>.<br/>
+	Which of the above outputs are correct?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>A.</b> <p>
+	Only <em>S</em><sub>1</sub></p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>B.</b> <p>
+	Only <em>S</em><sub>2</sub></p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>C.</b> <p>
+<em>S</em><sub>1</sub> and <em>S</em><sub>2</sub></p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>D.</b> <p>
+	Neither <em>S</em><sub>1</sub> nor <em>S</em><sub>2</sub></p></span></label></div><div class="psb-details"><p>
+	(a)<br/>
+	In this situation conflict is read_write. Here <em>r</em><sub>2</sub>(D) is reading wrong value.<br/>
+	So, <em>T</em><sub>1</sub> should be rolled back in both protocols.</p></div></div>

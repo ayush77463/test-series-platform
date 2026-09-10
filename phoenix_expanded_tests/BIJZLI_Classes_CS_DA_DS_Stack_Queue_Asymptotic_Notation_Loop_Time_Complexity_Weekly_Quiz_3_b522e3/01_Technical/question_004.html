@@ -1,0 +1,84 @@
+<div><div id="playerQText"><p>Suppose that we want to design a data structure called Mx-Queue that supports ONLY three operations as follows:</p><p>Enqueue(x) – It is a standard queue operation that equeue element x into the queue.</p><p>Dequeue() – It is a standard queue operation that dequeue from front of the queue.</p><p>FIND-MAX() – It is one extra operation that Mx-Queue supports which finds the maximum element from MX-Queue without removing it in $\mathrm{O}(1)$ time.</p><p>To fulfill the purpose we use one more auxiliary data structure along with a standard queue.</p><p>There are two choices of auxiliary data structures are available to us.  (See figure for visual representation)</p><ul><li>QueueStack</li><li>Queue</li></ul><p>QueueStack is a data structure that has the special privilege of removing elements from the rear of the queue.</p><p> </p><p><img alt="" height="513" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=14035886020062273095" width="486"/></p><p>we call the following functions Insert() and Delete() to add or remove elements into or from Mx-Queue.</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">Insert(Mx-Queue,x): 
+   Enqueue(Mx-Queue, X)
+   //Do something with auxiliary data structure
+End
+
+
+Delete(Mx-Queue): 
+    x = Dequeue(Mx-Queue)
+    //Do something with auxiliary data structure
+    Return x 
+End
+</pre><p>One of the Insert or Delete works in linear time and the other one works in constant time.</p><p>Choose the correct option.</p><ul><li>$\text{S1}:$ We can implement Mx-Queue by using one Queue and QueueStack data Structure.</li><li>$\text{S2}:$ We can implement Mx-Queue by using two Queue data Structures.</li></ul></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$\text{S1}$ is correct but $\text{S2}$ is incorrect</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\text{S1}$ is incorrect but $\text{S2}$ is correct</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Both are correct</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Both are incorrect</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 20)</small></h4><a name="377519"></a><div itemprop="text"><p>We can use choice 1 (a Queue with extra support to access the front and rear).</p>
+<p>Suppose we maintain one extra QueueStack named Q such that elements from rear to the front are in increasing order. See diagram.</p>
+<p><img alt="" height="247" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=17849086815887281944" width="500"/></p>
+<p> </p>
+<p>Suppose we want to insert elements 1,10,2,3,5,20,6,7,8 in the same order from left to right to P.</p>
+<p> </p>
+<p>After insertion of 1: P is [1], Q will be [1]</p>
+<p>After insertion of 10: P is [1, 10], Q will be &lt;what?&gt;</p>
+<p> </p>
+<p>We will pop 1 and insert 10 to Q as we want to have Q look like increasing order from top view to bottom view.</p>
+<p>After insertion of 10: P is [1, 10] and  Q will be [10]</p>
+<p> </p>
+<p>Now P is [1, 10]  and Q is [10]. If someone asks (looking at elements of P) what is the maximum till now? –</p>
+<p>we will say the front element of Q which is 10.</p>
+<p> </p>
+<p>After insertion of 2: P is [1, 10, 2] and Q will be [10, 2].</p>
+<p>Now suppose we insert 3: P is [1, 10, 2, 3] and Q will be &lt;what?&gt;</p>
+<p>As we want to maintain in increasing order hence we will remove all smaller elements on top, here it is just 2.</p>
+<p>so Q will become [10, 3].</p>
+<p> </p>
+<p>Now suppose we dequeue 1 from P then we check if this is also the same element sitting on the front of Q if yes then dequeue from</p>
+<p>both queues i.e. from P and Q.</p>
+<p>what will be the maximum among the remaining elements of P [10, 2] 3, just look at front of Q which is 10.</p>
+<p> </p>
+<p>Now suppose we dequeue 10 from P then we check if this is also same element sitting on front of Q if yes then dequeue from</p>
+<p>both sides i.e. from P and Q. Since it is also at front of Q then we dequeue from both queues.</p>
+<p>what will be the maximum among remaining elements of P [2 3], just look at front of Q which is 3.</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">Insert(Mx-Queue,x): 
+   Enqueue(Mx-Queue, X)
+   While (Rear(P) &lt; x ) {
+	    Dequeue_Rear(P)
+   }
+    Enqueue(P,x) 
+End
+ 
+Delete(Mx-Queue): 
+    x = Dequeue(Mx-Queue)
+    If x==Front(P) then Dequeue(P) 
+    Return x 
+End</pre>
+<p>Question Source: <a href="http://dspace.mit.edu/bitstream/handle/1721.1/37150/6-046JFall-2004/NR/rdonlyres/Electrical-Engineering-and-Computer-Science/6-046JFall-2004/5BA13643-1FB5-4BE4-A73F-CE2AAA24E3A5/0/quiz2sol.pdf" rel="nofollow" target="_blank">http://dspace.mit.edu/bitstream/handle/1721.1/37150/6-046JFall-2004/NR/rdonlyres/Electrical-Engineering-and-Computer-Science/6-046JFall-2004/5BA13643-1FB5-4BE4-A73F-CE2AAA24E3A5/0/quiz2sol.pdf</a></p></div></section><section><h4>Source solution 2 <small>(score: 2)</small></h4><a name="499364"></a><div itemprop="text"><p data-path-to-node="0">Based on the analysis of the data structures and the requirements for a Max-Queue, here is the step-by-step solution.</p><p data-path-to-node="1"> </p><h3>Understanding the Goal</h3><p> </p><p data-path-to-node="2">We need to implement a queue that supports:</p><ol data-path-to-node="3" start="1"><li><p data-path-to-node="3,0,0"><b>Enqueue:</b> $O(1)$ or $O(n)$</p></li><li><p data-path-to-node="3,1,0"><b>Dequeue:</b> $O(1)$ or $O(n)$</p></li><li><p data-path-to-node="3,2,0"><b>Find-Max:</b> $O(1)$ (Strict Requirement)</p></li></ol><p data-path-to-node="4">To find the maximum in $O(1)$ time, the auxiliary data structure must keep the maximum element accessible at all times (usually at the front). Since elements are added and removed, we typically use a technique called a <b>Monotonic Decreasing Queue</b>.</p><p data-path-to-node="5">This technique maintains a list of potential maximum candidates in decreasing order. When a new element arrives, we remove all elements from the back of the auxiliary structure that are <b>smaller</b> than the new element (because the new element is "newer" and "larger," so the smaller ones will never be the maximum again).</p><p data-path-to-node="6"> </p><h3>Evaluating S1: Using Queue + QueueStack</h3><p> </p><p data-path-to-node="7">A <b>QueueStack</b> (as defined in the image) supports:</p><ul data-path-to-node="8"><li><p data-path-to-node="8,0,0">Insert Rear</p></li><li><p data-path-to-node="8,1,0">Delete Front</p></li><li><p data-path-to-node="8,2,0"><b>Delete Rear</b> (The key feature)</p></li></ul><p data-path-to-node="9">Let's trace the Monotonic Queue algorithm with this setup:</p><p data-path-to-node="10"><b>Example:</b> Enqueue 10, then 5, then 20.</p><ol data-path-to-node="11" start="1"><li><p data-path-to-node="11,0,0"><b>Enqueue(10):</b></p><ul data-path-to-node="11,0,1"><li><p data-path-to-node="11,0,1,0,0">Main Queue: <code>[10]</code></p></li><li><p data-path-to-node="11,0,1,1,0">Aux (QueueStack): <code>[10]</code></p></li></ul></li><li><p data-path-to-node="11,1,0"><b>Enqueue(5):</b></p><ul data-path-to-node="11,1,1"><li><p data-path-to-node="11,1,1,0,0">Main Queue: <code>[10, 5]</code></p></li><li><p data-path-to-node="11,1,1,1,0">Aux (QueueStack): Compare 5 with Rear(10). 5 &lt; 10. Just push 5.</p></li><li><p data-path-to-node="11,1,1,2,0">Aux: <code>[10, 5]</code></p></li></ul></li><li><p data-path-to-node="11,2,0"><b>Enqueue(20):</b></p><ul data-path-to-node="11,2,1"><li><p data-path-to-node="11,2,1,0,0">Main Queue: <code>[10, 5, 20]</code></p></li><li><p data-path-to-node="11,2,1,1,0">Aux (QueueStack): Compare 20 with Rear(5). 20 &gt; 5. <b>Delete Rear (5)</b>.</p></li><li><p data-path-to-node="11,2,1,2,0">Compare 20 with Rear(10). 20 &gt; 10. <b>Delete Rear (10)</b>.</p></li><li><p data-path-to-node="11,2,1,3,0">Push 20.</p></li><li><p data-path-to-node="11,2,1,4,0">Aux: <code>[20]</code></p></li></ul></li></ol><p data-path-to-node="12"><b>Result:</b> The <code>QueueStack</code> allows us to "Delete Rear," which is essential to maintain the sorted order needed for $O(1)$ Find-Max.</p><ul data-path-to-node="13"><li><p data-path-to-node="13,0,0"><b>Find-Max:</b> Look at Front of Aux ($O(1)$).</p></li><li><p data-path-to-node="13,1,0"><b>Dequeue:</b> Remove from Main. If the removed element matches Front of Aux, remove Front of Aux ($O(1)$).</p></li><li><p data-path-to-node="13,2,0"><b>Enqueue:</b> Requires a loop to delete smaller elements, so it is worst-case $O(n)$ (though amortized $O(1)$).</p></li></ul><p data-path-to-node="14"><b>Conclusion:</b> <b>S1 is correct.</b></p><hr data-path-to-node="15"/><p data-path-to-node="16"> </p><h3>Evaluating S2: Using Queue + Queue</h3><p> </p><p data-path-to-node="17">A standard <b>Queue</b> supports:</p><ul data-path-to-node="18"><li><p data-path-to-node="18,0,0">Insert Rear</p></li><li><p data-path-to-node="18,1,0">Delete Front</p></li><li><p data-path-to-node="18,2,0"><b>NO Delete Rear</b></p></li></ul><p data-path-to-node="19">Let's try the same example: Enqueue 10, then 5, then 20.</p><ol data-path-to-node="20" start="1"><li><p data-path-to-node="20,0,0"><b>Enqueue(10):</b> Aux: <code>[10]</code></p></li><li><p data-path-to-node="20,1,0"><b>Enqueue(5):</b> Aux: <code>[10, 5]</code></p></li><li><p data-path-to-node="20,2,0"><b>Enqueue(20):</b></p><ul data-path-to-node="20,2,1"><li><p data-path-to-node="20,2,1,0,0">We need to compare 20 with the elements at the rear. We see 5 is smaller than 20.</p></li><li><p data-path-to-node="20,2,1,1,0">We want to remove 5. <b>But a standard Queue cannot remove from the rear.</b></p></li><li><p data-path-to-node="20,2,1,2,0">We cannot access 5 to remove it without first removing 10 (which is at the front). But 10 is the current maximum and must stay!</p></li></ul></li></ol><p data-path-to-node="21">Because a standard Queue cannot delete the "newest" elements (Rear) while preserving the "oldest" elements (Front), it cannot maintain the monotonic decreasing property required to solve this problem efficiently.</p><p data-path-to-node="22"><b>Conclusion:</b> <b>S2 is incorrect.</b></p><hr data-path-to-node="23"/><p data-path-to-node="24"> </p><h3>Final Answer</h3><p> </p><p data-path-to-node="25">Since we can implement the Mx-Queue using a QueueStack (Statement 1) but not using a standard Queue (Statement 2):</p><p>Correct Option:</p><p>A. S1 is correct but S2 is incorrect</p></div></section><section><h4>Source solution 3 <small>(score: 0)</small></h4><a name="377496"></a><div itemprop="text"><p>Could you please let me know what is wrong with this approach:</p>
+<ol style="list-style-type:decimal" type="1">
+<li>Maintain stack and while traversing elements of queue push elements on to stack only if its bigger than previous element on queue. </li>
+<li>In this way we have maximum element on top of stack and can be fetched in O(1) time.</li>
+</ol>
+<p>So why S1 is wrong? @sachin sir</p></div></section><section><h4>Source solution 4 <small>(score: 0)</small></h4><a name="387005"></a><div itemprop="text"><p>Correct Answer: C</p>
+<p>We need to maintain a <a href="https://liuzhenglaichn.gitbook.io/algorithm/monotonic-stack" rel="nofollow" target="_blank">monotonic stack</a>.</p>
+<p>It is trivial to do it with QueueStack. It takes O(n) for insertion and O(1) for deletion (only delete when front element is same as the Dequeued Element)</p>
+<p>We can achieve the same time complexity with Queue. </p>
+<p>Pseudo Code:<br/>
+ </p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">EnQueue(X):
+    EnQueue(MainQueue, X)
+    
+    n = Size(MaxQueue)
+    
+    while(n --) {
+        cur = DeQueue(MaxQueue)
+        
+        if(cur &gt;= X) 
+            EnQueue(MaxQueue, cur)
+    }
+    
+    EnQueue(MaxQueue, X)
+
+DeQueue()
+    X = DeQueue(MainQueue)
+    
+    if X == Front(MaxQueue)
+        DeQueue(MaxQueue)
+</pre>
+<p><br/>
+ </p></div></section><section><h4>Source solution 5 <small>(score: 0)</small></h4><a name="482804"></a><div itemprop="text"><h2>Intuitve Answer from analysing other Answers:-</h2><p>Suppose that we want to design a data structure called Mx-Queue that supports ONLY three operations as follows:</p><p>FIND-MAX() – It is one extra operation that Mx-Queue supports which finds the <em><strong>maximum element from MX-Queue without removing it</strong></em> ; in O(1) time.<br/><br/>We must see the highlighted line the question is saying that we need to find max num from the mx-queue(the simple queue not the extra one);without removing it from the MX-queue so whatever removal we need to must be done in the new extra queue.<br/><br/>After understanding this we can from an algo like that of sachin sir.</p><ol><li>We can see that with (MX-Queue + QueueStack) such an algo can be formed in which max can be found in O(1) without any deletion from MX-Queue.</li><li>We can see that with (MX-Queue + Queue) such an algo cannot be formed in which max can be found in O(1) without any deletion from MX-Queue.</li></ol><p> </p><p><br/> </p><ul></ul></div></section></div><p><a href="https://gateoverflow.in/377434" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

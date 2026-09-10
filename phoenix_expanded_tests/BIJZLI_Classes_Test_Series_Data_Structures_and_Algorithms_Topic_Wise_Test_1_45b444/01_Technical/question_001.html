@@ -1,0 +1,18 @@
+<div><div id="playerQText"><p>Given a doubly linked list where each node has two references (prev and next): one that points to a previous node and another that points to a next node. Assume the linked list below and provide the output for the following two lines.</p>
+<p><strong><img alt="" height="116" src="https://lh3.googleusercontent.com/rA07BmSdkwyMdbIppsBYIyYw3KTVJ8Sx2m4TTDEvO_w9hLCpqjcQeu0tCVU55Of36oq_YCZirtJqVQOXR8Us3cq73XMmjQccBz5oW2F7qcGvn7sJ-lmA-KAdwFgs-cK5urepC6UP8360GkP6Fg" width="608"/></strong></p>
+<p>The list is restored to its initial state before each line executes:</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">Line1: printf(“%d”, head-&gt;next-&gt;next-&gt;next-&gt;prev-&gt;prev-&gt;data);
+Line2: printf(“%d”, tail-&gt;prev-&gt;prev-&gt;prev-&gt;prev-&gt;next-&gt;next-&gt;data);</pre>
+<p>Which of the options is correct.</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>Output of line $1$ is $7$ and Output of line $2$ is $9$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Output of line $1$ is $9$ and Output of line $2$ is $7$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Both lines output $7$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Both lines output $9$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 3)</small></h4><a name="375135"></a><div itemprop="text"><p><strong>Answer: A</strong></p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">Line1: head-&gt;next-&gt;next-&gt;next-&gt;prev-&gt;prev-&gt;data;</pre>
+<p>head → next is a pointer to node containing the value 7.</p>
+<p>Similarly head → next → next → next is pointer to node containing 5.</p>
+<p>node(5) → prev → prev is pointer to node containing 7.</p>
+<p><strong>node(7) → data = 7</strong></p>
+<hr/>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">Line2: tail-&gt;prev-&gt;prev-&gt;prev-&gt;prev-&gt;next-&gt;next-&gt;data;</pre>
+<p>tail is the pointer to node containing 1.</p>
+<p>node(1) → prev → prev → prev → prev is the pointer to node containing 3.</p>
+<p>node(3) → next → next is the pointer to node containing 9.</p>
+<p><strong>node(9) → data = 9.</strong></p></div></section><section><h4>Source solution 2 <small>(score: 1)</small></h4><a name="375179"></a><div itemprop="text"><p>Answer to this question is option A</p>
+<p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=5263748285150777700"/></p></div></section></div><p><a href="https://gateoverflow.in/375117" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

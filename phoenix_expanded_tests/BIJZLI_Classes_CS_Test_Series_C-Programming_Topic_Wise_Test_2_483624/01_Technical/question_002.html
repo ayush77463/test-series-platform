@@ -1,0 +1,19 @@
+<div><div id="playerQText"><p>What is/are possible choice(s) for $\text{“Line 1”}$ to produce output $2123?$</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">void fun(int n)
+{
+    printf("%d",n);
+    static int i = 0;
+    //Line 1
+    {
+        i++;
+        fun(i);
+    }
+}
+int main()
+{
+    fun(2);
+}
+</pre></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">if(i&lt;=2)
+</pre></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">while(i&lt;=2)
+</pre></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">if(i&gt;2) return;
+</pre></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">if(i&gt;2)
+</pre></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A, B, C</p><p><a href="https://gateoverflow.in/374452" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

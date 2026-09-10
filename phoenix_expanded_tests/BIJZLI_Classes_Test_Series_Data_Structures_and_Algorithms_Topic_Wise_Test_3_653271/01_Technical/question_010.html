@@ -1,0 +1,53 @@
+<div><div id="playerQText"><p>Consider a problem: Given an array of elements, replace every element with the nearest greater element on the right of that element. You have to solve this problem with the use of stack.<br/>Which of the following is/are correct ?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>Minimum number of extra stack(s) is $1$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>Time Complexity is $O(n)$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>Space Complexity is $O(1)$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>Space Complexity is $O(n)$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A, B, D</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Selected solution <small>(score: 43)</small></h4><a name="376111"></a><div itemprop="text"><p><strong>STEP 1 :- </strong>Push the first integer of array directly to the stack.</p>
+<p><strong>STEP 2 :- </strong>Now start traversing the array elements from second element till the last element one by one and follow the following steps in loop :- </p>
+<ul>
+<li>mark the current element as <em><strong>NEXT. </strong></em></li>
+<li>If stack is not empty, compare the top element of stack with <em><strong>NEXT</strong></em>.</li>
+<li>If <em><strong>NEXT</strong></em> is greater than the top element of stack, Pop element from stack. <em><strong>NEXT</strong></em><em> </em>is the next nearest greater element for the popped element.</li>
+<li>Keep popping from the stack while the popped element is smaller than <strong>NEXT</strong> , <em><strong>NEXT</strong></em> becomes the next nearest greater element for all such popped elements.</li>
+<li>If <em><strong>NEXT </strong></em>is smaller than the top element of stack then simply push the <em><strong>NEXT </strong></em>in the stack or if the stack become empty after popping of elements then simply push <em><strong>NEXT</strong></em> in stack. </li>
+</ul>
+<p><strong>STEP 3 :- </strong>After the loop in step 2 is over, pop all the elements from the stack and print -1 for all those element at their’s respective position as no nearest greater element exist for them on right side of them.</p>
+<p> </p>
+<p>Ex :- </p>
+<p>Let our array be: $\rightarrow$</p>
+<p>$$A[6] \Rightarrow \begin{array}{|l|l|l|l|l|l|}\hline 5 &amp; 6 &amp; 3 &amp; 2 &amp; 1 &amp; 7 \\\hline\end{array}$$</p>
+<p>Step 1:- Push 5 i.e. $A[0]$ to stack</p>
+<p>$$\text { Stack } \Rightarrow 5$$</p>
+<p>Step 2 : Compare $A[1]$ with top of stack</p>
+<p>$$6&gt;5$$</p>
+<p>$\therefore$ pop from stack and push 6 in stack and nearest greater element for $A[0]$ will be $6$</p>
+<p>$$\text { Stack } \Rightarrow 6$$</p>
+<p>$$\text{Updated array}\Rightarrow \begin{array}{|l|l|l|l|l|l|} \hline 6 &amp; 6 &amp; 3 &amp; 2 &amp; 1 &amp; 7 \\\hline \end{array}$$</p>
+<p>Step 3:- Compare $A[2]$ with top of stack</p>
+<p>$$3&lt;6$$</p>
+<p>$\therefore$ push $A[2]$ to the stack</p>
+<p>$$\text { Stack } \Rightarrow 63$$</p>
+<p>Step 4:- Compare A[3] with top of stack</p>
+<p>$$2&lt;3$$</p>
+<p>$\therefore$ push $A[3]$ to the stack</p>
+<p>$$\text { Stack } \rightarrow 632$$</p>
+<p>Step 5:- Compare A[4] with top of stack</p>
+<p>$$1&lt;2$$</p>
+<p>$\therefore$ Push A $[4]$ to the stack.</p>
+<p>$$\text { Stack }\Rightarrow \quad 6321$$</p>
+<p>Step 6:- Compare A[5] with top of stack.</p>
+<p>$$7&gt;1$$</p>
+<p>$\Rightarrow$ pop the top of stack and update its place's value in array with 7 as it will be its nearest greater element.</p>
+<p>$$\text { Stack }\Rightarrow \quad 632$$</p>
+<p>again compare A [5] with top of stack</p>
+<p> $$7&gt;2$$</p>
+<p>$\Rightarrow$ pop and replace 2 in array with 7.</p>
+<p>$$\text { Stack }\Rightarrow \quad 63$$</p>
+<p>again compare A[5] with top of stack</p>
+<p>$$7&gt;3$$</p>
+<p>$\Rightarrow$ pop and replace 3 in array with 7</p>
+<p>$$\text { Stack }\Rightarrow \quad 6$$</p>
+<p>again compare A[5] with top of stack</p>
+<p>$$7&gt;6$$</p>
+<p>$\Rightarrow$ pop and replace 6 in array with 7</p>
+<p>$$\text { Stack }\Rightarrow \quad $$</p>
+<p>As stack got empty push $A[5]$ in stack</p>
+<p>$$\text { Stack }\Rightarrow \quad 7$$</p>
+<p>Now no new element present to traverse in array.Therefore pop from stack untill it gets empty and replace all the values present in the stack with $-1$ in the main array as there does not exist any nearest greater element for them.</p>
+<p>$$\text{final array} \Rightarrow \quad\begin{array}{|l|l|l|l|l|l|} \hline 6 &amp; 7 &amp; 7 &amp; 7 &amp; 7 &amp; -1 \\ \hline \end{array}$$</p></div></section><section><h4>Source solution 2 <small>(score: 7)</small></h4><a name="375822"></a><div itemprop="text">Create a stack and push the first element. For the rest of the elements, mark the current element as nextNearestGreater. If stack is not empty, then pop an element from stack and compare it with nextNearestGreater. If nextNearest- Greater is greater than the popped element, then nextNearestGreater is the next greater element for the popped element. Keep popping from the stack while the popped element is smaller than nextNearestGreater. nextNearestGreater becomes the next greater element for all such popped elements. If nextNearest- Greater is smaller than the popped element, then push the popped element back.</div></section><section><h4>Source solution 3 <small>(score: 0)</small></h4><a name="504857"></a><div itemprop="text"><p data-path-to-node="34"><b data-index-in-node="0" data-path-to-node="34">Problem:</b> Given an array, replace every element with the nearest greater element on the right using a stack.</p><p data-path-to-node="35"><b data-index-in-node="0" data-path-to-node="35">Analysis of Options:</b></p><ul data-path-to-node="36"><li><p data-path-to-node="36,0,0"><b data-index-in-node="0" data-path-to-node="36,0,0">A. Minimum number of extra stack(s) is 1:</b> <b data-index-in-node="42" data-path-to-node="36,0,0">TRUE.</b> The standard algorithm uses exactly one auxiliary stack to store indices or values.</p></li><li><p data-path-to-node="36,1,0"><b data-index-in-node="0" data-path-to-node="36,1,0">B. Time Complexity is $O(n)$:</b> <b data-index-in-node="28" data-path-to-node="36,1,0">TRUE.</b> Each element is pushed onto the stack once and popped at most once.</p></li><li><p data-path-to-node="36,2,0"><b data-index-in-node="0" data-path-to-node="36,2,0">C. Space Complexity is $O(1)$:</b> <b data-index-in-node="29" data-path-to-node="36,2,0">FALSE.</b> In the worst case (a sorted decreasing array), the stack will hold all $n$ elements.</p></li><li><p data-path-to-node="36,3,0"><b data-index-in-node="0" data-path-to-node="36,3,0">D. Space Complexity is $O(n)$:</b> <b data-index-in-node="29" data-path-to-node="36,3,0">TRUE.</b> As explained above, the stack can grow up to size $n$.</p></li></ul><p data-path-to-node="37"><b data-index-in-node="0" data-path-to-node="37">Answer:</b> <b data-index-in-node="8" data-path-to-node="37">A, B, and D are correct.</b></p></div></section></div><p><a href="https://gateoverflow.in/375821" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

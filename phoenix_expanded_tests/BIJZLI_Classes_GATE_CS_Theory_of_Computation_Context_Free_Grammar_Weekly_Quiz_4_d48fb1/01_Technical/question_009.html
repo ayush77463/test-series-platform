@@ -1,0 +1,13 @@
+<div><div id="playerQText"><p>A context free grammar for $L=\{w \mid n_0 (w) &gt; n_1 (w)\}$ is given by:</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$S \rightarrow 0 \mid 0S \mid 1 S S$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$S \rightarrow 0 S \mid 1 S \mid 0 S S \mid 1 S S \mid 0 \mid 1$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$S \rightarrow 0 \mid 0 S \mid 1 S S \mid S 1 S \mid S S 1$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$S \rightarrow 0 S \mid 1 S \mid 0 \mid 1$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 3)</small></h4><a name="440395"></a><div itemprop="text">$A$ counter exmple  it will not generate strings ending with $1$ that satisfy the condition ex $001$<br/>
+<br/>
+$B$ -generated $11$ that's counter ex<br/>
+<br/>
+$D$ - $1$ genrated</div></section><section><h4>Source solution 2 <small>(score: 0)</small></h4><a name="500864"></a><div itemprop="text">for option B and D, you can generate 1 so number of 0's become less than number of 1's.<br/>
+<br/>
+Option  A =&gt; you can't generate 010, 001 <br/>
+<br/>
+C =&gt; best option<br/>
+<br/>
+SO, C is the answer.<br/>
+<br/>
+I hope it helps:)</div></section><section><h4>Source solution 3 <small>(score: 0)</small></h4><a name="530681"></a><div itemprop="text"><p dir="ltr"><span style="color:#e67e22;"><b>Answer : C </b></span></p><p dir="ltr"><b id="docs-internal-guid-e4abba5e-7fff-03da-7685-d571bc4fbdb8">A context free grammar for L={w∣n0(w)&gt;n1(w)} is given by:</b></p><p dir="ltr"><b>Option A:   S→0∣0S∣1SS   </b><em>Generate strings like {0, 00,100, 0100...} this does not satisfy all string with number of 0's greater than 1's  like don't contain 001</em><b> -&gt; False</b></p><p dir="ltr"><b>Option B:   S→0S∣1S∣0SS∣1SS∣0∣1  </b><em>Generate strings like {0, 1, 01, 10,  11, 00, 101...} this does not satisfy becoz it also contain 1^+</em><b>  -&gt; False</b></p><p dir="ltr"><b>Option C:    S→0∣0S∣1SS∣S1S∣SS1 </b><em> it satisfy all strings where number of 0' are greater than 1's ={0, 00, 000, 100, 001, 010, 00100... }</em><b> -&gt; True</b></p><p dir="ltr"><b>Option D:    </b> <strong>S→0S∣1S∣0∣1</strong>  <em><b>this does not satisfy becoz it also contain 1^ + so</b></em> <strong>False </strong></p></div></section></div><p><a href="https://gateoverflow.in/440319" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

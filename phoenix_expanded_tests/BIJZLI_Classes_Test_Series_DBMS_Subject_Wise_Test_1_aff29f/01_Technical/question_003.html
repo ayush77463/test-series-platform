@@ -1,0 +1,13 @@
+<div><div id="playerQText">Suppose R is a relation with attributes $A1, A2, ... , A6.$<br/>
+How many superkeys $R$ has, if the only keys are $\{\mathrm{A} 1, \mathrm{~A} 2\}$ and $\{\mathrm{A} 1, \mathrm{~A} 3\}$ ?</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 9)</small></h4><a name="443220"></a><div itemprop="text"><p>We can also do it with set theory</p><p>|A Union B |= |A|+ |B| - |A intersection B|</p><p>superset of candidate key is super key.</p><p>so |A| = No. of superkeys containing CK (A1,A2 )is <strong>2^4 </strong> (bcoz for the remaining 4 attributes we have 2 choices either to include or not)</p><p>|B|=No. of superkeys containing CK (A1,A3 )is<strong> 2^4</strong>  (bcoz for the remaining 4 attributes we have 2 choices either to include or not)</p><p>|A intersection B|=No. of superkeys containing CK (A1,A2,A3 )is <strong>2^3 </strong> (bcoz for remaining 3 attributes we have 2 choices either to include or not)</p><p>so |A Union B |= 2^4 + 2^4 - 2^3=24</p></div></section><section><h4>Source solution 2 <small>(score: 0)</small></h4><a name="516833"></a><div itemprop="text">CK: {A1, A2}. Remaining keys: {A3, A4, A5, A6} =&gt; Superkeys = 16<br/>
+CK: {A1, A3}. Remaining keys: {A2, A4, A5, A6} =&gt; Superkeys = 16<br/>
+<br/>
+Total = 16 + 16 = 32<br/>
+<br/>
+There will be double countin for some superkeys. Specifically the superkeys which contain {A1, A2, A3} in them. So we need to subtract all superkeys which contain this set of attributes.<br/>
+<br/>
+CK: {A1, A2, A3} , Remaining keys: {A4, A5, A6} =&gt; Superkeys = 8<br/>
+<br/>
+ <br/>
+<br/>
+Total = 32 - 8 (For double counting) = 24</div></section></div><p><a href="https://gateoverflow.in/439464" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

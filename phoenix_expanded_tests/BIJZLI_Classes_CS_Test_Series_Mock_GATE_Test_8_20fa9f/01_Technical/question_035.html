@@ -1,0 +1,12 @@
+<div><div id="playerQText"><p>Consider the following two transactions:<br/>
+$$<br/>
+\begin{aligned}<br/>
+&amp; \text{T1 : R(A), W(A), R(B), W(B), Commit } \\<br/>
+&amp; \text{T2 : R(B), R(C), W(C), W(B), Commit }<br/>
+\end{aligned}<br/>
+$$<br/>
+Consider the following interleaved schedule of the two transactions:<br/>
+$$<br/>
+\text{R}_{\text{T1}}(\text{A}), \text{R}_{\text{T2}}(\text{B}), \text{R}_{\text{T2}}(\text{C}), \text{W}_{\text{T1}}(\text{A}), \text{R}_{\text{T1}}(\text{B}), \text{W}_{\text{T1}}(\text{B}), \text{W}_{\text{T2}}(\text{C}), \text{W}_{\text{T2}}(\text{B}) \text { Commit }_{\text{T1}}, \text { Commit }_{\text{T2}}<br/>
+$$<br/>
+Which of the following is true for the above schedule?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>The schedule is conflict serializable $\&amp;$ recoverable.</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>The schedule is conflict serializable but not recoverable.</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>The schedule is not conflict serializable but recoverable.</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>The schedule is neither conflict serializable nor recoverable.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C</p><p><a href="https://gateoverflow.in/398078" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,15 @@
+<div><div id="playerQText"><meta/><div style="line-height:1.7; font-size:1.05em; font-family:Arial, sans-serif;"><p>Consider the following C function:</p><pre style="line-height:1.5;">Node *zip(Node *a, Node *b) {
+    if (a == NULL)
+        return b;
+    if (b == NULL)
+        return a;
+
+    Node *next_a = a-&gt;next;
+    Node *next_b = b-&gt;next;
+
+    a-&gt;next = b;
+    b-&gt;next = zip(next_a, next_b);
+
+    return a;
+}
+</pre><p>Let the two input linked lists be:</p><p>\( A: 5 \rightarrow 7 \rightarrow 17 \rightarrow \text{NULL} \)<br/>\( B: 12 \rightarrow 10 \rightarrow 2 \rightarrow 4 \rightarrow 6 \rightarrow \text{NULL} \)</p><p>Which of the following represents the linked list returned by the function call <code>zip(A, B)</code>?</p></div></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>\( 5 \rightarrow 12 \rightarrow 7 \rightarrow 10 \rightarrow 17 \rightarrow 2 \rightarrow 4 \rightarrow 6 \rightarrow \text{NULL} \)</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>\( 5 \rightarrow 7 \rightarrow 17 \rightarrow 12 \rightarrow 10 \rightarrow 2 \rightarrow 4 \rightarrow 6 \rightarrow \text{NULL} \)</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>\( 12 \rightarrow 5 \rightarrow 10 \rightarrow 7 \rightarrow 2 \rightarrow 17 \rightarrow 4 \rightarrow 6 \rightarrow \text{NULL} \)</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>\( 5 \rightarrow 12 \rightarrow 10 \rightarrow 7 \rightarrow 2 \rightarrow 17 \rightarrow 4 \rightarrow 6 \rightarrow \text{NULL} \)</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><p><a href="https://gateoverflow.in/509053" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,37 @@
+<div><div id="playerQText"><p>$Q, R, S$ are Boolean variables and $\oplus$ is the XOR operator. Select the CORRECT option(s).</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$(Q \oplus R) \oplus S=Q \oplus(R \oplus S)$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$(Q \oplus R) \oplus S=0$ when any two of the Boolean variables $(Q, R, S)$ are $0$ and the third variable is $1.$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$(Q \oplus R) \oplus S=1$ when $Q=R=S=1$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$((Q \oplus R) \oplus(R \oplus S)) \oplus(Q \oplus S)=1$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A, C</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Selected solution <small>(score: 8)</small></h4><a name="413789"></a><div itemprop="text"><p> </p>
+<p><strong>A.</strong> $(Q \oplus R) \oplus S = Q \oplus (R \oplus S)$  ($XOR$ function follows <strong>Associativity</strong>) </p>
+<p> </p>
+<hr/>
+<p> </p>
+<p><strong>B.</strong> Any two variables are $0$ and third variable is $1$ i.e </p>
+<p> $= (Q \oplus R) \oplus S$</p>
+<p> $= Q \oplus R \oplus S $</p>
+<p> $= 0 \oplus 0 \oplus 1 $</p>
+<p>$ = 1$   (Since, $XOR$  is  $ODD$  no of 1’s Detector and here no. of $1’s$ = One i.e $ODD$)</p>
+<p> </p>
+<hr/>
+<p> </p>
+<p><strong>C.</strong> Given, $Q=R=S=1$</p>
+<p>So, $(Q \oplus R) \oplus S = 1 \oplus 1 \oplus 1 = 1$   (Since, No of $1’s$ = Three i.e $ODD$ )</p>
+<p> </p>
+<hr/>
+<p> </p>
+<p><strong>D.</strong>  We know, $A \oplus A = 0 $  and $A \oplus 0 = A$ </p>
+<p>So,  $((Q \oplus R) \oplus  (R \oplus S)) \oplus (Q \oplus S)$ </p>
+<p>    $ = Q \oplus R \oplus  R \oplus S \oplus Q \oplus S$ </p>
+<p>    $ = (Q \oplus Q) \oplus (R \oplus R) \oplus ( S \oplus S)$</p>
+<p>    $= 0 \oplus 0 \oplus 0$</p>
+<p>    $= 0$   ( No of $1’s$ = Zero i.e $Even$)</p>
+<p><br/>
+ </p>
+<p>$\color{Red} Answer:$ $\text {Option A, C}$</p></div></section><section><h4>Source solution 2 <small>(score: 2)</small></h4><a name="413774"></a><div itemprop="text"><p>here :-</p>
+<p>for a)  as we know that XOR gate are associative and commutative so in whatever order you evaluate the result that will</p>
+<p>always be same .<br/>
+b) XOR gate is odd number of 1’s detecter if you make any two varible 0 and 1 varible one then in input combination it will become odd number of so result will be 1.</p>
+<p>c)here if Q==R==S==1 so odd number of 1 are in input so output will be 1</p>
+<ol start="500" style="list-style-type:lower-roman" type="i">
+<li>becuse of XOR follow commutative and associative so you  can make Q together R together S together <br/>
+	and if we will do xor of these Q,R,S then we will get three 0 and  this will turn out to be output as 0</li>
+</ol>
+<p><br/>
+ </p></div></section></div><p><a href="https://gateoverflow.in/413730" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

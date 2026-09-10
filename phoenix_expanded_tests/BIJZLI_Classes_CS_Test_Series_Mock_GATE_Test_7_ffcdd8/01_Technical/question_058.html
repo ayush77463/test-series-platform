@@ -1,0 +1,15 @@
+<div><div id="playerQText"><p>Consider the following concurrent program:</p><pre>int slot = -1;
+int array[2] = {0, 0};
+
+function1() {
+    P(m);
+    slot++;
+    V(m);
+
+    int tid = get_counter();
+
+    P(m);
+    array[slot] = tid;
+    V(m);
+}
+</pre><ul><li>\(m\) is a binary semaphore initialized to \(1\).</li><li><code>slot</code> and <code>array</code> are shared variables.</li><li>Two threads \(T_1\) and \(T_2\) execute <code>function1()</code>.</li><li><code>get_counter()</code> returns \(1\) for \(T_1\) and \(2\) for \(T_2\).</li></ul><p>After both threads finish, which of the following can be the final contents of <code>array</code>?</p><p>Select all correct options.</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>\( [1,2] \)</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>\( [2,1] \)</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>\( [0,1] \)</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>\( [0,2] \)</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A, B, C, D</p><p><a href="https://gateoverflow.in/511869" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

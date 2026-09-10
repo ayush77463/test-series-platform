@@ -1,0 +1,45 @@
+<div><div id="playerQText"><p>What will be the output of the following program?</p><p>(Assume $2’s$ complement system for signed numbers)</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">int main() {
+    int i = -1;
+    int x = (unsigned char)i;
+    printf("%d", x);
+}
+</pre></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$-1$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$255$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>A huge number</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$11111111$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 37)</small></h4><a name="403575"></a><div itemprop="text"><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">int i= -1;</pre><p>Asumming $int$ to be of $32$ bit in size, $i= 1111 1111 1111 1111 1111 1111 1111 1111$ $= (FFFFFFFF)_{16}$</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">int x = (unsigned char)i;</pre><p>The value of i is explicitly type casted to unsigned char and then copied to new signed integer variable $x$</p><p>Variable $x$ in memory is $x= 0000 0000 0000 0000 0000 0000 1111 1111$ $=  (000000FF)_{16}$ </p><p>Zero extension after truncation happens here as source variable $i$ is first type casted to unsigned character</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">printf("%d", x)</pre><p>Display the value of $x$ as signed integer.</p><p>$x$ has 0 in MSB and is positive integer with value 255</p><p> </p></div></section><section><h4>Source solution 2 <small>(score: 13)</small></h4><a name="497489"></a><div itemprop="text"><p><img alt="" height="600" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=17705375745573248029" width="593"/></p><p><strong>Option B)</strong></p></div></section><section><h4>Source solution 3 <small>(score: 12)</small></h4><a name="403604"></a><div itemprop="text"><p><strong>1.</strong> <u><strong>int i = -1;</strong></u></p>
+<p>-1 is represented as (1)$_{2}$ in 2’s complement system. Let’s assume size of int as 32 bits. So, i = (111 ...$_{32}$ $_{times}$...1)$_{2}$ in memory. ((111 ...$_{32}$ $_{times}$...1)$_{2}$ = (1)$_{2}$ = (-1)$_{10}$ in 2’s complement system)</p>
+<p><strong>2.</strong> <u><strong>int x = (unsigned char) i;</strong></u></p>
+<p>1st operation is type conversion of i from int to unsigned char, so there is a truncation from (11...$_{32}$ $_{times}$...1)$_{2}$ to (11...$_{8}$ $_{times}$...1)$_{2}$. And 2nd operation is extension from unsigned char to int, and specifically zero extension because source is unsigned. So, x = (00...$_{24}$ $_{times}$...011...$_{8}$ $_{times}$...1)$_{2}$ = (255)$_{10}$.</p>
+<p><strong>3.</strong> <u><strong>printf(“%d”, x);</strong></u></p>
+<p>x = (00...$_{24}$ $_{times}$...011...$_{8}$ $_{times}$...1)$_{2}$. So, the signed representation of (00...$_{24}$ $_{times}$...011...$_{8}$ $_{times}$...1)$_{2}$ is 255 in decimals.</p>
+<p>Ans is B.</p></div></section><section><h4>Source solution 4 <small>(score: 4)</small></h4><a name="404933"></a><div itemprop="text"><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">int i = -1;
+
+/* We know that i willbe stored using 2's complement system.
+   The bit representation of -1 using 2's complement system 
+   for an n bit integer(Let us assume n=32 here) willbe,
+   [1][1][1][1][1]......[1] i.e. 1 in all the 32 bits.
+*/
+
+int x = (unsigned char) i;
+/* In the line 9, we will first explicitly cast the type of i to
+   unsigned character. Unsigned character is 8 bits, so we will 
+   truncate all the bits just keeping the 8 least significant bits.
+   the new bit representation of the number willbe : 11111111
+*/
+/* As we are assigning the number to a data type of higher memory
+   allocation, there willbe an extension. As our source is unsigned
+   this willbe a zero extension. so the new number will look like:
+   [0][0][0].....[0][1][1][1][1][1][1][1][1]
+   zero in all the extended bits and 1 in the 8 least significant bits.
+*/
+printf("%d",x);
+// Our number will have a decimal value of 255, and that willbe printed.
+// Sign will remain positive as it has zero extension in the begining.</pre>
+<p> </p></div></section><section><h4>Source solution 5 <small>(score: 2)</small></h4><a name="404488"></a><div itemprop="text">(Here we are seeing all data as it will be stored in memory)<br/>
+-1(In binary is ) = 1 1 1 1 1 1…… 1 (32 bit)<br/>
+<br/>
+hence i = 1 1 1 1 1 …..1(32 bit)<br/>
+<br/>
+now int x  = (unsigned char) i ;  so this will truncate i to 8 bit as 1 1 1...1 now we will consider this binary as unsigned now since it is char so integer promotion will happen and 8 bit will extend to 32 bit and since it is unsigned as given by typecasting it will extend zero<br/>
+<br/>
+x = 0 0 0 0….0 1 1 1 1 1 1 1 1(32 bit)<br/>
+now %d tells to convert binary value to decimal ${ = (since}$ 8 bits set to ${1 = 2}$$^{8}$${-1)= 256-1=255}$<br/>
+<br/>
+${Ans : B}$</div></section><section><h4>Source solution 6 <small>(score: 1)</small></h4><a name="430502"></a><div itemprop="text"><p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=2711676371756048227"/></p><p>Here, <code>i</code> is an integer with a value of <code>-1</code>.</p><p>int x = (unsigned char)i;</p><p> </p><ul><li><p>The value of <code>i</code> (which is <code>-1</code>) is cast to <code>unsigned char</code>. Since <code>unsigned char</code> is an unsigned type, the negative value will be converted to a positive value by wrapping around. The conversion process involves taking the two's complement representation of <code>-1</code> in 8-bit form.</p><p>In an 8-bit system, <code>-1</code> is represented as <code>1111 1111</code>. When this value is interpreted as an <code>unsigned char</code>, it represents the largest possible value for an 8-bit unsigned number, which is <code>255</code>.</p></li><li><p>printf("%d", x);</p></li><li><p>The <code>printf</code> function prints the value of <code>x</code> as an integer (<code>%d</code>). Since <code>x</code> is now <code>255</code>, the output will be <code>255</code>.</p></li><li><p>This is because casting <code>-1</code> to <code>unsigned char</code> results in <code>255</code>, as <code>-1</code> wraps around to the maximum value representable by <code>unsigned char</code>.</p></li></ul></div></section></div><p><a href="https://gateoverflow.in/403568" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

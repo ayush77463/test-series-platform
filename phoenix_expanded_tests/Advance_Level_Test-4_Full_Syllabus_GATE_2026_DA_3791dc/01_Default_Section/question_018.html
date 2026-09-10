@@ -1,0 +1,14 @@
+<div><div id="playerQText"><p>Which of the following statements are correct about search algorithms:</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>A.</b> Iterative Deepening Search (IDS) combines the space efficiency of Depth-First Search and the completeness of Breadth-First Search.</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>B.</b> Uniform Cost Search (UCS) expands nodes in order of increasing heuristic value <em>h</em>(<em>n</em>).</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>C.</b> A heuristic function <em>h</em>(<em>n</em>) = 0 for all non-goal nodes is always admissible.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>D.</b> Greedy Best First Search may fail to find the optimal path even if the heuristic is admissible.</span></label></div><div class="psb-details"><p>(a, c, d)<br/>
+• IDS performs depth-limited DFS repeatedly with increasing limits.<br/>
+It uses memory similar to DFS (very low space).<br/>
+It is also complete like BFS because it eventually reaches the shallowest goal. So, option (a) is<br/>
+correct.<br/>
+• UCS does not use the heuristic h(n) for expansion.<br/>
+It expands nodes in increasing order of path cost g(n).<br/>
+Therefore, the statement is incorrect. So, option (b) is incorrect.<br/>
+• A heuristic h(n) = 0 h(n) = 0 h(n) = 0 never overestimates the actual remaining cost.<br/>
+This automatically satisfies the admissibility condition.<br/>
+Thus, it is always admissible. So, option (c) is correct.<br/>
+• Greedy Best-First Search uses only h(n), ignoring path cost.<br/>
+Even with an admissible heuristic, it may choose a non-optimal route.<br/>
+So it is not guaranteed to return the optimal path. So, option (d) is correct.</p></div></div>

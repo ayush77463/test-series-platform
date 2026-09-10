@@ -1,0 +1,42 @@
+<div><div id="playerQText"><p>Let $\mathbf{Z}$ be the group of all integers under the operation of addition. Which of the following subsets of $\mathbf{Z}$ is/are NOT a subgroup of $\mathbf{Z}?$</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\{0\}$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$\{n \in \mathbf{Z} : n &gt; 0\}$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\{n \in \mathbf{Z} : n\;\text{is an even integer}\}$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\{n \in \mathbf{Z} : n \;\text{is divisible by both 6 and 9}\}$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 16)</small></h4><a name="377964"></a><div itemprop="text"><p>Since the operation is addition and addition is associative and a binary operation and its closed, Z under addition is a <strong>semigroup</strong></p>
+<p>For <strong>monoid</strong>, it must satisfy the properties of a semigroup and an unique identity must exist. For Z under addition, 0 is the identity element and $\forall x \epsilon Z, x + 0 = x$ and hence Z under addition is a monoid</p>
+<p>A <strong>Group </strong>must satisfy the properties of a semigroup , monoid and in addition to that has an inverse element and also its closed under all operations</p>
+<p>Given a group G, subset H of G is a <strong>subgroup</strong> of G if H also forms a group under the same operation</p>
+<p>Order of the group is number of elements in the group (or) its cardinality</p>
+<p>Also, by <strong>Lagrange’s theorem</strong>, order of the subgroup divides the order of the group</p>
+<ol style="list-style-type:upper-alpha" type="A">
+<li>Has only one element 0.</li>
+</ol>
+<p>           For addition operation, 0 is the identity and 0 + inverse(0) = identity $\Rightarrow$ 0 + 0 = 0. As we can see this subset is a subgroup as it satisfies properties of a group and also its closed</p>
+<ol start="2" style="list-style-type:upper-alpha" type="A">
+<li>Identity element 0 is not part of the subset.  Inverse for each element is also not part of the subset. Since this subset is not closed , this is not a subgroup<br/>
+	 </li>
+<li>0 is an even integer and part of the subset. For every even integer say x, -x is the inverse and -x is also part of the subset. Since this subset is closed , identity &amp; inverse exists, this is a subgroup<br/>
+	 </li>
+<li>n is divisible by 6 and 9 $\Rightarrow$ n is divisible by LCM(6,9) which is 18. So, this subset contains multiples of 18 such as …, -54, -36, -18, 0, 18, 36, ….<br/>
+	Identity element is 0 which is part of the subset<br/>
+	Inverse of each element x is -x which is also unique and part of the subset. <br/>
+	Hence, this subset is a subgroup<br/>
+<br/>
+<strong>Hence, correct option is B</strong></li>
+</ol></div></section><section><h4>Source solution 2 <small>(score: 5)</small></h4><a name="409239"></a><div itemprop="text">By intuition<br/>
+<br/>
+If H is a subgroup of group G, H must include group G's identity element<br/>
+<br/>
+Other than e , if a є G then their power of an element must be included in the subgroup<br/>
+<br/>
+A. It is a subgroup <br/>
+<br/>
+C. All even integers {.......-4,-2,0,2,4......}<br/>
+<br/>
+D. {........-18,0,18,........}<br/>
+<br/>
+B. Identity element itself not present since n&gt;0. So, it is not a subgroup</div></section><section><h4>Source solution 3 <small>(score: 0)</small></h4><a name="404919"></a><div itemprop="text"><p>subgroups of Z : {0} &amp; nZ for every integer n</p>
+<p><strong>option A :</strong> </p>
+<p>{0} – the only finite subgroup of Z , rest all sub-groups are nZ for every integer n</p>
+<p><strong>option B :</strong></p>
+<p>{n | n &gt; 0} = {1, 2, 3, ...} , it is not even a group (no identity element!)</p>
+<p><strong>option C :</strong> </p>
+<p>it is actually 2Z = {...-2, -1, 0, 1, 2,...}</p>
+<p><strong>option D :</strong></p>
+<p>it is actually subgroup 18Z </p></div></section><section><h4>Source solution 4 <small>(score: 0)</small></h4><a name="456048"></a><div itemprop="text"><p>For Subgroups, we need to check 3 properties :</p><ol><li>Closure</li><li>Identity</li><li>Inverse</li></ol><p><em>A. </em>{0} : Trivially closed, 0 is the identity, 0 is the inverse of itself<br/> </p><p><em>B. Let (G2,+) = ({1,2,3,.....} , +) </em></p><ul><li>G2 is closed as sum of any numbers from the set will be positive integer</li><li>Let's assume identity = e<br/>2 + e = 2 <br/>e = 0 (does not belong to the set) Therefore, identity does not exist<br/><strong>G2 is not a Subgroup of Z</strong><br/> </li></ul><div><i>C. </i><em>Let (G3,+) = ({-8,-6,-4,-2,0,2,4,6,8,.....} , +) </em></div><ul><li>G3 is closed as sum of any numbers from the set will result in even integer</li><li>Identity = 0</li><li>Inverse : Negative counterparts of the elements<br/>Thus, G3 is also a Subgroup<br/> </li></ul><p><i>D. </i><em>Let (G4,+) = ({-72,-54,-36,-18,0,18,36,54,72,.....} , +) </em></p><ul><li>Similarly, G4 is also closed, identity = 0 and inverse : Negative counterparts of the elements . Thus G4 is also a Subgroup<br/> </li></ul><p><strong>Thus, Answer = B</strong></p><p><br/><br/> </p></div></section><section><h4>Source solution 5 <small>(score: 0)</small></h4><a name="506501"></a><div itemprop="text"><ul><li><p data-path-to-node="11,0,1"><b data-index-in-node="0" data-path-to-node="11,0,1,0">Question:</b> Which subset of integers is NOT a subgroup under addition?<button aria-label="View source details. Opens side panel." data-hveid="0" data-ved="0CAAQvoAQahgKEwjhgpKK09uRAxUAAAAAHQAAAAAQwAU" decode-data-ved="1"><br/></button><button aria-label="View source details. Opens side panel." data-hveid="0" data-ved="0CAAQvoAQahgKEwjhgpKK09uRAxUAAAAAHQAAAAAQwQU" decode-data-ved="1"></button></p></li><li><p data-path-to-node="11,1,0"><b data-index-in-node="0" data-path-to-node="11,1,0">Logic:</b></p><ul data-path-to-node="11,1,1"><li><p data-path-to-node="11,1,1,0,1"><b data-index-in-node="0" data-path-to-node="11,1,1,0,1,0">A:</b> $\{0\}$ is the trivial subgroup. </p><p> </p></li><li><p data-path-to-node="11,1,1,1,1"><b data-index-in-node="0" data-path-to-node="11,1,1,1,1,0">B:</b> $\{n \in Z : n &gt; 0\}$ (Positive integers) fails because it lacks the identity (0) and inverse elements (negatives). </p><p> </p></li><li><p data-path-to-node="11,1,1,2,1"><b data-index-in-node="0" data-path-to-node="11,1,1,2,1,0">C:</b> Even integers form the subgroup $2Z$. <button aria-label="View source details. Opens side panel." data-hveid="0" data-ved="0CAAQvoAQahgKEwjhgpKK09uRAxUAAAAAHQAAAAAQxAU" decode-data-ved="1"></button></p></li></ul></li></ul><div> </div><ul><li><ul data-path-to-node="11,1,1"><li><p data-path-to-node="11,1,1,3,0"><b data-index-in-node="0" data-path-to-node="11,1,1,3,0,0">D:</b> Integers divisible by both 6 and 9 are multiples of $LCM(6, 9) = 18$. $18Z$ is a subgroup. </p><p> </p></li></ul></li></ul><div> </div><ul><li><p data-path-to-node="11,2,1"><b data-index-in-node="0" data-path-to-node="11,2,1,0">Correct Answer:</b> <b data-index-in-node="16" data-path-to-node="11,2,1,0">B</b></p></li></ul></div></section></div><p><a href="https://gateoverflow.in/374599" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

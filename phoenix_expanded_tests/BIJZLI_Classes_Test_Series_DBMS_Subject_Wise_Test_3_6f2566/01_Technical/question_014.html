@@ -1,0 +1,11 @@
+<div><div id="playerQText"><p>Consider the following database schema:</p><ul><li>$\mathrm{Sailors(sid, sname, rating, age)}$<br/> </li><li>$\mathrm{Boats(bid, bname, color)}$<br/> </li><li>$\mathrm{Reserves(sid, bid, day)}$</li></ul><p>Assume the following:</p><ol><li>sid is the primary key of Sailors.<br/> </li><li>bid is the primary key of Boats.<br/> </li><li>(sid, bid, day) is the primary key of Reserves.<br/> </li><li>SQL follows set semantics (that is, duplicate tuples are eliminated).<br/> </li><li>Every sailor may reserve the same boat on multiple days.<br/> </li><li>Boats can have colors other than 'red' and 'green'.</li></ol><p>Now consider the following SQL query:<br/> </p><pre class="prettyprint linenums lang-sql" data-pbcklang="sql" data-pbcktabsize="4">SELECT S.sid
+FROM Sailors S, Reserves R, Boats B
+WHERE S.sid = R.sid
+    AND R.bid = B.bid
+    AND B.color = 'red'
+EXCEPT
+SELECT S2.sid
+FROM Sailors S2, Reserves R2, Boats B2
+WHERE S2.sid = R2.sid
+    AND R2.bid = B2.bid
+    AND B2.color = 'green';</pre><p><br/><br/><br/>Which of the following statements MOST ACCURATELY describes the result produced by the above query?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>The query returns the sid of every sailor who has reserved at least one red boat and has never reserved any green boat.<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>The query returns the sid of every sailor who has reserved only red boats and no boat of any other color.<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>The query returns the sid of every sailor who has reserved all red boats in the database but no green boat.<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>The query returns the sid of every sailor who has reserved a red boat and a green boat on different days.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><p><a href="https://gateoverflow.in/507937" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

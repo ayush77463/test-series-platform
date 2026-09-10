@@ -1,0 +1,121 @@
+<div><div id="playerQText">Consider a queue which supports print() function in addition to enqueue() and dequeue().<br/>
+print() is a function that prints an element of the head of the queue without removing the element.<br/>
+<br/>
+Suppose the initial content of the queue is $1,2,3,4,5$ where $1$ is on the head.<br/>
+How Many number of calls to enqueue(), dequeue() or print() is required to print queue content in reverse order (output should be printed as $5,4,3,2,1)$ such that the final content of the queue should be the same as the initial content. We are not allowed to use anything else other than enqueue(), dequeue() or print() function calls.</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 17)</small></h4><a name="375811"></a><div itemprop="text"><p>We need to perform the following sequence of operations $4$ times  </p>
+<p>$\text{X = DeQueue(Q);}$</p>
+<p>$\text{EnQueue(X);}$</p>
+<p>and then we need to perform print() one time to print $5.$<br/>
+Total number of operations (or function calls) to print $5 = 4 \times 2 + 1 = 9$<br/>
+Total number of operations to print all elements in reverse order $= 9 \times 5 = 45$<br/>
+ <br/>
+The following code is intended to do the same -</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">for (int i = 1; i &lt;= 5; i++){
+    for (int k = 1; k &lt;= 4; k++)
+        EnQueue(Q, DeQueue(Q));
+        print(Q);
+}</pre>
+<p>You can also find the full WORKING code here - jdoodle.com/ia/r7N</p></div></section><section><h4>Source solution 2 <small>(score: 5)</small></h4><a name="376736"></a><div itemprop="text"><figure class="image"><img alt="" height="471" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=16279707493900972932" width="471"/>
+<figcaption>By “Udhay Brahmi”</figcaption>
+</figure>
+<p> </p></div></section><section><h4>Source solution 3 <small>(score: 1)</small></h4><a name="504239"></a><div itemprop="text">we need to print the queue elements in reverse order ($5, 4, 3, 2, 1$) using only the standard queue operations: enqueue(), dequeue(), and print().<br/>
+<br/>
+To solve this without extra storage, we must rotate the queue. A single rotation consists of one dequeue() immediately followed by an enqueue(), which moves the front element to the back.<br/>
+<br/>
+The Logic<br/>
+<br/>
+To print any element that is not at the head, we must rotate the elements in front of it to the back. In a queue of size $N=5$:<br/>
+<br/>
+Bringing the $k$-th element to the head: Requires moving $k-1$ elements to the back.<br/>
+<br/>
+Cost of one rotation: $1 \text{ dequeue} + 1 \text{ enqueue} = 2 \text{ calls}$.<br/>
+<br/>
+Cost of printing: $1 \text{ print call}$.<br/>
+<br/>
+Step-by-Step Execution<br/>
+<br/>
+Initial State: $[1, 2, 3, 4, 5]$ (1 is at the head)<br/>
+<br/>
+To Print '5': * Rotate elements $1, 2, 3, 4$ to the back ($4$ rotations).<br/>
+<br/>
+Calls: $4 \times 2 = 8$ calls.<br/>
+<br/>
+Queue state: $[5, 1, 2, 3, 4]$.<br/>
+<br/>
+Call print(): $1$ call.<br/>
+<br/>
+Subtotal: 9 calls. (Current Output: 5)<br/>
+<br/>
+To Print '4': * In the current state $[5, 1, 2, 3, 4]$, '4' is at the tail.<br/>
+<br/>
+Rotate $5, 1, 2, 3$ to the back ($4$ rotations).<br/>
+<br/>
+Calls: $4 \times 2 = 8$ calls.<br/>
+<br/>
+Queue state: $[4, 5, 1, 2, 3]$.<br/>
+<br/>
+Call print(): $1$ call.<br/>
+<br/>
+Subtotal: 9 calls. (Current Output: 5, 4)<br/>
+<br/>
+To Print '3': * '3' is now at the tail of $[4, 5, 1, 2, 3]$.<br/>
+<br/>
+Rotate 4 times ($4, 5, 1, 2$ to back) + print().<br/>
+<br/>
+Subtotal: 9 calls. (Current Output: 5, 4, 3)<br/>
+<br/>
+To Print '2': * '2' is now at the tail of $[3, 4, 5, 1, 2]$.<br/>
+<br/>
+Rotate 4 times ($3, 4, 5, 1$ to back) + print().<br/>
+<br/>
+Subtotal: 9 calls. (Current Output: 5, 4, 3, 2)<br/>
+<br/>
+To Print '1': * '1' is now at the tail of $[2, 3, 4, 5, 1]$.<br/>
+<br/>
+Rotate 4 times ($2, 3, 4, 5$ to back) + print().<br/>
+<br/>
+Subtotal: 9 calls. (Current Output: 5, 4, 3, 2, 1)<br/>
+<br/>
+Final Result<br/>
+<br/>
+Final Queue State: $[1, 2, 3, 4, 5]$ (This matches the initial content requirement).<br/>
+<br/>
+Total Calls: $9 + 9 + 9 + 9 + 9 = \mathbf{45}$<br/>
+<br/>
+The total number of calls required is 45.<br/>
+<br/>
+ </div></section><section><h4>Source solution 4 <small>(score: 0)</small></h4><a name="494975"></a><div itemprop="text">step 1 : 10 calls<br/>
+<br/>
+def fun(q):<br/>
+<br/>
+    if not q :<br/>
+<br/>
+       return<br/>
+<br/>
+    a=q.dequeue()<br/>
+<br/>
+    fun(q)<br/>
+<br/>
+    q.enqueue(a)<br/>
+<br/>
+step 2 : 15 calls<br/>
+<br/>
+for _ in range(len(q)):<br/>
+<br/>
+    print(q)<br/>
+<br/>
+    a=q.dequeue()<br/>
+<br/>
+    q.enqueue(a)<br/>
+<br/>
+step 3 : again reverse q so 10 calls<br/>
+<br/>
+10+15+10=35 calls<br/>
+<br/>
+ <br/>
+<br/>
+ <br/>
+<br/>
+ <br/>
+<br/>
+ </div></section><section><h4>Source solution 5 <small>(score: 0)</small></h4><a name="497514"></a><div itemprop="text"><p data-end="127" data-start="25">A queue has <code data-end="40" data-start="37">n</code> elements (front → back).<br data-end="68" data-start="65"/>Allowed operations:<br data-end="90" data-start="87"/><code data-end="101" data-start="90">enqueue()</code>, <code data-end="114" data-start="103">dequeue()</code>, <code data-end="125" data-start="116">print()</code></p><p data-end="239" data-start="129">Goal → <strong data-end="171" data-start="136">Print elements in reverse order</strong> (from last to first)<br data-end="195" data-start="192"/>and <strong data-end="216" data-start="199">restore queue</strong> to its original order.</p><hr data-end="244" data-start="241"/><h3 data-end="258" data-start="246">🔹 Idea:</h3><p data-end="367" data-start="259">A queue lets you see only the <strong data-end="298" data-start="289">front</strong> element.<br data-end="310" data-start="307"/>To reach the last element, you must <strong data-end="356" data-start="346">rotate</strong> the queue:</p><ul data-end="419" data-start="368"><li data-end="419" data-start="368"><p data-end="419" data-start="370">Take front → move to rear (<code data-end="417" data-start="397">enqueue(dequeue())</code>).</p></li></ul><p data-end="519" data-start="421">So,<br data-end="427" data-start="424"/>to print the last element (aₙ),<br data-end="461" data-start="458"/>you move the first (n−1) elements to the back, then print.</p><hr data-end="524" data-start="521"/><h3 data-end="549" data-start="526">🔹 Each print step:</h3><p data-end="645" data-start="550">For 1st element to print → <code data-end="589" data-start="577">2(n−1) + 1</code> operations<br data-end="603" data-start="600"/>For 2nd element → <code data-end="633" data-start="621">2(n−2) + 1</code>, and so on.</p><p data-end="667" data-start="647">Total operations =</p><p>1+3+5+…+(2n−1)=n21 + 3 + 5 + … + (2n−1) = n^21+3+5+…+(2n−1)=n2.</p><p>so put value of n then 11+10+9+8+7=45</p></div></section><section><h4>Source solution 6 <small>(score: 0)</small></h4><a name="503820"></a><div itemprop="text"><p>Answer 45<br/><br/>Initially contents in queue are 1 2 3 4 5. And 1 is the head.<br/><br/><br/><b><i>Repeat these 3 steps as it is:-<br/>1.  Dequeue 1st 4 elements.<br/>2. Print the head now.<br/>3. Enqueue the same 4 elements that we dequeued earlier in the same order that we dequeued.</i></b><b> </b><br/><br/><br/>So , for every element we get 9 operations (4 dequeue () operations+ 1 print() operation +4 enqueue() operations ).<br/><br/>Now, we have 5 elements total so 5 × 9 =45 function calls.</p></div></section></div><p><a href="https://gateoverflow.in/375810" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,24 @@
+<div><div id="playerQText"><p>Consider a processor utilizing a $24$-bit instruction format and a register file with $64$ general-purpose registers. The processor supports $3,2,1$, and $0$-operand instructions exclusively using an expanding opcode technique. Let $N_{k}$ represent the number of $k$-operand instructions encoded in the system.</p><p>Which of the following statements regarding the theoretical limits of this instruction set are $\textbf{ALWAYS TRUE}$? (Select all that apply)</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>If the processor implements exactly $N_{3}=63$, the absolute maximum possible value for $N_{2}$ is $64$.<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>The expansion factor (the multiplier for available opcodes) at every transition from $k$ to $k-1$ operands is exactly $64$.<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>If the processor implements $N_{3}=64$, it becomes impossible to implement any instructions with fewer operands.<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>If the processor implements $N_{3}=62$ and $N_{2}=64$, the available capacity for $1$-operand instructions is exactly $4,096$.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 1)</small></h4><a name="531689"></a><div itemprop="text">$\textbf{Identify Address Length}$: $64$ registers require $\log _{2}(64)=6$ bits per operand.<br/>
+ <br/>
+<br/>
+$\textbf{Base Opcode Calculation}$: $3$-operand instructions require $3 \times 6=18$ bits. This leaves $24-18=6$ bits for the initial opcode. The maximum number of $3$-operand instructions is $2^{6}=64$.<br/>
+ <br/>
+<br/>
+$\textbf{Evaluating Statement A (TRUE)}$: If $N_{3}=63$, the number of unused $3$-operand slots is $64-63=1$. This single slot expands to the next level: $1 \times 2^{6}=64$. Thus, the maximum possible $2$-operand instructions is $64$.<br/>
+ <br/>
+<br/>
+$\textbf{Evaluating Statement B (TRUE)}$: Every time an operand is removed, $6$ bits are freed and absorbed into the opcode. This increases the opcode combinations by a factor of $2^{6}=64$ at each step.<br/>
+ <br/>
+<br/>
+$\textbf{Evaluating Statement C (TRUE)}$: Since the maximum number of $3$-operand instructions is $64$, setting $N_{3}=64$ leaves $64-64=0$ unused opcodes. There is nothing left to expand, meaning $N_{2}, N_{1}$, and $N_{0}$ must all be $0$.<br/>
+ <br/>
+<br/>
+$\textbf{Evaluating Statement D (TRUE):}$<br/>
+<br/>
+If $N_{3}=62$, unused $3$-operand slots $=64-62=2$.<br/>
+<br/>
+Available $2$-operand slots $=2 \times 64=128$.<br/>
+<br/>
+If $N_{2}=64$, unused $2$-operand slots $=128-64=64$.<br/>
+<br/>
+The available capacity for $1$-operand instructions is (Unused $2$-op) $\times 64=64 \times 64=4096$.</div></section></div><p><a href="https://gateoverflow.in/531688" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

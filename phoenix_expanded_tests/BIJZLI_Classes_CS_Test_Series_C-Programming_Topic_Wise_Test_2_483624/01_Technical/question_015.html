@@ -1,0 +1,13 @@
+<div><div id="playerQText"><p>Consider the following C-program.</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">#include&lt;stdio.h&gt;
+int Count(int x, int y)
+{
+    if(x &lt; y) return 0;
+    else if(x==y) return x + Count(x-1,y);
+    else return y + Count(x-2,y-1);
+}
+int main()
+{
+    printf("%d" , Count(9,6));
+    return 0;
+}
+</pre><p><br/>The output of the program is _________</p></div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><p><a href="https://gateoverflow.in/374432" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

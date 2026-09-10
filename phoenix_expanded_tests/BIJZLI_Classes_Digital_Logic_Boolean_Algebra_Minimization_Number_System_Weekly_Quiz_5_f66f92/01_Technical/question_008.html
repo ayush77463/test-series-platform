@@ -1,0 +1,9 @@
+<div><div id="playerQText"><p>Following is the $\text{K-map}$ of a Boolean function of five variables $P,Q,R,S$ and $X$. The minimum sum-of-product (SOP) expression for the function is</p><p style="text-align:center"><img alt="" height="271" src="https://ec.gateoverflow.in/?qa=blob&amp;qa_blobid=341280031524468601" width="625"/></p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$\overline{P}\:\overline{Q}\:S\:\overline{X}+\;P\:\overline{Q}\:S\:\overline{X}+\;Q\:\overline{R}\:\overline{S}\:X+\;Q\:R\:\overline{S}\:X$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$\overline{Q}\:S\:\overline{X}+\;Q\:\overline{S}\:X$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\overline{Q}\:S\:X+\;Q\:\overline{S}\:\overline{X}$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\overline{Q}\:S+\;Q\overline{S}$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 5)</small></h4><a name="412521"></a><div itemprop="text">The given boolean function $f(P,Q,R,S,X)$ has the following behavior:<br/>
+<br/>
+When $X = 0,$ $f = Q’S$<br/>
+<br/>
+When $X = 1, f = QS’$<br/>
+<br/>
+So, we can write expression for $f$ as following: $f = X’ Q’S + X Q S’$<br/>
+<br/>
+We can’t simplify it further. So, answer is Option B.</div></section></div><p><a href="https://gateoverflow.in/412482" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

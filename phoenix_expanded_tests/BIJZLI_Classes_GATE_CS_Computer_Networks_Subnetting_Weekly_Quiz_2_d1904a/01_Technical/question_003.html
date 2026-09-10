@@ -1,0 +1,32 @@
+<div><div id="playerQText">Imagine a world where IP addresses are $8\; \text{(not} \;32)$ bits long. Suppose a router uses longest-prefix matching and has the following forwarding table:<br/>
+$$<br/>
+\begin{array}{|c|c|}<br/>
+\hline \textbf{Dst IP prefix} &amp; \textbf{Output link} \\<br/>
+\hline 00 &amp; 0 \\<br/>
+01 &amp; 1 \\<br/>
+100 &amp; 2 \\<br/>
+\text{otherwise} &amp; 3 \\<br/>
+\hline<br/>
+\end{array}<br/>
+$$<br/>
+What is the number of IP addresses reachable from Output link $3?$</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 11)</small></h4><a name="412259"></a><div itemprop="text">$\text{Total no. of IP addresses = }2^8 = 256$<br/>
+<br/>
+$\text{No. of IP addresses for Dst IP prefix 00 = }2^{(8-2)} = 2^6 = 64$<br/>
+<br/>
+$\text{No. of IP addresses for Dst IP prefix 01 = }2^{(8-2)} = 2^6 = 64$<br/>
+<br/>
+$\text{No. of IP addresses for Dst IP prefix 100 = }2^{(8-3)} = 2^5 = 32$<br/>
+<br/>
+$\therefore \text{Number of IP addresses reachable from Output link 3} = 256-(64+64+32) = 256-160=\color{DarkGreen}96$</div></section><section><h4>Source solution 2 <small>(score: 7)</small></h4><a name="412277"></a><div itemprop="text"><p><span style="font-size: larger;">​​​​​​8 bit IP address starting with:</span></p>
+<ul>
+<li><span style="font-size: larger;">Prefix 1 = <strong>$2^{7}$  </strong></span></li>
+<li><span style="font-size: larger;">Prefix 100 = <strong>$2^{5}$</strong></span></li>
+<li><span style="font-size: larger;">Otherwise =<strong>   $2^{7}$ –  $2^{5}$ = 96</strong></span></li>
+</ul></div></section><section><h4>Source solution 3 <small>(score: 2)</small></h4><a name="415533"></a><div itemprop="text"><p><strong>Quick Method to solve this type of questions</strong> </p>
+<p style="text-align:center"><img alt="" height="368" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=13118353875035696070" width="501"/></p></div></section><section><h4>Source solution 4 <small>(score: 1)</small></h4><a name="412200"></a><div itemprop="text">8 bits =&gt; total of 2^8 = 256 possible IP addresses<br/>
+<br/>
+ prefix 00, there are 2^(8 - 2) = 2^6 = 64 addresses.<br/>
+ prefix 01, there are 2^(8 - 2) = 2^6 = 64 addresses.<br/>
+ prefix 100, there are 2^(8 - 3) = 2^5 = 32 addresses<br/>
+<br/>
+Otherwise =&gt; 256-(64+64+32) = 256 - 160 = 96</div></section><section><h4>Source solution 5 <small>(score: 0)</small></h4><a name="529204"></a><div itemprop="text"><p><strong>Answer:</strong> 96</p><p><img alt="" src="denied:blob:https://gateoverflow.in/15571f80-bede-409b-b3f0-3cad2da2636d"/>Easiest Approach:</p><p><img alt="" src="denied:blob:https://gateoverflow.in/2f2cb37e-dfc5-488c-b9d1-408c230a943f"/><br/><img alt="" src="denied:blob:https://gateoverflow.in/dedd92a3-be47-4819-928c-fbebcf3c8416"/>All possible Prefixes:</p><ul><li>000 -&gt; L0</li><li>001 -&gt; L0</li><li>010 -&gt; L1</li><li>011 -&gt; L1</li><li>100 -&gt; L2</li><li>101 -&gt; <em><strong>L3  </strong></em>2^5 = 32</li><li>110 -&gt; <em><strong>L3  </strong></em>2^5 = 32</li><li>111 -&gt; <em><strong>L3  </strong></em>2^5 = 32</li></ul><div>Total = 32 x 3 = 96</div><p><img alt="" src="denied:blob:https://gateoverflow.in/1912809a-5a52-4dc7-8f01-952cc19ba4b8"/></p></div></section></div><p><a href="https://gateoverflow.in/412077" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

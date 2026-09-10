@@ -1,0 +1,11 @@
+<div><div id="playerQText"><p>Consider the following functional dependencies in a database:</p><ul><li>$A \rightarrow B$</li><li>$B \rightarrow C$</li><li>$D \rightarrow E$</li><li>$E \rightarrow D$</li><li>$F \rightarrow G$</li><li>$F \rightarrow H$</li><li>$(E,F) \rightarrow I$</li></ul><p>The relation $(E,D,A,B)$ is</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$2$ NF</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$3$ NF</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>BCNF</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>None of the above</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Selected solution <small>(score: 2)</small></h4><a name="489403"></a><div itemprop="text">The relation only consists of attributes E,D,A and B<br/>
+<br/>
+so the required function dependencies are:<br/>
+<br/>
+A-&gt;B,  D-&gt;E,  E-&gt;D<br/>
+<br/>
+the candidate keys are AD and AE<br/>
+<br/>
+According to 2NF defnition, if a proper subset of candidate key determines a non-prime attribute then that is a violation and the relation is not in 2NF and here the non-prime attribute is B and B is getting determined by A which is a subset of candidate key AD and AE.<br/>
+<br/>
+Therefore the relation is not in 2NF</div></section></div><p><a href="https://gateoverflow.in/414601" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

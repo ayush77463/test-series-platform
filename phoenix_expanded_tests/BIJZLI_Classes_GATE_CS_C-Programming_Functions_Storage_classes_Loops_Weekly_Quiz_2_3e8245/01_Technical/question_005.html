@@ -1,0 +1,26 @@
+<div><div id="playerQText"><p>What will be the output printed by the following program?</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">#include &lt;stdio.h&gt;
+int main()
+{
+    int i = 1;
+    for(i = 0; i&lt;10; i+3)
+    switch(i)
+    {
+        case 3:
+            printf("Hi. This is case 3");
+            break;
+        case 6:
+            printf("Hi. This is case 6");
+            break;
+            break;
+        default:
+            printf("Hi. This is default");
+            break;
+    }
+    return 0;
+}
+</pre></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>Hi. This is case $3$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Hi. This is case $6$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Infinite Execution</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Hi. This is default</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Selected solution <small>(score: 25)</small></h4><a name="373105"></a><div itemprop="text"><p><strong>Answer: C</strong></p><p>Since in the for loop $i$ is not updating it will keep on going inside the loop and the loop will never terminate.</p></div></section><section><h4>Source solution 2 <small>(score: 3)</small></h4><a name="484262"></a><div itemprop="text"><p>for(i = 0; i &lt; 10; i + 3)</p><ul><li data-end="187" data-start="126"><p data-end="187" data-start="128"><code data-end="135" data-start="128">i + 3</code> is just an <strong data-end="161" data-start="147">expression</strong>, it doesn’t change <code data-end="184" data-start="181">i</code>.</p></li><li data-end="234" data-start="188"><p data-end="234" data-start="190">So <code data-end="196" data-start="193">i</code> stays <strong data-end="216" data-start="203">0 forever</strong>, infinite loop.</p></li></ul><div><p data-end="277" data-start="236">want to increment, you must write:</p><p><code>for(i = 0; i &lt; 10; i = i + 3)</code></p><blockquote data-end="974" data-start="921"><p data-end="974" data-start="923">if i put <code data-end="943" data-start="932">i = i + 3</code> means first they do 1, then 0?</p></blockquote><p data-end="983" data-start="976">No</p><ul data-end="1048" data-start="984"><li data-end="1017" data-start="984"><p data-end="1017" data-start="986">It starts at <code data-end="1006" data-start="999">i = 0</code> (not 1).</p></li></ul></div></div></section><section><h4>Source solution 3 <small>(score: 2)</small></h4><a name="477966"></a><div itemprop="text">Silly mistake prone question .<br/>
+Just look at the increment statement</div></section><section><h4>Source solution 4 <small>(score: 0)</small></h4><a name="533585"></a><div itemprop="text">In the For Loop we are incrementing i(i+3) but not assigning it to i .That's why value of i remains 0 forever.<br/>
+<br/>
+And break statement takes control out of switch statement as it's scope is limited to switch block.For loop contiues.<br/>
+<br/>
+Option C</div></section></div><p><a href="https://gateoverflow.in/373100" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,23 @@
+<div><div id="playerQText"><p>Which choice best represents the call stack at the point of execution when the stack has the greatest number of active function calls (deepest call stack)?</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+int main() {
+    methodA();
+    methodC();
+    return 0;
+}
+void methodA() {
+    printf("A");
+    methodB();
+}
+void methodB() {
+    methodC();
+    printf("B");
+    methodD();
+}
+void methodC() {
+    methodD();
+    printf("C");
+}
+void methodD() {
+    printf("D");
+}
+</pre></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>main $\rightarrow$ methodA $\rightarrow$ methodB $\rightarrow$ methodC $\rightarrow$ methodD $\rightarrow$ methodD<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>main $\rightarrow$ methodA $\rightarrow$ methodD $\rightarrow$ methodC $\rightarrow$ methodB $\rightarrow$ methodD $\rightarrow$ methodA<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>main $\rightarrow$ methodA $\rightarrow$ methodD $\rightarrow$ methodC $\rightarrow$ methodB $\rightarrow$ methodD<br/></p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>main $\rightarrow$ methodA $\rightarrow$ methodB $\rightarrow$ methodC $\rightarrow$ methodD</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> D</p><p><a href="https://gateoverflow.in/475385" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

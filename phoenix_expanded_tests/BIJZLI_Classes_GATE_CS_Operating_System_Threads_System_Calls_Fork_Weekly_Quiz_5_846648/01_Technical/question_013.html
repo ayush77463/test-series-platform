@@ -1,0 +1,19 @@
+<div><div id="playerQText"><p>Consider the following code segment. What is the total number of processes, including the initial process?</p><pre class="prettyprint linenums lang-c_cpp" data-linenums="true" data-pbcklang="c_cpp" data-pbcktabsize="4" data-rawcode="#include&lt;stdlib.h&gt; #include&lt;stdio.h&gt; #include&lt;unistd.h&gt;  int main() {          for (i = 0; i &lt; 10; i++) {         if (fork()) {             fork();         }         else {             fork();             fork();         }     }          return 0; }">#include&lt;stdlib.h&gt;
+#include&lt;stdio.h&gt;
+#include&lt;unistd.h&gt;
+
+int main() {
+    
+    for (i = 0; i &lt; 10; i++) {
+        if (fork()) {
+            fork();
+        }
+        else {
+            fork();
+            fork();
+        }
+    }
+    
+    return 0;
+}
+</pre></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$4^{10}$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$5^{10}$<br/> </p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$6^{10}$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$8^{10}$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 3)</small></h4><a name="537859"></a><div itemprop="text">There are total $6^{10}$ processes. In each loop, there are $4$ $\texttt{fork()}$ operations. The first $\texttt{fork()}$ creates one child $(1)$. The second $\texttt{fork()}$ create one child, the third fork create $1$ child, and the forth $\texttt{fork()}$ create $2$ children. So after one loop there are $6$ processes from the initial $1$ process. And since there are $10$ loops, after this program totally there are $6^{10}$ processes.</div></section><section><h4>Source solution 2 <small>(score: 0)</small></h4><a name="539325"></a><div itemprop="text">After the first iteration, 1 process becomes 6 processes. Since all 6 processes continue to execute the loop, each subsequent iteration again multiplies the current number of processes by 6.Option C is correct.</div></section></div><p><a href="https://gateoverflow.in/537858" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

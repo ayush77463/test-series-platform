@@ -1,0 +1,73 @@
+<div><div id="playerQText"><p>Consider the following function Merge() that takes the head of two linked lists.</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">struct node {
+    int value;
+    struct node *next;
+};
+typedef struct node Node;
+
+Node * Merge(Node * head1, Node * head2) {
+    if (head1 == NULL) return head2;
+    if (head2 == NULL) return head1;
+    Node * head = NULL;
+    if (head1 -&gt; value &lt; head2 -&gt; value) {
+        head = head1;
+        head -&gt; next = Merge(head1 -&gt; next, head2);
+    }
+    else if (head1 -&gt; value &gt; head2 -&gt; value) {
+        head = head2;
+        head -&gt; next = Merge(head1, head2 -&gt; next);
+    }
+return head;
+}
+</pre>
+<p>Assume that the input lists are correctly sorted. Which of the following are some of the possible behaviors when Merge() is executed with well-formed and valid inputs? Correctly merged linked list is merged sorted linked list.</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>The function will produce a correctly merged linked list.</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>The function may lead to a null pointer dereference.</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>The function may result in an incorrectly merged linked list.</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>Merge() will work on the following two lists.
+	&lt;ul&gt;
+		&lt;li&gt;$\text{List}1: 1 \rightarrow 3 \rightarrow 5\rightarrow 7\rightarrow \text{Null}$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\text{List}2: 2\rightarrow 4\rightarrow 6\rightarrow 8\rightarrow 10 \rightarrow 12\rightarrow \text{Null}$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C, D</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 77)</small></h4><a name="375030"></a><div itemprop="text"><p>The input to merge() is two pointer of type node.</p>
+<p>(For the sake of this discussion we’ll limit ourselves to only discuss the case where both pointers belong to different LL).</p>
+<p>When both pointers are not NULL, the function creates a new pointer “head” which copies the address of one of the input pointer which points to some node that has <u>strictly lesser</u> value than that of the other and returns this “head” pointer.</p>
+<p><strong>This means the merge() will always returns the pointer to the node which has <u>strictly lesser</u> value out of the two node pointers that it received.</strong></p>
+<p>Then merge() calls itself with the <u>pointer of next node of selected node</u> and <u>same pointer of other node</u> and merge() will save whatever address of the next merge() call returns in current head-&gt;next.</p>
+<p><strong>This means the merge() will recursively keep rearranging the resultant LL such that the order is always strictly increasing.</strong></p>
+<p>(We’ll see why this strictly word comes in again and again later)</p>
+<p>When one of the pointers is NULL, then merge() returns the other pointer. </p>
+<p><strong>This means there are no more elements in one of the LL so it simply returns the other LL node pointer. Since, both input LL are already sorted, there’s no need to check further. It directly appends the remaining nodes of non-empty LL into the resultant LL.</strong></p>
+<p>When both the pointers are NULL, then merge() returns NULL.</p>
+<p><strong>This means there are no more elements in both LL, so it returns NULL.</strong></p>
+<p><strong>Both the above conditions are our base case conditions to end the recursion (in favorable conditions).</strong></p>
+<p><strong>*** So far so good ***</strong></p>
+<p>Now, suppose both input pointers point to some node with have same value. Then both if and else if condition will fail. And we’ll directly return NULL (since no assignment happened to head).</p>
+<p><strong>This means if both LL has distinct values in their nodes then the merge() correctly merges both LL in sorted order.</strong></p>
+<p><strong>But if both LL has at least one value common in their nodes. Then resultant LL will only contain nodes which are less than that common value.</strong></p>
+<p> </p>
+<p>For example –</p>
+<p>List1 → 2 → 4 → 6 → 8 → 10 → 12 → NULL</p>
+<p>List1 → 5 → 10 → 15 → 20 → 25 → NULL</p>
+<p>List = merge(List1, List2)</p>
+<p>Then <strong>List → 2 → 4 → 5 → 6 → 8 → NULL</strong></p>
+<p><strong>Answer :- C, D.</strong></p></div></section><section><h4>Source solution 2 <small>(score: 11)</small></h4><a name="375177"></a><div itemprop="text"><p>This question involves recursion so it needs a careful track of every link . </p>
+<p>First Step after reading out the Options,We can try out the Option 4 to check whether the List is correctly merged or not. </p>
+<p>Take smaller version of the given example and trace out the recursion.</p>
+<p>List1 : 1--&gt;3</p>
+<p>List 2 : 2--&gt;4</p>
+<p>if you trace the recursion carefully, it results in correctly merged list as 1--&gt;2--&gt;3--&gt;4</p>
+<p>So merge function is working well in this example because of the <strong>property of elements being distinct in both the lists</strong>. In every comparision either if() is true or else if() is true.</p>
+<p>So,Option D can be considered as one of the answer.</p>
+<p>Lets move to analysing Option A,B,C</p>
+<p>Since you got the correct merged list,you will mostly consider Option A aswell. But Stop we have to think about differrent kind of inputs possible right? </p>
+<p>if we take 2 lists were some of the elemets are common to both of the lists and if it is correctly merged,then we can say option A is true and Option C is false.</p>
+<p>Let List 1: 1--&gt;3</p>
+<p>      List 2: 1--&gt;3.--&gt;4</p>
+<p>the result should be 1--&gt;3--&gt;4</p>
+<p>but the moment you enter the function your head = NULL neither of If () is true due to the fact that the function is not taking care of elemets whose elemets are equal. So in this case its returning NULL. </p>
+<p>So we can say Option A is False and Option C is true.</p>
+<p><strong>Till now Options C,D are true and  Option A is false.</strong></p>
+<p>Lets check about option B.</p>
+<p>It says </p>
+<ol>
+<li>The function may lead to a null pointer dereference. null pointer dereference happens when we access the pointer pointing to NULL. Lets chack whether it is true according to giveen function. For this we need to check the accessing points where we are accessing the values for manipulations. We are accessing the values in if() and else if() and in both we are accessing the values present in each node . Since we are checking if( head1 == NULL ) and if(head2==NULL) which will return if condition is true,  in the begin of function,there is no chance of accessing the null pointer. So option B is also false. </li>
+</ol>
+<p> </p>
+<p>So Option C,D are the true ones which causes problem in merge() function. </p>
+<p> </p>
+<p>Tip:If you can observe the merger() function not handling the equality of elemets , you can easily eliminate Option A without any analysis In this case Option C is correct.So You are left with checking only B,D. </p>
+<p> </p></div></section><section><h4>Source solution 3 <small>(score: 1)</small></h4><a name="503979"></a><div itemprop="text"><p data-path-to-node="0">This is a classic problem involving recursive linked list manipulation. To find the correct behavior, we need to trace the logic carefully, specifically looking for edge cases.</p><h3 data-path-to-node="1">Logic Analysis</h3><p data-path-to-node="2">The function <code>Merge()</code> is designed to merge two sorted linked lists. However, there is a significant logical flaw in the conditional statements:</p><ol data-path-to-node="3" start="1"><li><p data-path-to-node="3,0,0"><b>Case 1:</b> <code>head1-&gt;value &lt; head2-&gt;value</code> — This is handled correctly.</p></li><li><p data-path-to-node="3,1,0"><b>Case 2:</b> <code>head1-&gt;value &gt; head2-&gt;value</code> — This is handled correctly.</p></li><li><p data-path-to-node="3,2,0"><b>Case 3:</b> <code>head1-&gt;value == head2-&gt;value</code> — <b>This is NOT handled.</b></p></li></ol><p data-path-to-node="4">If two nodes have the same value, the function skips both the <code>if</code> and <code>else if</code> blocks. Since <code>head</code> was initialized to <code>NULL</code>, the function simply returns <code>NULL</code>. This means that if the lists contain equal values, the merging process will terminate prematurely and return a truncated list.</p><hr data-path-to-node="5"/><h3 data-path-to-node="6">Evaluation of Options</h3><h4 data-path-to-node="7"><b>A. The function will produce a correctly merged linked list.</b></h4><p data-path-to-node="8"><b>Incorrect.</b> While it might work for lists with strictly unique values, it fails to "correctly" merge in the general sense because it cannot handle lists with overlapping/equal values.</p><h4 data-path-to-node="9"><b>B. The function may lead to a null pointer dereference.</b></h4><p data-path-to-node="10"><b>Incorrect.</b> Let's look at the access points:</p><ul data-path-to-node="11"><li><p data-path-to-node="11,0,0"><code>head1-&gt;value</code> and <code>head2-&gt;value</code>: These are safe because the function returns early if <code>head1</code> or <code>head2</code> is <code>NULL</code>.</p></li><li><p data-path-to-node="11,1,0"><code>head-&gt;next = Merge(...)</code>: While <code>Merge</code> might return <code>NULL</code> (due to the equality bug), assigning <code>NULL</code> to a pointer is a perfectly valid operation. It does not dereference the null pointer; it simply ends the list there.</p></li></ul><h4 data-path-to-node="12"><b>C. The function may result in an incorrectly merged linked list.</b></h4><p data-path-to-node="13"><b>Correct.</b> As identified, if any node in <code>List1</code> has the same value as a node in <code>List2</code> (or even within the same list if the logic were slightly different), the function returns <code>NULL</code>. The resulting list would be missing all subsequent nodes, making it "incorrectly merged."</p><h4 data-path-to-node="14"><b>D. Merge() will work on the following two lists.</b></h4><ul data-path-to-node="15"><li><p data-path-to-node="15,0,0"><b>List 1:</b> $1 \rightarrow 3 \rightarrow 5 \rightarrow 7 \rightarrow \text{Null}$</p></li><li><p data-path-to-node="15,1,0"><b>List 2:</b> $2 \rightarrow 4 \rightarrow 6 \rightarrow 8 \rightarrow 10 \rightarrow 12 \rightarrow \text{Null}$</p></li></ul><p data-path-to-node="16"><b>Correct.</b> In this specific case, all values in both lists are distinct. Because there are no instances where <code>head1-&gt;value == head2-&gt;value</code>, the code will always enter either the <code>&lt;</code> or the <code>&gt;</code> block. Consequently, the recursion will complete successfully, and the lists will be merged perfectly.</p><hr data-path-to-node="17"/><h3 data-path-to-node="18">Summary</h3><p data-path-to-node="19">The correct options are <b>C and D</b>. The function works for unique-value inputs but fails logically for inputs containing duplicates.</p></div></section></div><p><a href="https://gateoverflow.in/374993" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,17 @@
+<div><div id="playerQText"><p>The following <code>C</code> program compiles and runs without errors. What is the output?<br/> </p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">#include &lt;stdio.h&gt;
+void swap(int* a, int* b, int* c)
+{
+    int* temp = c;
+    * c = *b;
+    * b = *a;
+    * a = *temp;
+}
+int main(void)
+{
+    int x, y, z;
+    x = 1;
+    y = 2;
+    z = 3;
+    swap(&amp;x, &amp;y, &amp;z);
+    printf("x = %d y = %d z = %d\n", x, y, z);
+}</pre></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$x=3 \quad y=2 \quad z=1$<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$x=3 \quad y=2 \quad z=2$<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$x=1 \quad y=2 \quad z=3$<br/></p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$x=2 \quad y=1 \quad z=2$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> D</p><p><a href="https://gateoverflow.in/476660" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

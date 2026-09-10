@@ -1,0 +1,11 @@
+<div><div id="playerQText"><p>Given an incomplete C program shown below, which one of the following answer choices can NOT be a valid prototype for myfunc?</p><pre class="prettyprint linenums lang-" data-pbcklang="" data-pbcktabsize="">#include&lt;stdio.h&gt;
+/* missing prototype */
+int main(void)
+{
+    int result;
+    int a[5][5] = {{1}};
+    result = myfunc(a);
+    printf("result = %i \n", result);
+}
+/* code for myfunc goes here */
+</pre></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$int \quad myfunc (int \quad a[][5]);$<br/></p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$int \quad myfunc (int\quad a[5][]);$<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$int \quad myfunc (int\quad b[5][5]);$<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$int \quad myfunc (int\quad [5][5]);$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><p><a href="https://gateoverflow.in/476662" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

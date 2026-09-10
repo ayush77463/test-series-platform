@@ -1,0 +1,21 @@
+<div><div id="playerQText"><p>Consider the linked list initially having values $1, 2, 2, 8, 6, 2, 2,$ and let the head be the pointer to the first node of the linked list.<br/>
+Which of the following options correctly represents the final linked list after the function call $\textsf{mystery(head, 2)}?$</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+typedef struct node {
+    int value;
+    struct node *next;
+} Node;
+Node* mystery(Node* head, int x) {
+    if (head == NULL) 
+        return NULL;
+    
+    if (head → value == x) {
+        Node* tmp = head → next;
+        free(head);
+        return tmp;
+    } else {
+        head → next = mystery(head → next, x);
+        return head;
+    }
+}
+</pre></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>Final LinkedList will be $1, 2, 8, 6, 2, 2$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Final LinkedList will be $1, 8, 6$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Final LinkedList will be $1, 8, 6, 2, 2$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>None of the above</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><p><a href="https://gateoverflow.in/419208" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

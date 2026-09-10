@@ -1,0 +1,13 @@
+<div><div id="playerQText"><p>Consider a linked list of length n is implemented using a circular array <em>P</em>[0, <em>n</em> – 1], two variables first and last are used to point the first and last element of the list present in array respectively i.e., first = <em>P</em> and last = (<em>P</em> + <em>x</em>) mod <em>n</em>, where <em>x</em> is the size of linked list.<br/>
+Consider the following operations:<br/>
+<em>S</em><sub>1</sub> : Delete <em>k<sup>th</sup></em> element in linked list.<br/>
+<em>S</em><sub>2</sub> : Reverse the elements of linked list.<br/>
+Which of the following represent the time complexity of above two operations respectively?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><b>A.</b> Ο(<em>n</em>), Ο(<em>n</em>)</span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>B.</b> Ο(<em>n</em>), Ο(1)</span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>C.</b> Ο(1), Ο(1)</span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>D.</b> Ο(1), Ο(n)</span></label></div><div class="psb-details"><p>(a)<br/>
+Operation 1<br/>
+• Search k<sup>th</sup> element in array take Ο(1) time.<br/>
+• Delete take Ο(1) time<br/>
+• Shift all element to left if space is there Ο(n)<br/>
+Total time = Ο(1) + Ο(1) + Ο(n) = Ο(n)<br/>
+Operation 2<br/>
+• Reversal of linked list will take Ο(n) time since circular array has to follow the properties of<br/>
+linked list.</p></div></div>

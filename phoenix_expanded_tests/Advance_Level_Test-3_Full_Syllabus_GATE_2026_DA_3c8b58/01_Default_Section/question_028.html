@@ -1,0 +1,6 @@
+<div><div id="playerQText"><p>The term ‘slow mixing’ in Gibbs Sampling refers to a high degree of autocorrelation between successive samples. This typically occurs when:</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><b>A.</b> The total number of collected samples is very small.</span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>B.</b> The burn-in period is set too long.</span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>C.</b> The conditional distributions are non-conjugate priors.</span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><b>D.</b> The dimensions (variables) of the joint distribution are highly correlated with each other.</span></label></div><div class="psb-details"><p>(d)<br/>
+Slow mixing in Gibbs Sampling occurs when the variables in the joint distribution are highly<br/>
+correlated with each other. In such cases, updating one variable at a time results in very small<br/>
+movements in the state space, causing successive samples to be very similar. This creates high<br/>
+autocorrelation and makes the Markov chain explore the distribution very slowly.<br/>
+Therefore, strong inter-variable correlation is the main reason for slow mixing.</p></div></div>

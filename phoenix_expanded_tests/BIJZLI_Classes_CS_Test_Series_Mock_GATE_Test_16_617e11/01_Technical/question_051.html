@@ -1,0 +1,11 @@
+<div><div id="playerQText"><p>Consider a function ReverseList() which has following protype -</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">Node *ReverseList(Node *p)</pre><p>Function reverse the nodes in a given linked list.</p><p>That is, head = ReverseList(head); will take a list held by head, reverse it and put back to head.</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">Node * ReverseList(Node * p) {
+    if (!p) return NULL;
+    if (p -&gt; next) {
+        Node * q = ReverseList(p -&gt; next);
+        p -&gt; next -&gt; next = p;
+        p -&gt; next = 0;
+        return ______; //Line X
+    }
+    return ______; //Line Y
+}
+</pre><p><br/>Fill in the blanks for Line X and Line Y. If we say Line X is filled by $p$ then we consider Line X as $\textbf{return p;}$ after filling the blank.<br/>Line X and Line Y should be filled by which values respectively such that the function correctly reverses the given linked list.</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$p$ and $p \rightarrow $ next</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$p$ and $q$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$q \rightarrow$ next and $p$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$q$ and $p$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> D</p><p><a href="https://gateoverflow.in/446458" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

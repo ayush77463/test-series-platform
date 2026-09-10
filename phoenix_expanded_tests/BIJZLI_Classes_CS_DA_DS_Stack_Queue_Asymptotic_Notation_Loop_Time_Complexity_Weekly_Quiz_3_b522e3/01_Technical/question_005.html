@@ -1,0 +1,68 @@
+<div><div id="playerQText"><p>Imagine four railroad cars positioned on the input side of the track in the figure below, numbered $1, 2, 3,$ and $4,$ from left to right. Suppose we perform the following sequence of operations (which is compatible with the direction of the arrows in the diagram and does not require cars to ”jump over” other cars):</p><ol start="1" style="list-style-type:lower-alpha"><li>move car $1$ into the stack;</li><li>move car $2$ into the stack;</li><li>move car $2$ into the output;</li><li>move car $3$ into the stack;</li><li>move car $4$ into the stack;</li><li>move car $4$ into the output;</li><li>move car $3$ into the output;</li><li>move car $1$ into the output.</li></ol><p><strong><img alt="" height="387" src="https://lh4.googleusercontent.com/61OcLgA3dnrOmzX3SyRszs-0a0gZTZODxOFq5VLZHZ8z7iawl_qF3N7CrpJGdi272BYeod9wBgabEh9DpJAxnME7XFvZcyd1GHjCcV8kkWh9eoynvVHsKIvgqh7fgtKxEJwYoRw4sYZn0T1iDQ" width="624"/></strong><br/>As a result of these operations the original order of the cars, $1234,$ has been changed into $2431.$<br/>If there are six railroad cars numbered $123456,$ Which of the following statements is/are correct?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>They can’t be permuted into the order $154623$<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>They can be permuted into the order $254613$<br/> </p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>They can’t be permuted into the order $654123$<br/> </p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>They can be permuted into the order $325641$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A, C, D</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 6)</small></h4><a name="375828"></a><div itemprop="text"><p>it is possible to obtain a permutation $p_1p_2\dots p_n$ from $12 \dots n$ using a stack if and only if there are no indices $i &lt; j &lt; k$ such that $p_j &lt; p_k &lt; p_i$</p>
+<ul>
+<li>In (A), $p_5 &lt; p_6 &lt; p_2$ for indices $2 &lt; 5 &lt; 6.$</li>
+<li>In (B), $p_5 &lt; p_6 &lt; p_2$ for indices $2 &lt; 5 &lt; 6.$ So,this permutation can’t be obtained.</li>
+<li>In (C), $p_5 &lt; p_6 &lt; p_1$ for indices $1 &lt; 5 &lt; 6.$</li>
+<li>In (D), To obtain $325641,$ do $\text{SSSXXSSXSXXX}$ where $\text{S}$ stands for ”move a</li>
+<li>car from the input into the stack” and $\text{X}$ stands for ”move a car from the stack into the output.”</li>
+</ul></div></section><section><h4>Source solution 2 <small>(score: 2)</small></h4><a name="481982"></a><div itemprop="text">It's all about "Can" and "Can't"<br/>
+<br/>
+A. $\textbf{Can't be permuted}$<br/>
+<br/>
+154623 <br/>
+<br/>
+$\implies$PUSH(1), POP, PUSH(2), PUSH(3), PUSH(4), PUSH(5), POP, POP, PUSH(6), POP, POP, POP<br/>
+<br/>
+$\implies$This sequence results in output of 154632 and hence 154623 can't be permuted<br/>
+<br/>
+$\implies$so A is true<br/>
+<br/>
+B. $\textbf{Can be permuted}$<br/>
+<br/>
+254613 <br/>
+<br/>
+$\implies$PUSH(1), PUSH(2), POP, PUSH(3), PUSH(4), PUSH(5), POP, POP, PUSH(6), POP, POP, POP<br/>
+<br/>
+$\implies$This sequence results in output of 254631 and hence 254613 can't be permuted<br/>
+<br/>
+$\implies$so B is false<br/>
+<br/>
+C. $\textbf{Can't be permuted}$<br/>
+<br/>
+654123 <br/>
+<br/>
+$\implies$PUSH(1), PUSH(2), PUSH(3), PUSH(4), PUSH(5), PUSH(6), POP, POP, POP, POP, POP, POP<br/>
+<br/>
+$\implies$This sequence results in output of 654321 and hence 654123 can't be permuted<br/>
+<br/>
+$\implies$so C is true<br/>
+<br/>
+D. $\textbf{Can be permuted}$<br/>
+<br/>
+325641 <br/>
+<br/>
+$\implies$PUSH(1), PUSH(2), PUSH(3), POP, POP, PUSH(4), PUSH(5), POP, PUSH(6), POP, POP, POP<br/>
+<br/>
+$\implies$This sequence results in 325641 and hence 325641 can be permuted<br/>
+<br/>
+$\implies$so D is true<br/>
+<br/>
+$Note$: PUSH stands for 'move a car from input into the stack' and<br/>
+<br/>
+          POP stands for 'move a car from stack into the output'<br/>
+<br/>
+ <br/>
+<br/>
+$Answer: A,C,D$</div></section><section><h4>Source solution 3 <small>(score: 0)</small></h4><a name="482808"></a><div itemprop="text"><h2>Intuitive Answer:-<br/> </h2><div>In the Question you just need check valid stack permutation of 1,2,3,4,5,6 from the given options and nothing else...<br/><br/>The question is written in such a way that you get confused and think its a super complex question</div></div></section><section><h4>Source solution 4 <small>(score: 0)</small></h4><a name="526898"></a><div itemprop="text">To solve this question just see the options and push and pop in same way 123456 is the number <br/>
+<br/>
+Option A - <br/>
+<br/>
+154623 here we push 1 then we pop 1 results in 1 in output <br/>
+<br/>
+then we push 2 , 3 , 4 and 5 then we pop 5 output = [1,5 ]<br/>
+<br/>
+then we pop 4 output = [1,5,4 ]<br/>
+<br/>
+then we push 6 and pop 6 ouput = [1,5,4,6]<br/>
+<br/>
+but then we want to pop 2 so as to match the output or permute given but can't do it because 3 is on the top of stack you cant pop 2 before putting 3 in output and this makes A invalid permute so not an answer similarly we can check for all others Answer - A,C,D</div></section></div><p><a href="https://gateoverflow.in/375827" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

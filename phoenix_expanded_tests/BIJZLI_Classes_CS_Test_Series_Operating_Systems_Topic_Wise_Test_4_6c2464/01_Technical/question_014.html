@@ -1,0 +1,25 @@
+<div><div id="playerQText"><p>Using the program below, answer the following:</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+#include&lt;stdio.h&gt;
+int main()
+{
+    printf("%d\n", getpid());
+    fflush( stdout );
+    
+    fork();
+    printf("%d\n", getpid());
+    printf("%d\n", getpid());
+    fflush( stdout );
+    
+    fork();
+    printf("%d\n", getpid());
+    fflush( stdout );
+    
+    fork();
+    printf("%d\n", getpid());
+    printf("%d\n", getpid());
+    
+    return 0;
+}
+</pre>
+<p>How many times will a $\textsf{PID}$ be printed as a result of the $\textsf{printf()}$ statements?</p></div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><p><a href="https://gateoverflow.in/384875" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

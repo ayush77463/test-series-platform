@@ -1,0 +1,10 @@
+<div><div id="playerQText"><p>Consider the following table named $\text{Student}$ in a relational database. The primary key of this table is $\text{rollNum}.$</p><p>$\text{Student}$<br/>$\begin{array}{|c|l|c|c|}<br/>\hline \underline{\text{rollNum}} &amp; \text{name} &amp; \text{gender} &amp; \text{marks} \\<br/>\hline \hline 1 &amp; \text{Naman} &amp; \mathrm{M} &amp; 62 \\<br/>\hline 2 &amp; \text{Aliya} &amp; \mathrm{F} &amp; 70 \\<br/>\hline 3 &amp; \text{Aliya} &amp; \mathrm{F} &amp; 80 \\<br/>\hline 4 &amp; \text{James} &amp; \mathrm{M} &amp; 82 \\<br/>\hline 5 &amp; \text{Swati} &amp; \mathrm{F} &amp; 65 \\<br/>\hline<br/>\end{array}$</p><p>The $\text{SQL}$ query below is executed on this database.</p><pre class="prettyprint linenums lang-sql" data-pbcklang="sql" data-pbcktabsize="4">SELECT *
+FROM Student
+WHERE gender = 'F' AND
+    marks  &gt; 65;</pre><p>The number of rows returned by the query is ___________.</p></div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Selected solution <small>(score: 1)</small></h4><a name="522549"></a><div itemprop="text">Answer is $\boxed 2$<br/>
+<br/>
+The question is taken from Gate CSE 2023: <a href="https://gateoverflow.in/399260/gate-cse-2023-question-51" rel="nofollow" target="_blank">https://gateoverflow.in/399260/gate-cse-2023-question-51</a><br/>
+<br/>
+We need to find all the enteries where Female student have scored more than $65$. <br/>
+<br/>
+$\text{rollNum 2 and 3}$ both satisfy the given condition hence $2$ Tuples would be returned by this query.</div></section></div><p><a href="https://gateoverflow.in/430956" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

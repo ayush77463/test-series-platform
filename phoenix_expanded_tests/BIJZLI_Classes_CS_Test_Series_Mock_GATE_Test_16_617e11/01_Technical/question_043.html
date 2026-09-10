@@ -1,0 +1,7 @@
+<div><div id="playerQText"><p>Consider the instructions in the $8085$ microprocessor.</p><ol><li>$\textsf{ADD B:-}$ The content of operand register $\textsf{B}$ is added to the content of the accumulator and the result is stored in the accumulator.</li><li>$\textsf{ADI:-}$ Add Immediate means add an immediate value to the content of accumulator and the result is stored in accumulator.</li></ol><p>In the following program, $\textsf{“A”}$ is the accumulator, and $\textsf{“B”}$ is a register.</p><p>For $8085$ microprocessor, the following program is executed.</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">     MVI A, 05H;
+     MVI B, 05H;
+PTR: ADD B; DCR B; // DCR R decrements the value of R by 1. 
+     JNZ PTR; // Jump to PTR if Zero Flag is not set. 
+     ADI 03H;
+     HLT; // Program Ends
+</pre><p>At the end of program, accumulator contains</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$17 \mathrm{H}$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$20 \mathrm{H}$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$23 \mathrm{H}$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$05 \mathrm{H}$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><p><a href="https://gateoverflow.in/446579" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

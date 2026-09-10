@@ -1,0 +1,113 @@
+<div><div id="playerQText"><p>What will be the output of the following program?</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">struct s{
+    int i;
+    struct s *p;
+};
+struct s arr[4] = { 7, arr+3,
+    8, arr+2,
+    9, arr,
+    8, arr+1,
+};
+struct s *ap[] = {arr+3, arr+2, arr+1, arr};
+struct s **pp =ap;
+int main()
+{
+    printf("%d ", ap[++pp[2]-&gt;i-6]-&gt;i++);
+    printf("%d ", pp[1]++-&gt;p++-&gt;i);
+    printf("%d", ++arr[2].p-&gt;i);
+}
+</pre></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$9\; 10\; 9$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$7 \;8\; 10$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$7\; 8\; 9$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>None of these</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B, C</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 54)</small></h4><a name="374337"></a><div itemprop="text"><p><strong>Answer: B</strong></p>
+<p><a href="https://en.wikipedia.org/wiki/Sequence_point#Sequence_points_in_C_and_C++" rel="nofollow" target="_blank">https://en.wikipedia.org/wiki/Sequence_point#Sequence_points_in_C_and_C++</a></p>
+<blockquote>
+<p>Before a function is entered in a function call. The order in which the arguments are evaluated is not specified, but this sequence point means that all of their side effects are complete before the function is entered. In the expression <code>f(i++) + g(j++) + h(k++)</code>, <code>f</code> is called with a parameter of the original value of <code>i</code>, but <code>i</code> is incremented before entering the body of <code>f</code>. Similarly, <code>j</code> and <code>k</code> are updated before entering <code>g</code> and <code>h</code> respectively. However, it is not specified in which order <code>f()</code>, <code>g()</code>, <code>h()</code> are executed, nor in which order <code>i</code>, <code>j</code>, <code>k</code> are incremented. If the body of <code>f</code> accesses the variables <code>j</code> and <code>k</code>, it might find both, neither, or just one of them to have been incremented. (The function call <code>f(a,b,c)</code> is <em>not</em> a use of the comma operator; the order of evaluation for <code>a</code>, <code>b</code>, and <code>c</code> is unspecified.)</p>
+</blockquote>
+<table border="1" cellpadding="1" style="width:221px; margin: auto; border-spacing: 1px;">
+<caption>arr</caption>
+<tbody>
+<tr>
+<td style="width:50px">7</td>
+<td style="width:49px">8</td>
+<td style="width:50px">9</td>
+<td style="width:51px">8</td>
+</tr>
+<tr>
+<td style="width:50px">arr + 3</td>
+<td style="width:49px">arr + 2</td>
+<td style="width:50px">arr + 0</td>
+<td style="width:51px">arr + 1</td>
+</tr>
+</tbody>
+</table>
+<table border="1" cellpadding="1" style="width:372px; margin: auto; border-spacing: 1px;">
+<caption>ap</caption>
+<tbody>
+<tr>
+<td style="width:90px">arr + 3</td>
+<td style="width:95px">arr + 2</td>
+<td style="width:86px">arr + 1</td>
+<td style="width:80px">arr + 0</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<p>Precedence ( [] = → = ++ post = . struct member access) &gt; (++ pre) &gt; (- subtraction, not unary minus) .</p>
+<p> </p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">printf("%d ", ap[++pp[2]-&gt;i-6]-&gt;i++);</pre>
+<p>pp[2] = (arr + 1); (arr + 1) → i = 8; <span class="marker">++8</span> = 9; 9 – 6 = 3;</p>
+<p>ap[3] = arr; arr → i = 7; <span class="marker">7++</span>;</p>
+<p><strong>Printed: 7</strong></p>
+<p><strong>Side effects: </strong></p>
+<table border="1" cellpadding="1" style="width:221px; margin: auto; border-spacing: 1px;">
+<caption>arr</caption>
+<tbody>
+<tr>
+<td style="background-color:yellow; width:50px">8</td>
+<td style="background-color:yellow; width:49px">9</td>
+<td style="width:50px">9</td>
+<td style="width:51px">8</td>
+</tr>
+<tr>
+<td style="width:50px">arr + 3</td>
+<td style="width:49px">arr + 2</td>
+<td style="width:50px">arr + 0</td>
+<td style="width:51px">arr + 1</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">printf("%d ", pp[1]++-&gt;p++-&gt;i);</pre>
+<p>pp[1] = (arr + 2); <span class="marker">(arr + 2)++</span>; (arr + 2) → p = (arr + 0); <span class="marker">(arr + 0)++</span>; (arr + 0) → i = 8</p>
+<p><strong>Printed: 8</strong></p>
+<p><strong>Side effects: </strong></p>
+<table border="1" cellpadding="1" style="width:221px; margin: auto; border-spacing: 1px;">
+<caption>arr</caption>
+<tbody>
+<tr>
+<td style="width:50px">8</td>
+<td style="width:49px">9</td>
+<td style="width:50px">9</td>
+<td style="width:51px">8</td>
+</tr>
+<tr>
+<td style="width:50px">arr + 3</td>
+<td style="width:49px">arr + 2</td>
+<td style="background-color:yellow; width:50px">arr + 1</td>
+<td style="width:51px">arr + 1</td>
+</tr>
+</tbody>
+</table>
+<table border="1" cellpadding="1" style="width:372px; margin: auto; border-spacing: 1px;">
+<caption>ap</caption>
+<tbody>
+<tr>
+<td style="width:90px">arr + 3</td>
+<td style="background-color:yellow; width:95px">arr + 3</td>
+<td style="width:86px">arr + 1</td>
+<td style="width:80px">arr + 0</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">printf("%d", ++arr[2].p-&gt;i);</pre>
+<p>arr[2].p = (arr + 1); (arr + 1) → i = 9; ++9 = 10 (immediate side effect, pre increment)</p>
+<p><strong>Printed: 10</strong></p>
+<p> </p></div></section><section><h4>Source solution 2 <small>(score: 2)</small></h4><a name="535571"></a><div itemprop="text"><p><span style="color:#f1c40f;"><strong><span style="background-color:#e74c3c;">Sorry for Ugly Hand Writting..................</span></strong></span></p><p><img alt="" height="1586" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=4298227443211887518" width="864"/></p><pre> </pre></div></section><section><h4>Source solution 3 <small>(score: 0)</small></h4><a name="535572"></a><div itemprop="text"><p><a href="https://gateoverflow.in/374317/go-classes-cs-c-programming-weekly-quiz-3-question-18?show=535571#a535571" rel="nofollow" target="_blank">Answer</a></p></div></section></div><p><a href="https://gateoverflow.in/374317" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

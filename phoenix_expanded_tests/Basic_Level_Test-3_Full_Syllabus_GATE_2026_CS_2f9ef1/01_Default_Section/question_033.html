@@ -1,0 +1,10 @@
+<div><div id="playerQText"><p>Consider the following statements:<br/>
+<em>S</em><sub>1</sub> : In paging, a trap is raised if the virtual page number is present in the page table.<br/>
+<em>S</em><sub>2</sub> : In paging, a trap is raised if the access type (read/write/execute) conflicts with the protection bits in the page table entry.<br/>
+<em>S</em><sub>3</sub> : In paging, a trap is raised if the page table entry exists but its valid bit indicates the page is not in main memory.<br/>
+Which of the above statements are correct?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><b>A.</b> <em>S</em><sub>1</sub> and <em>S</em><sub>2</sub> only</span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><b>B.</b> <em>S</em><sub>2</sub> and <em>S</em><sub>3</sub> only</span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>C.</b> <em>S</em><sub>1</sub> and <em>S</em><sub>3</sub> only</span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>D.</b> <em>S</em><sub>1</sub>, <em>S</em><sub>2</sub> and <em>S</em><sub>3</sub></span></label></div><div class="psb-details"><p>(b)<br/>
+• If the virtual page number is present in the page table and valid, translation succeeds — no trap is raised. So, <em>S</em><sub>1</sub> is incorrect.<br/>
+(A trap is raised only when it is not present or invalid).<br/>
+• Protection bits control allowed access. If the process violates them (e.g., write to read-only<br/>
+page), a protection fault trap occurs. So, <em>S</em><sub>2</sub> is correct.<br/>
+• Valid entry but valid bit = 0 → page is on disk, not in RAM → page fault trap. So, <em>S</em><sub>3</sub> is correct.</p></div></div>

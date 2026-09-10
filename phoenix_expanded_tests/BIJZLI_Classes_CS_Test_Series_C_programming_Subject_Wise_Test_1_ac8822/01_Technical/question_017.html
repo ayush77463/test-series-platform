@@ -1,0 +1,32 @@
+<div><div id="playerQText"><p>Consider the following C code where main shows the intended use of the functions relating to struct foo.</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">struct foo {
+    int x;
+    int y;
+    int * p;
+};
+
+struct foo* make_foo() {
+    struct foo *foo = malloc(sizeof(struct foo ));
+    foo-&gt;y = 2;
+    foo-&gt;x = foo-&gt;y*2;
+    foo-&gt;p = malloc(sizeof(int));
+    *(foo-&gt;p) = 42;
+    return foo;
+}
+
+void update_foo(struct foo *foo) {
+    int num = *(foo-&gt;p);
+    foo-&gt;p = malloc(sizeof(int));
+    *(foo-&gt;p) = num + 1;
+}
+
+void free_foo(struct foo *foo) {
+    free(foo);
+    free(foo-&gt;p);
+}
+
+int main() {
+    struct foo *f = make_foo();
+    update_foo(f);
+    free_foo(f);
+}
+</pre><p><br/>Which of the following is true about the given program?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>Given program has a memory leak</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>Given program has a dangling pointer</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>Given program may result in run time error</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>Given program will result in a compile-time error</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A, B, C</p><p><a href="https://gateoverflow.in/374725" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

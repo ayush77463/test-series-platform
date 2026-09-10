@@ -1,0 +1,10 @@
+<div><div id="playerQText"><p>Consider the following C program:</p><pre class="prettyprint linenums lang-" data-pbcklang="" data-pbcktabsize="">struct Data {
+    int x;
+    int y;
+};
+int main() {
+    struct Data d = {10, 20};
+    struct Data *p = &amp;d;
+    printf("%d\n", *((int *)p + 1));
+    return 0;
+}</pre><p><strong>What will be the output of the program?</strong></p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$10$<br/></p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$20$<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Garbage value<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Compilation error</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><p><a href="https://gateoverflow.in/476683" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

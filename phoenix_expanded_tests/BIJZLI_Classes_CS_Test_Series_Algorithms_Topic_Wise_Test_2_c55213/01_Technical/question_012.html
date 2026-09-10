@@ -1,0 +1,10 @@
+<div><div id="playerQText"><p>Consider mutually recursive definitions of $T(a, b)$ and $S(c, d)$ :<br/>
+$$<br/>
+\begin{array}{rlr}<br/>
+T(x, c) &amp; =\Theta(x) &amp; \text { for } c \leq 2 \\<br/>
+T(x, y) &amp; =\Theta(x)+S(x, y / 2), &amp;\\<br/>
+S(c, y) &amp; =\Theta(y) &amp; \text { for } c \leq 2, \text { and }\\<br/>
+S(x, y) &amp; =\Theta(y)+T(x / 2, y) &amp;<br/>
+\end{array}<br/>
+$$<br/>
+Select the correct asymptotic complexity of an algorithm with run-time $T(n, n)$.</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$\Theta(\log n)$.</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$\Theta(n)$.</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\Theta(n \log n)$.</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\Theta\left(n \log ^{2} n\right)$.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><p><a href="https://gateoverflow.in/376885" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

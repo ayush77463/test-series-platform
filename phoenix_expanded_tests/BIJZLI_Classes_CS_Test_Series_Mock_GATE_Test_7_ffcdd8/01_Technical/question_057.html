@@ -1,0 +1,10 @@
+<div><div id="playerQText"><meta/><p style="line-height:1.8; font-size:17px;">Consider the following modified version of Peterson’s algorithm. The variable <code>turn</code> is a shared variable accessible to both processes. Before entering the critical region, Process \(0\) calls <code>enter(0,1)</code> and Process \(1\) calls <code>enter(1,0)</code>. Both \( \text{interest}[0] \) and \( \text{interest}[1] \) are initially \(0\).</p><pre style="font-size:15.5px; line-height:1.45;">void enter(int self, int other) {
+    turn = other;              // turn is a shared variable
+    interest[self] = 1;
+    while (interest[other] == 1 &amp;&amp; turn == other);
+}
+
+void leave(int self) {
+    interest[self] = 0;
+}
+</pre><p style="line-height:1.75; font-size:17px;">The above differs from the original Peterson's algorithm because \( \text{turn} \) is assigned <i>before</i> \( \text{interest[self]} \).<br/><br/>Which of the following statements is/are correct?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>The algorithm always ensures mutual exclusion.</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>The algorithm violates mutual exclusion for some interleavings.</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>The algorithm causes deadlock but mutual exclusion holds.</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>The algorithm is starvation-free but not deadlock-free.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><p><a href="https://gateoverflow.in/511870" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

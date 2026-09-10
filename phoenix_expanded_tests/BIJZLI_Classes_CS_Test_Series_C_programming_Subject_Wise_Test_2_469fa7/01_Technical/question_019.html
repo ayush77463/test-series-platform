@@ -1,0 +1,15 @@
+<div><div id="playerQText"><p>Consider the following C function:  </p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">bool findSomething(int a[], int b[], int length) {
+    for (int i = 0; i &lt; length; i++) {
+        bool found = false;
+        for (int j = 0; j &lt; length; j++) {
+            if (a[i] == b[j]) {
+                found = true;
+                break;
+
+            }
+        }
+        if (!found)
+            return false;
+    }
+    return true;
+}</pre><p><br/>Precondition: Arrays $a$ and $b$ have equal length.<br/><br/>Which best describes what the function findSomething does? It returns true only if:</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>Arrays $a$ and $b$ contain identical elements in the same order.<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Arrays $a$ and $b$ contain identical elements in reverse order.<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Arrays $a$ and $b$ are permutations of each other.<br/></p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>Every element of array $a$ is also in $b$, and every element of array $b$ is also in $a$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> D</p><p><a href="https://gateoverflow.in/475377" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

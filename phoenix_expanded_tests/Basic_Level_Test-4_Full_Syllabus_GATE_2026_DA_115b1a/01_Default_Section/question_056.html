@@ -1,0 +1,12 @@
+<div><div id="playerQText"><p>Consider the sorted array:<br/>
+[12, 18, 24, 30, 36, 42, 48, 54, 60, 66, 72]<br/>
+If you are searching for the number 33 using binary search, how many comparisons are required before determining that 33 is not in  he list?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><b>A.</b> 3</span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><b>B.</b> 4</span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>C.</b> 5</span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>D.</b> 6</span></label></div><div class="psb-details"><p>(b)<br/>
+Binary search compares with the middle element.<br/>
+Array length 11 middle index = 5 → (0-based) → middle element = 42<br/>
+Compare 33 &lt; 42 → go to left half [12, 18, 24, 30, 36] comparisons = 1<br/>
+Left half length = 5 → middle index = 2 → element = 24<br/>
+Compare 33 &gt; 24 → go to right half [30, 36] comparisons = 2<br/>
+Right half length = 2 → middle index = 0 → element = 30<br/>
+Compare 33 &gt; 30 → go to right half [36] comparisons = 3<br/>
+Only one element left → element = 36<br/>
+Compare 33 &lt; 36 → go to left half [ ] comparisons = 4</p></div></div>

@@ -1,0 +1,10 @@
+<div><div id="playerQText"><p>Consider a standard Hamming code where check bits are placed at positions that are powers of $2$ (i.e., positions $1,2,4,8, \ldots$ ). Suppose that bit position $13$ is flipped during transmission.<br/><br/>Which of the following sets of check bits will detect this error by reporting incorrect parity?<br/> </p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$1$, $2$, and $4$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$1$, $4$, and $8$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$2$, $4$, and $8$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$1$, $2$, and $8$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 4)</small></h4><a name="478793"></a><div itemprop="text">Bit position $13$ in binary is:<br/>
+<br/>
+<br/>
+$$<br/>
+13=(1101)_{2}<br/>
+$$<br/>
+<br/>
+<br/>
+This means check bits located at positions corresponding to the set bits-i.e., positions $1\left(2^{0}\right), 4\left(2^{2}\right)$, and $\mathbf{8}\left(2^{3}\right)$-will include bit $13$ in their parity calculation.\\<br/>
+When bit $13$ is inverted, all these check bits will detect a parity error.</div></section></div><p><a href="https://gateoverflow.in/478792" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,23 @@
+<div><div id="playerQText"><p>Consider the following high-level code snippet containing a conditional statement within a repeat-until loop:<br/>$$<br/>\begin{aligned}<br/>&amp;A=4 \\<br/>&amp;t1=A*B \\<br/>&amp;repeat\ \{ \\<br/>&amp;\qquad t2=t1/C \\<br/>&amp;\qquad if\ (t2&gt;=W)\ \{ \\<br/>&amp;\qquad\qquad M=t1*k \\<br/>&amp;\qquad\qquad t3=M+I \\<br/>&amp;\qquad \} \\<br/>&amp;\qquad H=I \\<br/>&amp;\qquad M=t3-H \\<br/>&amp;\}\ until\ (t3&gt;=0)<br/>\end{aligned}<br/>$$<br/>Which of the following represents the correct and valid translation of this code into Three-Address Code (TAC) using standard short-circuit conditional branching?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$1\qquad A=4$</p><p>$2\qquad t1=A*B$</p><p>$3\qquad L1:\ t2=t1/C$</p><p>$4\qquad if\ t2&lt;W\ goto\ L2$</p><p>$5\qquad M=t1*k$</p><p>$6\qquad t3=M+I$</p><p>$7\qquad L2:\ H=I$</p><p>$8\qquad M=t3-H$</p><p>$9\qquad if\ t3&gt;=0\ goto\ L3$</p><p>$10\qquad goto\ L1$</p><p>$11\qquad L3:\ halt$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$1\qquad A=4$<br/><br/>$2\qquad t1=A*B$<br/><br/>$3\qquad L1:\ t2=t1/C$<br/><br/>$4\qquad if\ t2&gt;=W\ goto\ L2$<br/><br/>$5\qquad M=t1*k$<br/><br/>$6\qquad t3=M+I$<br/><br/>$7\qquad L2:\ H=I$<br/><br/>$8\qquad M=t3-H$<br/><br/>$9\qquad if\ t3&lt;0\ goto\ L1$<br/><br/>$10\qquad L3:\ halt$<br/><br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$1\qquad A=4$<br/><br/>$2\qquad t1=A*B$<br/><br/>$3\qquad L1:\ t2=t1/C$<br/><br/>$4\qquad if\ t2&lt;W\ goto\ L2$<br/><br/>$5\qquad M=t1*k$<br/><br/>$6\qquad t3=M+I$<br/><br/>$7\qquad L2:\ H=I$<br/><br/>$8\qquad M=t3-H$<br/><br/>$9\qquad if\ t3&gt;=0\ goto\ L1$<br/><br/>$10\qquad halt$<br/><br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$1\qquad A=4$<br/><br/>$2\qquad t1=A*B$<br/><br/>$3\qquad L1:\ t2=t1/C$<br/><br/>$4\qquad if\ t2&lt;W\ goto\ L2$<br/><br/>$5\qquad M=t1*k$<br/><br/>$6\qquad t3=M+I$<br/><br/>$7\qquad L2:\ H=I$<br/><br/>$8\qquad M=t3-H$<br/><br/>$9\qquad if\ t3&lt;0\ goto\ L3$<br/><br/>$10\qquad goto\ L1$<br/><br/>$11\qquad L3:\ halt$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 0)</small></h4><a name="532380"></a><div itemprop="text">$\textbf{Running\ example}$<br/>
+<br/>
+$1\qquad A=4$<br/>
+<br/>
+$2\qquad t1=A*B$<br/>
+<br/>
+$3\qquad L1:\ t2=t1/C$<br/>
+<br/>
+$4\qquad if\ t2&lt;W\ goto\ L2$<br/>
+<br/>
+$5\qquad M=t1*k$<br/>
+<br/>
+$6\qquad t3=M+I$<br/>
+<br/>
+$7\qquad L2:\ H=I$<br/>
+<br/>
+$8\qquad M=t3-H$<br/>
+<br/>
+$9\qquad if\ t3&gt;=0\ goto\ L3$<br/>
+<br/>
+$10\qquad goto\ L1$<br/>
+<br/>
+$11\qquad L3:\ halt$</div></section></div><p><a href="https://gateoverflow.in/532379" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

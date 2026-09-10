@@ -1,0 +1,22 @@
+<div><div id="playerQText"><p>Consider the matrices $A$ and $R$ given below.<br/>$$<br/>A=\left[\begin{array}{cccc}<br/>1 &amp; 2 &amp; 1 &amp; b\\<br/>2 &amp; a &amp; 1 &amp; 8\\<br/>\star &amp; \star &amp; \star &amp; \star<br/>\end{array}\right], \quad R=\left[\begin{array}{llll}<br/>1 &amp; 2 &amp; 0 &amp; 3\\<br/>0 &amp; 0 &amp; 1 &amp; 2\\<br/>0 &amp; 0 &amp; 0 &amp; 0<br/>\end{array}\right]<br/>$$<br/>Suppose we get $\mathrm{R}$ after performing some unknown elementary row operations on $\mathrm{A}$. What will be the value of $a$ and $b$ ?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$a=2, b=5$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$a=0, b=3$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$a=4, b=5$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>None of these</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 29)</small></h4><a name="380411"></a><div itemprop="text">Elementary row operations doesn't change relationship between columns.<br/>
+<br/>
+In $\mathrm{R}$<br/>
+we have column $2=2$ times column $1$ and<br/>
+column $4=3$ times column $1+2$ times column $3$<br/>
+<br/>
+We will have that same relationship in $\mathrm{A}$ too. Hence $a=4$ and $b=5$.</div></section><section><h4>Source solution 2 <small>(score: 0)</small></h4><a name="483389"></a><div itemprop="text">Simply, Seeing the "b" at first, we'll get ..<br/>
+The row operation has been done as one.. first over the Row 2 by row 3... (subtraction)<br/>
+And then, on the row 1 by the row 2..(subtraction)<br/>
+<br/>
+So, seeing the last element..<br/>
+We get <br/>
+b - 2 = 3<br/>
+b = 5..<br/>
+<br/>
+Now, <br/>
+Follow the following operations..<br/>
+[ 1  2  1  5                            [ 1  2  1  5                        [ 1  2  0  3                        [ 1  2  0  3<br/>
+  2  a  1  8                               0  0  1  2                         0  0  1  2                           0  0  1  2 <br/>
+  2  a  2  10]                            2  a  2  10]                      2  a  2  10]                        2  a  0  6] And now, (R3 -&gt; 2*R1-R3.).. So, a=4..<br/>
+<br/>
+ </div></section></div><p><a href="https://gateoverflow.in/380410" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

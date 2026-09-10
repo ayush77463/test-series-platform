@@ -1,0 +1,27 @@
+<div><div id="playerQText"><p>Identify the minimal key for relational scheme $R(A, B, C, D, E)$ with functional dependencies $F = \left\{A \rightarrow B, B \rightarrow C, AC \rightarrow D\right\}$ </p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$A$ </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$AE$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$BE$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$CE$ </p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Selected solution <small>(score: 3)</small></h4><a name="429179"></a><div itemprop="text">A Minimal Key(Candidate Key) is the minimal set of attributes that can functionally determine all attributes of the relation<br/>
+<br/>
+Given the functional dependencies:<br/>
+<br/>
+\(A \to B\)<br/>
+<br/>
+\(B\to C\)<br/>
+<br/>
+\(AC \to D\)<br/>
+<br/>
+The attributes that are not on the RHS of any FD are:<br/>
+<br/>
+\(A\), \(E\)<br/>
+<br/>
+So, \(A\) and \(E\) must be part of any candidate key as no other attribute or set of attributes can derive them.<br/>
+<br/>
+Next, let's determine the minimal sets of attributes that can determine all other attributes by including \(A\) and \(E\) and checking the closures of these sets:<br/>
+<br/>
+\(AE^+\):<br/>
+<br/>
+\(AE^+ = \{A,B,C,D,E\}\)<br/>
+<br/>
+Thus, \(AE\) determines all attributes \(\{A,B,C,D,E\}\), and \(AE\) is minimal<br/>
+<br/>
+Therefore, Option A is correct answer.<br/>
+<br/>
+\(AE\)</div></section></div><p><a href="https://gateoverflow.in/428934" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

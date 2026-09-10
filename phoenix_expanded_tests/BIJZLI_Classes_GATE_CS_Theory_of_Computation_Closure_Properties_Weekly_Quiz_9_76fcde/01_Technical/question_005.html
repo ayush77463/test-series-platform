@@ -1,0 +1,11 @@
+<div><div id="playerQText"><p>Let $L$ be a regular language. We define a new language $L_{\text {sym }}$ that contains all strings in $L$ whose reversals are also in $L$ :<br/>$$<br/>L_{\mathrm{sym}}=\left\{w \in L \mid w^{R} \in L\right\}<br/>$$<br/>Is the language $L_{\text {sym }}$ guaranteed to be regular ?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>No, because checking if a string matches its reversal requires a stack.<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Yes, because $L_{\text {sym }}$ can be written as $L \cup L^{R}$. Since regular languages are closed under reversal and union, $L_{\text {sym }}$ is regular.<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>No, because regular languages are not closed under the reversal operation unless the language is finite.<br/> </p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>Yes, because $L_{\text {sym }}$ can be written as $L \cap L^{R}$. Since regular languages are closed under reversal and intersection, $L_{\text {sym }}$ is regular.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> D</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 0)</small></h4><a name="533577"></a><div itemprop="text">The above question defines a new language such that it contains both w and w reverse now we need the language to contain both L and L reverse or neither so it means we need intersection of L and L reverse. since it is closed under regular operation we can say that it is regular.<br/>
+<br/>
+ <br/>
+<br/>
+(D) is correct</div></section><section><h4>Source solution 2 <small>(score: 0)</small></h4><a name="536995"></a><div itemprop="text">Correct Answer: $\boxed{D}$<br/>
+$$<br/>
+L_{\text{sym}}=\{w\in L \mid w^R\in L\}<br/>
+=\{w\mid w\in L \text{ and } w\in L^R\}<br/>
+= L\cap L^R<br/>
+$$<br/>
+Since $L$ is regular, $L^R$ is also regular (closure under reversal). Moreover, regular languages are closed under intersection. Therefore, $L_{\text{sym}}=L\cap L^R$ is regular.</div></section></div><p><a href="https://gateoverflow.in/532514" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

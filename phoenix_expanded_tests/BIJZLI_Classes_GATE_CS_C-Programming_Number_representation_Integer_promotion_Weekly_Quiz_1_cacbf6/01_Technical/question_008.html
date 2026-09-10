@@ -1,0 +1,34 @@
+<div><div id="playerQText"><p>Consider Figure $A$ and Figure $B$ which represent $4$ bit signed and unsigned numbers respectively in $2’s$ complement system.<br/><strong><img alt="" height="304" src="https://lh4.googleusercontent.com/WrNyKlC1oUregllkie0AwvMHo36K-GEfFA17tmVgVWXz4J37f0WOsv5PKZrkwJwMGR9BVf8bNSiDmHH1AvUA8DCs2hUz0-CLyEvCoPjzMuunPcCajHnLFPlAqE8UxZgjf_1hHm0J" width="791"/></strong><br/>Assume that a few variables are defined below and initialized in such a way that places them in the spot shown in Figure $C$.</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">int s1, s2, s3;
+unsigned int u1, u2, u3;
+</pre><p>Which of the following(s) is/are true?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$s3 &gt; u3$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$s1 &gt; s3$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$u1 &gt; u3$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$s1 &gt; u3$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A, C, D</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 22)</small></h4><a name="374827"></a><div itemprop="text"><p>We can take integers as $k$ bits in the system. For an easy explanation, we are taking $k =4$.<br/>Let<br/>$s1 = 1001$<br/>$s3 = 0010$<br/><br/>$u1 = 1010$<br/>$u3 = 0001$<br/><br/>$s3$ and $u3$ will be $2$ and $1$ in decimal respectively irrespective we treat them as signed numbers or unsigned numbers (MSb is $0$).<br/>$s1$ is $9$ in unsigned and $-7$ in signed.<br/>$u1$ is $10$ in unsigned and $-6$ in signed.<br/><br/>Option $A$:<br/>This is an unsigned comparison i.e., $s3$ will be treated as an unsigned number.<br/>Although MSb of $s3$ is $0$ hence it does not matter.<br/>$s3 &gt; u3$ is same as $2 &gt; 1$, which is true<br/>Option $B$:<br/>both are signed hence signed comparison<br/>$s1 &gt; s3$ is same as $-7 &gt; 2$, which is false.<br/>Option $C$:<br/>both are unsigned hence unsigned comparison<br/>$u1 &gt; u3$ is same as $10 &gt; 1$, which is true.<br/>Option $D$:<br/>one of the variables is unsigned hence unsigned comparison<br/>$s1 &gt; u3$ is same as $9 &gt; 1$, which is true.<br/><br/> </p><div style="text-align: center;"><p><a href="https://youtu.be/fac-lIQwqa8?si=q8U1iIlzHeE__FCd&amp;t=463" rel="noopener noreferrer nofollow" style="display: inline-block; background-color: #008CBA; color: white; padding: 10px 20px;               text-align: center; text-decoration: none; font-size: 16px; border-radius: 6px;               border: none; font-family: sans-serif;" target="_blank">Watch Solution here! </a>   </p></div><p> </p></div></section><section><h4>Source solution 2 <small>(score: 5)</small></h4><a name="404521"></a><div itemprop="text"><p>In binary form we know that if we go clockwise then were successive number is greater than its previous and also we know through the type conversion precedence that unsigned int has higher precedence then signed int so if we have unsigned value than successive number is greater same happens if 2 unsigned is compared  and if we have signed then we know it that till s4 clockwise will be higher and from s2 value will be decreasing clockwise.<br/>
+Now</p>
+<p>s1,s2,s3 are signed and u1,u2,u3 are unsigned</p>
+<ol style="list-style-type:upper-alpha" type="A">
+<li> s3&gt;u3 here since u3 is unsigned so both will be taken as unsigned and hence s3 &gt; u3 is correct</li>
+<li>s1&gt;s3 here both are signed so s1 is -ve and s3 is +ve hence s3&gt;s1 so false</li>
+<li>u1&gt;u3 both are unsigned and also binary of u1 is greater than u3 hence u1&gt;u3 is true</li>
+<li>s1&gt;u3 since u is unsigned so s3 is also considered as unsigned and we knoe binary of s1 is greater than u3 hence s1&gt;u3 is true<br/>
+<br/>
+	 </li>
+</ol>
+<p>${Ans : A,C,D}$</p></div></section><section><h4>Source solution 3 <small>(score: 2)</small></h4><a name="404936"></a><div itemprop="text"><p><strong>Type Conversion : </strong>In case of an expression with combined data types, all the elements willbe converted to the data type of higher precedence.</p>
+<p>If we have unsigned int and int in the same expression all willbe converted to unsigned int (As unsigned int has higher precedence than int.)</p>
+<p><strong>Option A : (S3 &gt; U3)</strong></p>
+<p>U3 is an unsigned number, so according to  <strong>Type conversion </strong> all the other elements willbe converted to unsigned int, And we know that unsigned representation of S3 &gt; U3. So this is True.</p>
+<p><strong>Option B : (S1 &gt; S3)</strong></p>
+<p>Both willbe treated as signed integers, as we know S1 starts with 1 it will have a negative value ans S3 does not starts with 1 so it will have a positive value, that means S3 &gt; S1. So this is False</p>
+<p><strong>Option C : (U1 &gt; U3)</strong></p>
+<p>This is True, as bit representation of U1 &gt; U3. Both are treated as unsigned numbers.</p>
+<p><strong>Option D : (S1 &gt; U3):</strong></p>
+<p>This is True. The logic is same as option A.</p>
+<p> </p></div></section><section><h4>Source solution 4 <small>(score: 0)</small></h4><a name="409468"></a><div itemprop="text"><p>Simple intuition is that ,In the given figure C they’ve mentioned the boundaries and positions for each signed and unsigned variables.</p>
+<p>So,u3,s3,u4,s4 are on right hand side and their range is given as 000000- 011111 and these are 32 Bits.</p>
+<p>u1,s1,u2,s2 are on Left hand side and their range is also given 100000-1111111 and these are also 32 bits.</p>
+<p>Here we apply the basic principle that if we take signed variable in RHS of clock then it’ll be <strong>positive </strong>because <strong>msb=0 </strong>and to unsigned variables it doesn’t matter at any point (in Lhs or rhs).</p>
+<p>And on LEFT Hand side signed variables range is 1000..00-11111 here <strong>MSB=1 i.e. </strong>negative values are stored here .</p>
+<p>As we’ve got the basic understanding of the problem so now we can easily solve it</p>
+<p>OptionA s3 signed +ve num and msb=0 but it’s lil bit ahead to u3.So it’s <strong>true.</strong></p>
+<p>Option<strong> B:False </strong>because s1 signed and msb=1 is lesser than s3 which is signed and msb=0</p>
+<p>Option C:<strong>True </strong>bcoz u1 msb=1&amp;unsigned &gt; u3 msb=0&amp; unsigned.</p>
+<p>Option D:<strong>True </strong>s1 is signed&amp;msb=0 but it’s compare with unsigned so s1 will also be taken as unsigned value .So s1&gt;u3 </p>
+<p> </p></div></section></div><p><a href="https://gateoverflow.in/374826" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

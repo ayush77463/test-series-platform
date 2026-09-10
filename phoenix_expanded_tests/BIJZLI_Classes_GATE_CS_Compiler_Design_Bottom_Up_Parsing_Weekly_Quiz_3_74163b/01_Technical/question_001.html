@@ -1,0 +1,33 @@
+<div><div id="playerQText"><p>Consider the grammar $G$ with the following production rules:<br/>$$<br/>S \rightarrow 0 S 1 \mid 01<br/>$$<br/>Identify the correct statements regarding the handles for the given right-sentential forms. (Select all that apply):</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>In the right-sentential form $000111$, the handle is the substring $01$ at position $3$ (indices $3-4$).<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>In the right-sentential form $000111$, the handle is the entire string $000111$.<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>In the right-sentential form $00 S 11$, the handle is the substring $0 S 1$ at position $2$ (indices $2-4$).<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>In the right-sentential form $00 S 11$, the handle is the substring $014$ at position $1$ (indices $1-2$).</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 0)</small></h4><a name="532476"></a><div itemprop="text">In bottom-up parsing, a $\textbf{handle}$ is a substring that matches the right side of a production rule, and whose reduction to the non-terminal on the left side represents one step in the reverse of a rightmost derivation.<br/>
+<br/>
+$\textbf{Part\ (a):}\ 000111$<br/>
+<br/>
+To find the handle, we look at the rightmost derivation of the string:<br/>
+<br/>
+$$<br/>
+S\ \xRightarrow{rm}\ 0S1\ \xRightarrow{rm}\ 00S11\ \xRightarrow{rm}\ 000111<br/>
+$$<br/>
+<br/>
+The last step was $S\to01$. Therefore, the handle is the substring produced by that specific production.<br/>
+<br/>
+$\bullet$ String: $000111$<br/>
+<br/>
+$\bullet$ The handle is $01$ located at the center.<br/>
+<br/>
+$\bullet$ $\textbf{Statement\ A\ is\ correct.}$<br/>
+<br/>
+$\textbf{Part\ (b):} 00S11$<br/>
+<br/>
+We look at the rightmost derivation leading to this sentential form:<br/>
+<br/>
+$$<br/>
+S\ \xRightarrow{rm}\ 0S1\ \xRightarrow{rm}\ 00S11<br/>
+$$<br/>
+<br/>
+The last step applied to reach $00S11$ was the production $S\to0S1$ applied to the inner $S$ of the previous form $(0S1)$.<br/>
+<br/>
+$\bullet$ Sentential Form: $00S11$<br/>
+<br/>
+$\bullet$ The handle is the substring $0S1$. Reducing this handle gives us the previous sentential form $0S1$.<br/>
+<br/>
+$\bullet$ $\textbf{Statement\ C\ is\ correct.}$</div></section></div><p><a href="https://gateoverflow.in/532475" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

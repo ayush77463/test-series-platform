@@ -1,0 +1,47 @@
+<div><div id="playerQText"><p>For the program shown below, what output would be printed when it runs? Assume that all function, library, and system calls are successful. $\texttt{WEXITSTATUS(status)}$ just gets the exit code portion of the status variable.</p><pre class="prettyprint linenums lang-c_cpp" data-linenums="true" data-pbcklang="c_cpp" data-pbcktabsize="4" data-rawcode='int x = 42;  main() {     int rc, status;          rc = fork();          if (rc == 0) {         func1();         _exit(1);     } else {         rc = waitpid(rc, &amp;status, 0);         printf("R: %d", WEXITSTATUS(status));         printf("M: %d\n", x);         x = 100;         printf("P: %d\n", x);         _exit(2);     }          func2(); }   void func1() {     int rc, status;          printf("T: %d\n", x);     x = 10;     rc = fork();     if (rc == 0) {         x = 50;         printf("Q: %d\n", x);         _exit(3);     }     rc = waitpid(rc, &amp;status, 0);     printf("A: %d\n", x);     printf("D: %d", WEXITSTATUS(status));     _exit(4); }   void func2() {     printf("C: %d\n", x); }'>int x = 42;
+
+main()
+{
+    int rc, status;
+    
+    rc = fork();
+    
+    if (rc == 0) {
+        func1();
+        _exit(1);
+    } else {
+        rc = waitpid(rc, &amp;status, 0);
+        printf("R: %d", WEXITSTATUS(status));
+        printf("M: %d\n", x);
+        x = 100;
+        printf("P: %d\n", x);
+        _exit(2);
+    }
+    
+    func2();
+}
+
+
+void func1()
+{
+    int rc, status;
+    
+    printf("T: %d\n", x);
+    x = 10;
+    rc = fork();
+    if (rc == 0) {
+        x = 50;
+        printf("Q: %d\n", x);
+        _exit(3);
+    }
+    rc = waitpid(rc, &amp;status, 0);
+    printf("A: %d\n", x);
+    printf("D: %d", WEXITSTATUS(status));
+    _exit(4);
+}
+
+
+void func2()
+{
+    printf("C: %d\n", x);
+}</pre></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\text{T: 42, Q: 50}$<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\text{A: 10, D: 3}$<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\text{R: 4, M: 42}$<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\text{P: 100, C: never gets printed}$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 0)</small></h4><a name="540328"></a><div itemprop="text"><p data-path-to-node="0">The program defines a global variable x initialized to 42 and starts executing inside the main function.</p><p data-path-to-node="1">The main function calls its first fork, splitting the execution into a main parent process and a main child process.</p><p data-path-to-node="2">The main child process gets a return value of rc = 0, enters the if block, and immediately calls the function func1.</p><p data-path-to-node="3">Inside func1, the main child process hits the first print statement, outputting the current value of the global variable x, which gives:</p><p data-path-to-node="3">T: 42</p><p data-path-to-node="4">Next, the main child process updates its local copy of x to 10 and executes another fork call, creating a nested grandchild process.</p><p data-path-to-node="5">For this newly created grandchild process, the fork return value is rc = 0, so it enters the inner if block inside func1.</p><p data-path-to-node="6">The grandchild process changes its private copy of x to 50, prints this value, and then completely terminates using the exit command, outputting:</p><p data-path-to-node="6">Q: 50</p><p data-path-to-node="7">This exit call inside the grandchild returns an exit code status of 3 to its creator.</p><p data-path-to-node="8">Meanwhile, the main child process skips the inner if block because its fork return value is the positive process ID of the grandchild.</p><p data-path-to-node="9">The main child process hits waitpid to wait for its grandchild to finish, uses the exit status code of 3, and moves to the next print lines.</p><p data-path-to-node="10">It prints its current value of x, followed by the exit code from the grandchild process, outputting:</p><p data-path-to-node="10">A: 10</p><p data-path-to-node="10">D: 3</p><p data-path-to-node="11">Right after these prints, the main child process executes an exit call with a status value of 4, meaning it never returns to the main function or reaches func2.</p><p data-path-to-node="12">Because the main child process exited inside func1 with status 4, it never executes the exit(1) line right after the func1 call in main.</p><p data-path-to-node="13">Now switching to the main parent process, it skips the initial main if block because its rc value is positive, and it immediately blocks at waitpid waiting for the main child to finish.</p><p data-path-to-node="14">Once the main child process exits with status 4, the main parent unblocks and uses this exit status.</p><p data-path-to-node="15">The main parent process executes its print statements using the status 4 and its own unchanged global variable x = 42, outputting:</p><p data-path-to-node="15">R: 4</p><p data-path-to-node="15">M: 42</p><p data-path-to-node="16">Next, the main parent changes its local variable x to 100, prints it, and exits with a status of 2, outputting:</p><p data-path-to-node="16">P: 100</p><p data-path-to-node="17">Because the main parent process exits right here inside the else block, it also never reaches the func2 call at the bottom of the main function.</p><p data-path-to-node="18">Since neither the main parent nor the main child ever executes func2, the print statement containing C is completely bypassed and never outputs anything to the console.</p><p data-path-to-node="19"> options A, B, C, and D are all correct individual statements regarding the expected behavior of this program.</p></div></section></div><p><a href="https://gateoverflow.in/537851" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

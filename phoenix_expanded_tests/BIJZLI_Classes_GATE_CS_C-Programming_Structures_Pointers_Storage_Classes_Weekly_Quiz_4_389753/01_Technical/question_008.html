@@ -1,0 +1,47 @@
+<div><div id="playerQText"><p>What will be the output of the following C program?</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">#include&lt;stdio.h&gt;
+void main()
+{
+    int i=6;
+    for(--i; --i; i--)
+    {
+      printf("%d",i);
+    }
+}
+</pre></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$42$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$31$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Infinite loop</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>None of these</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Selected solution <small>(score: 14)</small></h4><a name="376983"></a><div itemprop="text"><p>i=6 ;</p>
+<p>for(--i; --i; i--)</p>
+<p><u>The syntax of the <code>for</code> loop is:</u></p>
+<blockquote>
+<pre><strong><code>for (initializationStatement; testExpression; updateStatement)
+{
+    // statements inside the body of loop
+}</code></strong></pre>
+</blockquote>
+<p>initially i=6 ;</p>
+<p><em><strong>initialization statement</strong></em> <strong>--i  </strong>this makes  i from <span class="marker">6 to 5</span> ;</p>
+<p><em><strong>test expression </strong></em><strong> --i</strong> this makes i from <span class="marker">5 to 4</span> (here 4 is positive) therefore condition true,</p>
+<blockquote>
+<div style="background:#eeeeee;border:1px solid #cccccc;padding:5px 10px;">loop enters<strong> inside body</strong>  <strong>4 gets printed </strong></div>
+</blockquote>
+<p><strong>update statement</strong> take i=4 and change it to 3 </p>
+<p><strong>again test expression</strong>  executed makes i, <span class="marker">3 to 2 </span>(here 2 is positive) condition true;</p>
+<blockquote>
+<p>loop enters<strong> inside body</strong>  2 <strong>gets printed </strong></p>
+</blockquote>
+<p>update change i from<span class="marker"> 2 to 1</span></p>
+<p>test expression changes i from <span class="marker">1 to 0</span> <strong>(here 0 is false) therefore loop terminates.</strong></p>
+<p><q><strong>final ans printed on screen is 42 </strong></q></p></div></section><section><h4>Source solution 2 <small>(score: 1)</small></h4><a name="379387"></a><div itemprop="text"><p><strong>Here, initially i is 6 </strong></p>
+<p><strong>now we know that syntax of for loop is </strong></p>
+<p><strong><em>for(initialize statement, test expression, update statement)</em></strong></p>
+<p><strong><em>{</em></strong></p>
+<p><strong><em>    /*statement inside the loop*/</em></strong></p>
+<p><strong><em>}</em></strong></p>
+<p><strong><em><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=17710209582426366966"/></em></strong></p>
+<p>Now, in the question see the conditions of for loop , at first for prefix we will decrement the i by 1.</p>
+<p>same for test expression again decrement by 1.</p>
+<p>now our loop will go from <strong>5 to 4 that is true now inside the loop 4 will be printed.</strong></p>
+<p><strong>For update statement i will now 3</strong></p>
+<p><strong>Again like previous steps it  will go from 3 to 2 and inside the loop it will print 2.</strong></p>
+<p><strong>Now for update statement i will be now 1</strong></p>
+<p><strong>again in same manner it will go from 1 to 0 for test expression …… But it is completely FALSE</strong></p>
+<p><strong>So, now loop terminates and you will see 42 as output in your screen …..</strong></p>
+<p><strong><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=17485352575171649042"/></strong></p></div></section></div><p><a href="https://gateoverflow.in/374125" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

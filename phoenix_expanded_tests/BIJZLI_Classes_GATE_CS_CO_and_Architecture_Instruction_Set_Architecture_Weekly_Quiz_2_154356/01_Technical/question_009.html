@@ -1,0 +1,25 @@
+<div><div id="playerQText"><p>Consider an $8$-bit microprocessor with a $16$-bit address bus. An address decoder selects a specific memory block when the top three address bits ($A_{15}, A_{14}, A_{13}$) are set to $101_{2}$. The remaining $13$ bits $(x)$ are used to address individual locations within this memory block, forming the address pattern $101xxxxxxxxxxxxx_{2}$. Which of the following statements are $\textbf{TRUE}$ regarding this memory configuration? (Select all that apply)</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>The lowest accessible address in this memory block is $A000_{16}$.<br/> </p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>The highest accessible address in this memory block is $\mathrm{BFFF}_{16}$.<br/> </p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>The total size of this specific memory block is $8$ KB.<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>Decoding the top three address lines divides the entire $16$-bit address space into exactly $4$ independent blocks.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A, B, C</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 0)</small></h4><a name="531687"></a><div itemprop="text">$\textbf{Statement A is True}$: The lowest address occurs when all the 'don't care' bits ( $x$ ) are 0.<br/>
+<br/>
+$$<br/>
+1010000000000000_{2}<br/>
+$$<br/>
+<br/>
+Converting to hexadecimal (groups of 4 bits): $1010=A, 0000=0,0000=0,0000=0$. So, the lowest address is $A 000_{16}$.<br/>
+<br/>
+$\textbf{Statement B is True}$: The highest address occurs when all the 'don't care' bits ( $x$ ) are 1.<br/>
+<br/>
+$$<br/>
+1011111111111111_{2}<br/>
+$$<br/>
+<br/>
+Converting to hexadecimal: $1011={B}, 1111={F}, 1111={F}, 1111={F}$. So, the highest address is ${BFFF}_{16}$.<br/>
+<br/>
+$\textbf{Statement C is True}$: The size of the block is determined by the number of address lines used for locations within the block. There are $13$ bits dedicated to intra-block addressing.<br/>
+<br/>
+$$<br/>
+\text { Size }=2^{13} \text { bytes }=2^{3} \times 2^{10} \text { bytes }=8 \times 1 \mathrm{~K} \text { bytes }=8 \mathrm{~KB} .<br/>
+$$<br/>
+<br/>
+Alternatively, the total address space is $2^{16}=64 \mathrm{~KB}$. Since 3 bits are used for decoding, the space is divided by $2^{3}=8.64 \mathrm{~KB} / 8=8 \mathrm{~KB}$.<br/>
+<br/>
+$\textbf{Statement D is False}$: Decoding 3 address lines ( $A_{15}, A_{14}, A_{13}$ ) divides the total address space into $2^{3}=8$ independent blocks, not $4$.</div></section></div><p><a href="https://gateoverflow.in/531686" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

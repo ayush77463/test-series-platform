@@ -1,0 +1,13 @@
+<div><div id="playerQText"><p>Consider the following singly linked list where the head points to the first node of the linked list.<br/>$$2 \rightarrow 4 \rightarrow 6 \rightarrow 8 \rightarrow 10 \rightarrow \textsf{NULL}$$<br/>If we execute the following code on the above-linked list then what will be the final linked list?</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">Node* recursive_swap(Node* head) {
+    if (head == NULL || head-&gt;next == NULL)
+        return head;
+
+    Node* first = head;
+    Node* second = head-&gt;next;
+
+    first-&gt;next = recursive_swap(second-&gt;next);
+    second-&gt;next = first;
+
+    return second;
+}
+</pre></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$2 \rightarrow 4 \rightarrow 6 \rightarrow 8 \rightarrow 10 \rightarrow$ NULL</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$4 \rightarrow 2 \rightarrow 8 \rightarrow 6 \rightarrow 10 \rightarrow$ NULL</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$2 \rightarrow 6 \rightarrow 4 \rightarrow 8 \rightarrow 10 \rightarrow$ NULL</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$4 \rightarrow 2 \rightarrow 6 \rightarrow 8 \rightarrow 10 \rightarrow$ NULL</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><p><a href="https://gateoverflow.in/448320" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

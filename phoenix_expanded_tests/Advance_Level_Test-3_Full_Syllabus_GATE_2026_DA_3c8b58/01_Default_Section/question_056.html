@@ -1,0 +1,14 @@
+<div><div id="playerQText"><p>Which of the following statements is/are correct?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>A.</b> In a directed acyclic graph (DAG), performing DFS always produces no back edges.</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>B.</b> BFS on an undirected graph can produce cross edges, but never back edges.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>C.</b> Bellman-Ford algorithm can correctly find shortest paths in a graph with negative edges but no negative cycles.</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>D.</b> Prim’s algorithm may fail on a graph with negative edge weights.</span></label></div><div class="psb-details"><p>(a, c)<br/>
+• A back edge in DFS goes from a node to its ancestor. If a graph has a cycle, DFS produces a<br/>
+back edge. A DAG has no cycles, so DFS on a DAG cannot have back edges. So, option (a) is<br/>
+correct.<br/>
+• In BFS for undirected graphs, all non-tree edges connect either:<br/>
+(i) current level → previous level → considered a back edge<br/>
+(ii) current level → same level → considered a cross edge<br/>
+So BFS may have back edges in undirected graphs, and calling them “cross edges only” is not<br/>
+correct. So, option (b) is incorrect.<br/>
+• Bellman-Ford works for graphs with negative edges as long as there is no negative cycle. It<br/>
+iteratively relaxes edges to compute correct shortest distances. So, option (c) is correct.<br/>
+• Prim’s algorithm works fine even with negative edge weights, because it only picks the<br/>
+minimum weight edge at each step to grow the MST. Negative edges do not affect correctness.<br/>
+So, option (d) is incorrect.</p></div></div>

@@ -1,0 +1,15 @@
+<div><div id="playerQText"><p>Let $G$ be an arbitrary Context-Free Grammar ($CFG$) over a terminal alphabet $\Sigma$. Consider the following decision problems represented as languages:<br/><br/>$$<br/>\begin{aligned}<br/>L_{\text {empty }} &amp; =\{\langle G\rangle \mid G \text { is a CFG and } L(G)=\emptyset\} \\<br/>L_{\text {all }} &amp; =\left\{\langle G\rangle \mid G \text { is a CFG and } L(G)=\Sigma^{*}\right\}<br/>\end{aligned}<br/>$$</p><p>Which of the following statements is/are correct?</p><p> </p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$L_{\text {empty }}$ is a decidable language.<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$L_{\text {all }}$ is an undecidable language.<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>There exists a Turing Machine that always halts and accepts the language $L_{\text {empty }}$.<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>The problem of determining whether a given $CFG$ generates every possible string over $\Sigma$ can be solved by a halting Turing Machine.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 0)</small></h4><a name="541176"></a><div itemprop="text">Lempty = The Emptiness problem of CFL, As we know this is decidable as we just need to check that the start symbol is useful or not, i.e. it leads to Atleast one terminal string or not.<br/>
+<br/>
+If it does then then we accept else we reject.<br/>
+<br/>
+There exists a HTM which halts for both members and non-members.<br/>
+<br/>
+Lall = The Completeness Problem of TM, which is Undecidable, there does not exist and HTM for it.<br/>
+<br/>
+A True<br/>
+<br/>
+B True<br/>
+<br/>
+C True <br/>
+<br/>
+D False Since the problem is undecidable so it cannot be solved by HTM.</div></section></div><p><a href="https://gateoverflow.in/531161" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

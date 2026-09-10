@@ -1,0 +1,13 @@
+<div><div id="playerQText">A bit counting machine reads a binary input vector $(a, b, c, d)$ and produces a binary number $(\text{S}_{2},\text{S}_{1},\text{S}_{0})$ that counts the number of $1’\text{s}$ in the input bits. For example when $(a, b, c, d)=(0,1,1,1)$, we have output $(\text{S}_{2},\text{S}_{1},\text{S}_{0})=(0,1,1)$, and when $(a, b, c, d)=(1,0,1,0)$, we have output $(\text{S}_{2},\text{S}_{1},\text{S}_{0})=(0,1,0)$.<br/>
+<br/>
+Let $\mathrm{Y(a,b,c,d)}$ be a boolean function such that $Y$ is $1$ for any input combination $(a,b,c,d)$ if and only if both $S_1,S_0$ are both $1$ for that input combination.<br/>
+<br/>
+The number of Prime Implicants in $\text{Y}?$</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 7)</small></h4><a name="378484"></a><div itemprop="text">$\mathrm{Y(a,b,c,d)}=\mathrm{S}_1 \cdot \mathrm{S}_0$ is $1$ iff $\mathrm{S}_1=\mathrm{S}_0=1$ together.<br/>
+<br/>
+It is possible only when $(\mathrm{S}_2, \mathrm{~S}_1, \mathrm{~S}_0)=(0,1,1)$ i.e. number of $1's$ in $abcd$ is $3.$<br/>
+<br/>
+NOTE that $(\mathrm{S}_2, \mathrm{~S}_1, \mathrm{~S}_0)=(1,1,1)$ is NEVER possible because that would mean that we have $7$ one's in the input combination $(a,b,c,d)$.<br/>
+<br/>
+So, for $\mathrm{Y}(a,b,c,d)$, True Minterms are $7,11,13,14.$<br/>
+<br/>
+Hence, $4$ Prime Implicants.</div></section><section><h4>Source solution 2 <small>(score: 1)</small></h4><a name="477264"></a><div itemprop="text"><p>Answer - <img alt="" height="675" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=12195759638300638762" width="1200"/></p></div></section></div><p><a href="https://gateoverflow.in/378483" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

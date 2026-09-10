@@ -1,0 +1,28 @@
+<div><div id="playerQText"><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">struct node{
+    int data;
+    struct node *next;
+}
+void print(struct node *ptr)
+{
+    if(ptr)
+    {
+        printf("%d ",ptr-&gt;data);
+        do {
+            printf("%d ",ptr-&gt;data);
+        }
+        while(ptr-&gt;next);
+    }
+}
+
+</pre><p>What is the output, if the address of the first node of singly linked list $1 \rightarrow 2 \rightarrow 3\rightarrow 4 \rightarrow 5$ is passed in the above C code?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$1\; 2 \;3\; 4\; 5$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$1\; 1\; 2\; 3\; 4\; 5$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$1\; 1\; 2\; 3\; 4\; 5\; 5$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>None of these</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> D</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 53)</small></h4><a name="375181"></a><div itemprop="text"><p>Answer to this question is option D </p>
+<p>because of the condition in the while loop there is an infinite loop </p>
+<p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=18323549379957615090"/></p></div></section><section><h4>Source solution 2 <small>(score: 18)</small></h4><a name="375136"></a><div itemprop="text"><p><strong>Answer D:</strong></p>
+<p>This code block results in an infinite loop, see the while statement</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">while(ptr-&gt;next);</pre>
+<p>it checks if ptr → next exists, if that does not point to NULL; but it never increments the pointer to next node, neither does the “do” block. So it prints 1 1 1 1 1 infinitely.</p></div></section><section><h4>Source solution 3 <small>(score: 0)</small></h4><a name="492518"></a><div itemprop="text">HERE IS THE GENERAL ANSWER JUST REMEMBER WHEN LOOP USEING AND WE USE PTR-&gt;NEXT THEN VALUE CAN NOT CHANGE BUT<br/>
+<br/>
+ FOR CHANAGING THE VALUE YOU MUST HAVE PTR=PTR-&gt;NEXT<br/>
+<br/>
+BUUT IN FUNCTION CALLING HERE IS DIFFERENT (PTR-&gt;NEXT) WILL CHANGE THE VALUE<br/>
+<br/>
+JUST REMEMBER THIS THEN YOU CAN SOLVE THIS QUESTION WITHOUT ANY PROBLEM</div></section></div><p><a href="https://gateoverflow.in/375116" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

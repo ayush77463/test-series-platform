@@ -1,0 +1,53 @@
+<div><div id="playerQText"><p>Which of the following is/are TRUE ?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>Suppose an $m \times n$ matrix $A$ has $n$ pivot columns. Then for each $\mathbf{b} \in \mathbb{R}^{m}$, the equation $A \mathbf{x}=\mathrm{b}$ has at most one solution.</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>Suppose $A x=b$ has a solution, the solution is unique if and only if $A x=0$ has unique solution.</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>If $A$ is an $m \times n$ matrix and $A x=0$ has a unique solution, then $A x=b$ is consistent for every $b$ in $\mathbf{R}^{m}$.</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>If for some matrix $A$, and some vectors $x$ and $b$, we have $A x=b$, then $b$ is linear combination of columns of $A$.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A, B, D</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 20)</small></h4><a name="380413"></a><div itemprop="text">A) TRUE, case 1: $m=n$, in this case the matrix is full rank with $n$ pivots so unique solution (exactly $1$).<br/>
+<br/>
+case 2: $m &gt; n$, in this case there will be atleast one row where, $[0 \quad 0 \dots 0 \mid b_k]$ exist so depending on value of $b_k$ which is a component of vector $b$, the existence of solution will vary. If $b_k$ is also $0$ ultimately leading to $[0 \quad 0 \dots 0 \mid 0]$ then solution exists and if $b_k$ is non-zero leading to $[0 \quad 0 \dots 0 \mid \text{non-zero}]$ then solution doesn't exist.<br/>
+<br/>
+hence, atmost $1$ solution in this case.<br/>
+<br/>
+B) TRUE, If $Ax = b$ has a solution then that means $b$ is a linear combination of columns of matrix $A$. now knowing that $Ax = 0$ has unique solution that tells us that only trivial solution can reduce columns of matrix $A$ to $0$. so, they are linearly independent and hence, unique solution for $Ax=b$.<br/>
+<br/>
+C) FALSE, For example, if $A=\left(\begin{array}{lr}1 &amp; 0 \\ 0 &amp; 1 \\ 0 &amp; 0\end{array}\right)$, then $A x=0$ has only the trivial solution, but $A x=\left(\begin{array}{l}0 \\ 0 \\ 1\end{array}\right)$ has no solution.<br/>
+<br/>
+D) TRUE, $Ax$ will produce a vector that is the linear comination of columns of $A$ according to the matrix-vector multication so if $Ax = b$ then $b$ is the resultant linear comination of columns of $A$.</div></section><section><h4>Source solution 2 <small>(score: 14)</small></h4><a name="414346"></a><div itemprop="text"><p>$Option$ $A)$</p>
+<p><em><strong>$A$</strong> </em>is $m$ x $n$ matrix and given <strong><em>$n$</em></strong> pivot columns </p>
+<p><strong><em>$n$</em></strong> pivot columns $&lt;=&gt;$ <strong><em>$n$</em></strong> Linear Independent columns $&lt;=&gt;$ $rank$(<em><strong>$A$</strong></em>) = <strong><em>$n$</em></strong></p>
+<p>The given matrix has two possible cases $=&gt;$   $m==n$   or   $m&gt;n$ (since $rank$(<em><strong>$A$</strong></em>) = <strong><em>$n$</em></strong>)</p>
+<p>$Case$ $1$ : for  $m==n$, $rank$($A$) = $n$ , there is no possibility of last row being $[ 0 0 0 …… 0 $ | $ nonzero ]$, this leads to $UNIQUE$ $SOLUTION$</p>
+<p>$Case$ $2$ : for $m&gt;n$, the extra rows $(m-n)$ rows may lead to have $[ 0 0 0 …. 0 $ | $ nonzero ]$, this leads to $NO$  $SOLUTION$</p>
+<p>From this we can conclude that, For $A$ $m$ x $n$ matrix which has n Linear Independent columns can have $atmost$ $one$ $solution$.</p>
+<p> </p>
+<p>$Option$ $B)$</p>
+<p>Unique solution exists when $rank$($A$) = $n$ and $m==n$ (we solved this in option A)</p>
+<p>and since there is no possibility of last row being [ 0 0 0 …… 0 | nonzero ], we can say tha no free variable exist.</p>
+<p>from this we can say that, the columns of A are Linear independent vectors.</p>
+<p>And these n linear independent vectors of A can fill the space $=&gt;$ can have a unique solution $=&gt;$ we can obtain linear combination <strong>for any</strong> $b$<em><strong>. </strong></em>($ b$  $\epsilon \mathbb{R}^{m}$)</p>
+<p>From this we can say option B is $TRUE$</p>
+<p>$Option$ $C)$</p>
+<p>They mentioned that $Ax = b$  can be $consistent$. $consistent$ implies either $Unique$ $solution$ or $Infinetly$ $many$ $solution$ possible. If $Ax=0$ has unique solution, then for $Ax=b$ can have atmost $one$ $solution$(Refer option $A$). So, $Infinetly$ $many$ $solution$ cannot possible in this case)<br/>
+<br/>
+$Option$ $D)$ Its very trivial, there always exists $A$ for there is $x$ and $b$ where $b$ is linear combination of columns of $A$.</p></div></section><section><h4>Source solution 3 <small>(score: 4)</small></h4><a name="402944"></a><div itemprop="text"><p>(A)<br/>
+the question implies, all columns are linearly independent i.e all are pivot columns.<br/>
+This is possible only when, m=n or m&gt;n<br/>
+Then Ax=b can have almost 1 soln.<strong>------TRUE</strong></p>
+<p>(B)<br/>
+Given that Ax=b has solution<br/>
+<u>we are asked correctness of the statement  “soln of Ax=b is unique if and only if Ax=0 has unique solution too”</u></p>
+<ul>
+<li>Ax=0 has unique soln → Ax=0 has only trivial solution -→ columns of A are linearly Independent → so Ax=b has unique solution </li>
+<li>Ax=b has unique soln → columns of A are linearly Independent-→ so Ax=0 has unique solution.</li>
+</ul>
+<p>So soln of Ax=b is unique <strong>↔ </strong>Ax=0 has unique solution is true<strong>------TRUE</strong><br/>
+<br/>
+<strong>We </strong>can also prove this by the fact that,<br/>
+since solution of Ax=b  = all solutions of Ax=0 + 1 solution of Ax=b<br/>
+                                              (UNIQUE SOLN)<br/>
+                                           &lt;-----------------UNIQUE SOLN--------------------------&gt;<br/>
+<br/>
+(C)We have to assume certain counter example for this.<br/>
+eg refer BIJZLI Classes answer.<br/>
+<br/>
+(D) <strong>True<br/>
+<br/>
+ans A,B,D</strong></p>
+<p><br/>
+ </p></div></section><section><h4>Source solution 4 <small>(score: 1)</small></h4><a name="458285"></a><div itemprop="text"><p><strong>Option A</strong><br/><br/>Consider this matrix $ A =<br/>\begin{bmatrix}<br/>1 &amp; 0  \\<br/>0 &amp; 1 \\<br/>0 &amp; 2 \\<br/>\end{bmatrix} <br/>$ , which has Rank = 2. Here, Ax = b, $ b \in \mathbb{R}^m$ will have either Unique solution or No solution when $ b \notin \text{span} \left\{ \begin{bmatrix} 1 \\ 0\\0 \end{bmatrix}, \begin{bmatrix} 0 \\ 1 \\2  \end{bmatrix} \right\}<br/>$<br/><strong>So Option "A" is True</strong><br/><br/><br/><strong>Option B</strong></p><p>Note: They have Mentioned the work <strong>"suppose"</strong>  Ax = b has the solution.<br/><br/><br/>A Matrix will have Unique Solution for Ax = 0, if and only if A is full rank Matrix.<br/><br/><br/><br/>Consider this same matrix $ A =<br/>\begin{bmatrix}<br/>1 &amp; 0  \\<br/>0 &amp; 1 \\<br/>0 &amp; 2 \\<br/>\end{bmatrix} <br/>$ , As discussed Earlier this will either have unique Solution or No solution. For Ax = 0 the only solution is $ x =  \begin{bmatrix} 0 \\ 0 \\\end{bmatrix} \ $ because its a full rank matrix. So if an Solution Exist it will only give unique Solution.<br/><br/><br/><strong>So Option "B" is True</strong><br/><br/><br/><strong>Option C</strong><br/><br/>Consider this same matrix $ A =<br/>\begin{bmatrix}<br/>1 &amp; 0  \\<br/>0 &amp; 1 \\<br/>0 &amp; 2 \\<br/>\end{bmatrix} <br/>$ , It does have unique solution for Ax = 0 but there is no solution for  $ b =  \begin{bmatrix} 1 \\ 1 \\ 3\end{bmatrix} \ $,  $ b \in \mathbb{R}^m$<br/><strong>So Option "C" is False</strong><br/><br/><br/>Option D<br/><br/>This is Basic Matrix multiplication, $  eg) <br/>\begin{bmatrix}<br/>1 &amp; 0  \\<br/>0 &amp; 1 \\<br/>0 &amp; 2 \\<br/>\end{bmatrix} \begin{bmatrix}<br/>1  \\<br/>2 \\<br/>\end{bmatrix} $ Can be written as $ 1. \begin{bmatrix} 1 \\ 0 \\ 0\end{bmatrix} \ + 2. \begin{bmatrix} 0 \\ 1 \\ 2\end{bmatrix} $ =  $   \begin{bmatrix} 1 \\ 2 \\ 4\end{bmatrix} \ $<br/><br/><strong>So Option D is Correct.</strong><br/><br/><strong>Final Answer : A,B,D</strong></p></div></section><section><h4>Source solution 5 <small>(score: 0)</small></h4><a name="389065"></a><div itemprop="text"><p>hope this helps :)<img alt="" src="https://mail-attachment.googleusercontent.com/attachment/u/0/?ui=2&amp;ik=76dbe7f0e6&amp;attid=0.1&amp;permmsgid=msg-a:r1777657466989402880&amp;th=1849ab293d3e23f2&amp;view=att&amp;disp=safe&amp;realattid=1849ab26b6f2c232cb81&amp;saddbat=ANGjdJ8n15wmp-aTkd6ol82LvQKnW7vYpp1H9IGEz-b2BEoqGtIcbcs0O8_iPi2Nr4lCLsWuGsrCv56j96hPe0Iv6bDfAkHyvtPFl48JeKnJtnmuuPi6ARB4bogsN42p6IqZ3vmr-ySNJVIN443Om0_rZyYDC2m1MBtU_M3KzEOmEBq-KdRuKkCUVQrAaTpY3oml1reTU4wr1COePq_Gu1Rl9XJhaCeO2VJ440VSGJwBn0n6t2SyOvQ-uitq4WHWWPMiR3TT14SOLTzByOF_Plv7D42nTNim6Sk5u4V32w_aB0fLOXn0B_I-q8GUD_6sxNax9FA_l--9FY8IPk2_bx1wp8n1N3jRulPwfKODW4D5hUnGDxGGk7ndpo6ZKPWfP-LRkDal5-49vgGAwSpmz2C1l3uBhOLzxDXhAX3_X5EWNPYsfRfG_b9RhBTzEZjbGTJ4WYoqgEa191nCQzwRLzuPCxldAz--YMlq7fOFjCTchmGD1X0z2RQgsr7TPJxxrc1O5n_4I8U2HvdMyHYi42C_J1E9EK6rRGLO7vI6YyCxagpwHnM-4hhnqHHlhbksc2AaF1pSanCI0OW7w7yohs6QQ09Zrfi-TekojTn1OaMjeL9kPSnIhcpG8dIHpPStozkPRsQcmykTt3qOgJiTde6N5PjbuijBDFSfXtMI0WylmaQipMNB7eIfC5Ntal0auzrrdaeQpp45QS5l_QS8Awx7sgKo9TD3U0J8PRzJ95eQt85oCVeuv8RcNDMkDRas_uKkrfPiLatVozCT17Y0ZPd4dBnjgn7VXd3KTVVlHOHP5ubyjdKN5sQNgs1NAR1dN7wF2HpkTzeHZ48utop0oYHSZsR4eUwMUGGY3mwa3gvLfZKIvd0mlYbXHqd57OVS5xJPdD9qlpWlNfd_BKtsm8AhBMIWEe9sNpwxz477Q6Olwy-MZ-xbsqkj6NhBI_nDuiP8nFF3-AW9-2elbRopnhi3kZ-bNVFutL14Lm2LhASyuCw31dj1K06TmdlFn2TLdqOVKWNyRJPe8odquMvtL4Rz6xZhwkJ5Fcev7Ex0mA"/></p></div></section></div><p><a href="https://gateoverflow.in/380412" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

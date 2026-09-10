@@ -1,0 +1,33 @@
+<div><div id="playerQText"><p>Let $\text{G}$ be a group and let $a, b, c \in \text{G}.$</p><p>Consider the following statements:</p><ol><li>If $b a c=a^{-1}$, then $c a b=a^{-1}$.<br/> </li><li>The elements "$bab$" and "$abb$" have the same order.<br/> </li></ol><p>Which of the above statements is/are true?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$1$ Only<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$2$ Only<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Both $1 \; \&amp;\; 2$.<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>None</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Selected solution <small>(score: 19)</small></h4><a name="405003"></a><div itemprop="text"><h3>Statement 1:</h3>
+<p>$bac = a^{-1}$ (multiply on LHS  by $a$  on both side)</p>
+<p>$a(bac) =(ab)(ac) =  e$ (Groups have associative property ) </p>
+<p>$ac^{-1} = ab    $ ( by inverse property )</p>
+<p>hence $(ac)(ab) = e$ (multiply on LHS by $a_{-1} $</p>
+<p>$cab = a^{-1}$ </p>
+<p>so statement 1 is true.</p>
+<h3>Statement 2:</h3>
+<p>Let $ ab = c$ ( this way will be easy to visualize)</p>
+<p>$bab = bc,abb = cb  $</p>
+<p>Now the question is does $|&lt;bc&gt;| = |&lt;cb&gt;| ??$</p>
+<p>Lets find out<br/>
+By definition of Subgroup generated by an element <br/>
+Let  order of $ (bc) = n $ which means$</p>
+<p>(bc)^{n} = e $ (where e is identity element and n ∈ Z)</p>
+<p>$(bc)^{n-1} = (bc)^{-1} $……….eq(1)</p>
+<p>now if $ (cb) \space  and (bc) $ have same order then $ (cb)^{n} = e$</p>
+<p>$ (cb)^{n} = cbcbcbcb…...n \space times$</p>
+<p>hence $ (cb)^{n} = c(bc)^{n-1}b = c(bc)^{-1} b$ (from eq ...1 )</p>
+<p>$ (cb)^{n} =  c(bc)^{-1} b = cc^{-1}b^{-1}b = e$</p>
+<p>hence  $|&lt;bc&gt;| = |&lt;cb&gt;| $</p>
+<h3>Both statements are true.</h3></div></section><section><h4>Source solution 2 <small>(score: 2)</small></h4><a name="407969"></a><div itemprop="text">For stmt 2 specifically ,<br/>
+Let order of bab is n which means (bab)^n =e<br/>
+Now we will try to see that if (abb)^n =e or not <br/>
+(abb)^n = (abb)(abb)(abb)(abb)… ntimes<br/>
+U can take some n to see that for every n sequence is like ab (bab)^n-1 b<br/>
+Now from (bab)^n =e ==&gt; (bab)^n-1 = (bab)^-1<br/>
+<br/>
+So our ab (bab)^n-1 b becomes ab (bab)^-1 b<br/>
+ab (b^-1a^-1b^-1) b<br/>
+abb^-1a^-1b^-1b = e<br/>
+<br/>
+Hence proved that (abb)^n =e so order of abb is also n</div></section></div><p><a href="https://gateoverflow.in/404879" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

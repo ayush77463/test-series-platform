@@ -1,0 +1,10 @@
+<div><div id="playerQText"><p>Consider the following linked list which has nodes of a doubly linked list type.</p><p><strong><img alt="" height="99" src="https://lh3.googleusercontent.com/-viS0YnVTFYd6HKN8X2qxpJkoSTYyXJkG6FxgFCl5sw9DwQnMi3ARJkbbA1veeAzyOUzrWvzwHMA25SUcUityFPyc-rTHBjz0MnAuU_qj36QhDVOelTbvag2q0j2vOeoUHqIVKGarpIa4Wy78Q" width="624"/></strong></p><p>If we execute the following lines of code on a given linked list then what will be the output?</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">head-&gt;prev-&gt;next-&gt;next = head-&gt;next-&gt;next;
+head = head-&gt;prev-&gt;prev;
+head-&gt;prev = head;
+printf("%d", head-&gt;data);
+</pre></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$2$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$15$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$10$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$13$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 3)</small></h4><a name="375142"></a><div itemprop="text"><p><strong>Answer: B</strong></p>
+<p>I will only focus on modified pointers.</p>
+<p>head → prev → next → next = head → next → next;  // next(13) = node(10)</p>
+<p>head = head → prev → prev; // head = node(15)</p>
+<p>head → prev = head; // prev(15) = node(15).</p>
+<p>head → data = 15.</p></div></section></div><p><a href="https://gateoverflow.in/375111" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

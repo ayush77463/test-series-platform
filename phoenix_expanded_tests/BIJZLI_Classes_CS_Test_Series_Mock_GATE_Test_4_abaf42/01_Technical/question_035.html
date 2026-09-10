@@ -1,0 +1,13 @@
+<div><div id="playerQText"><p>Consider following two states $\text{I}_j$ and $\text{I}_k$ in $\operatorname{SLR}(1)$ parsing. Here $\alpha, \beta$ and $\gamma$ are non empty strings.<br/>
+$$<br/>
+\text{I}_k \boxed{ \begin{aligned}<br/>
+&amp; \mathrm{A} \rightarrow \mathrm{B} \bullet \alpha \gamma \\<br/>
+&amp; \mathrm{C} \rightarrow \mathrm{B} \bullet \alpha \beta<br/>
+\end{aligned}}<br/>
+\qquad<br/>
+\text{I}_j \boxed{\begin{aligned}<br/>
+&amp; \mathrm{A} \rightarrow \mathrm{B} \bullet \alpha \gamma \\<br/>
+&amp; \mathrm{C} \rightarrow \mathrm{B} \alpha \beta \bullet<br/>
+\end{aligned}}<br/>
+$$<br/>
+Which of the following is/are TRUE?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>There will be Shift-Reduce conflict in $\text{I}_j$ if $\text{FIRST} (\alpha \gamma) \cap \text{FOLLOW}(c) \neq \varnothing$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>There will be Shift-Reduce conflict in $\text{I}_j$ if $\text{FIRST}(\alpha) \cap \text{FOLLOW}(c) \neq \varnothing$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>There can never be any conflict in $\text{I}_k$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>There is a Shift-Reduce conflict in $\text{I}_k$ if next lookhead is $\alpha$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A, B, C</p><p><a href="https://gateoverflow.in/396352" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

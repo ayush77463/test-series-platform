@@ -1,0 +1,16 @@
+<div><div id="playerQText"><p>Consider the scenario where $\text{L}$ is a shared variable which is a pointer to the head of a linked list originally containing three nodes with keys $3, 4,$ and $5.$ Consider the function List_Insert() which is being used by two concurrent threads $\text{T}1$ and $\text{T}2$ of the single process.</p>
+<p>Assume that thread $\text{T}1$ invokes $\text{List_Insert(2)},$ and concurrently, thread $\text{T}2$ invokes $\text{List_Insert( 6).}$ </p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+typedef struct node {
+    int key;
+    struct node *next;
+} node_t;
+
+void List_Insert( int key) {
+node_t *new = malloc(sizeof(node_t));
+new-&gt;key = key;
+new-&gt;next = L;
+L= new;
+}</pre>
+<p>Assuming the successful execution of $\textsf{malloc()},$ and considering the linked list is shared between two processes, what could be the outcomes of the final linked list? </p>
+<p>In each option, the linked list is represented as a sequence of numbers, where the leftmost number signifies the key of the head of the linked list, and elements are separated by commas.</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$6,3,4,5$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$6,2,3,4,5$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$2,6,3,4,5$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$2,3,4,5$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A, B, C, D</p><p><a href="https://gateoverflow.in/419220" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

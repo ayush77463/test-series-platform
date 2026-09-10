@@ -1,0 +1,14 @@
+<div><div id="playerQText"><p>For a given sequence of integers $a_1, a_2, \ldots, a_n,$ a decreasing subsequence is one for which every integer is strictly smaller than the previous one.</p>
+<p>The longest decreasing subsequence is the longest among all decreasing subsequences of a given sequence.<br/>
+For example, decreasing subsequences  of $5,2,4,8,3,40$ are -</p>
+<ul>
+<li>$5,2$</li>
+<li>$5,4$</li>
+<li>$4,3$</li>
+<li>$5,4,3$ etc</li>
+</ul>
+<p>And longest among all possible decreasing subsequences is $5,4,3$.<br/>
+For a given sequence of integers $a 1, a 2, \ldots, a_{n}$, let $\mathrm{\text{L}}(j)$ be length of the longest decreasing subsequence that starts with $a_j.$</p>
+<p>$$\text{L}(n)=1 $$</p>
+<p>$$\text{L}(j) =  \begin{cases} 1 &amp; \text { if } a_{j}=\min \left(a_{j}, a_{j+1}, a_{j+2}, \ldots, a_{n}\right), \\ {\color{Red}{?}} &amp; \text { otherwise. }\end{cases} $$</p>
+<p>Complete the above recurrence relation with the appropriate value of ${\color{Red}{?}}.$</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$1+\min \left\{\text{L}(k): j&lt;k \leq n\right.$ and $\left.a_{j}&gt;a_{k}\right\}$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$1+\max \left\{\text{L}(k): j&lt;k \leq n\right.$ and $\left.a_{j}&gt;a_{k}\right\}$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$1+\max \left\{\text{L}(k): j&lt;k \leq n\right.$ and $\left.a_{j}&lt;a_{k}\right\}$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$1+\min \left\{\text{L}(k): j&lt;k \leq n\right.$ and $\left.a_{j}&lt;a_{k}\right\}$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><p><a href="https://gateoverflow.in/380687" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

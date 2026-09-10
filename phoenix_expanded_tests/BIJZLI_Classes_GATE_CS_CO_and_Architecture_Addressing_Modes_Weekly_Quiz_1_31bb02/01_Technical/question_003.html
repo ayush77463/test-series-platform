@@ -1,0 +1,11 @@
+<div><div id="playerQText">A PC-relative mode branch instruction is $3$ bytes long. The address of the instruction, in decimal, is $256028$. Determine the branch target address if the signed displacement in the instruction is $-31$ .</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 1)</small></h4><a name="531398"></a><div itemprop="text">In PC-relative addressing, the Effective Address (Branch Target) is calculated as: $\mathrm{EA} =$ Program Counter (PC) + Displacement<br/>
+<br/>
+The Program Counter always points to the next instruction to be executed after the current instruction is fetched.<br/>
+<br/>
+The current instruction is at address $256028$ and is $3$ bytes long.<br/>
+<br/>
+Therefore, the updated PC value during execution is: $256028+3=256031$.<br/>
+<br/>
+The displacement is given as $-31$.<br/>
+<br/>
+Branch Target Address $=256031+(-31)=256000$.</div></section></div><p><a href="https://gateoverflow.in/531397" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

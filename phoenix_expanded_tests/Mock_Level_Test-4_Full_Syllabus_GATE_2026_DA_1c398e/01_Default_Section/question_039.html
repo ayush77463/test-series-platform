@@ -1,0 +1,25 @@
+<div><div id="playerQText"><p>Consider a relational database schema with two tables:<br/>
+1. DEPARTMENTS<br/>
+• DeptID (Primary Key, NOT NULL)<br/>
+• DeptName<br/>
+2. EMPLOYEES<br/>
+• EmpID (Primary Key, NOT NULL)<br/>
+• EmpName<br/>
+• Mgr ID (Foreign Key referencing EmpID in EMPLOYEES)<br/>
+• Dept ID (Foreign Key referencing DeptID in DEPARTMENTS)<br/>
+Now, assume the following two specific constraints are applied to the foreign key on<br/>
+EMPLOYEES.DeptID:<br/>
+1. EMPLOYEES.DeptID is constrained as NOT NULL.<br/>
+2. The foreign key definition includes the Referential Action: ON DELETE SET NULL.<br/>
+A new department is created with DeptID = 100. An employee is hired and assigned to this<br/>
+department: EmpID = 500, DeptID = 100.<br/>
+Which of the following database operations will result in a Referential Integrity Error?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><b>A.</b> INSERT INTO EMPLOYEES (EmpID, DeptID) VALUES (501, 101); (Where DeptID = 101 does not exist)</span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>B.</b> UPDATE EMPLOYEES SET DeptID = NULL WHERE EmpID = 500;</span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><b>C.</b> DELETE FROM DEPARTMENTS WHERE DeptID = 100;</span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>D.</b> UPDATE DEPARTMENTS SET DeptID = 102 WHERE DeptID = 100; (Assuming no ON UPDATE action is specified)</span></label></div><div class="psb-details"><p>(c)<br/>
+1. The DELETE operation targets the department that is currently referenced by EmpID = 500.<br/>
+2. The Foreign Key’s Referential Action is triggered: ON DELETE SET NULL.<br/>
+3. The database attempts to automatically change the EMPLOYEES. DeptID value from 100 to NULL.<br/>
+4. This attempt immediately violates the NOT NULL constraint explicitly placed on the<br/>
+EMPLOYEES.DeptID column.<br/>
+5. Because the database fails to execute the referential action, the original DELETE statement is<br/>
+rolled back and an Referential Integrity Error is raised.<br/>
+This operation tests the most advanced interaction: that a NOT NULL constraint on the referencing<br/>
+column overrides an ON DELETE SET NULL action.</p></div></div>

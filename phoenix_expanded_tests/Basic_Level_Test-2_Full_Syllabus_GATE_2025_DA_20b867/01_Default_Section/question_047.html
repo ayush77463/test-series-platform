@@ -1,0 +1,10 @@
+<div><div id="playerQText"><p>
+	Consider the following schema and given SQL query:<br/>
+	product (product_Id, category, price)<br/>
+	Select distinct P.product_Id<br/>
+	FROM product P, Product Q<br/>
+	WHERE P.price &lt; Q.price<br/>
+	AND Q.category = “Electronics”<br/>
+	Which of the following is returned by the above SQL query?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><b>A.</b> Product IDs of any product that costs less than all product in the Electronics category.</span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><b>B.</b> Product IDs of all product that cost less than atleast one product in the Electronics category.</span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>C.</b> Product IDs of all distinct products that cost less than all products in the Electronics category.</span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>D.</b> None of these</span></label></div><div class="psb-details"><p>
+	(b)<br/>
+	SQL query returns the product IDs of all product that cost less than atleast one product in the Electronics category.</p></div></div>

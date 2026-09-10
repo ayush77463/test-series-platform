@@ -1,0 +1,12 @@
+<div><div id="playerQText"><p>Consider the following problems:<br/>
+<em>P</em><sub>1</sub> : Starvation<br/>
+<em>P</em><sub>2</sub> : Deadlock<br/>
+<em>P</em><sub>3</sub> : Inconsistent data<br/>
+<em>P</em><sub>4</sub> : Priority inversion<br/>
+Which of the above problem may occur due to the use of locking resources?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><b>A.</b> <p>
+<em>P</em><sub>1</sub>, <em>P</em><sub>2</sub> and <em>P</em><sub>3</sub> only</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>B.</b> <p>
+<em>P</em><sub>3</sub> and <em>P</em><sub>4</sub> only</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>C.</b> <p>
+<em>P</em><sub>1</sub> and <em>P</em><sub>2</sub> only</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><b>D.</b> All the given problem</span></label></div><div class="psb-details"><p>(d)<br/>
+• Starvation: Process <em>P</em><sub>1</sub> wants resource <em>R</em><sub>1</sub>, which is locked by process <em>P</em><sub>2</sub>, when process <em>P</em><sub>2</sub> completed another process <em>P</em><sub>3</sub> locks resource <em>R</em><sub>1</sub> before process <em>P</em><sub>1</sub>. It will happen for indefinite time, so process <em>P</em><sub>1</sub> is in starvation.<br/>
+• Inconsistent data: This problem occur when one process fail in between and another dependent process read update value of failed process.<br/>
+• Deadlock: When two process both want two resources to complete but currently lock oneone resources. This will create deadlock since both are waiting for resources to be free.</p></div></div>

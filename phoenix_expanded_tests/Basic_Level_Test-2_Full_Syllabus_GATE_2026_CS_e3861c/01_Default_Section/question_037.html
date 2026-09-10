@@ -1,0 +1,8 @@
+<div><div id="playerQText"><p>Which of the following statements is/are correct?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><b>A.</b> 2PL may allow non-serializable schedules if transactions acquire locks in random order.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>B.</b> A transaction following 2PL can cause cascading aborts if it releases locks before commit.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>C.</b> 2PL is suffer from starvation.</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>D.</b> None of these</span></label></div><div class="psb-details"><p>(b, c)<br/>
+• 2PL guarantees conflict-serializability regardless of the order in which locks are acquired, as<br/>
+long as the protocol (growing then shrinking phase) is followed. So, option (a) is incorrect.<br/>
+• If a transaction releases locks before committing, other transactions may read uncommitted<br/>
+values. If the first transaction aborts, the dependent transactions must also abort this is called<br/>
+cascading aborts. So, option (b) is correct.<br/>
+• Even though 2PL ensures serializability, a transaction may wait indefinitely for locks if other<br/>
+transactions continuously acquire them, causing starvation. So, option (c) is correct.</p></div></div>

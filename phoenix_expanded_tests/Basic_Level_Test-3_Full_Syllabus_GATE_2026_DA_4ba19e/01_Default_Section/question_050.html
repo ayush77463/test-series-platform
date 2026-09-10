@@ -1,0 +1,19 @@
+<div><div id="playerQText"><p>Consider admissible heuristics and A* search:<br/>
+(a) A* with an admissible and consistent (monotone) heuristic is optimal and complete when branching factor is finite and step costs are bounded below by a positive constant.<br/>
+(b) A* with an admissible heuristic but unbounded branching factor is always complete.<br/>
+(c) If step costs can be arbitrarily small positive numbers (approaching zero), A* may fail to be complete even with admissible h.<br/>
+(d) Greedy best-first search (using only heuristic value) is guaranteed complete if the heuristic is admissible.<br/>
+Which of the following statements are correct?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>A.</b> a</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>B.</b> b</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>C.</b> c</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>D.</b> d</span></label></div><div class="psb-details"><p>(a, c)<br/>
+• If the heuristic is admissible and consistent, A* will not overestimate cost and will expand<br/>
+nodes in non-decreasing f = g + h. With finite branching and a positive minimum step cost, the<br/>
+search cannot generate infinitely many cheaper nodes, so A* is both complete and optimal.<br/>
+So, option (a) is correct.<br/>
+• With an unbounded branching factor, a node may generate infinitely many successors. Even<br/>
+with admissible h, A* might never reach the goal because it keeps expanding new nodes.<br/>
+So completeness is not guaranteed. So, option (b) is incorrect.<br/>
+• If step costs can be arbitrarily small (close to zero), A* may keep expanding infinite paths of<br/>
+very low cost before ever reaching the goal. Without a positive cost bound, completeness can<br/>
+fail. So, option (c) is correct.<br/>
+• Greedy best-first search chooses nodes by h(n) only. Even if h is admissible, the algorithm<br/>
+may loop or miss the goal in infinite spaces. Thus it is not complete in general. So, option (d) is<br/>
+incorrect.</p></div></div>

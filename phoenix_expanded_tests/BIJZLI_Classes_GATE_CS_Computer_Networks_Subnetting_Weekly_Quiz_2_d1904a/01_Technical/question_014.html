@@ -1,0 +1,23 @@
+<div><div id="playerQText"><p>Consider three hosts with a given IP address and subnet mask.</p><p style="text-align:center"><img alt="" height="153" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=7681509926369209065" width="674"/></p><p>Which of the following is/are true?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\text{Host C}$ assumes that $\text{Host A}$ is in the same network</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$\text{Host A}$ assumes that $\text{Host B}$ is in the same network</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\text{Host B}$ assumes that $\text{Host C}$ is in the same network</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$\text{Host B}$ assumes that $\text{Host A}$ is in the same network</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B, D</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 20)</small></h4><a name="412239"></a><div itemprop="text">Host A: Using it's subnet mask, it checks for network addresses for A,B and C. <br/>
+<br/>
+A- 192.0.3.88 &amp; 255.255.255.0 = 192.0.3.0<br/>
+<br/>
+B- 192.0.3.94 &amp; 255.255.255.0 = 192.0.3.0<br/>
+<br/>
+C- 192.0.3.200 &amp; 255.255.255.0= 192.0.3.0<br/>
+<br/>
+Similarly, finding for Host B <br/>
+<br/>
+A- 192.0.3.88 &amp; 255.255.255.240 = 192.0.3.80<br/>
+<br/>
+B- 192.0.3.94 &amp; 255.255.255.240 = 192.0.3.80<br/>
+<br/>
+C- 192.0.3.200 &amp; 255.255.255.240= 192.0.3.192<br/>
+<br/>
+Host C has same subnet mask as Host B , so network addresses for A,B and C would be same. <br/>
+<br/>
+So, here Host A assumes B,C are in the same network <br/>
+<br/>
+Host B assumes A is in same network and C is in different network <br/>
+<br/>
+Host C assumes A,B are in different network.</div></section><section><h4>Source solution 2 <small>(score: 3)</small></h4><a name="500162"></a><div itemprop="text"><p data-path-to-node="21"><b>Task:</b> Determine which "assumption" statements are true based on IP/Mask configurations.</p><p data-path-to-node="22"><b>Analysis:</b> A host assumes another IP is "local" if it fits inside its own network range.</p><ol data-path-to-node="23" start="1"><li><p data-path-to-node="23,0,0"><b>Host A (/24):</b> Range <code>192.0.3.0</code> to <code>192.0.3.255</code>.</p><ul data-path-to-node="23,0,1"><li><p data-path-to-node="23,0,1,0,0">Checks Host B (94): Fits? <b>Yes</b>. (Statement B is True).</p></li></ul></li><li><p data-path-to-node="23,1,0"><b>Host B (/28):</b> Network <code>192.0.3.80</code>. Range <code>80</code> to <code>95</code>.</p><ul data-path-to-node="23,1,1"><li><p data-path-to-node="23,1,1,0,0">Checks Host A (88): Fits? <b>Yes</b>. (Statement D is True).</p></li><li><p data-path-to-node="23,1,1,1,0">Checks Host C (200): Fits? <b>No</b>. (Statement C is False).</p></li></ul></li><li><p data-path-to-node="23,2,0"><b>Host C (/28):</b> Network <code>192.0.3.192</code>. Range <code>192</code> to <code>207</code>.</p><ul data-path-to-node="23,2,1"><li><p data-path-to-node="23,2,1,0,0">Checks Host A (88): Fits? <b>No</b>. (Statement A is False).</p></li></ul></li></ol><p data-path-to-node="24"><b>Answer:</b> Statements <b>B and D</b> are true.</p></div></section></div><p><a href="https://gateoverflow.in/412066" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

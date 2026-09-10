@@ -1,0 +1,24 @@
+<div><div id="playerQText"><p>Consider the null-terminated linked list of four integers $\textsf{1-&gt;2-&gt;3-&gt;4-&gt;NULL},$ and the variable 'list' points to the head of the linked list. Upon running the provided code, the linked list gets divided into two lists, as illustrated in the diagram below.</p>
+<p style="text-align:center"><img alt="" height="163" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=15998272024441248074" width="788"/></p>
+<p>The C code that was executed is as follows:</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+struct ListNode {
+    int val;
+    struct ListNode *next;
+}list, list2;
+list2 = list-&gt;next-&gt;next-&gt;next; 
+list2-&gt;next = list; 
+//LINE X 
+// LINE Y
+list-&gt;next-&gt;next = NULL; 
+list2-&gt;next-&gt;next = NULL; 
+</pre>
+<p>To successfully accomplish the task, what should be inserted at $\textsf{LINE X}$ and $\textsf{LINE Y}?$</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+ LINE X: list-&gt;next-&gt;next-&gt;next = list-&gt;next;
+ LINE Y: list = list-&gt;next-&gt;next;</pre></span></label><label class="player-opt"><input name="opt" type="radio"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+ LINE X: list-&gt;next-&gt;next = list-&gt;next;
+ LINE Y: list = list-&gt;next-&gt;next; </pre></span></label><label class="player-opt"><input name="opt" type="radio"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+ LINE X: list = list-&gt;next-&gt;next;
+ LINE Y:  list-&gt;next-&gt;next-&gt;next = list-&gt;next; </pre></span></label><label class="player-opt"><input name="opt" type="radio"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+ LINE X:list-&gt;next-&gt;next&gt;next = list-&gt;next&gt;next;
+ LINE Y: list = list-&gt;next-&gt;next; </pre></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><p><a href="https://gateoverflow.in/421164" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,83 @@
+<div><div id="playerQText"><p>Arrange the following functions in their increasing order of growth. In options $\log ^{2} n$ means $(\log n)^{2}$</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$\log (n !),  \log ^{2} n, (\lg n) !,  e^{n}$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\log (n !),  \log ^{2} n,  e^{n}, (\lg n) !$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$\log ^{2} n,  \log (n !), (\lg n) !,  e^{n}$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\log ^{2} n, (\lg n) !,  \log (n !),  e^{n}$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 49)</small></h4><a name="407573"></a><div itemprop="text"><p style="text-align:center"><img alt="" height="500" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=18209604908963989026" width="500"/></p><p>ans</p></div></section><section><h4>Source solution 2 <small>(score: 22)</small></h4><a name="375478"></a><div itemprop="text"><p><strong>Answer: Option C</strong></p>
+<p><strong><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=7966562150475095441"/></strong></p></div></section><section><h4>Source solution 3 <small>(score: 0)</small></h4><a name="443003"></a><div itemprop="text"><p>option C</p><p style="text-align:center"><img alt="" height="1741" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=7899944428693489247" width="1200"/></p><p> </p></div></section><section><h4>Source solution 4 <small>(score: 0)</small></h4><a name="503563"></a><div itemprop="text">f1=log(n)! = log(n)^log(n) aprox<br/>
+<br/>
+f2=log(n!)=log(n^n) aprox<br/>
+<br/>
+log(n)^log(n)=nlog(n)  {by using log property }<br/>
+<br/>
+taking log both the side<br/>
+<br/>
+f1=log(log(n)^log(n))  f2= log(nlog(n))<br/>
+<br/>
+f1=log(n)log(log(n))  f2=log(n)+log(log(n))<br/>
+<br/>
+f1&gt;f2<br/>
+<br/>
+ </div></section><section><h4>Source solution 5 <small>(score: 0)</small></h4><a name="520829"></a><div itemprop="text">Checking the validity of the given solution<br/>
+<br/>
+We compare the two functions:<br/>
+\[<br/>
+f_1 = (\log n)! \quad \text{and} \quad f_2 = \log(n!)<br/>
+\]<br/>
+<br/>
+Claim in the proposed solution:<br/>
+\[<br/>
+(\log n)! \approx (\log n)^{\log n}<br/>
+\]<br/>
+\[<br/>
+\log(n!) \approx \log(n^n) = n\log n<br/>
+\]<br/>
+<br/>
+Then it assumes:<br/>
+\[<br/>
+(\log n)^{\log n} = n\log n<br/>
+\]<br/>
+<br/>
+This step is incorrect.} The above equality is false and is the main mistake.<br/>
+<br/>
+Correct analysis:<br/>
+<br/>
+Using Stirling’s approximation,<br/>
+\[<br/>
+k! \sim \left(\frac{k}{e}\right)^k<br/>
+\]<br/>
+<br/>
+For \( f_1 = (\log n)! \):<br/>
+\[<br/>
+(\log n)! \sim \left(\frac{\log n}{e}\right)^{\log n}<br/>
+\]<br/>
+Taking logarithm,<br/>
+\[<br/>
+\log((\log n)!) = \log n (\log\log n - 1)<br/>
+= \Theta(\log n \cdot \log\log n)<br/>
+\]<br/>
+<br/>
+For \( f_2 = \log(n!) \):<br/>
+\[<br/>
+n! \sim \left(\frac{n}{e}\right)^n<br/>
+\]<br/>
+\[<br/>
+\log(n!) = \Theta(n\log n)<br/>
+\]<br/>
+<br/>
+Comparison:<br/>
+\[<br/>
+\log n \cdot \log\log n \ll n\log n<br/>
+\]<br/>
+<br/>
+Hence,<br/>
+\[<br/>
+(\log n)! \ll \log(n!)<br/>
+\]<br/>
+<br/>
+Final conclusion:<br/>
+<br/>
+The proposed solution is \textbf{invalid} due to incorrect use of logarithmic properties.<br/>
+<br/>
+The correct increasing order of growth is:<br/>
+\[<br/>
+\log^2 n &lt; \log(n!) &lt; (\lg n)! &lt; e^n<br/>
+\]<br/>
+<br/>
+Therefore, Option D is correct.<br/>
+ </div></section></div><p><a href="https://gateoverflow.in/375461" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

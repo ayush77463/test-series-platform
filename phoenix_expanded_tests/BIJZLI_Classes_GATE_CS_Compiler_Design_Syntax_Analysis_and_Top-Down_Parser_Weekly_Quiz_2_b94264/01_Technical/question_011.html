@@ -1,0 +1,40 @@
+<div><div id="playerQText"><p>Consider the grammar:<br/>$$<br/>\begin{aligned}<br/>\text { rexp } &amp; \rightarrow \text { rexp }+ \text { rterm } \mid \text { rterm } \\<br/>\text { rterm } &amp; \rightarrow \text { rterm } r \text { factor } \mid \text { rfactor } \\<br/>\text { rfactor } &amp; \rightarrow \text { rfactor } * \mid \text { rprimary } \\<br/>\text { rprimary } &amp; \rightarrow a \mid b<br/>\end{aligned}<br/>$$<br/>Which of the following grammars is obtained after removing left recursion?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$rexp\to rterm\ rexp'$<br/>$rexp'\to +\ rterm\ rexp'\mid \epsilon$<br/>$rterm\to rfactor\ rterm'$<br/>$rterm'\to rfactor\ rterm'\mid \epsilon$<br/>$rfactor\to rprimary\ rfactor'$<br/>$rfactor'\to *\ rfactor'\mid \epsilon$<br/>$rprimary\to a\mid b$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$rexp\to rexp+rterm\mid rterm$<br/>$rterm\to rfactor\ rterm$<br/>$rterm'\to rfactor\mid \epsilon$<br/>$rfactor\to rprimary*\mid rprimary$<br/>$rprimary\to a\mid b$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$rexp\to +\ rterm\ rexp'\mid rterm$<br/>$rexp'\to rexp\mid \epsilon$<br/>$rterm\to rfactor$<br/>$rfactor\to rprimary\mid rprimary$<br/>$rprimary\to a\mid b$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$rexp\to rterm+rexp\mid rterm$<br/>$rterm\to rfactor\ rterm\mid *rfactor$<br/>$rfactor\to rprimary*\mid rprimary$<br/>$rprimary\to a\mid b$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 0)</small></h4><a name="532246"></a><div itemprop="text">For a production of the form<br/>
+$$<br/>
+A \rightarrow \Lambda \alpha \mid \beta<br/>
+$$<br/>
+the left recursion is removed using:<br/>
+$$<br/>
+\begin{aligned}<br/>
+&amp; A \rightarrow \beta A^{\prime} \\<br/>
+&amp; A^{\prime} \rightarrow \alpha A^{\prime} \mid \epsilon<br/>
+\end{aligned}<br/>
+$$<br/>
+<br/>
+Applying this transformation:<br/>
+$$<br/>
+\text { rexp  rexp + rterm } \mid \text { rterm }<br/>
+$$<br/>
+becomes<br/>
+$$<br/>
+\begin{aligned}<br/>
+&amp; \text { rexp } \rightarrow \text { rterm rexp } \\<br/>
+&amp; \text { rexp } \rightarrow+\text { rterm rexp }{ }^{\prime} \mid \epsilon<br/>
+\end{aligned}<br/>
+$$<br/>
+<br/>
+Similarly,<br/>
+$$<br/>
+\begin{aligned}<br/>
+&amp; \text { rterm } \rightarrow r \text { factor rterm }{ }^{\prime} \\<br/>
+&amp; \text { rterm }^{\prime} \rightarrow r \text { factor } \text { rterm }^{\prime} \mid \epsilon<br/>
+\end{aligned}<br/>
+$$<br/>
+and<br/>
+$$<br/>
+\begin{aligned}<br/>
+&amp; r \text { factor } \rightarrow \text { rprimary } r \text { factor }^{\prime} \\<br/>
+&amp; \text { rfactor }^{\prime} \rightarrow * \text { factor }^{\prime} \mid \epsilon<br/>
+\end{aligned}<br/>
+$$<br/>
+<br/>
+Thus, Option A is correct.</div></section></div><p><a href="https://gateoverflow.in/532245" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

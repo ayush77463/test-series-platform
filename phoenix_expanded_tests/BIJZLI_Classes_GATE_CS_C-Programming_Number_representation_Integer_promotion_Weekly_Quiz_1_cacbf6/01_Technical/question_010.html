@@ -1,0 +1,35 @@
+<div><div id="playerQText"><p>What is the output of the following code? Assume that int is $32$ bits, short is $16$ bits, and the representation is two’s complement. </p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">signed short ix = -2;
+printf( "%u", ix );
+</pre></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$-2$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$2^{32}-2$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$2^{32}-1$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$2^{16}-1$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 19)</small></h4><a name="380004"></a><div itemprop="text">$\boldsymbol{\mathbf{}-2}\ will\ be\ represented\ in\ \mathbf{2} \textbf{'s} \ Complement\ Form\ as \ short\ is\ \mathbf{16}\ bits\ so\ it\ will\ be\ \mathbf{1111...110} $<br/>
+<br/>
+$Now,\ the\ \textbf{%u}\ format\ specifier\ is\ used\ for\ \textbf{unsigned}\ \textbf{int}\ so\ \textbf{ix}\ variable\ will\ be\ type\ casted\ as\ unsigned\ \textbf{int}\ is\ higher\ order\ data\ type. $<br/>
+<br/>
+$Therefore,\ \textbf{1111...110}\ will\ get\ sign\ extension\ as\ \textbf{unsigned int}\ is\ of\ \textbf{32}\ bits. $<br/>
+<br/>
+$Now,\ The\ max\ integer\ represented\ in\ \textbf{unsigned int}\ of\ \textbf{k}\ bits\ is\ \boldsymbol{\left ( 2^{k}-1 \right )},\ so\ for\ \textbf{32}\ bits\ it\ will\ be\ \boldsymbol{\mathbf{} \left (2 ^{32}-1 \right )} $<br/>
+<br/>
+$If\ we\ observe\ the\ bit\ pattern\ of\ \boldsymbol{1111111..110},\ the\ rightmost\ bit\ \boldsymbol{(LSB)}\ is\ \boldsymbol{0}.\ $<br/>
+<br/>
+$So,\ we\ can\ say\ the\ integer\ represented\ will\ be\ \boldsymbol{one}\ less\ than\ the\ \boldsymbol{max}\ integer\ i.e \boldsymbol{\left ( 2^{32}- 2 \right )}.$</div></section><section><h4>Source solution 2 <small>(score: 13)</small></h4><a name="374179"></a><div itemprop="text"><p><strong>ix</strong> = – 2 = 111...110 (16 bit pattern of – 2) = <strong>FFFE</strong>.</p>
+<p>for printing ix will be promoted to int, since ix is signed it will undergo <strong>sign extension.</strong></p>
+<p>Thus the program will print decimal number equivalent of 111...110 (32 bit pattern after sign extension) ie <strong>FFFFFFFE</strong>, which is equivalent to <strong>2^32 – 2</strong>.</p>
+<p><strong>Answer – B</strong></p></div></section><section><h4>Source solution 3 <small>(score: 1)</small></h4><a name="403629"></a><div itemprop="text">Max number represented in unsigned int of k bits = 2^k-1.<br/>
+<br/>
+binary rep of -2 = 11111…….1110 (32 bits)<br/>
+<br/>
+Here, LSB is 0 so we can say integer represented will be 2^0=1 less than max integer i.e (2^32-1)-1 = 2^32-2</div></section><section><h4>Source solution 4 <small>(score: 1)</small></h4><a name="403663"></a><div itemprop="text">ix = -2<br/>
+<br/>
+-2 in 16 bit representation is 1111111111111110.<br/>
+<br/>
+we are printing the ix so, it goes on sign extension 11…..10(total 32bits) and we are printing the unsigned int format so <br/>
+<br/>
+value is  2^32 – 2<br/>
+<br/>
+Generally the value of 1…...11(bit pattern of n times 1)  is 2^n-1<br/>
+<br/>
+So 111...10 is 2^32 – 1 – 2^0 = 2^32 – 2</div></section><section><h4>Source solution 5 <small>(score: 1)</small></h4><a name="404522"></a><div itemprop="text">since -2 = 111111111….10(32 bits)<br/>
+<br/>
+signed short ix=-2   so first ix will be created with having 16 bits and stores 1111111..10(16bits) inside it now when<br/>
+in printf() function ix is used it will go through integer promotion and ix is signed so msb sign extension will happen and the value of binary will become (11111….10)(32bits)   Now %u says to convert this binary into unsigned decimal and i.e ${2}$$^{32}$${-1-1=2}$$^{32}$${-2}$<br/>
+<br/>
+${Ans : B}$</div></section><section><h4>Source solution 6 <small>(score: 0)</small></h4><a name="531149"></a><div itemprop="text"><figure class="image"><img alt="" height="1115" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=4316886945293594017" width="1200"/><figcaption>Caption</figcaption></figure><p> </p></div></section></div><p><a href="https://gateoverflow.in/374135" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

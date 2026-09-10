@@ -1,0 +1,42 @@
+<div><div id="playerQText"><p>Consider the following three relational schemas in a database :</p><pre class="prettyprint linenums lang-sql" data-pbcklang="sql" data-pbcktabsize="4">CREATE TABLE R(A INT PRIMARY KEY, B INT);
+</pre><pre class="prettyprint linenums lang-sql" data-pbcklang="sql" data-pbcktabsize="4">CREATE TABLE S(C INT PRIMARY KEY, A INT REFERENCES R(A) ON DELETE CASCADE);
+</pre><pre class="prettyprint linenums lang-sql" data-pbcklang="sql" data-pbcktabsize="4">CREATE TABLE T(D INT PRIMARY KEY, C INT REFERENCES S(C) ON DELETE SET NULL);
+</pre><p>Consider the following instances of relations $\textsf{R, S, T :}$<br/>$$\textsf{R}$$$$\begin{array}{c|c} \text{A} &amp; {B} \\ \hline a &amp; a \\ b &amp; b \end{array}$$</p><p>$$\textsf{S}$$$$\begin{array}{c|c} \text{C} &amp; {A} \\ \hline b &amp; a \\ c &amp; a \end{array}$$</p><p>$$\textsf{T}$$$$\begin{array}{c|c} \text{D} &amp; {C} \\ \hline a &amp; b \\ c &amp; c \end{array}$$<br/>Which of the following is correct?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>After executing the command “DELETE FROM T;”, R will remain unchanged.</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>After executing the command “DELETE FROM S;”, R will remain unchanged.</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>After executing the command “DELETE FROM S;”, T will contain $2$ tuples.</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>After executing the command “DELETE FROM R;”, T will contain $2$ tuples.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 31)</small></h4><a name="384726"></a><div itemprop="text">The SQL DELETE Statement :<br/>
+The DELETE statement is used to delete existing records in a table.<br/>
+<br/>
+DELETE Syntax: “DELETE FROM table_name WHERE condition; “<br/>
+<br/>
+Note: Be careful when deleting records in a table! Notice the WHERE clause in the DELETE statement. The WHERE clause specifies which record(s) should be deleted. If you omit the WHERE clause, all records in the table will be deleted!.<br/>
+<br/>
+Delete All Records :<br/>
+It is possible to delete all rows in a table without deleting the table. This means that the table structure, attributes, and indexes will be intact:<br/>
+<br/>
+“DELETE FROM table_name;” The following SQL statement deletes all rows in the "Customers" table, without deleting the table:<br/>
+<br/>
+Example :<br/>
+DELETE FROM Customers;<br/>
+<br/>
+Foreign Keys with cascade delete :<br/>
+A foreign key with cascade delete means that if a record in the parent table is deleted, then the corresponding records in the child table will automatically be deleted. This is called a cascade delete in SQL Server.<br/>
+<br/>
+Foreign Keys with Set Null on Delete :<br/>
+A foreign key with "set null on delete" means that if a record in the parent table is deleted, then the corresponding records in the child table will have the foreign key fields set to null. The records in the child table will not be deleted.<br/>
+<br/>
+In the given question :<br/>
+Option A :<br/>
+After executing the command<br/>
+DELETE FROM T;<br/>
+<br/>
+ALL rows of Table T will be deleted. Since table S is the parent of table T, so, table S is unaffected, So, table R is unaffected.<br/>
+<br/>
+Option B, C :<br/>
+After executing the command<br/>
+DELETE FROM S;<br/>
+<br/>
+ALL rows of Table S will be deleted. Since table R is the parent of table S, so, table R is unaffected. But table T will have its C attribute values set to NULL. So, table T be still has two rows but in column C, it will have NULL values.<br/>
+<br/>
+Option D :<br/>
+After executing the command<br/>
+DELETE FROM R;<br/>
+<br/>
+ALL rows of Table R will be deleted. Since table R is the parent of table S and “On Delete Cascade” is there, so, table all rows of table S will be deleted. Now, due to deletion of all rows of S,  table T will have its C attribute values set to NULL. So, table T be still has two rows but in column C, it will have NULL values.</div></section></div><p><a href="https://gateoverflow.in/384725" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

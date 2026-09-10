@@ -1,0 +1,22 @@
+<div><div id="playerQText">Let $M =  \displaystyle\lim _{x \rightarrow 0^{+}}\left(e^x+3 x\right)^{1 / x}$.<br/>
+<br/>
+Find the value of $log_eM.$</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Selected solution <small>(score: 12)</small></h4><a name="404343"></a><div itemprop="text">Taking log both sides,<br/>
+<br/>
+$\begin{align*}<br/>
+\ln M &amp;= \lim_{x\rightarrow 0^+}\left ( \frac{\ln (e^x + 3x)}{x} \right ) \\<br/>
+\\ &amp;= \lim_{x\rightarrow 0^+}\left ( \frac{\ln (1 + (e^x + 3x-1))}{e^x +3x -1} \times \frac{e^x+3x-1}{x} \right ) \\<br/>
+\\ &amp;= \lim_{x\rightarrow 0^+}\left ( \underbrace{\frac{\ln (1 + (e^x + 3x-1))}{e^x +3x -1}}_\text{A} \times \left(\underbrace{\frac{e^x-1}{x}}_\text{B} + 3 \right) \right ) \\<br/>
+\end{align*}$<br/>
+<br/>
+Notice that the term $A$ is of the standard form:<br/>
+<br/>
+$$\lim_{x\rightarrow 0}\left ( \frac{\ln (1 + x)}{x} \right ) = 1 \qquad \left (\because \ \lim_{x\rightarrow 0}\left ( e^x +3x -1 \right ) = 0 \right )$$<br/>
+<br/>
+And term $B$ is the standard form: $$\lim_{x\rightarrow 0}\left ( \frac{e^x –1}{x} \right ) = 1$$<br/>
+<br/>
+$\therefore \<br/>
+\ln M = \lim_{x\rightarrow 0^+}\left (1 \times (1 + 3) \right ) = 4 \\<br/>
+$<br/>
+<br/>
+$\blacksquare$</div></section><section><h4>Source solution 2 <small>(score: 6)</small></h4><a name="404207"></a><div itemprop="text"><p><strong>Detailed Video Solution:</strong> <a href="https://youtu.be/6aIuj2b2J38" rel="nofollow" target="_blank">https://youtu.be/6aIuj2b2J38</a>  </p>
+<p style="text-align:center"><img alt="" height="448" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=14573519171263505721" width="906"/></p></div></section></div><p><a href="https://gateoverflow.in/404206" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

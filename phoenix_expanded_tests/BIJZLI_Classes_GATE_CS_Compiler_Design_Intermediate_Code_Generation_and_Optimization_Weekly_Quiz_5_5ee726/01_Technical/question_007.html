@@ -1,0 +1,35 @@
+<div><div id="playerQText"><p>Consider the following assignment statements commonly analyzed during intermediate code generation:<br/><br/>$\textbf{I.}$ $a[i]=b * c-b * d$<br/><br/>$\textbf{II.}$ $x=f(y+1)+2$<br/><br/>Match the target intermediate code formats in List $\textbf{I}$ with their corresponding correct sequence of instructions in List $\textbf{II}$.<br/><br/>$$<br/>\begin{array}{|l|l|}<br/>\hline<br/>\textbf{List I (Target Format)} &amp; \textbf{List II (Instruction Sequence)} \\<br/>\hline<br/>\textbf{P.} \text{Triples representation for statement I} &amp;<br/>1. \\<br/>\texttt{a[i] = b*c - b*d} &amp;<br/>\begin{aligned}<br/>(0)\;&amp; + \qquad i \qquad 1 \\<br/>(1)\;&amp; \text{param} \qquad (0) \\<br/>(2)\;&amp; \text{call} \qquad f \qquad 1 \\<br/>(3)\;&amp; + \qquad (2) \qquad 2 \\<br/>(4)\;&amp; - \qquad x \qquad (3)<br/>\end{aligned}<br/>\\<br/>\hline<br/>\textbf{Q.} \text{Triples representation for statement II} &amp;<br/>2. \text{Instruction Array + Triples Array} \\<br/>\texttt{x = f(y+1) + 2} &amp;<br/>\begin{aligned}<br/>(11)\;&amp; \rightarrow (0) \qquad + \qquad y \qquad 1 \\<br/>(12)\;&amp; \rightarrow (1) \qquad \text{param} \qquad (0) \\<br/>(13)\;&amp; \rightarrow (2) \qquad \text{call} \qquad f \qquad 1 \\<br/>(14)\;&amp; \rightarrow (3) \qquad + \qquad (2) \qquad 2 \\<br/>(15)\;&amp; \rightarrow (4) \qquad = \qquad x \qquad (3)<br/>\end{aligned}<br/>\\<br/>\hline<br/>\textbf{R.} \text{Indirect Triples representation} &amp;<br/>3. \\<br/>\text{for statement II} &amp;<br/>\begin{aligned}<br/>(0)\;&amp; * \qquad b \qquad c \\<br/>(1)\;&amp; * \qquad b \qquad d \\<br/>(2)\;&amp; - \qquad (0) \qquad (1) \\<br/>(3)\;&amp; []= \qquad a \qquad i \\<br/>(4)\;&amp; - \qquad (3) \qquad (2)<br/>\end{aligned}<br/>\\<br/>\texttt{x = f(y+1) + 2}<br/>&amp;<br/>\\<br/>\hline<br/>\end{array}<br/>$$</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$P - 3,\; Q - 1,\; R - 2$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$P - 1,\; Q - 3,\; R - 2$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$P - 3,\; Q - 2,\; R - 1$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$P - 2,\; Q - 1,\; R - 3$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 0)</small></h4><a name="532390"></a><div itemprop="text">Let's break down the intermediate code generation for both statements:<br/>
+<br/>
+$\textbf{1.\ Statement\ I:}\ a[i]=bc*de$<br/>
+<br/>
+$\bullet$ Triples restrict us to a maximum of three fields (operator, operand1, operand2). Temporary variables are implicitly represented by the row index of the operation that computed them.<br/>
+<br/>
+$\bullet$ We first compute $bc$ at index $(0)$ and $de$ at index $(1)$.<br/>
+<br/>
+$\bullet$ We abstract the result of $(1)$ from $(0)$ at index $(2)$.<br/>
+<br/>
+$\bullet$ Array assignment are typically represented using two instructions in standard triples: one to resolve the array reference $(i,\ a,\ i)$ at index $(3)$, and another to assign the value to that resolved reference - $(=,\ (3),\ (2))$ at index $(4)$.<br/>
+<br/>
+$\bullet$ This sequence precisely aligns with Representation $3$. Thus, $P\to 3$.<br/>
+<br/>
+$\textbf{2.\ Statement\ II:}\ x=f(y+1)+2$<br/>
+<br/>
+$\bullet$ The inner expression $y+1$ evaluates first at $(0)$.<br/>
+<br/>
+$\bullet$ The value from $(0)$ is passed as a parameter using the $param$ operator at $(1)$.<br/>
+<br/>
+$\bullet$ The function $f$ is invoked with $1$ argument using the $call$ operator at $(2)$. The result of the call is implicitly stored at $(2)$.<br/>
+<br/>
+$\bullet$ We add $2$ to the function's result at $(3)$ - $(2),\ 2$.<br/>
+<br/>
+$\bullet$ Finally, we assign the result of $(3)$ to $x$ at $(4)$.<br/>
+<br/>
+$\bullet$ This standard triples format matches Representation $1$. Thus, $Q\to 1$.<br/>
+<br/>
+$\textbf{3.\ Indirect\ Triples}$<br/>
+<br/>
+$\bullet$ Indirect Triples use the exact same underlying triples array. However, instead of referencing the triples directly by their memory address during execution, a separate Instruction Array of pointers (e.g., locations $11,\ 12,\ 13,\ldots$) is maintained. Each pointer links to a specific triple $(0,\ 1,\ 2,\ldots)$.<br/>
+<br/>
+$\bullet$ This separation allows the compilers optimizer to rewrite instructions by simply moving the pointers in the Instruction Array, without altering the hardcoded index references within the Triples array itself.<br/>
+<br/>
+$\bullet$ This structural difference matches Representation $2$. Thus, $R\to 2$.</div></section></div><p><a href="https://gateoverflow.in/532389" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,21 @@
+<div><div id="playerQText"><p>Subtract $(1010)_{2}$ from $(1101)_{2}$ using first complement</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$(1100)_{2}$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$(0101)_{2}$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$(1001)_{2}$<br/> </p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$(0011)_{2}$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> D</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 4)</small></h4><a name="480039"></a><div itemprop="text">Method 1:<br/>
+<br/>
+To perform $1101-1010$ in $1's$ complement:<br/>
+<br/>
+Apply $1's$ complement operation on subtrahend \&amp; add it to the minuend (and if any end carry, add it back to the sum to get final correct result in the 1's complement representation if no overflow)<br/>
+So, $1101+0101=0011$, which is +3.<br/>
+<br/>
+Method 2:<br/>
+<br/>
+Find decimal values corresponding to the given 1's complement numbers: $1101=-2,1010=-5$<br/>
+<br/>
+$(-2)-(-5)=+3$, which in 1's complement representation is $0011$.</div></section><section><h4>Source solution 2 <small>(score: 1)</small></h4><a name="498415"></a><div itemprop="text"><p data-path-to-node="0">The correct answer is <b>D. (0011)$_2$</b>.</p><p data-path-to-node="1">Here is the step-by-step solution for subtracting (1010)$_2$ from (1101)$_2$ using the first complement method.</p><p> </p><ol data-path-to-node="3" start="1"><li><p data-path-to-node="3,0,0"><b>Identify the numbers:</b></p><ul data-path-to-node="3,0,1"><li><p data-path-to-node="3,0,1,0,0">Minuend (the number being subtracted from): <b>1101</b></p></li><li><p data-path-to-node="3,0,1,1,0">Subtrahend (the number to subtract): <b>1010</b></p></li></ul></li><li><p>Find the 1's Complement of the Subtrahend:</p><p>To find the 1's complement, you flip (invert) all the bits of the subtrahend (1010).</p><ul data-path-to-node="3,1,1"><li><p data-path-to-node="3,1,1,0,0">1010 $\rightarrow$ <b>0101</b></p></li></ul></li><li><p>Add the 1's Complement to the Minuend:</p><p>Now, add the result from Step 2 (0101) to the minuend (1101).</p><pre><code data-test-id="code-content" role="text">   1 1    &lt;-- Carry bits
+   1101
+ + 0101
+ -------
+ (1) 0010
+</code></pre><p data-path-to-node="3,2,2">This addition results in the sum <code>0010</code> and an <b>end-around carry</b> of <code>1</code>.</p></li><li><p>Handle the End-Around Carry:</p><p>In the 1's complement method, if an end-around carry is produced, it must be added back to the least significant bit (LSB) of the sum.</p><pre><code data-test-id="code-content" role="text">   0010   &lt;-- Sum from Step 3
+ +    1   &lt;-- End-around carry
+ -------
+   0011
+</code></pre></li></ol><p data-path-to-node="4">The final result is <b>(0011)$_2$</b>.</p><hr data-path-to-node="5"/><p data-path-to-node="6"> </p><h3>✔️ Verification (Using Decimal)</h3><p> </p><ul data-path-to-node="7"><li><p data-path-to-node="7,0,0"><b>(1101)$_2$</b> = (1 $\times$ 8) + (1 $\times$ 4) + (0 $\times$ 2) + (1 $\times$ 1) = <b>13$_{10}$</b></p></li><li><p data-path-to-node="7,1,0"><b>(1010)$_2$</b> = (1 $\times$ 8) + (0 $\times$ 4) + (1 $\times$ 2) + (0 $\times$ 1) = <b>10$_{10}$</b></p></li><li><p data-path-to-node="7,2,0"><b>13 - 10 = 3$_{10}$</b></p></li></ul><p data-path-to-node="8">The calculated answer:</p><ul data-path-to-node="9"><li><p data-path-to-node="9,0,0"><b>(0011)$_2$</b> = (0 $\times$ 8) + (0 $\times$ 4) + (1 $\times$ 2) + (1 $\times$ 1) = <b>3$_{10}$</b></p></li></ul><p data-path-to-node="10">The binary subtraction matches the decimal subtraction.</p></div></section></div><p><a href="https://gateoverflow.in/480038" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

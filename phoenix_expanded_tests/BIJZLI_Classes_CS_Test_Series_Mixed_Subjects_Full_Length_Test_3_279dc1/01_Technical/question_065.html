@@ -1,0 +1,12 @@
+<div><div id="playerQText"><p>Consider the following loop.</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+𝑙𝑜𝑜𝑝:
+1. 𝐴𝐷𝐷𝐼 𝑅2, 𝑅2, #1          // R2 ← R2 + 1
+2. 𝐿𝐷 𝑅4, 0(𝑅3)            // R4 ← M[0+R3]
+3. 𝐿𝐷 𝑅5, 4(𝑅3)             // R5 ← M[4+R3]
+4. 𝐴𝐷𝐷 𝑅6, 𝑅4, 𝑅5       // R6 ← R4 + R5
+5. 𝑀𝑈𝐿 𝑅4, 𝑅6, 𝑅7        // R4 ← R6 * R7
+6. 𝑆𝑈𝐵𝐼 𝑅3, 𝑅3, #8   //   R3 ← R3 - 8 
+7. 𝐵𝑁𝐸𝑍 𝑅2, 𝑙𝑜𝑜𝑝     // Jump to “loop” if R2 is Not Zero.
+8. 𝐴𝐷𝐷 𝑅11, 𝑅12, 𝑅13   // R11 ← R12 + R13</pre>
+<p>Identify all data dependencies (potential data hazards) in the given code snippet. Assume the loop takes exactly one iteration to complete. Specify if the data dependence is RAW, WAW or WAR.</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>Number of RAW dependencies $=4$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>Number of WAR dependencies $=3$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>Number of WAW dependencies $=2$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>Number of RAR dependencies $=4$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A, B</p><p><a href="https://gateoverflow.in/391627" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

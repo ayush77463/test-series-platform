@@ -1,0 +1,13 @@
+<div><div id="playerQText">Assume a hard drive that has a $6{,}000$ rpm rotational speed, a $3$ ms average seek time, and that overhead is negligible. Each disk track has $64$ sectors, and each sector holds $1$ KB of data. The drive can read or write data as fast as it rotates. You may assume that $1$ KB $= 1{,}000$ bytes and $1$ MB $= 1{,}000$ KB and $1$ GB $= 1{,}000$ MB. Compute the time (in sec) to read a $1$ GB file if the file is randomly spread across disk sectors. (Answer should be rounded off to $2$ decimal places)</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 1)</small></h4><a name="535806"></a><div itemprop="text">To move across a whole track. Total time required = 60000 / (given RPM speed) =&gt; 60000/6000 =&gt; 10msec<br/>
+<br/>
+now  givem that 1 sector holds 1KB data<br/>
+<br/>
+So to store 1GB =&gt; 1GB/1KB =&gt; 10⁶ sectors are required!!<br/>
+<br/>
+since data is spread across the disk (random)<br/>
+<br/>
+Hence, total time = No. of sectors * (avg. seek time + avg. rotational time + transfer time)<br/>
+<br/>
+                           = 10⁶ *( 3 + 10/2 + 10/64) ms<br/>
+<br/>
+                           = 10⁶ *(64*3+10*32+10)/64 =&gt; 10⁶ * 522 /64 ms =&gt; 8156250 ms =&gt; 8156.25 sec</div></section><section><h4>Source solution 2 <small>(score: 0)</small></h4><a name="536129"></a><div itemprop="text"><p> </p><p data-path-to-node="0,0,1,0,0">Time for 1 full rotation = $\frac{60,000 \text{ ms}}{6,000 \text{ rpm}} = 10 \text{ ms}$</p><p data-path-to-node="0,0,1,1,0">Average rotational delay = $\frac{10 \text{ ms}}{2} = 5 \text{ ms}$</p><p data-path-to-node="0,0,1,2,0">Transfer time for 1 single sector = $\frac{10 \text{ ms}}{64 \text{ sectors}} = 0.15625 \text{ ms}$</p><p>$$\text{Time per Sector} = \text{Average Seek Time} + \text{Average Rotational Delay} + \text{Transfer Time}$$</p><p>$$\text{Time per Sector} = 3 \text{ ms} + 5 \text{ ms} + 0.15625 \text{ ms} = 8.15625 \text{ ms}$$</p><p>$$\text{Total Time (ms)} = 1,000,000 \text{ sectors} \times 8.15625 \text{ ms/sector} = 8,156,250 \text{ ms}$$</p><p>which is 8156.25 sec</p><p> </p></div></section></div><p><a href="https://gateoverflow.in/534964" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

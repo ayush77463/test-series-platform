@@ -1,0 +1,27 @@
+<div><div id="playerQText"><p>Suppose that $S$ and $T$ are sets. Which of the following first-order logic statements are translations of the statement " $S$ is not a subset of $T$ ?" Check all that apply.</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\forall x .(x \in S \rightarrow x \notin T)$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\forall x .(x \in S \wedge x \notin T)$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$\exists x .(x \in S \rightarrow x \notin T)$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\exists x .(x \in S \wedge x \notin T)$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Selected solution <small>(score: 19)</small></h4><a name="403636"></a><div itemprop="text"><p><strong>Detailed Video Solution:</strong> <a href="https://www.youtube.com/watch?v=ZmfaSa1TKm4&amp;t=600s" rel="nofollow" target="_blank">Detailed Video Explanation with Complete Analysis</a> (with Complete Analysis) </p><ul><li>If we do it directly by intuition, then if S is not a subset of T then there is definitely some element in S which is not in T </li></ul><p>            $\textup{}\therefore \exists x (x \in S \wedge x \notin T)$</p><ul><li>It can also be done by writing FOL expression for ‘S is a subset of T’ and then negating it : </li></ul><p>            $\sim \forall x(x \in S\rightarrow x\in T) \\ = \exists x\sim(x\in S\rightarrow x\in T) \\ = \exists x(x\in S\wedge x\notin T) \\ = \exists x(x \in S-T) \\$</p><ul><li>All this is equivalent to : $S - T\neq \phi$</li></ul><p><strong>Detailed Video Solution:</strong> <a href="https://www.youtube.com/watch?v=ZmfaSa1TKm4&amp;t=600s" rel="nofollow" target="_blank">Detailed Video Explanation with Complete Analysis</a> (with Complete Analysis) </p></div></section><section><h4>Source solution 2 <small>(score: 1)</small></h4><a name="498320"></a><div itemprop="text"><p>Now we know to S not belong T for that condition <br/><br/><strong>There must be atleast 1 element in S which is not present in T</strong><br/><br/>Still by taking simple example you can get counter for wrong options !!!<br/><br/><em>Upvote If You found this helpful !!</em><br/><br/><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=8685985117511468991"/><br/><br/>Here A and B are false even though S is not subset of T <br/><br/>Now C is True for S = {1 , 2} and T = {1 , 2 , 3}<br/> </p><p>In C option,  <strong>S is subset of T</strong> <strong>still it is giving <em>True</em></strong> for Statement "<strong> S is not subset of T </strong>"</p></div></section><section><h4>Source solution 3 <small>(score: 0)</small></h4><a name="484220"></a><div itemprop="text">Lets carefully go throught each option<br/>
+<br/>
+A) ∀x.(x∈S→x∉T):<br/>
+<br/>
+This option says that for all x if x belongs to S then x should not belong to T . To counter this lets take one example let S={1,2,3,4} and T={1,2,5,6,7}. We can see that clearly S is not a subset of T but according to the option we will get the answer of FOL translation as false as it will be false for both elements 1 and 2 that belong to both S and T. So this is not the answer.<br/>
+<br/>
+ <br/>
+<br/>
+B) ∀𝑥.(𝑥∈𝑆∧𝑥∉𝑇):<br/>
+<br/>
+This option says that for all x , x belongs to S and x doesnot belong to T. Again we can take previous example and see that S is not a subset of T then too the FOL gives false.<br/>
+<br/>
+C) ∃x.(x∈S→x∉T):<br/>
+<br/>
+This option says that there exist an x such that x doesnot belong to S OR x doesnot beloing to T (p----&gt;q= ~p V q logic). Now consider an example S={1,2,3} and T={1,2,3,4}. The FOL translation will give True as 4 doesnot belong to S so overall answer will be True . But you can clearly see that S is a subset of T so this optio gets eliminated.<br/>
+<br/>
+D)∃x.(x∈S∧x∉T):<br/>
+<br/>
+Overall correct translation.<br/>
+<br/>
+Answer- D)</div></section><section><h4>Source solution 4 <small>(score: 0)</small></h4><a name="498158"></a><div itemprop="text">I think this is a good way to understand this.<br/>
+<br/>
+S $ \subseteq T $ means for every x if x belong to S then it belongs to T which is equivalent to for every x, x does not belong to S or x belong to T<br/>
+<br/>
+$S \not\subseteq T $ means : negation of (for every x if x belong to S then it belongs to T) which is equivalent to "not(for every x, x does not belong to S or x belong to T)"<br/>
+<br/>
+=&gt; there exist x such that x belong to S and x doesnot belong to T</div></section></div><p><a href="https://gateoverflow.in/403071" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

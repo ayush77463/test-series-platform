@@ -1,0 +1,13 @@
+<div><div id="playerQText"><p>Following table has two attributes Employee_id and Manager_id, where Employee_id is a primary key and manager_id is a foreign key referencing Employee_id with on-delete cascade:</p><p>$$\begin{array}{|c|c|} \hline \text{Employee_id} &amp; \text{Manager_id} \\ \hline 20 &amp; 40 \\ \hline 25 &amp; 40 \\ \hline 30 &amp; 35 \\ \hline 35 &amp; 20 \\ \hline 40 &amp; 45 \\ \hline 45 &amp; 25 \\ \hline \end{array}$$</p><p>On deleting the table $(20,40)$, the set of other tuples that must be deleted to maintain the referential integrity of table is</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$(30, 35)$ only</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$(30, 35)$ and $(35, 20)$ only</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$(35, 20)$ only</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$(40, 45)$ and $(25, 40)$ only</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Selected solution <small>(score: 3)</small></h4><a name="430107"></a><div itemprop="text">Given, Manager_id refers Employee_id and (20, 40) deleted.<br/>
+<br/>
+Since Employee_id = 20 deleted, all records with Manager_id = 20 must be deleted.<br/>
+<br/>
+So, (35, 20)  must be deleted.<br/>
+<br/>
+Since Employee_id = 35 deleted, all records with Manager_id = 35 must be deleted.<br/>
+<br/>
+So, (30, 35)  must be deleted.<br/>
+<br/>
+And no Manager_id equals 30, so stop.<br/>
+<br/>
+ANSWER  : B</div></section></div><p><a href="https://gateoverflow.in/414599" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

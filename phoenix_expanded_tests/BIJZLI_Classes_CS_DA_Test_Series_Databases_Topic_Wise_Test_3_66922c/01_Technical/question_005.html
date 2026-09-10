@@ -1,0 +1,19 @@
+<div><div id="playerQText"><p>Consider the following schema:</p><p>$$\begin{array} {l} \text{Sailors}(\; \underline{\textit{sid: } \textsf{integer}}, \textit{ sname: } \textsf{string}, \textit{ rating: } \textsf{integer}, \textit{ age: } \text{real}) \\ \text{Boats}(\; \underline{\textit{bid: } \textsf{integer}}, \textit{ bname: } \textsf{string}, \textit{ color: } \textsf{string)} \\ \text{Reserves}(\;\underline{\textit{sid: } \textsf{integer}, \textit{ bid: } \textsf{integer}, \textit{ day: } \textsf{date}}\;)\end{array} $$<br/>The primary key fields are underlined, and the domain of each field is listed after the field name. Assume there are no NULL values in any column of any relation.</p><p>Consider the following query :</p><pre class="prettyprint linenums lang-sql" data-pbcklang="sql" data-pbcktabsize="4">SELECT S.sname
+FROM Sailors S, Reserves R, Boats B
+WHERE S.sid = R.sid AND R.bid = B.bid
+    AND (B.color = ‘blue’ AND B.color = ‘white’)
+</pre><p>What is the output of the above query?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>The names of sailors who have reserved a blue or a white boat.</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>The names of sailors who have reserved a blue AND a white boat.</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>The names of sailors who have reserved neither a blue nor a white boat.</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>Empty set.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> D</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 22)</small></h4><a name="384743"></a><div itemprop="text">The given query retrieves the names of sailors who have reserved a boat that is both blue and white. The integrity constraint that bid is a key for Boats tells us that the same boat cannot have two colors, and so this query will always return an empty answer set.</div></section><section><h4>Source solution 2 <small>(score: 7)</small></h4><a name="443148"></a><div itemprop="text">break down the query:<br/>
+<br/>
+The query is selecting the names of sailors (S.sname) from the Sailors table (S), the Reserves table (R), and the Boats table (B).<br/>
+<br/>
+The conditions in the where  clause are:<br/>
+<br/>
+1. S.sid = R.sid: This matches the sailor's ID with the reservation's sailor ID.<br/>
+2. R.bid = B.bid: This matches the reservation's boat ID with the boat's ID.<br/>
+3. (B.color = 'blue' AND B.color = 'white'): This is where the problem lies. This condition is trying to match boats that are both blue and white at the same time. However, a boat can only have one color, so this condition is impossible to satisfy.<br/>
+<br/>
+Since the third condition is impossible to satisfy, the entire query will return an empty set. This is because the query is looking for sailors who have reserved boats that meet an impossible condition.<br/>
+<br/>
+There4, the correct answer is: d .Empty set<br/>
+<br/>
+---&gt;In other words, the query will not return any names of sailors, because there are no boats that meet the impossible condition of being both blue and white at the same time.</div></section></div><p><a href="https://gateoverflow.in/384742" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

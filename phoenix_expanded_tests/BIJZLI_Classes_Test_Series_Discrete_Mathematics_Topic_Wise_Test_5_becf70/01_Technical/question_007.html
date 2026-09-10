@@ -1,0 +1,41 @@
+<div><div id="playerQText">Let $\text{G}$ be a graph on $10$ vertices. We delete one vertex from $\text{G}.$ Since we have $10$ vertices, hence we get $10$ different subgraphs depending on which vertex we have deleted.<br/>
+<br/>
+Suppose that the number of edges in the vertex-deleted subgraphs of graph $\text{G}$ are $$12, 12, 12, 12, 11, 11, 11, 11, 10, 10.$$<br/>
+How many edges are there in $\text{G}?$</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 42)</small></h4><a name="375267"></a><div itemprop="text"><p><a href="https://www.youtube.com/watch?v=gTz15iPSXus&amp;t=1511s" rel="nofollow" target="_blank">Find the Detailed Video Solution here (Click Here)</a></p><p>$\textbf{Method 1 :}$<br/><br/>Let the vertices be $v_{1}, v_{2}, \dots , v_{10}.$<br/><br/>Let number of edges in $\text{G = E}$<br/><br/>After removing $v_1,$ we get $12$ edges, so, number of edges in $\text{G}  = $E$ = 12 + \deg(v_1)$<br/><br/>Same goes for $v_2,v_3,v_4.$<br/><br/>Similarly we have,<br/><br/>After removing $v_5,$ we get $11$ edges, so, number of edges in $\text{G} = $E$ = 11 + \deg(v_5)$<br/><br/>Same goes for $v_6,v_7,v_8$<br/><br/>Similarly we have,<br/><br/>After removing $v_9,$ we get $10$ edges, so, number of edges in $\text{G} = $E$ = 10 + \deg(v_9)$<br/><br/>Same goes for $v_{10}.$<br/><br/>So, adding all these,<br/><br/>$10 \ast \text{E} = 112 +$ Total degree of $\text{G}$<br/><br/>$\Rightarrow 10 \ast \text{E} = 112 + 2\text{E}$<br/><br/>$\Rightarrow 8 \text{E} = 112$<br/><br/>$\Rightarrow \boxed{\text{E} = 14}$<br/><br/>$\textbf{Method 2 :}$<br/><br/>Let the total degree (summation of degrees of all vertices ) of $\text{G}$ be $\text{S}.$<br/><br/>Let the vertices be $v_1, v_2, \dots, v_{10}.$<br/><br/>When we delete $v_1$ from $\text{G},$ we get a subgraph $\text{A1}$ which has $12$ edges, so,<br/><br/>$\text{S} = 2 \ast \deg(v_1) +$ total degree of $\text{A1}$<br/><br/>$\Rightarrow \text{S}= 2 \ast \deg(v_1) + 24$<br/><br/>When we delete $v_2$ from $\text{G},$ we get a subgraph $\text{A2}$ which has $12$ edges, so,<br/><br/>$\text{S} = 2 \ast \deg(v_2) +$ total degree of $\text{A2}$<br/><br/>$\Rightarrow \text{S}= 2 \ast \deg(v_2) + 24$<br/><br/>So, $\deg(v_1) = \deg(v_2) = \deg(v_3) = \deg(v_4)$<br/><br/>Similarly,<br/><br/>When we delete $v_5$ from $\text{G},$ we get a subgraph $\text{A5}$ which has $11$ edges, so,<br/><br/>$\text{S} = 2 \ast \deg(v_5) +$ total degree of $\text{A5}$<br/><br/>$\Rightarrow \text{S}= 2 \ast \deg(v_5) + 22$<br/><br/>$\Rightarrow \deg(v_5) = \deg(v_1) + 1$<br/><br/>Similarly, $\deg(v_9) = \deg(10) = \deg(v_1) + 2$<br/><br/>So, $\text{S} = 10 \ast \deg(v_1) +  8 =  2 \ast \deg(v_1) + 24<br/>\deg(v_1) = 2$<br/><br/>So, the degree sequence is $2, 2, 2, 2, 3, 3, 3, 3, 4, 4.$<br/><br/>So, number of edges in $\text{G} = 14.$</p><p><a href="https://www.youtube.com/watch?v=gTz15iPSXus&amp;t=1511s" rel="nofollow" target="_blank">Find the Detailed Video Solution here (Click Here)</a></p><hr/><p><strong>Graph Theory - Complete Compact Course &amp; GATE PYQs Playlist:</strong> <a href="https://youtube.com/playlist?list=PLIPZ2_p3RNHjc-4op-pdzurJHffENy41S&amp;si=gCXYtbfBVadMhamq " rel="nofollow" target="_blank">https://youtube.com/playlist?list=PLIPZ2_p3RNHjc-4op-pdzurJHffENy41S&amp;si=gCXYtbfBVadMhamq </a></p></div></section><section><h4>Source solution 2 <small>(score: 10)</small></h4><a name="411524"></a><div itemprop="text"><p>$Answer : 14$</p>
+<p>Let’s say graph has “$e$” no. of edges.</p>
+<p>Imagine you have $10$ of such graphs. Then total no. of edges in those $10$ graphs would be $10e$.</p>
+<p>Now, given that the number of edges in the vertex-deleted subgraphs of graph G are </p>
+<p>$$12, 12, 12, 12, 11, 11, 11, 11, 10, 10$$</p>
+<p>We observed that</p>
+<p>$12+12+12+12+11+11+11+11+10+10=10e$ – <strong>something</strong></p>
+<p>Here this $something$ is $2e$ why ? because in above vertex-deletion sequence we are indirectly deleting all vertex once from all $10$ graphs, which will eat up all edges <strong>twice</strong>. </p>
+<p>On solving you will get </p>
+<p>$12+12+12+12+11+11+11+11+10+10=8e$</p>
+<p>$\therefore e = 14$</p></div></section><section><h4>Source solution 3 <small>(score: 6)</small></h4><a name="421890"></a><div itemprop="text"><p>We are deleting one vertex to get each subgraph.</p><p>See the given sequence of edges carefully. </p><p>Observe that deletion of 4 vertices led to 4 graphs containing same no of edges ($12,12,12,12$). This means that the degree of those vertex would have been same.</p><p>Similarly, deletion of another 4 vertices led to subgraphs having $11$ edges, which means these another 4 vertices would have been having same degree.</p><p>Same goes for another 2 vertices.</p><p>Thus by handshaking lemma,</p><p>$\sum \text{deg} $ = $2e$   </p><p>$4d_1+4d_2+2d_3 = 2e$     -   (i) [ $d_i$ represents degree of these vertices ]</p><p>Now, ask yourself, <em>why did the edges in subgraph reduce after deletion of vertex? </em>Because, upon deletion of a vertex we remove the associated edges too. </p><p>Thus, if number of edges reduced to $12$ from $e$ upon deletion of vertex of degree $d_1$, we can have $e - d_1 = 12$  because the deleted vertex carried $d_1$ </p><p>Or, $d_1 = e - 12$ </p><p>Similarly we can write this for $d_2, d_3$ and putting them in equation (i),</p><p>$4(e-12)+4(e-11)+2(e-10)=2e$</p><p>Thus, $e=14$</p></div></section><section><h4>Source solution 4 <small>(score: 0)</small></h4><a name="495975"></a><div itemprop="text">Let's take easy approach<br/>
+1. Think how many edges will be deleted if i delete one vertex from graph ....................?<br/>
+<br/>
+I hope you have come across the ans<br/>
+<br/>
+It is equal to degree of that vertex. Now everything is easy<br/>
+<br/>
+1st Vertex deleted ----&gt; then remaining edges are E-d1 = 12(12 Given in question and let E is total edges)<br/>
+<br/>
+If 2nd Vertex deleted ----&gt; then remaining edges are E - D2 = 12 <br/>
+<br/>
+...........so on upto 10 vertices<br/>
+<br/>
+now if add them <br/>
+<br/>
+10*E -(D1 + D2 + D3..........+D10) = 12 + 12 +..............10<br/>
+<br/>
+From handshaking theorem:<br/>
+<br/>
+sum of All degrees = 2E<br/>
+<br/>
+10E - 2E = 112<br/>
+<br/>
+8E =112<br/>
+<br/>
+E = 14<br/>
+Hope so , you find it easy.<br/>
+Good Luck</div></section><section><h4>Source solution 5 <small>(score: 0)</small></h4><a name="499012"></a><div itemprop="text"><p><strong>Now there is another way to solve this question...</strong><br/><br/>Let Total Summation Degree of Graph G without deleting vertex be D<br/><br/>now <br/> </p><p><strong>D - 2 * deg(Vi) = 2 * e </strong><br/> </p><p><em>so what we have done we are applying handshaking lemma on Graph after deleting Vi vertex so </em></p><p><em><strong>there summation of degree will be (total degree - twice of degree of Vi bcoz edges of Vi were contributing 2 times in degree summation )</strong></em><br/><br/>so make equations <br/><br/><strong>D - 2 * deg(Vi) = 2 * 12   ---&gt; [4 equations]</strong></p><p><strong>D - 2 * deg(Vi) = 2 * 11   ---&gt; [4 equations]</strong></p><p><strong>D - 2 * deg(Vi) = 2 * 10   ---&gt; [2 equations]</strong></p><p>Now <strong>add</strong> all equations <br/><br/>10 * D - 2 * (summation of all degress <strong>means D</strong>) =  2 * (112)<br/><br/>10D - 2D = 224<br/><br/><strong>D = 28 </strong><br/><br/>So now we got summation of all degress of graph G which is equal to 2E<br/><br/>so E = D/2<br/><br/><strong>E = 14</strong><br/><br/><em>Upvote If You Found this Helpful !!</em></p></div></section></div><p><a href="https://gateoverflow.in/375266" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

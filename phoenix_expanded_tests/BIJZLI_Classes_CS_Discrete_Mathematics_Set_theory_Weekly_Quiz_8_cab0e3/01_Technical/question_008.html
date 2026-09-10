@@ -1,0 +1,34 @@
+<div><div id="playerQText"><p>Which of the following is/are true?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>If $S$ is a set and $|S| = 103$, then $S$ is not the power set of any set (that is, there is no set $T$ where $S = \mathcal{P}(T))$.</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>If $S$ is a set and $|S| = 103$, then $S$ is a power set of some set (that is, there is some set $T$ where $S = \mathcal{P}(T))$.</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>If $S$ is a set and $|S| = 8$, then $S$ is a power set of some set (that is, there is some set $T$ where $S = \mathcal{P}(T))$.</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>If $S$ is a set and $|S| = 8$, then $S$ is not the power set of any set (that is, there is no set $T$ where $S = \mathcal{P}(T))$.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A, C</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 18)</small></h4><a name="424696"></a><div itemprop="text">Detailed Video Solution with timestamp : <a href="https://youtu.be/mOfUwNN2JP8?si=D9U1AnBcUd8-fuhj&amp;t=2594" rel="nofollow" target="_blank">https://youtu.be/mOfUwNN2JP8?si=D9U1AnBcUd8-fuhj&amp;t=2594</a><br/>
+<br/>
+For Option C:<br/>
+Counterexample: $S = \{1, 2, \dots, 8 \}$, here $S$ is Not a powerset of any set T.</div></section><section><h4>Source solution 2 <small>(score: 14)</small></h4><a name="424825"></a><div itemprop="text">Correct Answer- $A$<br/>
+<br/>
+The reasoning for $C$ not being a solution is this-<br/>
+<br/>
+We know that, if a set $A$ is Power set of some set $B$, then the cardinality of $A$ is given by $|A|=|P(B)|=2^{|B|}$.  (Think of it as $p\to q$)<br/>
+<br/>
+Can you conclude that the converse of the above conditional statement ($q\to p$) is true? Answer is NO. It may be true or may not be true. It cannot be determined with certainty.<br/>
+<br/>
+Hence, if you have a set with cardinality being equal to a power of $2$, say $2$ or $4$ or $8$, you cannot determine whether it's a power set or not.</div></section><section><h4>Source solution 3 <small>(score: 1)</small></h4><a name="433755"></a><div itemprop="text">(A) let s is a power set of some set A then no of element in power set of A i.e 2^no of elemnts in A.here  it is given as 103.<br/>
+<br/>
+so 2^no of elements in A=103.can you equate it to find no of elements in set A?No.no of elements in set A is always integer.So option A is incorrect.<br/>
+<br/>
+(B) similar reason for B.<br/>
+<br/>
+(C) let s is a power set of some set A then no of element in power set of A i.e 2^no of elemnts in A.here  it is given as 8.<br/>
+<br/>
+so 2^no of elements in A=8.By equating  it  no of elements in set A is found to be 3.yaa this is correct that no of elements in set A will be 3 but question says S can be any set of 8 elements.let s={1,0,9,8,2,3,4,5}.now can s be power set of any set ???NO coz power set should contain set..thats why c is wrong.<br/>
+<br/>
+(D) similarly s can be any set of 8 elements .let s={phi,{1},{2},{3},{1,2},{1,3},{2,3},{1,2,3}} now s is power set of set A={1,2,3}.so option D is wrong here.<br/>
+<br/>
+ <br/>
+<br/>
+option C is only correct</div></section><section><h4>Source solution 4 <small>(score: 1)</small></h4><a name="470344"></a><div itemprop="text"><p>concept used: cardinality of power set of A is 2^|A|<br/><br/>defination of power set -&gt; It is a set containing all subsets of A .<br/><br/>now , let take option C -&gt;<br/><br/> it is saying S is set and it's cardinality is 8 so i will take s = { 1,2,3 ...8} now further he is saying now this S will be power set of some set which is not possible.<br/>this option is wrong because they are talking any set with cardinality 8</p><p>credit <span class="pupi_dm_user_mention" data-pupi_dm_user_id="18261"><a class="pupi_dm_user_mention" href="https://gateoverflow.in/user/Deepak%20Poonia" rel="nofollow" target="_blank">@Deepak Poonia</a> ( understand defination rest question will give you answer) </span></p></div></section><section><h4>Source solution 5 <small>(score: 0)</small></h4><a name="487742"></a><div itemprop="text">Let P(s): s is a Set; Q(s,y): s is a Power-Set of y<br/>
+$$<br/>
+\forall s \; ( P(s) \;\to\; \exists y \; Q(s,y) )<br/>
+$$<br/>
+So we can interpret the question as:<br/>
+For all s, If S is a Set, then there exists some y such that s is a Power Set of y.<br/>
+Now we can make this statement False if there is a Set s which is not a Power-Set of any Set y.<br/>
+Take this Set S = {1,2,3,4,5,6,7,8} <br/>
+Now this Set cannot be a Power-Set. It doesn't contain 8 subsets. It contains 8 elements. Hence, Option C is False</div></section><section><h4>Source solution 6 <small>(score: 0)</small></h4><a name="528358"></a><div itemprop="text"><p>for confusion on option c:<br/>In the  question it has been written that "if set with cardinality 8, there exist some t for which s is a power set of " meaning</p><p>for all set of |s|=8, there exist T : P(T), that is every set of cardinality 8 i take as an examle, there must be another set whose power set is that example set, question is not asking whether there exist a set with cardinality 8 and is also a power set.<br/><br/>$\forall S, \exists T \left( |S|=8 \rightarrow \mathcal{P}(T)=S \right) \neq \exists T \left( |\mathcal{P}(T)|=8 \right)$<br/>first can be made false for the example set given in other coments  eg for {1,2,3,4,5,d,f,g,} there exist not T for which it is a power set of. am i right <a href="https://gateoverflow.in/user/Deepak%20Poonia" rel="nofollow" target="_blank">@Deepak Poonia</a> sir?</p></div></section></div><p><a href="https://gateoverflow.in/424695" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

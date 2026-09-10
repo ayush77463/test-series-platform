@@ -1,0 +1,14 @@
+<div><div id="playerQText"><p>Assume the following linked list insertion code, which inserts into a linked list of Node objects pointed to by shared global variable $\text{head}$.</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+int Insert(int key) {
+    Node *n = malloc(sizeof(Node));
+    n → key = key;
+    n → next = head;
+    head = n;
+    return 0;
+}
+</pre>
+<p>This code is executed by each of three threads exactly once, without adding any synchronization primitives (such as semaphore locks).<br/>
+Assuming $\textsf{malloc()}$ is thread-safe (i.e., can be called without worries of data races) and that $\textsf{malloc()}$ returns successfully.<br/>
+What are the possible sizes of linked list when these three threads are finished executing?<br/>
+Assumes list is empty at beginning.</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$0$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$1$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$2$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$3$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B, C, D</p><p><a href="https://gateoverflow.in/396736" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

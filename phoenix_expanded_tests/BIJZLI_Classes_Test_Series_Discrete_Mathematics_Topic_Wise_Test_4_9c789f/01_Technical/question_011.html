@@ -1,0 +1,15 @@
+<div><div id="playerQText"><p>Let $0 \leq \text{S(0)} \leq \text{T(0)},$ and suppose we have the recurrences</p><ul><li>$\text{S}(n + 1) = a\text{S}(n) + f(n)$</li><li>$\text{T}(n + 1) = b\text{T}(n) + g(n),$</li></ul><p>where $0 \leq a \leq b$ and $0 \leq f(n) \leq g(n)$ for all $n \in \mathbf{N}.$</p><p>Which of the following is/are necessarily true ?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\text{S}(n) \leq \text{T}(n)$ for all $n \in \mathbf{N}.$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\text{T}(n) \leq \text{S}(n)$ for all $n \in \mathbf{N}.$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\text{T}(n) &lt; \text{S}(n)$ for some $n \in \mathbf{N}.$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$0 \leq \text{S}(n) \leq \text{T}(n)$ for all $n \in \mathbf{N}.$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 12)</small></h4><a name="374927"></a><div itemprop="text">We can show that $0 \leq \text{S}(n) \leq \text{T}(n)$ by induction on $n.$<br/>
+<br/>
+The base case $n = 0$ is given.<br/>
+<br/>
+Now suppose $0 \leq \text{S}(n) \leq \text{T}(n);$ we will show the same holds for $n + 1.$<br/>
+<br/>
+First observe $\text{S}(n+1) = a\text{S}(n)+f(n) \geq 0$ as each variable on the right-hand side is non-negative. To show $\text{T}(n + 1) \geq \text{S}(n + 1),$ observe<br/>
+<br/>
+$\text{T}(n + 1) = bT(n) + g(n)$<br/>
+<br/>
+$\geq a\text{T}(n) + f(n)$<br/>
+<br/>
+$\geq a\text{S}(n) + f(n)$<br/>
+<br/>
+$= \text{S}(n + 1).$</div></section></div><p><a href="https://gateoverflow.in/374926" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

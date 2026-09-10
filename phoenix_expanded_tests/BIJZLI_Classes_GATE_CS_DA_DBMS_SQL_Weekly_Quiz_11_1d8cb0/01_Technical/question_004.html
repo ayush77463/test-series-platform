@@ -1,0 +1,9 @@
+<div><div id="playerQText"><p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=5337957946698737329"/><br/>Determine the result of:</p><pre class="prettyprint linenums lang-sql" data-pbcklang="sql" data-pbcktabsize="4">SELECT COUNT(*), COUNT(Runs)
+FROM Scores
+WHERE Team = 'Carp'</pre><p>Which of the following is in the result:</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$(1,0)$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$(2,0)$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$(2,\text{NULL})$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$(0,0)$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Selected solution <small>(score: 0)</small></h4><a name="522415"></a><div itemprop="text">Answer is option $\boxed B$<br/>
+<br/>
+Count(*) will always retunrs the number of tuples irrespective of value in it . <br/>
+<br/>
+Count(Runs) will return $0$ on NULL.<br/>
+<br/>
+Hence the query will return $(2,NULL)$</div></section><section><h4>Source solution 2 <small>(score: 6)</small></h4><a name="430980"></a><div itemprop="text"><p><strong>Detailed Video Solution:</strong> <a href="https://www.youtube.com/watch?v=5O9Hk46boGI&amp;t=5468s" rel="nofollow" target="_blank">Detailed Video Explanation with Complete Analysis (Click HERE)</a></p></div></section></div><p><a href="https://gateoverflow.in/430979" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

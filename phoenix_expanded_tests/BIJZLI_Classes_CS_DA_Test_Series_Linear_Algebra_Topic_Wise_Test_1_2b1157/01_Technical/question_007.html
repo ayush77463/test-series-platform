@@ -1,0 +1,23 @@
+<div><div id="playerQText"><p>Which of the following statements are true?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>Let $A$ be a $n \times m$ matrix with $n &lt; m$. Then there is a nonzero solution $y$ with $Ay = 0$ only if $A$ has full row rank.</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>Let $A$ be a $n \times m$ matrix with $n&gt;m$. There is a nonzero solution $y$ with $A y=0$.</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>The rank of a matrix is equal to the maximum number of linearly independent rows in the matrix.</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>Let $A$ be an $n \times n$ matrix. Suppose $A=B C$, where $B$ has size $n \times r$ and $C$ has size $r \times n$. The rank of $A$ is less than or equal to $r$.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 36)</small></h4><a name="426568"></a><div itemprop="text">A) Let $A$ be a $n \times m$ matrix with $n&lt;m$. Then there is a nonzero solution $y$ with $A y=0$ only if $A$ has full row rank.<br/>
+<br/>
+This statement is false. When $n&lt;m$, the system $A y=0$ always has a nonzero solution regardless of the row rank of $A$. This follows from the dimension theorem: if $A$ is $n \times m$ with $n&lt;m$, then the null space of $A$ has dimension at least $m-n&gt;0$, meaning there must exist nonzero vectors $y$ such that $A y=0$.<br/>
+<br/>
+B) Let $A$ be a $n \times m$ matrix with $n&gt;m$. There is a nonzero solution $y$ with $A y=0$.<br/>
+<br/>
+This statement is false. When $n&gt;m$, the system $A y=0$ may or may not have a nonzero solution depending on the rank of $A$. If $A$ has full column rank (rank $=m$ ), then the null space has dimension $m-m=0$, meaning the only solution is $y=0$.<br/>
+<br/>
+C) The rank of a matrix is equal to the maximum number of linearly independent rows in the matrix.<br/>
+<br/>
+This statement is true. The rank of a matrix is defined as the dimension of the row space (or column space), which is precisely the maximum number of linearly independent rows in the matrix.<br/>
+<br/>
+D) Let $A$ be an $n \times n$ matrix. Suppose $A=B C$, where $B$ has size $n \times r$ and $C$ has size $r \times$ $n$. The rank of $A$ is less than or equal to $r$.<br/>
+<br/>
+This statement is true. When $A=B C$, the rank of $A$ is constrained by the ranks of $B$ and $C$. Specifically, $\operatorname{rank}(A) \leq \min (\operatorname{rank}(B), \operatorname{rank}(C))$. Since $B$ has size $n \times r$ and $C$ has size $r \times n$, their ranks are at most $r$. Therefore, $\operatorname{rank}(A) \leq r$.<br/>
+<br/>
+Therefore, statements $\mathbf{C}$ and $\mathbf{D}$ are true.</div></section><section><h4>Source solution 2 <small>(score: 15)</small></h4><a name="425237"></a><div itemprop="text">(a) is wrong: If $A$ is all zeroes, then $A y=0$ for any vector $y$, and $A$ is clearly not full rank. -<br/>
+<br/>
+(b) is wrong: Let the first $m$ rows of $A$ be identical to the $m \times m$ identity matrix, and let the remaining rows be all zero. Then there is no such nonzero solution $y$.<br/>
+<br/>
+(c) is correct.<br/>
+<br/>
+(d) is correct: The rank of $\mathrm{A}$ is the least such $\mathrm{r}$.</div></section></div><p><a href="https://gateoverflow.in/425236" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

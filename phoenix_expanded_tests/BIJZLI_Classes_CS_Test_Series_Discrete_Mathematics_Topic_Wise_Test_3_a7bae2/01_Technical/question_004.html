@@ -1,0 +1,184 @@
+<div><div id="playerQText">What is the smallest positive integer $n$ such that there is a group of order $n$ which is not abelian?</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> 6</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 18)</small></h4><a name="376311"></a><div itemprop="text"><p>Okay let proceed with the answer, please note the following points:</p>
+<ol style="list-style-type:decimal" type="1">
+<li>There is only one non isomorphic group of order 1 i.e ({e}, *) and this is Cyclic.
+	<table border="1" cellpadding="1" style="width:63px; border-spacing: 1px;">
+<tbody>
+<tr>
+<td style="width:21px">*</td>
+<td style="width:27px">e</td>
+</tr>
+<tr>
+<td style="width:21px">e</td>
+<td style="width:27px">e</td>
+</tr>
+</tbody>
+</table>
+	 </li>
+<li>For a prime number p, every group of order p is cyclic. So group with order 2, 3, 5 are cyclic.<br/>
+	 </li>
+<li>For Order 4, only 2 non isomorphic groups are there which are: <br/>
+<br/>
+	Template 1:
+	<table border="1" cellpadding="1" style="width:155px; border-spacing: 1px;">
+<tbody>
+<tr>
+<td style="width:24px">*</td>
+<td style="width:26px">e</td>
+<td style="width:26px">a</td>
+<td style="width:23px">b</td>
+<td style="width:26px">c</td>
+</tr>
+<tr>
+<td style="height:11px; width:24px">e</td>
+<td style="height:11px; width:26px">e</td>
+<td style="height:11px; width:26px">a</td>
+<td style="height:11px; width:23px">b</td>
+<td style="height:11px; width:26px">c</td>
+</tr>
+<tr>
+<td style="width:24px">a</td>
+<td style="width:26px">a</td>
+<td style="width:26px">e</td>
+<td style="width:23px">c</td>
+<td style="width:26px">b</td>
+</tr>
+<tr>
+<td style="width:24px">b</td>
+<td style="width:26px">b</td>
+<td style="width:26px">c</td>
+<td style="width:23px">e</td>
+<td style="width:26px">a</td>
+</tr>
+<tr>
+<td style="width:24px">c</td>
+<td style="width:26px">c</td>
+<td style="width:26px">b</td>
+<td style="width:23px">a</td>
+<td style="width:26px">e</td>
+</tr>
+</tbody>
+</table>
+<br/>
+	Template 2:
+	<table border="1" cellpadding="1" style="width:155px; border-spacing: 1px;">
+<tbody>
+<tr>
+<td style="width:24px">*</td>
+<td style="width:26px">e</td>
+<td style="width:26px">a</td>
+<td style="width:23px">b</td>
+<td style="width:26px">c</td>
+</tr>
+<tr>
+<td style="height:11px; width:24px">e</td>
+<td style="height:11px; width:26px">e</td>
+<td style="height:11px; width:26px">a</td>
+<td style="height:11px; width:23px">b</td>
+<td style="height:11px; width:26px">c</td>
+</tr>
+<tr>
+<td style="width:24px">a</td>
+<td style="width:26px">a</td>
+<td style="width:26px">e</td>
+<td style="width:23px">c</td>
+<td style="width:26px">b</td>
+</tr>
+<tr>
+<td style="width:24px">b</td>
+<td style="width:26px">b</td>
+<td style="width:26px">c</td>
+<td style="width:23px">a</td>
+<td style="width:26px">e</td>
+</tr>
+<tr>
+<td style="width:24px">c</td>
+<td style="width:26px">c</td>
+<td style="width:26px">b</td>
+<td style="width:23px">e</td>
+<td style="width:26px">a</td>
+</tr>
+</tbody>
+</table>
+<br/>
+	As you can see both are Abelian.<br/>
+<br/>
+	OR<br/>
+	 </li>
+<li>Groups of order $p^{2}$, where p is prime, are necessarily Abelian. That rules out 4 as possible order of non-Abelian groups.<br/>
+	 </li>
+<li>There are two groups of order 6. One of these is cyclic. The other is the symmetric group on 3 symbols, S3. This group is non-Abelian.<br/>
+<br/>
+	Example:<br/>
+	 
+	<table border="1" style="width:360px">
+<tbody>
+<tr>
+<th>Element</th>
+<th style="width: 49px;">123</th>
+<th style="width: 41px;">213</th>
+<th style="width: 42px;">132</th>
+<th style="width: 43px;">321</th>
+<th style="width: 39px;">231</th>
+<th style="width: 45px;">312</th>
+</tr>
+<tr>
+<td><strong>123</strong></td>
+<td style="width:49px">123</td>
+<td style="width:41px">213</td>
+<td style="width:42px">132</td>
+<td style="width:43px">321</td>
+<td style="width:39px">231</td>
+<td style="width:45px">312</td>
+</tr>
+<tr>
+<td><strong>213</strong></td>
+<td style="width:49px">213</td>
+<td style="width:41px">123</td>
+<td style="width:42px">231</td>
+<td style="width:43px">312</td>
+<td style="width:39px">132</td>
+<td style="width:45px">321</td>
+</tr>
+<tr>
+<td><strong>132</strong></td>
+<td style="width:49px">132</td>
+<td style="width:41px">312</td>
+<td style="width:42px">123</td>
+<td style="width:43px">231</td>
+<td style="width:39px">321</td>
+<td style="width:45px">213</td>
+</tr>
+<tr>
+<td><strong>321</strong></td>
+<td style="width:49px">321</td>
+<td style="width:41px">231</td>
+<td style="width:42px">312</td>
+<td style="width:43px">123</td>
+<td style="width:39px">213</td>
+<td style="width:45px">132</td>
+</tr>
+<tr>
+<td><strong>231</strong></td>
+<td style="width:49px">231</td>
+<td style="width:41px">321</td>
+<td style="width:42px">213</td>
+<td style="width:43px">132</td>
+<td style="width:39px">312</td>
+<td style="width:45px">123</td>
+</tr>
+<tr>
+<td><strong>312</strong></td>
+<td style="width:49px">312</td>
+<td style="width:41px">132</td>
+<td style="width:42px">321</td>
+<td style="width:43px">213</td>
+<td style="width:39px">123</td>
+<td style="width:45px">231</td>
+</tr>
+</tbody>
+</table>
+<br/>
+	Reference: <a href="https://groupprops.subwiki.org/wiki/Symmetric_group:S3" rel="nofollow" target="_blank">https://groupprops.subwiki.org/wiki/Symmetric_group:S3</a><br/>
+<br/>
+<strong>So, Answer is 6.</strong></li>
+</ol></div></section><section><h4>Source solution 2 <small>(score: 13)</small></h4><a name="374610"></a><div itemprop="text"><p><strong>Groups of Small Orders:</strong> <a href="https://www.youtube.com/live/Zb4OWjHL3yU?t=231&amp;feature=shared" rel="nofollow" target="_blank">https://www.youtube.com/live/Zb4OWjHL3yU?t=231&amp;feature=shared</a></p><p><strong>Some Important Points about Abelian Groups:</strong> <a href="https://www.youtube.com/live/Zb4OWjHL3yU?t=2180&amp;feature=shared" rel="nofollow" target="_blank">https://www.youtube.com/live/Zb4OWjHL3yU?t=2180&amp;feature=shared</a></p><p>The smallest non-abelian group has order $6.$<br/><br/>$\textbf{(Lagrange’s theorem) :}$  Let $\text{G}$ be a finite group and $\text{H} \subset  \text{G}$ a subgroup of $\text{G}.$ Then $|\text{H}|$ divides $|\text{G}|.$<br/><br/>We know that If $\text{G}$ is a finite group with $|\text{G}|$ prime, then $\text{G}$ is cyclic.<br/><br/>$\textbf{Proof :}$ Let $p = |\text{G}|.$ Since $p \geq 2,$ there is an element $g \in \text{G}$ with $g \neq e.$ Consider the subgroup $\langle g \rangle \subset G$ generated by $g.$ We have $| \langle g \rangle | \geq 2$ since both $e, g  \in \langle g \rangle.$ So by Lagrange’s theorem $| \langle g \rangle | = p.$ Thus $\langle g \rangle = \text{G},$ and so, by definition, $\text{G}$ is cyclic as claimed.<br/><br/>Every cyclic group is abelian.<br/><br/>$\text{Classification of Groups of Order}\; n \leq 5 :$</p><ul><li>$n=1:$ The trivial group $\langle e \rangle$ is the only group with $1$ element.</li><li>$n=2,3,5 :$ These orders are prime, so Lagrange implies that any such group is cyclic.</li><li>$n=4 :$ There are only two groups of order $4,$ both are abelian.</li></ul><p><strong>Groups of Small Orders:</strong> <a href="https://www.youtube.com/live/Zb4OWjHL3yU?t=231&amp;feature=shared" rel="nofollow" target="_blank">https://www.youtube.com/live/Zb4OWjHL3yU?t=231&amp;feature=shared</a></p><p><strong>Some Important Points about Abelian Groups:</strong> <a href="https://www.youtube.com/live/Zb4OWjHL3yU?t=2180&amp;feature=shared" rel="nofollow" target="_blank">https://www.youtube.com/live/Zb4OWjHL3yU?t=2180&amp;feature=shared</a></p></div></section></div><p><a href="https://gateoverflow.in/374609" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

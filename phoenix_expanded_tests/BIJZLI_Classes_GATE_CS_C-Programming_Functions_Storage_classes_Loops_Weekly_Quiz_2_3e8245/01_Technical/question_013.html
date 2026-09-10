@@ -1,0 +1,54 @@
+<div><div id="playerQText"><p>Let the variables $x,y,$ and $z$, be of type int and assigned some values. The variable $b1$ is initialized as follows:</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">int b1 = (x &gt; z) &amp;&amp; (y &gt;= z);</pre><p>Variables b2, b3, b4, and b5 are initialized below.</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">int b2 = (x &lt;= z) || (y &lt; z) 
+int b3 = !((x &lt; z) || (y &lt;= z)) 
+int b4 = !((x &lt; z) &amp;&amp; (y &gt;= z)) 
+int b5 = ((x &gt; z) &amp;&amp; (y &gt; z)) || ((x &gt; z) &amp;&amp; (y == z))
+
+</pre><p>Variables $b2, b3, b4$, and $b5$ ALWAYS, SOMETIMES, or NEVER takes the same value as $b1$.<br/>Which of the variable(s) SOMETIMES takes the same value as $b1$?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$b2$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$b3$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$b4$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$b5$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B, C</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Selected solution <small>(score: 39)</small></h4><a name="404546"></a><div itemprop="text"><p>Let $P(a,b)$ be the predicate $a &gt; b$ and $Q(a,b)$ be the predicate $a \ge b$.</p><p>$\neg P(a,b)$ is $a \le b$ and $\neg Q(a,b)$ is $a &lt; b$.</p><p>We can rewrite $b1$, $b2$,…, $b5$ in terms of these predicates using propositional logic symbols.</p><p>The question asks whether $b1 \Leftrightarrow bi$ is <em>Valid, Contingency or a Contradiction</em>.</p><p>$b1 \equiv P(x,z) \land Q(y, z)$</p><p>$b2 \equiv \neg P(x,z) \lor \neg Q(y,z) \equiv \neg b1$.</p><p>$b1 \Leftrightarrow b2$ is a <em>Contradiction</em>.</p><p>So, $b2$ <strong>NEVER</strong> takes the same value as $b1$.</p><hr/><p>$b3 \equiv \neg(\neg Q(x,z) \lor \neg P(y,z)) \equiv P(y,z) \land Q(x,z)$</p><p>Clearly this is not the same expression as $b1$ but it sometimes takes the same value as $b1$ (eg. when $x = y$). </p><p>$b1 \Leftrightarrow b3$ is a <em>Contingency</em>.</p><p>So, $b3$ <strong>SOMETIMES</strong> takes the same value as $b1$.</p><hr/><p>$b4 \equiv \neg(\neg Q(x,z) \land Q(y,z)) \equiv Q(x,z) \lor \neg Q(y,z)$</p><p>If $x &gt; z$ and $y &gt;= z$ then $b1$ and $b4$ both are true.<br/>If $x=z$ then $b4$ is true but $b1$ is false.</p><p>$b1 \Leftrightarrow b4$ is a <em>Contingency</em>. </p><p>So, $b4$ <strong>SOMETIMES</strong> takes the same value as $b1$.</p><hr/><p>$<br/>\begin{align*}<br/>b5 &amp;\equiv [P(x,z) \land P(y,z)] \lor [P(x,z) \land (\ Q(y,z) \land \neg P(y,z)\ )] \\<br/>&amp;\equiv P(x,z) \land[P(y,z) \lor (\ Q(y,z) \land \neg P(y,z)\ )]  &amp;\text{[Distributive property]} \\<br/>&amp;\equiv P(x,z) \land [\ \underbrace{\underbrace{P(y,z)}_{\Large y\ &gt;\ z} \lor \underbrace{Q(y,z)}_{\Large y\ \ge\ z}}_{\Large y\ \ge\ z \ =\ Q(y,\ z)}\ ]  &amp;[\because A \lor (\neg A \land B) \equiv A \lor  B] \\<br/>b5 &amp;\equiv P(x,z) \land Q(y,z) \equiv b1 \\<br/>\end{align*}<br/>$</p><p>$b1 \Leftrightarrow b5$ is <em>Valid</em>.</p><p>So, $b5$ <strong>ALWAYS </strong>takes the same value as $b1$.</p><hr/><p>$\bf \therefore \text{Ans: B, C}$</p></div></section><section><h4>Source solution 2 <small>(score: 27)</small></h4><a name="373150"></a><div itemprop="text"><p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=2190937219331531637"/>Variables b2,b3,b4b2,b3,b4, and b5b5 ALWAYS, SOMETIMES, or NEVER takes the same value as b1b1.<br/>
+Which of the variable(s) SOMETIMES takes the same value as b1b1?</p></div></section><section><h4>Source solution 3 <small>(score: 17)</small></h4><a name="373139"></a><div itemprop="text"><p style="text-align:center"><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=7135486104152562708"/></p>
+<ol style="list-style-type:decimal" type="1">
+<li>from the above image we can say that, <strong>b1 and b2 will never be the same.</strong></li>
+<li>from the above image we can say that, when (x!=z); (y!=z) then value of b1 and b3 will be same ie <strong>sometimes b1 and b3 will be same.</strong></li>
+<li>from the above image we can say that, <strong>sometimes b1 and b4 will be same.</strong> One of such conditions is when (x&lt;z) and (y&gt;=z) both will be 0.</li>
+<li>from the above image we can say that,<strong> b1 and b5 will always be the same.</strong></li>
+</ol>
+<p><strong>ANSWER : – B, C</strong></p></div></section><section><h4>Source solution 4 <small>(score: 8)</small></h4><a name="428356"></a><div itemprop="text">Same logical approach but in a visual way using truth table<br/>
+<br/>
+Since all of b1,b2,b3,b4,b5 only depends on x,y,z variable and only logical operations involved<br/>
+<br/>
+every boolean expression = boolean function. Here b1,b2,b3,b4,b5 = f(x,y,z)<br/>
+<br/>
+ <br/>
+<br/>
+so we can approach this as<br/>
+<br/>
+ <br/>
+<br/>
+X  Y  Z         b1  b2  b3  b4  b5<br/>
+<br/>
+0  0  0          0    1    0    1    0<br/>
+<br/>
+0  0  1          0    1    0    1    0<br/>
+<br/>
+0  1  0          0    1    1    1    0<br/>
+<br/>
+0  1  1          0    1    0    0    0<br/>
+<br/>
+1  0  0          1    0    0    1    1<br/>
+<br/>
+1  0  1          0    1    0    1    0<br/>
+<br/>
+1  1  0          1    0    1    1    1<br/>
+<br/>
+1  1  1          0    1    0    1    0<br/>
+<br/>
+ <br/>
+<br/>
+From the truth table we can clearly see that<br/>
+<br/>
+b1==b5                          =&gt; ALWAYS equals<br/>
+<br/>
+b1==compliment(b2)       =&gt; NEVER  equals<br/>
+<br/>
+b1!=b3!=b4                    =&gt;  but sometimes b1==b3(1  1  0)    , b1==b4(1 0 0  or 1  1  0)<br/>
+<br/>
+So the question asked SOMETIMES only =&gt; Answer:  b3,b4</div></section><section><h4>Source solution 5 <small>(score: 2)</small></h4><a name="443600"></a><div itemprop="text"><p>$\textbf{b1 = F} \quad$ if $\quad \textbf{(x&gt;z) == F}$</p><p>$\textbf{b1 = (y &gt;= z)} \quad$ if $\quad \textbf{(x&gt;z) == T}$</p><hr/><p>$\textbf{b2 = T} \quad$ if $\quad (x&lt;=z) == T \quad$ or $\quad \textbf{(x&gt;z) == F}$</p><p>$\textbf{b2 = (y &lt; z)} \quad$ if $\quad (x&lt;=z) == F \quad$ or $\quad \textbf{(x&gt;z) == T}$</p><hr/><p>$\textbf{b3 =} \, \, !(y &lt;= z) \equiv \textbf{(y&gt;z)} \quad$ if $\quad (x&lt;z) == T \quad$ or $\quad \textbf{(x&gt;=z) == F}$</p><p>$\textbf{b3 = F} \quad$ if $\quad (x&lt;z) == F \quad$ or $\quad \textbf{(x&gt;=z) == T}$</p><hr/><p>$\textbf{b4 =} \, \, !(y &gt;= z) \equiv \textbf{(y &lt; z)} \quad$ if $\quad (x&lt;z) == T \quad$ or $\quad \textbf{(x&gt;=z) == F}$</p><p>$\textbf{b4 = T} \quad$ if $\quad (x&lt;z) == F \quad$ or $\quad \textbf{(x&gt;=z) == T}$</p><hr/><p>$\textbf{b5 = F} \quad$ if $\quad \textbf{(x&gt;z) == F}$</p><p>$\textbf{b5 =} \, ((y &gt; z) || (y==z)) \equiv \textbf{(y&gt;=z)} \quad$ if $\quad \textbf{(x&gt;z) == T}$</p><hr/><p>here,</p><ol><li>$b1$ and $b2$ are always opposite to each other for the same values of $x, y$ and $z$.</li><li>$b1$ and $b5$ are always same to each other for the same values of $x, y$ and $z$.</li><li>$b1$ and $b3$ are equal for values such that $y&lt;z$ and not equal for values such that $y=z$.</li><li>$b1$ and $b4$ are equal for values such that $y=z$ and not equal for values such that $y&lt;z$.</li><li>$b3$ and $b4$ are equal for values such that $x&gt;=z$ and not equal for values such that $x&lt;z$.</li></ol></div></section><section><h4>Source solution 6 <small>(score: 1)</small></h4><a name="534096"></a><div itemprop="text"><ol><li>METHOD-1<br/><a href="https://beta.fileverse.io/files/97d4f21c-1638-476b-a4e6-9b771ed0b964" rel="nofollow" target="_blank">method-1 image</a></li><li><hr/>METHOD-2<br/><img alt="" src="denied:blob:https://gateoverflow.in/a7150906-c2d0-4b0b-82ac-66bf5910973b" style="max-width: 100%;" width="550"/><a href="https://beta.fileverse.io/files/795e0e76-626c-4acd-af8b-b749c85557c4" rel="nofollow" target="_blank">method-2 image</a></li></ol><p>Answer :$B,C$</p><p>Note: Pay attention on the word SOMETIMES. </p></div></section></div><p><a href="https://gateoverflow.in/373092" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

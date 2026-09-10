@@ -1,0 +1,19 @@
+<div><div id="playerQText"><p>What will be the output of the following program?</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">#include&lt;stdio.h&gt; 
+int rec(int x, int y) {
+static int count = 0;
+if (x == 0)
+  return count;
+count++;
+if (x &gt; y)
+  rec(x - y, y);
+else
+  rec(x, y - x);
+return count;
+}
+main() {
+    int i = 10, j = 2, n;
+    n = rec(i, j);
+    printf("%d", n);
+}
+
+</pre></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$4$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$5$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$6$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>Infinite loop</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> D</p><p><a href="https://gateoverflow.in/374441" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

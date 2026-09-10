@@ -1,0 +1,10 @@
+<div><div id="playerQText"><p>What will be the output of a given program in a little endian system? (Assume int takes 4 bytes)</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">#include
+int main()
+{
+    char t[] = "abcdefg";
+    int *p = t;
+    p++;
+    char *c = p;
+    printf("%c", *c);
+}
+</pre></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>b</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>d</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>e</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>f</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C</p><p><a href="https://gateoverflow.in/374744" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

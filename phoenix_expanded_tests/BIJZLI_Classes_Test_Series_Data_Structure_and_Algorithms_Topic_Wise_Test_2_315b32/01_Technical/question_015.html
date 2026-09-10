@@ -1,0 +1,30 @@
+<div><div id="playerQText"><p>What is the time complexity of following code?</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">int fun(int n)
+{
+    int count=0;
+    for(int i=n; i&gt;0; i/=2)
+        for(int j=0;j&lt;i; j++)
+            count += 1;
+    return count ;
+}
+</pre></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$\Theta(N \log N)$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$\Theta(N)$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\Theta(\log N)$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\Theta\left(N^{2}\right)$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 13)</small></h4><a name="378660"></a><div itemprop="text"><p><img alt="" height="500" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=17250348006936940885" width="700"/></p>
+<p>Initially, I think it should be O(NlogN) but in reality, this is the actual way: “<strong>Always recheck even if you think you did the same question a few days ago</strong>.”</p></div></section><section><h4>Source solution 2 <small>(score: 8)</small></h4><a name="375537"></a><div itemprop="text"><p><strong>Answer is Option B</strong></p>
+<p>Unroll the inner for loop .</p>
+<p>Time complexity will be $n+\frac{n}{2}+\frac{n}{4}+.........+\frac{n}{2^{k}}$ where $k=\log _{2}n$</p>
+<p>T.C = $\Theta \left ( 2^{k} \right ) = \Theta \left ( n \right )$</p></div></section><section><h4>Source solution 3 <small>(score: 2)</small></h4><a name="416898"></a><div itemprop="text"><p>Option B is correct</p>
+<p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=14951541441235496112"/></p></div></section><section><h4>Source solution 4 <small>(score: 0)</small></h4><a name="407534"></a><div itemprop="text"><p> </p>
+<p>The outer loop variable <code>i</code> starts with the value <code>n</code> and gets halved in each iteration until it reaches 0. The number of times the outer loop runs is approximately <code>log2(n)</code>.</p>
+<p>For the inner loop, in the first iteration of the outer loop, it runs <code>n</code> times. In the second iteration, it runs <code>n/2</code> times, in the third iteration, <code>n/4</code> times, and so on.</p>
+<p>The pattern is that in the kth iteration of the outer loop, the inner loop runs `i/(2^k)` times.</p>
+<p> </p>
+<p>Total iterations = `i + i/2 + i/4 + i/8 + ... + 1`</p>
+<p><code>Total no of itrations of inner loop = i * (1 - (1/2)^(log2(n) + 1)) / (1 - 1/2)</code></p>
+<p> we get:</p>
+<p><code>(1/2)^(log2(n) + 1) = (1/2) * (1/2)^log2(n) = (1/2) * (1/n) = 1/(2n)</code></p>
+<p>Now the sum becomes:</p>
+<p><code> = i * (1 - 1/(2n)) / (1 - 1/2)</code></p>
+<p><code> = i * (1 - 1/(2n)) / (1/2)</code></p>
+<p><code> = 2 * i * (1 - 1/(2n))</code></p>
+<p>put i=n then ans = O(n)</p>
+<p> </p>
+<p> </p></div></section></div><p><a href="https://gateoverflow.in/375439" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,31 @@
+<div><div id="playerQText"><p>Suppose that you are given the DFA $\text{D}$ of a regular language $\text{L}.$ We know that $\text{L}$ is finite and that $\text{D}$ has $100$ states. Which of the following is a viable possibility?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\text{L}$ contains some string of length $100.$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\text{L}$ contains some string of length $99.$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$\text{L}$ is empty.</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>The pumping length of $\text{L}$ is $50.$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 23)</small></h4><a name="376537"></a><div itemprop="text"><p>$L$ could be empty and pumping length is possible to be $50.$ But $L$ cannot contain a string of length $100$ or more because $L$ is finite and DFA has $100$ states. If DFA of $n$ states accepts any string of length $n-1$ or more then the language of such DFA will be infinite as we need to have some reachable loop in the DFA to accept any string of length $n-1$ or more.<br/>A DFA accepts infinitely many strings iff there exists a loop in the path from initial state to any final state.</p><p><strong>Detailed Explanation of Option $A,B$ with Proof:</strong> <a href="https://youtu.be/ek1XsV_7QSI" rel="nofollow" target="_blank">https://youtu.be/ek1XsV_7QSI</a> </p><hr/><p>$\color{Red}{\text{Understand Complete Pumping Lemma, Crystal Clear:}}$</p><p>Here is <strong><a href="https://youtube.com/playlist?list=PLIPZ2_p3RNHjGbysj9OvLTfL2qhsTdsbr&amp;feature=shared" rel="nofollow" target="_blank">Complete Pumping Lemma Playlist:</a> </strong><a href="https://youtube.com/playlist?list=PLIPZ2_p3RNHjGbysj9OvLTfL2qhsTdsbr&amp;feature=shared" rel="nofollow" target="_blank">https://youtu.be/X2VNkQBqXwo?feature=shared</a> </p><p>This Pumping Lemma playlist contains <strong>EVERYTHING about Pumping Lemma</strong> of Regular Languages, i.e. Proof, Examples, Variations, GATE PYQs, Finding minimum pumping length etc. Watch this playlist for Complete, Correct &amp; Clear Understanding.</p><hr/><p>Useful Comment for Option B: <a href="https://gateoverflow.in/376536/classes-test-series-2023-theory-computation-test-question?show=377234#c377234" rel="nofollow" target="_blank">HERE.</a></p></div></section><section><h4>Source solution 2 <small>(score: 6)</small></h4><a name="376967"></a><div itemprop="text"><p>A # states in DFA is 100 which means to be finite it should accept at max 98 length string not 99 length string.</p>
+<p>So, Options A, and B are wrong.</p>
+<p>Option C is right.</p>
+<p>Also: the pumping length can be 50.</p>
+<p><strong>[x having the length as 25]<u> [y]^50 </u>[z having the length as 24]</strong> </p>
+<p> </p>
+<p> </p>
+<p>[Edited]</p>
+<p> </p></div></section><section><h4>Source solution 3 <small>(score: 5)</small></h4><a name="498441"></a><div itemprop="text">A. (Not Possible) Finite language requires a dead state. With 100 states, 1 is dead, leaving 99. Path for length 98 takes 99 states. So max length is 98.<br/>
+B. (Not Possible) Length 99 would need 100 states for the path + 1 dead state = 101 states.<br/>
+C. (Possible) Since empty language &lt; 98 , it fits.<br/>
+D. (Possible) Pumping length 50 means max string length of string &lt; 50 that is &lt;= 49. Since 49 &lt; 98, it fits.<br/>
+<br/>
+ </div></section><section><h4>Source solution 4 <small>(score: 0)</small></h4><a name="538625"></a><div itemprop="text">The language is given to be finite. Therefore, the DFA must contain at least one sink (dead) state.<br/>
+<br/>
+Since the DFA has \(100\) states, out of which \(1\) is a sink state, a string of length at most \(98\) can be accepted.<br/>
+<br/>
+We know that for a finite language, the minimum pumping length is<br/>
+\[<br/>
+p_{\min} = |\text{longest string}| + 1.<br/>
+\]<br/>
+<br/>
+Now, for \(w \in L\),<br/>
+\[<br/>
+0 \leq |w| \leq 98.<br/>
+\]<br/>
+<br/>
+Therefore, it is possible that the maximum length of a string in \(L\) is only \(49\). Hence,<br/>
+\[<br/>
+p_{\min} = 49 + 1 = 50.<br/>
+\]</div></section></div><p><a href="https://gateoverflow.in/376536" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

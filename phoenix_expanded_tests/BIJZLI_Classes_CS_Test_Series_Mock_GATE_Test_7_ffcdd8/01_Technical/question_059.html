@@ -1,0 +1,25 @@
+<div><div id="playerQText"><p>Consider the following C program:</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="">typedef struct {
+    int x, y;
+} Point;
+
+Point* add(Point* a, Point* b) {
+    Point res;
+    res.x = a-&gt;x + b-&gt;x;
+    res.y = a-&gt;y + b-&gt;y;
+    return &amp;res;
+}
+
+int main() {
+    Point a = {1, 2};
+
+    Point* b;
+    b-&gt;x = 3;
+    b-&gt;y = 5;
+
+    Point* c = malloc(sizeof(Point));
+    c = add(&amp;a, b);
+
+    free(b);
+    free(c);
+}
+</pre><p>Which of the following statements is/are <b>correct</b>?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>The program has a dangling pointer issue<br/></p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>The program contains a memory leak<br/></p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>Calling &lt;code&gt;free(b)&lt;/code&gt; correctly deallocates heap memory<br/></p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>Calling &lt;code&gt;free(c)&lt;/code&gt; correctly deallocates heap memory</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A, B</p><p><a href="https://gateoverflow.in/511868" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

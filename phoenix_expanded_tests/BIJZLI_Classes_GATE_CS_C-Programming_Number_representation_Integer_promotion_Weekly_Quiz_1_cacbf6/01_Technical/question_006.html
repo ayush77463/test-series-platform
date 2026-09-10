@@ -1,0 +1,39 @@
+<div><div id="playerQText"><p>What will be the output on the execution of the following code segment?</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">main()
+{
+    unsigned num1=-1;
+    signed num2=1;
+    if(num1 &lt; num2)
+        printf("less");
+    else if(num1&gt;num2)
+        printf("greater");
+    else if(num1==num2)
+        printf("equal");
+}
+</pre></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>greater</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>less</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>equal</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>error</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 9)</small></h4><a name="403576"></a><div itemprop="text">Bit pattern of $-1$ is $1111....1111$, which is $num1$<br/>
+<br/>
+Bit pattern of $1$ is $0000….0001$, which is $num2$<br/>
+<br/>
+Both $num1$ and $num2$ are compared in if else-if conditions of given code.<br/>
+<br/>
+$num1$ is unsigned and hence $num2$ is promoted to unsigned <br/>
+<br/>
+$num1 &gt; num2$ evalutes to $TRUE$<br/>
+<br/>
+So $greater$ is printed</div></section><section><h4>Source solution 2 <small>(score: 5)</small></h4><a name="374837"></a><div itemprop="text">$\textsf{num1}$ will be a huge number (all one's in binary) when treated as unsigned</div></section><section><h4>Source solution 3 <small>(score: 1)</small></h4><a name="375615"></a><div itemprop="text">-1 in binary is represented in 2’s complement form. So 111111…..11 and now it is telling that it is unsigned..so num1 will be a huge number than num2.<br/>
+<br/>
+So, answer will be greater.</div></section><section><h4>Source solution 4 <small>(score: 1)</small></h4><a name="403664"></a><div itemprop="text"><p>num1 in binary 1….111(32 bit pattern) </p>
+<p>num2 in binary 0….001(32 bit pattern)</p>
+<p>Given num1 is unsigned and num2 is signed while we are doing comparison both numbers should be in same level. So, num2 also prompts to unsigned.</p>
+<p>Now num1 and num1 in unsigned format are 2^32-1 and 1 =&gt; num1 is greater than num2 =&gt; if statement fails =&gt; In else if  the condition num1&gt;num2  is true =&gt; it prints output as Greater</p>
+<p>Ans: <strong>(A)</strong></p>
+<p> </p>
+<p> </p></div></section><section><h4>Source solution 5 <small>(score: 0)</small></h4><a name="403666"></a><div itemprop="text"><p>Unsigned num1 and signed num2 are by defaut considered to be integers.</p>
+<p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=3206716161760577857"/></p></div></section><section><h4>Source solution 6 <small>(score: 0)</small></h4><a name="404518"></a><div itemprop="text">-1 =11111111….1(32 bits)<br/>
+num1 =-1 hence    num1 memory has 11111111..1(32bit)<br/>
+1=00000000….01(32 bit)  <br/>
+num2=1  hence     num2 memory has  00000000...01<br/>
+<br/>
+num1&lt;num2    since num1 is unsigned so binary is converted to unsigned<br/>
+hence num1 &lt; num2  is equal to ${2}$$^{32}$ ${-1&lt;1}$  which is false and it goes in else if as num1&gt;num2 in unsigned form hence greater is printed<br/>
+<br/>
+${Ans :  A}$</div></section></div><p><a href="https://gateoverflow.in/374836" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,16 @@
+<div><div id="playerQText"><p>What will be output of following program?</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">void xyz(int i)
+{
+    if(--i)
+    {
+        xyz(i++);
+        printf("%d",i);
+    }
+}
+main()
+{
+    xyz(5);
+}
+</pre></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>It is an infinite recursion since no base case</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$2345$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$54321$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$1234$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 9)</small></h4><a name="373145"></a><div itemprop="text"><p><em>Answer is <strong>B) 2345</strong></em></p>
+<p>(Refer to the recursion tree given below.)</p>
+<p>We are checking for if(--i) which is pre-decrement, so for i=5, it will be if(4). As any non zero value is true the if condition becomes true. And for the block inside in the statement xyz(i++), i will be updated to 5 after this line, (as it is post-increment) so the call goes for xyz(4) and <strong>not</strong> for xyz(5). For xyz(1) if condition becomes false and we simply return. And the print statements who were waiting for us to come back get executed one by one.</p>
+<p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=12797405476600653034"/></p></div></section></div><p><a href="https://gateoverflow.in/373086" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,87 @@
+<div><div id="playerQText">A $\text{B-Tree}$ of order $m$ is an $m$-way search tree in which every node ,except root node, has at least $m/2$ children.<br/>
+The height of a one level tree is defined to be $0,$ the height of a tree with two levels is defined to be $1,$ and so on.<br/>
+What is the minimum number of distinct keys (or records) stored in a $\text{B Tree}$ of height $5$ and order $5?$</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 22)</small></h4><a name="436665"></a><div itemprop="text"><p style="text-align:center"><img alt="" height="1517" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=12884045926475641771" width="1200"/></p><p> </p></div></section><section><h4>Source solution 2 <small>(score: 19)</small></h4><a name="385234"></a><div itemprop="text"><p>We want MINIMUM number of KEYS in a $\text{B-Tree}$ of order $ m$ of height $ h$ :<br/>
+In such a tree, the root would have only $2$ children $(1$ key$),$ since this is the minimum allowed for a root. All other nodes would have $\text{ceil}( m / 2)$ children, and $\text{ceil}(m/2) - 1$ keys.<br/>
+<br/>
+For convenience, let $ c=$ ceil $( m / 2)$.<br/>
+<br/>
+In the below formula, $h$ is number of levels.<br/>
+ </p>
+<p style="text-align:center"><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=7745640092984628660"/></p>
+<p>Since, given height is $5$ so number of level is $6 ,$ So, putting the values, we get $485$ keys total for minimum.</p></div></section><section><h4>Source solution 3 <small>(score: 6)</small></h4><a name="436866"></a><div itemprop="text"><p><img alt="" height="413" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=9868703142937033118" width="541"/></p><p>here we've to think minimum for all the nodes so Root will be minimum $2$ Bp and $1$ key and non root node will be $ceil(P/2)$ Block pointers and $ceil(P/2)-1$  keys now find till height $5$</p></div></section><section><h4>Source solution 4 <small>(score: 0)</small></h4><a name="424273"></a><div itemprop="text">Check this</div></section><section><h4>Source solution 5 <small>(score: 0)</small></h4><a name="444858"></a><div itemprop="text">According to Navathe textbook:<br/>
+<br/>
+Each node, except the root and leaf nodes, has at least ⎡(p/2)⎤ tree pointers.<br/>
+The root node has at least two tree pointers unless it is the only node in the<br/>
+tree.<br/>
+<br/>
+Then, <br/>
+<br/>
+1. Root Node (Height = 0):<br/>
+<br/>
+The root can have a minimum of 2 children (unlike other nodes which require ).<br/>
+<br/>
+Hence, the root will contain 1 key.<br/>
+<br/>
+2. Nodes at Height = 1 to 5:<br/>
+<br/>
+Each node must have at least 3 children.<br/>
+<br/>
+Each non-leaf node will have 2 keys.<br/>
+<br/>
+ <br/>
+<br/>
+Level 0 (Root):<br/>
+<br/>
+Number of nodes = 1<br/>
+<br/>
+Number of keys = 1<br/>
+<br/>
+Level 1:<br/>
+<br/>
+The root has 2 children.<br/>
+<br/>
+Number of nodes = 2<br/>
+<br/>
+Number of keys = 2 × 2 = 4<br/>
+<br/>
+Level 2:<br/>
+<br/>
+Each node at level 1 has 3 children.<br/>
+<br/>
+Number of nodes = 2 × 3 = 6<br/>
+<br/>
+Number of keys = 6 × 2 = 12<br/>
+<br/>
+Level 3:<br/>
+<br/>
+Each node at level 2 has 3 children.<br/>
+<br/>
+Number of nodes = 6 × 3 = 18<br/>
+<br/>
+Number of keys = 18 × 2 = 36<br/>
+<br/>
+Level 4:<br/>
+<br/>
+Each node at level 3 has 3 children.<br/>
+<br/>
+Number of nodes = 18 × 3 = 54<br/>
+<br/>
+Number of keys = 54 × 2 = 108<br/>
+<br/>
+Level 5 (Leaf nodes):<br/>
+<br/>
+Each node at level 4 has 3 children (leaf nodes).<br/>
+<br/>
+Number of nodes = 54 × 3 = 162<br/>
+<br/>
+Each leaf node holds at least 1 key.<br/>
+<br/>
+Number of keys = 162<br/>
+<br/>
+ <br/>
+<br/>
+Total Number of Keys:<br/>
+<br/>
+1 + 4 + 12 + 36 + 108 + 162 = 323<br/>
+<br/>
+ </div></section></div><p><a href="https://gateoverflow.in/385233" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

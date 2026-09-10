@@ -1,0 +1,33 @@
+<div><div id="playerQText"><p>Let $A$ be a $4 \times 4$ real matrix with eigenvalues $-1,1,1,-2$. Define<br/>$$<br/>B=A^{4}-5 A^{2}+5 I<br/>$$<br/>Then the value of $\operatorname{tr}(A+B)$ is:</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p> $0$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$-12$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$3$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$9$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 4)</small></h4><a name="474185"></a><div itemprop="text">We are given the eigenvalues of $A$ as:<br/>
+$$<br/>
+\lambda_{1}=-1, \quad \lambda_{2}=1, \quad \lambda_{3}=1, \quad \lambda_{4}=-2<br/>
+$$<br/>
+<br/>
+Since $B=A^{4}-5 A^{2}+5 I$, and polynomials of a matrix apply to its eigenvalues, the eigenvalues of $B$ are given by:<br/>
+$$<br/>
+\mu_{i}=\lambda_{i}^{4}-5 \lambda_{i}^{2}+5<br/>
+$$<br/>
+<br/>
+We compute:<br/>
+$$<br/>
+\begin{aligned}<br/>
+\text { For } \lambda=-1: &amp; \mu=(-1)^{4}-5(-1)^{2}+5=1-5+5=1 \\<br/>
+\text { For } \lambda=1: &amp; \mu=1^{4}-5(1)^{2}+5=1-5+5=1 \\<br/>
+\text { For } \lambda=-2: &amp; \mu=(-2)^{4}-5(-2)^{2}+5=16-20+5=1<br/>
+\end{aligned}<br/>
+$$<br/>
+<br/>
+So, all eigenvalues of $B$ are equal to 1 .<br/>
+Now, eigenvalues of $A+B$ are simply:<br/>
+$$<br/>
+\lambda_{i}+\mu_{i}<br/>
+$$<br/>
+which gives:<br/>
+$$<br/>
+-1+1=0, \quad 1+1=2, \quad 1+1=2, \quad-2+1=-1 .<br/>
+$$<br/>
+<br/>
+Hence, the trace is:<br/>
+$$<br/>
+\operatorname{tr}(A+B)=0+2+2+(-1)=3<br/>
+$$</div></section><section><h4>Source solution 2 <small>(score: 0)</small></h4><a name="537694"></a><div itemprop="text"><p>Ignore the<img alt="Ans" height="1291" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=10717974055061596762" width="1200"/> over writing part </p></div></section></div><p><a href="https://gateoverflow.in/474184" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

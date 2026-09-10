@@ -1,0 +1,55 @@
+<div><div id="playerQText"><p>Consider the following context-free grammar:<br/><br/>$$<br/>S \rightarrow S+S|S S|(S)|S *| a<br/>$$<br/>Left factoring is a grammar transformation technique used to resolve FIRSTset conflicts when multiple productions for the same non-terminal share a common prefix. If you apply the standard left factoring algorithm to this grammar, which of the following represents the correct transformed grammar?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$S\to(S)S'\mid aS'$<br/>$S'\to+SS'\mid SS'\mid *S\mid\epsilon$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$S\to SS'\mid(S)\mid a$<br/> $S'\to+S\mid S\mid *\mid\epsilon$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$S\to SS'\mid(S)\mid a$<br/> $S'\to+S\mid S\mid *$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$S\to S+S'\mid SS'\mid(S)\mid a$<br/> $S'\to S\mid *$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 0)</small></h4><a name="532248"></a><div itemprop="text">To left factor a grammar, we look for productions of a non-terminal that share a common prefix. The standard form to look for is<br/>
+<br/>
+\[<br/>
+A \to \alpha\beta_1 \mid \alpha\beta_2 \mid \cdots \mid \alpha\beta_n \mid \gamma,<br/>
+\]<br/>
+<br/>
+where $\alpha$ is the common prefix (and $\alpha \neq \epsilon$). We transform this into:<br/>
+<br/>
+\[<br/>
+A \to \alpha A' \mid \gamma<br/>
+\]<br/>
+<br/>
+\[<br/>
+A' \to \beta_1 \mid \beta_2 \mid \cdots \mid \beta_n<br/>
+\]<br/>
+<br/>
+$\textbf{Analyzing\ the\ given\ grammar's\ alternatives\ for\ } S:$<br/>
+<br/>
+$1.$ $S+S$ (starts with $S$)<br/>
+<br/>
+$2.$ $SS$ (starts with $S$)<br/>
+<br/>
+$3.$ $(S)$ (does not start with $S$)<br/>
+<br/>
+$4.$ $S*$ (starts with $S$)<br/>
+<br/>
+$5.$ $a$ (does not start with $S$)<br/>
+<br/>
+The common prefix $\alpha$ among the first, second, and fourth alternatives is clearly $S$.<br/>
+<br/>
+Let’s factor out this common prefix $S$:<br/>
+<br/>
+$\bullet$ From $S+S$, if we extract prefix $S$, the remainder $(\beta_1)$ is $+S$<br/>
+<br/>
+$\bullet$ From $SS$, if we extract prefix $S$, the remainder $(\beta_2)$ is $S$<br/>
+<br/>
+$\bullet$ From $S*$, if we extract prefix $S$, the remainder $(\beta_3)$ is $*$<br/>
+<br/>
+The alternatives that do not share the prefix $(\gamma)$ are $(S)$ and $a$.<br/>
+<br/>
+Applying the transformation rule, we introduce a new non-terminal $S'$ to derive the remainders:<br/>
+<br/>
+\[<br/>
+S \to SS' \mid (S) \mid a<br/>
+\]<br/>
+<br/>
+\[<br/>
+S' \to +S \mid S \mid *<br/>
+\]<br/>
+<br/>
+$\textit{Note\ on\ Distractors:}$<br/>
+<br/>
+$\bullet$ Option A represents the grammar after $\textit{Immediate\ Left\ Recursion\ Elimination}$, not left factoring.<br/>
+<br/>
+$\bullet$ Option B incorrectly includes an $\epsilon$-production in $S'$. An $\epsilon$ is only added if one of the original alternatives is exactly the prefix itself (e.g., if we had $S \to S+S \mid S$, then factoring $S$ leaves $\epsilon$). Here, the alternative is $SS$, so factoring out $S$ leaves $S$, not $\epsilon$.</div></section></div><p><a href="https://gateoverflow.in/532247" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

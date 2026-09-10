@@ -1,0 +1,15 @@
+<div><div id="playerQText"><p>Consider the program:</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">#include&lt;stdio.h&gt;
+int main() {
+    int k = 0;
+    int j = 0;
+    while(k == j)
+    {
+        int k;
+        for(k = 0; k &lt; 3; k++)
+        j = j+k;
+    }
+    k++;
+    printf(“%d”, j);
+    printf(“%d”, k);
+    return 0;
+}</pre><p>Which of the following is true?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>There is a compilation error.</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>There is no compilation error, and $31$ is printed.</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>There is a run time error.</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>There is no compilation error, and $34$ is printed.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><p><a href="https://gateoverflow.in/374448" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

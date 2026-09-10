@@ -1,0 +1,95 @@
+<div><div id="playerQText"><p>In a multithreaded system, threads use locks to control access to shared resources. Before granting a new lock to a thread, the system runs a function <b>will_deadlock(lock_to_give)</b> to check whether giving that lock may cause a circular wait (deadlock).</p><p> </p><p>\[ \begin{aligned} &amp;\text{function } will\_deadlock(lock\_to\_give): \\[6pt] &amp;\quad start\_lock \leftarrow lock\_to\_give \\ &amp;\quad current\_lock \leftarrow lock\_to\_give \\[10pt] &amp;\quad \left|\begin{aligned} &amp;\text{while }(\text{current_lock is held by some thread}): \\[6pt] &amp;\quad\quad \text{holder_thread} \leftarrow \text{thread holding current_lock} \\[8pt] &amp;\quad\quad \text{if }(\text{holder_thread is waiting for another lock}): \\[4pt] &amp;\quad\quad\quad \text{current_lock} \leftarrow \text{lock waited by holder_thread} \\[6pt] &amp;\quad\quad \text{else}: \\[4pt] &amp;\quad\quad\quad \text{break // no deadlock further on this path} \\[6pt] &amp;\quad\quad \text{if }(\text{current_lock} = \text{start_lock}): \\[4pt] &amp;\quad\quad\quad \_\_\_\_\_ [A] \_\_\_\_\_ \\[4pt] &amp;\quad\quad\quad \text{return True} \\[8pt] &amp;\text{end while} \end{aligned}\right. \\[12pt] &amp;\quad \_\_\_\_\_ [B] \_\_\_\_\_ \\ &amp;\quad \text{return False} \end{aligned} \]</p><p>Choose the correct combination for [A] and [B]:</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>[A] = "Deadlock found", [B] = "Safe to give the lock"<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>[A] = "Safe to give the lock", [B] = "Deadlock found"<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>[A] = "Deadlock found", [B] = "Deadlock found"<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>[A] = "Safe to give the lock", [B] = "Safe to give the lock"</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 2)</small></h4><a name="530954"></a><div itemprop="text">Consider the following example with two threads:<br/>
+<br/>
+$$<br/>
+T_1 \text{ holds Lock A and waits for Lock B}<br/>
+$$<br/>
+<br/>
+$$<br/>
+T_2 \text{ holds Lock B and waits for Lock A}<br/>
+$$<br/>
+<br/>
+The dependency chain becomes:<br/>
+<br/>
+$$<br/>
+A \rightarrow T_1 \rightarrow B \rightarrow T_2 \rightarrow A<br/>
+$$<br/>
+<br/>
+Now execute:<br/>
+<br/>
+$$<br/>
+will\_deadlock(A)<br/>
+$$<br/>
+<br/>
+Initially,<br/>
+<br/>
+$$<br/>
+start\_lock = A<br/>
+$$<br/>
+<br/>
+$$<br/>
+current\_lock = A<br/>
+$$<br/>
+<br/>
+In the first iteration:<br/>
+<br/>
+$$<br/>
+holder\_thread = T_1<br/>
+$$<br/>
+<br/>
+since \(T_1\) holds \(A\).<br/>
+<br/>
+Because \(T_1\) is waiting for \(B\),<br/>
+<br/>
+$$<br/>
+current\_lock = B<br/>
+$$<br/>
+<br/>
+In the next iteration, the loop again executes:<br/>
+<br/>
+$$<br/>
+holder\_thread = \text{thread holding } current\_lock<br/>
+$$<br/>
+<br/>
+Hence,<br/>
+<br/>
+$$<br/>
+holder\_thread = T_2<br/>
+$$<br/>
+<br/>
+since \(T_2\) holds \(B\).<br/>
+<br/>
+Because \(T_2\) is waiting for \(A\),<br/>
+<br/>
+$$<br/>
+current\_lock = A<br/>
+$$<br/>
+<br/>
+Now,<br/>
+<br/>
+$$<br/>
+current\_lock = start\_lock<br/>
+$$<br/>
+<br/>
+Therefore, a cycle is detected:<br/>
+<br/>
+$$<br/>
+A \rightarrow T_1 \rightarrow B \rightarrow T_2 \rightarrow A<br/>
+$$<br/>
+<br/>
+Hence, the function returns:<br/>
+<br/>
+$$<br/>
+True<br/>
+$$<br/>
+<br/>
+This also shows why no extra statement is needed after:<br/>
+<br/>
+$$<br/>
+current\_lock \leftarrow \text{lock waited by holder\_thread}<br/>
+$$<br/>
+<br/>
+because in the next iteration, the loop automatically finds:<br/>
+<br/>
+$$<br/>
+holder\_thread \leftarrow \text{thread holding current\_lock}<br/>
+$$</div></section><section><h4>Source solution 2 <small>(score: 0)</small></h4><a name="503511"></a><div itemprop="text"><p data-path-to-node="0">Based on the logic of the deadlock detection algorithm, the correct combination is <b>A</b>.</p><p data-path-to-node="1">Here is the step-by-step breakdown of the code logic:</p><h3 data-path-to-node="2"><b>1. Understanding the Goal</b></h3><p data-path-to-node="3">The function <code>will_deadlock(lock_to_give)</code> checks for a <b>circular wait</b> condition. It traces the chain of "who is waiting for whom" to see if granting a new lock will close a loop (create a cycle).</p><ul data-path-to-node="4"><li><p data-path-to-node="4,0,0"><b>Return <code>True</code>:</b> Means "Yes, a deadlock will occur."</p></li><li><p data-path-to-node="4,1,0"><b>Return <code>False</code>:</b> Means "No, it is safe; no deadlock."</p></li></ul><h3 data-path-to-node="5"><b>2. Analyzing Part [A]</b></h3><p data-path-to-node="6">Inside the <code>while</code> loop, the code follows the chain of dependencies:</p><ul data-path-to-node="7"><li><p data-path-to-node="7,0,0">It looks at who holds the current lock.</p></li><li><p data-path-to-node="7,1,0">It sees what lock that holder is waiting for next.</p></li><li><p data-path-to-node="7,2,0">It updates <code>current_lock</code> to that next lock.</p></li></ul><p data-path-to-node="8">The condition <code>if (current_lock == start_lock)</code> checks if we have arrived back at the lock we started with.</p><ul data-path-to-node="9"><li><p data-path-to-node="9,0,0"><b>Interpretation:</b> We started at <code>start_lock</code>, followed the chain of waiting threads, and ended up back at <code>start_lock</code>. This is the definition of a <b>cycle</b>.</p></li><li><p data-path-to-node="9,1,0"><b>Conclusion:</b> A cycle means a deadlock is detected.</p></li><li><p data-path-to-node="9,2,0"><b>Code Action:</b> The function returns <code>True</code>.</p></li><li><p data-path-to-node="9,3,0"><b>Text for [A]:</b> It must be <b>"Deadlock found"</b>.</p></li></ul><h3 data-path-to-node="10"><b>3. Analyzing Part [B]</b></h3><p data-path-to-node="11">The code reaches point <code>[B]</code> if the <code>while</code> loop finishes or breaks (via the <code>else</code> block).</p><ul data-path-to-node="12"><li><p data-path-to-node="12,0,0"><b>The <code>else</code> block:</b> Breaks the loop if a thread holding a lock is <i>not</i> waiting for any other lock. This means the chain ends; there is no cycle.</p></li><li><p data-path-to-node="12,1,0"><b>Conclusion:</b> If we exit the loop without finding a cycle, the system is deadlock-free.</p></li><li><p data-path-to-node="12,2,0"><b>Code Action:</b> The function returns <code>False</code>.</p></li><li><p data-path-to-node="12,3,0"><b>Text for [B]:</b> It must be <b>"Safe to give the lock"</b>.</p></li></ul><h3 data-path-to-node="13"><b>Summary</b></h3><ul data-path-to-node="14"><li><p data-path-to-node="14,0,0"><b>[A]</b> corresponds to finding the cycle $\rightarrow$ <b>"Deadlock found"</b></p></li><li><p data-path-to-node="14,1,0"><b>[B]</b> corresponds to verifying no cycle exists $\rightarrow$ <b>"Safe to give the lock"</b></p></li></ul><p data-path-to-node="15">This matches <b>Option A</b>.</p></div></section></div><p><a href="https://gateoverflow.in/497384" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

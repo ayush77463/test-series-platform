@@ -1,0 +1,13 @@
+<div><div id="playerQText"><p>Following is a definition of a <strong>widget</strong> and a declaration of an array A that contains $10$ widgets. The sizes of a byte, short, Int, and long are $1,2,4$ and $8$ byte, respectively. Alignment is restricted so that an $n$-byte field must be located at an address divisible by $n.$<br/>
+The fields in a struct are not rearranged; padding is used to ensure alignment. All widgets in $\mathrm{A}$ must have the same size.</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+struct widget
+    short s
+    byte b
+    long l
+    int i
+end widget
+
+widget A[10]</pre>
+<p><br/>
+Assuming that $\mathrm{A}$ is located at a memory address divisible by $8,$ what is the total size of $\mathrm{A}$, in bytes?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$150$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$160$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$2001$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$240$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> D</p><p><a href="https://gateoverflow.in/380482" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

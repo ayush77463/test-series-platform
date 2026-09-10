@@ -1,0 +1,12 @@
+<div><div id="playerQText"><p>Consider the following statements:<br/>
+<em>S</em><sub>1</sub> : In Deterministic Quick Sort, an adversary can always provide an input that leads to Ο(<em>n</em><sup>2</sup>) time.<br/>
+<em>S</em><sub>2</sub> : In Selection Sort, the position of the minimum element found in each pass does not depend on previous swaps, which makes its running time independent of the initial ordering of elements.<br/>
+Which of the above statements is/are correct?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><b>A.</b> Only <em>S</em><sub>1</sub></span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>B.</b> Only <em>S</em><sub>2</sub></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><b>C.</b> Both <em>S</em><sub>1</sub> and <em>S</em><sub>2</sub></span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>D.</b> Neither <em>S</em><sub>1</sub> nor <em>S</em><sub>2</sub></span></label></div><div class="psb-details"><p>(c)<br/>
+• Deterministic Quick Sort chooses pivots using a fixed rule (for example, always the first element).<br/>
+An adversary can therefore feed a sorted or reverse-sorted array, ensuring each partition is<br/>
+maximally unbalanced. Time complexity becomes Ο(<em>n</em><sup>2</sup>). So, <em>S</em><sub>1</sub> is true.<br/>
+• In Selection Sort, each pass scans the entire unsorted portion to locate the minimum. The<br/>
+algorithm’s number of comparisons does not depend on whether the array is already sorted,<br/>
+partially sorted, or completely random. The “position” of the next minimum is found purely<br/>
+by comparison, unaffected by previous swaps hence the running time is independent of initial<br/>
+ordering. So, <em>S</em><sub>2</sub> is true.</p></div></div>

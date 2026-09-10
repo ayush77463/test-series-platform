@@ -1,0 +1,36 @@
+<div><div id="playerQText">Consider a system employing interrupt-driven I/O for a particular device that transfers data at an average of $8 \mathrm{~KB} / \mathrm{s}$ on a continuous basis. Assume that interrupt processing takes about $100 \mu s$ (i.e., the time to jump to the interrupt service routine (ISR), execute it, and return to the main program). Assume that the device has two $16$-byte buffers and interrupts the processor when one of the buffers is full. Naturally, interrupt processing takes longer, because the ISR must transfer $16$ bytes. While executing the ISR, the processor takes about $8 \mu \mathrm{~s}$ for the transfer of each byte. Determine what percentage of processor time is consumed by this I/O device in this case. (Assume $1 \mathrm{~KB}=1000$ Byte)</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 0)</small></h4><a name="538990"></a><div itemprop="text">isnt 8 microseconds covered in 100 microseconds</div></section><section><h4>Source solution 2 <small>(score: 0)</small></h4><a name="540135"></a><div itemprop="text">Given:<br/>
+<br/>
+- Device transfer rate = 8 KB/s = 8 × 1000 = 8000 bytes/s<br/>
+- Buffer size = 16 bytes<br/>
+- Interrupt overhead = 100 μs<br/>
+- Time to transfer one byte in ISR = 8 μs<br/>
+- 1 KB = 1000 bytes<br/>
+<br/>
+Step 1: Calculate the number of interrupts per second<br/>
+<br/>
+Interrupts/second = 8000 ÷ 16<br/>
+                  = 500 interrupts/second<br/>
+<br/>
+Step 2: Calculate the time taken by one interrupt<br/>
+<br/>
+Interrupt overhead = 100 μs<br/>
+<br/>
+Time to copy 16 bytes = 16 × 8 μs<br/>
+                       = 128 μs<br/>
+<br/>
+Total ISR time = 100 + 128<br/>
+               = 228 μs<br/>
+<br/>
+Step 3: Calculate total processor time spent on interrupts per second<br/>
+<br/>
+Processor time = 500 × 228 μs<br/>
+               = 114000 μs<br/>
+<br/>
+Since 1 second = 1,000,000 μs,<br/>
+<br/>
+Processor utilization = (114000 ÷ 1,000,000) × 100<br/>
+                      = 11.4%<br/>
+<br/>
+Final Answer:<br/>
+<br/>
+The I/O device consumes 11.40% of the processor time.</div></section></div><p><a href="https://gateoverflow.in/537990" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

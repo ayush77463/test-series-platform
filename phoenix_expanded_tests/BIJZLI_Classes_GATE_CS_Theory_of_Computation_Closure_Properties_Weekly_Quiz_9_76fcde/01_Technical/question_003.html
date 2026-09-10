@@ -1,0 +1,26 @@
+<div><div id="playerQText"><p>Let $\Sigma=\{a, b\}$ be an alphabet. Consider two formal languages over $\Sigma$, where $L_{1}$ is known to be a regular language and $L_{2}$ is known to be a nonregular language. Let $L_{\text {new }}$ be a new language constructed by performing an operation on $L_{1}$ and $L_{2}$.<br/>Which of the following operations guarantees that $L_{\text {new }}$ will always be a nonregular language, regardless of the specific choices of $L_{1}$ and $L_{2}$?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$L_{\text {new }}=L_{1} \cup L_{2}$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$L_{\text {new }}=L_{1} \cap L_{2}$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$L_{\text {new }}=L_{1}-L_{2}$<br/> </p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$L_{\text {new }}=\overline{L_{2}}$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> D</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 0)</small></h4><a name="536459"></a><div itemprop="text">Here we analyze each option with a counter example<br/>
+<br/>
+A) take L1= (a+b)*  ;L2={a^n b^n,n&gt;=0}  make L1UL2 =(a+b)* which is regular<br/>
+<br/>
+B)take L1={ e } ; L2={a^n b^n,n&gt;=0}  make L1nL2={e}  which is also regular<br/>
+<br/>
+C)take L1=(e) ; L2={a^n b^n,n&gt;=0}  make  L1-L2={ } which is regular<br/>
+<br/>
+D)we know complement of any nonregular language cannot be regular<br/>
+<br/>
+so option D is approximate answer for above question</div></section><section><h4>Source solution 2 <small>(score: 0)</small></h4><a name="536992"></a><div itemprop="text">$\text{A.}$ $L_{new}$ may not be non-regular<br/>
+Take $L_1 = (a+b)^*$ and $L_2 = \{ a^n b^n \mid n \ge 0\}$<br/>
+$L_{new} = L_1 \cup L_2 = (a+b)^* \implies REG$<br/>
+<br/>
+$\text{B. }$ $L_{new}$ may not be non-regular<br/>
+Take $L_1 = \phi$ and $L_2 = \{ a^n b^n \mid n \ge 0\}$<br/>
+$L_{new} = L_1 \cup L_2 = \phi \implies REG$<br/>
+<br/>
+$\text{C. }$ $L_{new}$ may not be non-regular<br/>
+Take $L_1 = \phi$ and $L_2 = \{ a^n b^n \mid n \ge 0\}$<br/>
+$L_{new} = L_1 - L_2 = \phi \implies REG$<br/>
+<br/>
+$\text{D. }$ $L_{new}$ must be non-regular<br/>
+Since, if ${L_{new}}$ were regular, then $L_2=\overline{{L_{new}}}$ would also be regular (since regular langauges are closure under complementation), contradicting that $L_2$ is non-regular.<br/>
+<br/>
+Correct Answer: $D$</div></section></div><p><a href="https://gateoverflow.in/532517" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

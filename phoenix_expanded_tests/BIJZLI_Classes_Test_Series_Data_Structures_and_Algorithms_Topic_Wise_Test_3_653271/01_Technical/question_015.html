@@ -1,0 +1,16 @@
+<div><div id="playerQText"><p>A queue of int is implemented using a circular array as the following data type:</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">#define SIZE 20
+typedef struct {
+    int data[SIZE];
+    int front, rear;
+} Queue;</pre>
+<p><br/>
+Fill up the missing codes in the IsEmpty and IsFull operations of the Queue. q-&gt;front and q-&gt;rear both have been initialized to $-1.$</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">int IsEmpty(Queue *q) {
+    //Line X
+}
+int IsFull(Queue *q) {
+    //Line Y
+}
+
+</pre></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">Line X is return q-&gt;front == q-&gt;rear;</pre></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">Line X is return q-&gt;front == -1;</pre></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">Line X is return q-&gt;rear == -1;</pre></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">Line Y is return q-&gt;front == (q-&gt;rear+1) % SIZE;</pre></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 7)</small></h4><a name="375806"></a><div itemprop="text">Condition written in option A is also true when the queue has just one element.</div></section></div><p><a href="https://gateoverflow.in/375805" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

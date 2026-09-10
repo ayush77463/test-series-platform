@@ -1,0 +1,16 @@
+<div><div id="playerQText"><p>Consider the following network, which contains a client $\text{A}$, two routers $\text{B}$ and $\text{C}$, and a webserver $\text{D}$ that listens on port $80$ and does not listen on any other port:<br/>
+<br/>
+<img alt="" height="90" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=5041264723314674049" width="448"/><br/>
+<br/>
+The links $\text{A B, B C}$ and $\text{C D}$ have a maximum transmission unit $\text{(MTU)}$ of $9000$ bytes, $1500$ bytes, and $1480$ bytes respectively.<br/>
+<br/>
+For every packet, we are using $\text{TCP}$ (with no options) and $\textsf{IPv4}$ (with the $\text{DF}$ flag set on every packet, and no options). The $\text{TCP}$ payload contains data that is within the receiver window, and not previously acknowledged. All the checksums are valid, and no data corruption occurs.<br/>
+<br/>
+There are $4$ packets sent from $\text{A}$ to $\text{D}$ with following parameters -</p>
+<ul>
+<li>$1$st packet: $\text{(TCP)}$ payload length of $1490$, a $\text{(TTL)}$ of $149.$</li>
+<li>$2$nd packet: $\text{(TCP)}$ payload length of $222$, a $\text{(TTL)}$ of $2.$</li>
+<li>$3$rd packet: $\text{(TCP)}$ payload length of $100,$ a $\text{(TTL)}$ of $80.$</li>
+<li>4th packet: $\text{(TCP)}$ payload length of $80,$ a $\text{(TTL)}$ of $3.$</li>
+</ul>
+<p>Which of the following is/are the CORRECT option?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>For the first packet, $\text{B}$ will send an $\text{ICMP}$ error message to $\text{A}$.</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>For the second packet, $\text{C}$ will send an $\text{ICMP}$ error message to $\text{A}$.</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>For the third packet,  $\text{D}$ will send $\text{ACK}$ to $\text{A.}$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>For the fourth packet, $\text{D}$will send an  $\text{ICMP}$ error message to $\text{A.}$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A, B, C</p><p><a href="https://gateoverflow.in/394514" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

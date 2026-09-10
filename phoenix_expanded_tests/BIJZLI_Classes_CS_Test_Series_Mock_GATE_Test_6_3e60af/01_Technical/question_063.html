@@ -1,0 +1,35 @@
+<div><div id="playerQText"><p>A classical RISC five-stage pipeline is depicted below:</p>
+<p>$$\begin{array}{|c|c|c|c|c|}<br/>
+\hline \begin{array}{c}<br/>
+\text { instruction } \\<br/>
+\text { fetch }<br/>
+\end{array} &amp; \begin{array}{c}<br/>
+\text { register } \\<br/>
+\text { fetch }<br/>
+\end{array} &amp; \text { execute } &amp; \begin{array}{c}<br/>
+\text { memory } \\<br/>
+\text { access }<br/>
+\end{array} &amp; \begin{array}{c}<br/>
+\text { register } \\<br/>
+\text { write back }<br/>
+\end{array} \\<br/>
+\hline<br/>
+\end{array}$$</p>
+<p>The pipeline has the following characteristics.</p>
+<ul>
+<li>The register file is written at the end of the clock cycle.</li>
+<li>The pipeline does not have other bypassing/forwarding hardware.</li>
+</ul>
+<p>Consider the following sequence of assembly instructions:</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+#1: ADD R1, R2, R3
+#2: SUB R4, R1, R5
+#3: AND R6, R1, R7
+#4: OR R8, R1, R9
+#5: XOR R10, R1, R11
+</pre>
+<p>In all the above instructions, the destination register is the first (leftmost) register.<br/>
+A read-after-write(RAW) data dependency occurs when a later instruction requires an input value that is set by an earlier instruction. A RAW data hazard occurs when one instruction writes a value into a register that will be used as input by a later instruction, but that value does not actually appear in the register by the cycle on which the later instruction attempts to read it.<br/>
+Note that a RAW data hazard always implies a RAW data dependency, but some RAW data dependencies do not imply a RAW data hazard.<br/>
+Identify the data hazards that would prevent the given sequence of instructions from executing correctly on the given hardware design above, unless the compiler inserted one or more nop instructions for correct execution.<br/>
+Which of the following statements is correct?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>Every RAW dependency in the given program is a RAW data hazard for the given pipeline.</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>The number of RAW dependencies in the given program is $4$ but only $1$ of them is a RAW data hazard for the given pipeline.</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>The number of RAW dependencies in the given program is $4$ but only $3$ of them are  RAW data hazards for the given pipeline.</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>The number of RAW dependencies in the given program is $1$ and it is a RAW data hazard for the given pipeline.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C</p><p><a href="https://gateoverflow.in/396656" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

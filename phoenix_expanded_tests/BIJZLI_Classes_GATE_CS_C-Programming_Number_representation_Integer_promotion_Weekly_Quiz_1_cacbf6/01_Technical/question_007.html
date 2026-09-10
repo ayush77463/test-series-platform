@@ -1,0 +1,49 @@
+<div><div id="playerQText"><p>Consider $k$ bit binary pattern.</p><ul><li>$T_{\text{max}}$ and $T_{\text{min}}$ are maximum and minimum signed numbers we can represent using $k$ bits.</li><li>$U_{\text{max}}$ and $U_{\text{min}}$ are maximum and minimum unsigned numbers we can represent using $k$ bits.</li></ul><p>Which of the following(s) is/are true for $k =16?$</p><p>Here $|.|$ represents absolute value of a number i.e., $|r| = -r$ if $r&lt;0$ otherwise $|r| = r.$</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$|T_{\text{min}}| = T_{\text{max}} + 1$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$U_{\text{max}} = 2*T_{\text{max}} +1$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$U_{\text{max}} = |T_{\text{min}}| +T_{\text{max}} + 1$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$U_{\text{min}} = |T_{\text{min}}|$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A, B</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 26)</small></h4><a name="374835"></a><div itemprop="text"><p>we do not need to take $k=16$. We can verify options by taking some smaller value also for eg: $k =4.$</p>
+<ul>
+<li>$T_{\text{min}}= -8$</li>
+<li>$T_{\text{max}}= 7$</li>
+<li>$U_{\text{min}}= 0$</li>
+<li>$U_{\text{max}}= 15$</li>
+</ul>
+<p>only $A$ and $B$ are correct.</p></div></section><section><h4>Source solution 2 <small>(score: 16)</small></h4><a name="403630"></a><div itemprop="text"><p>For a $k$ bit binary pattern,</p>
+<p>$T_{max} = 2^{k-1} -1$</p>
+<p>$T_{min} = -2^{k-1}$</p>
+<p>$U_{max} = 2^k – 1$</p>
+<p>$U_{min} = 0$</p>
+<p><strong>Option A:    </strong>$|T_{min}| = |-2^{k-1}| = 2^{k-1} = T_{max} + 1$</p>
+<p>So, $A$ is correct.</p>
+<p><strong>Option B:</strong>    $2*T_{max} + 1 = 2*2^{k-1} – 2 + 1 = 2^{k} – 1 = U_{max}$</p>
+<p>So, $B$ is correct.</p>
+<p><strong>Option C:</strong>    <br/>
+$\begin{align*} |T_{min}| + T_{max} + 1 &amp;= 2*T_{max} + 2 &amp;&amp; \text{(From option A)}\\ &amp;= U_{max} + 1 &amp;&amp; \text{(From option B)} \\ &amp;\neq U_{max} \end{align*}$</p>
+<p>So, $C$ is incorrect.</p>
+<p><strong>Option D:</strong>    $U_{min} = 0 \neq |T_{min}|$</p>
+<p>So, $D$ is incorrect.</p>
+<p>$\therefore$ <strong>Answer: $A, B$.</strong></p></div></section><section><h4>Source solution 3 <small>(score: 2)</small></h4><a name="404520"></a><div itemprop="text"><p>${T}$$_{max}$ and ${T}$$_{min}$ are max and min signed number of k bits since signed then while converting binary to number msb i.e ${2}$$^{31}$ has -1 multiplied to it and rest is same  so  ${T}$$_{max}$ is with msb as 0 and rest bit set to 1 to get no negative addition and ${T}$$_{min}$ has only negative so only msb is set to one and rest bit is set to 0 and same for ${U}$$_{max}$ will have all bit set to 1 as unsigned and for ${U}$$_{min}$ each bit set to 0. <br/>
+hence , since k=16<br/>
+${T}$$_{max}$${=2}$$^{15}$${-1}$<br/>${T}$$_{min}$${=-2}$$^{15}$</p>
+<p>${U}$$_{max}$${=2}$$^{16}$${-1}$</p>
+<p>${U}$$_{min}$${=0}$</p>
+<p> </p>
+<p>Now</p>
+<ol style="list-style-type:upper-alpha" type="A">
+<li>${|T}$$_{min}$${|=|-2}$$^{15}$${|=2}$$^{15}$<br/>
+	     ${T}$$_{max}$${+1=2}$$^{15}$${-1+1=2}$$^{15}$<br/>
+	hence true</li>
+</ol>
+<ol start="2" style="list-style-type:upper-alpha" type="A">
+<li>${U}$$_{max}$${=2}$$^{16}$${-1}$<br/>
+	    ${2*T}$$_{max}$${+1=2*(2}$$^{15}$${-1)+1=2}$$^{16}$${-2+1=2}$$^{16}$${-1}$<br/>
+	hence true</li>
+</ol>
+<ol start="100" style="list-style-type:upper-roman" type="I">
+<li>${U}$$_{max}$${=2}$$^{16}$${-1}$<br/>
+	${|T}$$_{min}$${|+T}$$_{max}$${+1=|-2}$$^{15}$${|+2}$$^{15}$${-1+1=2}$$^{15}$${+2}$$^{15}$${=2*2}$$^{15}$${=2}$$^{16}$<br/>
+	hence False</li>
+</ol>
+<ol start="500" style="list-style-type:upper-roman" type="I">
+<li> ${U}$$_{min}$${=0}$<br/>
+	${|T}$$_{min}$${|=|-2}$$^{15}$${|=2}$$^{15}$<br/>
+	hence False</li>
+</ol>
+<p>${Ans : A,B}$</p></div></section><section><h4>Source solution 4 <small>(score: 0)</small></h4><a name="493690"></a><div itemprop="text"><p><img alt="" height="500" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=16051845649325134287" width="281"/>😊</p></div></section></div><p><a href="https://gateoverflow.in/374834" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,53 @@
+<div><div id="playerQText"><p>There are exactly _______ different finite automata with three states $x$, $y$ and $z$ over the alphabet $\{a,b\}$ where $x$ is always the start state.</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$64$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$256$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$1024$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$5832$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> D, A</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 25)</small></h4><a name="407464"></a><div itemprop="text">Since there are 3 states, and DFA has transition from every state on every input symbol, there are total 6 transitions i.e {(x,a), (x,b), (y,a), (y,b), (z,a), (z,b)}. <br/>
+<br/>
+DFA transition function is QxE → Q. Here 6 transitions and 3 states. <br/>
+<br/>
+So |Q x E| = 6 and |Q| = 3.  Number of possible functions are 3^6 i.e. 729.<br/>
+<br/>
+But there are 3 states. For each DFA, set of final states can be any subset of Q. <br/>
+<br/>
+Number of subsets with 3 elements  = 2^3 = 8.<br/>
+<br/>
+Hence, number of possible DFAs = 729 * 8  = 5832.</div></section><section><h4>Source solution 2 <small>(score: 19)</small></h4><a name="407354"></a><div itemprop="text"><p><strong>Detailed Video Solution:</strong> <a href="https://www.youtube.com/watch?v=zPIl_p2MiVY&amp;t=6633s" rel="nofollow" target="_blank">Detailed Video Solution, with Complete Analysis</a></p><p>Question Source: <a href="https://gateoverflow.in/40678/ugc-net-cse-december-2015-part-3-question-27" rel="nofollow" target="_blank">https://gateoverflow.in/40678/ugc-net-cse-december-2015-part-3-question-27</a></p></div></section><section><h4>Source solution 3 <small>(score: 8)</small></h4><a name="435809"></a><div itemprop="text"><p>#   is " <em><strong>number of "</strong></em> in short <br/><img alt="" height="1696" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=9427507946464872447" width="1200"/></p></div></section><section><h4>Source solution 4 <small>(score: 7)</small></h4><a name="407419"></a><div itemprop="text"><p><strong>Total Number of NFAs</strong></p>
+<p>Let us calculate the number of NFAs first,</p>
+<p>By definition, the transition function of NFA is – Q X {a, b, ε} , </p>
+<p>At every possible input, i.e a,b,ε the NFA can go to any of the following – {none, x, y, z, xy, yz, xz, xyz} = 8</p>
+<table border="1" cellpadding="1" style="width:500px">
+<tbody>
+<tr>
+<td style="width:175px">Transition Function</td>
+<td style="width:127px">Input(a)</td>
+<td style="width:101px">Input(b)</td>
+<td style="width:77px">No Input(ε)</td>
+</tr>
+<tr>
+<td style="width:175px">State X</td>
+<td style="width:127px">8</td>
+<td style="width:101px">8</td>
+<td style="width:77px">8</td>
+</tr>
+<tr>
+<td style="width:175px">State Y</td>
+<td style="width:127px">8</td>
+<td style="width:101px">8</td>
+<td style="width:77px">8</td>
+</tr>
+<tr>
+<td style="width:175px">State Z</td>
+<td style="width:127px">8</td>
+<td style="width:101px">8</td>
+<td style="width:77px">8</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<p>Total number of NFAs = Number of Possible Transition functions * Number of possible combination final states</p>
+<p>Total number of NFAs = 8⁹ * 8 [Exceeds all the given options]</p>
+<p>[Number of initial states is fixed here, otherwise we have to multiply with the number of possible combination of initial states]</p>
+<p><strong>Total Number of DFAs</strong></p>
+<p>Similarly the transition function of DFA is –  Q X {a, b}</p>
+<p>At every possible transition, i.e a,b the DFA can go to any of the following – {x, y, z} = 3</p>
+<p>For every element of Q X {a, b} we have 3 possible transitions, |Q X {a, b}| = 6</p>
+<p>Total number of DFAs = Number of Possible Transition functions * Number of possible combination final states</p>
+<p>Total number of DFAs = 3⁶ * 8 = 5832(Ans : Option D)</p>
+<p><strong>Note : </strong>This is a previous year UGC NET question. Somehow the creator refers to DFA by finite automata. Do not waste much time and expect such ambiguous questions in GATE.</p></div></section><section><h4>Source solution 5 <small>(score: 0)</small></h4><a name="478678"></a><div itemprop="text"><p> From every state there are 3 transitions possible<strong> for every symbol</strong> that are , self loop (staying in the same state) or move to either of the 2 states . There are 2 alphabet symbols so for every state 3x3=9 transitions are possible so for 3 states total 9x9x9=729 transitions are possible. Now with any transition we can make any subset of states as final , as there are 3 states so there are 2^3=8 possible subsets of these states hence 8 ways to have final states . The initial state is fixed so we cannot change that configuration so answer = 729x8=5,832.</p></div></section></div><p><a href="https://gateoverflow.in/407353" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

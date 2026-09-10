@@ -1,0 +1,25 @@
+<div><div id="playerQText"><p>In C programming, constant integers are considered to be signed integers by default. One way to represent them as an unsigned constant is by appending $\text{U}$ as a suffix. For example, $-1$ is signed, whereas $-1\text{U}$ is unsigned.</p><p>Which of the following condition(s) is/are TRUE?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$-3 &gt; -4\text{U}$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$-1\text{U} &gt; -2$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$-1\text{U} &gt; 0\text{U}$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$-1 &gt; 1$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A, B, C</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 53)</small></h4><a name="374174"></a><div itemprop="text"><p>​​​​​​Option A : <strong>– 3 &gt; – 4U</strong> → bit pattern of – 3 = 111...1101 and – 4 = 111...1100. Here, one operand is unsigned int and one is signed int, so signed int will be promoted to unsigned int. From, the before mentioned bit pattern, by comparing last 4 bits, we can say that bit pattern of – 3 has greater value than that of – 4. Thus, it will evaluate to <strong>True</strong>.</p>
+<p>Option B : <strong>– 1U &gt; – 2</strong> → bit pattern of – 1 = 111...1111 and – 2 = 111...1110. For reasons same as mentioned in Option A’s explanation, we can say that bit pattern of – 1 has greater value than that of – 2. Thus, it will evaluate to <strong>True</strong>.</p>
+<p>Option C : <strong>– 1U &gt; 0U</strong> → bit pattern of – 1 = 111...1111 and 0 = 000...0000. For reasons same as mentioned in Option A’s explanation, we can say that bit pattern of – 1 has greater value than that of 0. Thus, it will evaluate to <strong>True</strong>.</p>
+<p>Option D : <strong>– 1 &gt; 1</strong> → here, both operands are signed, and – 1 is smaller than 1. Thus, it will evaluate to <strong>False</strong>.</p>
+<p><strong>Answer – A, B, C</strong></p></div></section><section><h4>Source solution 2 <small>(score: 3)</small></h4><a name="384239"></a><div itemprop="text"><p> </p>
+<p><strong>​​​​​​Option A : </strong>      (2^32 – 2)  <strong>&gt;</strong> (2^32 – 3)     →  <strong>TRUE</strong></p>
+<p><strong>Option B :    </strong>  (2^32)    <strong>&gt;</strong> (2^32 – 1)            →  <strong>TRUE</strong></p>
+<p><strong>Option C:  </strong>     (2^32)  <strong>&gt;</strong> 0                          →  <strong>TRUE</strong></p>
+<p><strong>Option D :   </strong>   -1  <strong>&gt;</strong>  1                           →  <strong>FALSE</strong></p>
+<p> </p>
+<p><strong>REF →</strong> <a href="https://stackoverflow.com/questions/50605/signed-to-unsigned-conversion-in-c-is-it-always-safe" rel="nofollow" target="_blank">https://stackoverflow.com/questions/50605/signed-to-unsigned-conversion-in-c-is-it-always-safe</a></p></div></section><section><h4>Source solution 3 <small>(score: 3)</small></h4><a name="404491"></a><div itemprop="text">we know -1U means -1 in unsigned type<br/>
+Also we should one thing that is type conversion precedence <br/>
+<br/>
+Char/Short ${&lt;}$ signed int ${&lt;}$ unsigned int … etc <br/>
+so now we know if in a expression signed int is with unsigned then we have to consider the signed as signed too.<br/>
+A) ${-3}$ ${&gt;}$ ${-4U}$   so since ${-4}$ is to be considered unsigned so ${-3}$ will also be considered as unsigned<br/>
+ hence ${-3 &gt; -4U}$ becomes ${-3U &gt; -4U}$   <br/>
+  ${ -3 → 111111111...101 = } $(unsigned value is ) ${2}$$^{32}$${-1-2  }$    and ${  -4 → 111..1100  = }$ (unsigned value is) ${2}$$^{32}$${-1-2-1}$ hence ${-3 &gt; -4U}$ is ${ true} $<br/>
+<br/>
+Similarly ,<br/>
+B) ${-1U &gt; -2= (unsigned)11111111..11  &gt; (unsigned) 1111...110 = 2}$$^{32}$${-1 &gt; 2}$$^{32}$${-1-1}$ which is true .<br/>
+C)   ${-1U &gt; 0U= (unsigned)11111111..11  &gt; (unsigned) 000000...0 = 2}$$^{32}$${-1 &gt; 0}$ which is true .<br/>
+D)  ${-1 &gt; 1= 1111111..11  &gt; 00000...001 = -1 &gt; 0}$ which is false<br/>
+<br/>
+${Hence }$   ${Ans: A,B,C}$</div></section></div><p><a href="https://gateoverflow.in/374143" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

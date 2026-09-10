@@ -1,0 +1,15 @@
+<div><div id="playerQText"><p>Consider the following different possible pseudocode taken from two processes, where $\text{A, B}$ are blocks of code, and $\text{S}$ is a semaphore initialized to $0.$</p>
+<p>Which of the following sequence ensures that $\text{A}$ always runs BEFORE $\text{B}?$</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+Process 1:          Process 2:
+    A;                  up(S);
+    down(S);            B;</pre></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+Process 1:          Process 2:
+    A;                  down(S);
+    up(S);              B;</pre></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+Process 1:          Process 2:
+    down(S);            down(S);
+    A;                  B;
+    up(S);              up(S);</pre></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+Process 1:          Process 2:
+    up(S);              down(S);
+    A;                  B;</pre></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><p><a href="https://gateoverflow.in/398147" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

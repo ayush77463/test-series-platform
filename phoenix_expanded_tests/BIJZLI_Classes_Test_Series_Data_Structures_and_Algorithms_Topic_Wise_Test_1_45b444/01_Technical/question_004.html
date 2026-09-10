@@ -1,0 +1,40 @@
+<div><div id="playerQText"><p>Consider a function findCLL that takes a doubly circular linked list head and an integer value as input.</p>
+<p>One example of doubly circular linked list is given below –</p>
+<p><strong><img alt="" height="65" src="https://lh4.googleusercontent.com/sxY8JwjRr2XdCpqU02eJeocIprDrCTXFdo0gcN-V25kwzWG4cdNARKj1w7plxBe7QZGk6TgCR-gvvAQn_Fi7wOhY5glwTMvKwN5TsB7ND-c4wW8FkScoYKixsj8Y84JeGdMp18hrYmO7P6xFjg" width="672"/></strong></p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">int findCLL(struct node * first, int n) {
+
+    while (first -&gt; value != n)
+        first = first -&gt; next;
+
+    if (first -&gt; value == n)
+        return 1;
+    else
+        return -1;
+}
+</pre>
+<p><br/>
+Consider two statements $\text{S1}$ and $\text{S2}$ given below.</p>
+<ul>
+<li>$\text{S1}:$ Function returns $1$ if there exists a value in linked list</li>
+<li>$\text{S2}:$ Function returns $-1$ if value does not exist in linked list</li>
+</ul>
+<p>Which of the following is the correct option.</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$\text{S1}$ is True but $\text{S2}$ is False.</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\text{S2}$ is True but $\text{S1}$ is False.</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Both are True.</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Both are False.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 42)</small></h4><a name="375015"></a><div itemprop="text"><p>Here let us take the given circular doubly linked list as the example</p>
+<p>Say we need to find element 4</p>
+<p>in the while loop we move forward 4 nodes as first → value != 4 </p>
+<p>when we arrive at 5<sup>th</sup> node first → value == 4 so we break out from the loop </p>
+<p>if condition is also satisfied as first → value == 4 </p>
+<p>so we return 1 </p>
+<p>so S1 is TRUE</p>
+<p>Now say we need to find element say 6</p>
+<p>here when we check the value of each node with 6 in the while loop there is not hit because 6 is not present in the circular doubly linked list and more over the loop will break only when the we can find the element that we need </p>
+<p>So if the element that we need to find is not present in linked list we go into “ INFINITE LOOP “</p>
+<p>which means we cant return anything so S2 is FALSE</p>
+<p>Finally option A is correct</p></div></section><section><h4>Source solution 2 <small>(score: 2)</small></h4><a name="382793"></a><div itemprop="text">If n is present in the list, it will return 1.<br/>
+<br/>
+If n is not present in the list, it will result in an infinite loop. If-else statement is not part of the while loop. So, it won’t be able to return “-1” in case n is not present in the list.<br/>
+<br/>
+Correct Answer – A</div></section><section><h4>Source solution 3 <small>(score: 1)</small></h4><a name="485671"></a><div itemprop="text">FIRSTLY OBSERVE THAT IT IS CIRCULAR LINKED LIST , THEN IF WE OBSERVE THE WHILE CONDITION THAT IS IF FIRST VALUE IS NOT EQUAL TO KEY THEN IT GOES NEXT TO NEXT AND SINCE IT IS CIRCULAR IT WILL GOES ON  INFINITE .<br/>
+<br/>
+BUT WHEN IF FIRST IS EQUALTO KEY  THEN IT WILL SIMPLY RETURN 1 IN CONSTANT TIME <br/>
+<br/>
+HOPE U FIND IT USEFUL😊</div></section><section><h4>Source solution 4 <small>(score: 0)</small></h4><a name="534399"></a><div itemprop="text"><p>If n is present in the Linked List then it will return 1, but if n is not present then it will go into Infinite Loop ,The correct Implementation is given below :<br/><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=603552280867565004"/></p></div></section></div><p><a href="https://gateoverflow.in/374990" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

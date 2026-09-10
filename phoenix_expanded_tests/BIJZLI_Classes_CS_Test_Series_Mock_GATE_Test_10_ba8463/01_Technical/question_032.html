@@ -1,0 +1,15 @@
+<div><div id="playerQText"><p>Consider the following notation for operations of transactions:</p>
+<ul>
+<li>$w_1(A) \quad $ transaction $1$ wrote item $A$</li>
+<li>$r_1(A) \quad$ transaction $1$ read item $A$</li>
+<li>$c_1 \qquad$ transaction $1$ commits</li>
+<li>$a_1 \qquad$ transaction $1$ aborts</li>
+</ul>
+<p>Consider the following schedules:<br/>
+$$\begin{aligned}<br/>
+&amp; S_1=r_1(A), w_2(A), r_1(B), c_1, w_3(B), r_3(B), w_3(A), c_3, r_2(C), c_2 \\<br/>
+&amp; S_2=r_1(A), w_2(B), r_1(B), c_1, c_2 \\<br/>
+&amp; S_3=r_1(A), w_2(B), c_2, r_1(B), w_1(B), c_1 \\<br/>
+&amp; S_4=w_1(A), w_2(A), c_2, w_1(A), c_1<br/>
+\end{aligned}$$<br/>
+Which of the following is/are false?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\mathrm{S_1} $ is conflict-serializable.</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$\mathrm{S_2} $ is recoverable.</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\mathrm{S_3} $ is cascade-less.</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$\mathrm{S_4} $ is conflict-serializable.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B, D</p><p><a href="https://gateoverflow.in/417457" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

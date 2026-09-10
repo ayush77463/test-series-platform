@@ -1,0 +1,9 @@
+<div><div id="playerQText"><p>Which of the following statements is/are correct?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>A.</b> Spin locks consume CPU cycles while a process waits for the lock.</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>B.</b> Mutexes allow a waiting process to continue executing other instructions while waiting for the lock.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>C.</b> Spin locks can cause priority inversion if a high-priority process waits for a low-priority process holding the lock.</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>D.</b> Mutexes allow a process to acquire the same lock multiple times without any risk of deadlock.</span></label></div><div class="psb-details"><p>(a, c)<br/>
+• Spin locks involve busy waiting, so the CPU cycles are consumed while the process waits.<br/>
+Option (a) is correct.<br/>
+• A waiting process cannot continue executing other instructions; it is blocked until the mutex is<br/>
+released. Option (b) is incorrect.<br/>
+• Priority inversion can occur if a high-priority process spins while waiting for a low-priority<br/>
+process holding the lock. Option (c) is correct.<br/>
+• Acquiring the same mutex twice by the same process causes deadlock, unless the mutex is<br/>
+explicitly recursive. Option (d) is incorrect.</p></div></div>

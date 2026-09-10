@@ -1,0 +1,34 @@
+<div><div id="playerQText"><p>Which of the following is/are FALSE?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>With a $15000$ RPM disk, the expected rotation time for a random access is $4$ ms.<br/> </p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>Transfer time for disk sectors is significantly longer for random accesses than for sequential accesses.<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>Doubling the rotation speed of a disk also doubles the transfer rate.<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>The elevator algorithm does not take rotational time into account when scheduling I/O requests. </p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A, B</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 0)</small></h4><a name="541569"></a><div itemprop="text">Random access would take the average rotational delay and that would be 2msec and sequential access would take longer than random access because random access has to access 1 sector randomly but sequential access would have to access every sector on the track leading up to that sector. Please correct me if I am wrong.</div></section><section><h4>Source solution 2 <small>(score: 0)</small></h4><a name="543063"></a><div itemprop="text"><section data-testid="conversation-turn-21" data-turn="user" data-turn-id="af90baac-422c-4437-bc9f-50c0c8cac1c6" data-turn-id-container="af90baac-422c-4437-bc9f-50c0c8cac1c6" dir="auto"><pre> </pre></section><section data-testid="conversation-turn-22" data-turn="assistant" data-turn-id="request-WEB:1182afc6-38aa-41f0-9987-c702b5e66cb0-10" data-turn-id-container="request-WEB:1182afc6-38aa-41f0-9987-c702b5e66cb0-10" dir="auto"><pre data-end="1372" data-is-last-node="" data-is-only-node="" data-start="1319">The correct answer should be A and B.
+
+<strong>A. False</strong>
+
+For a 15000 RPM disk,
+
+Time for one complete rotation = 60 / 15000 = 0.004 s = 4 ms.
+
+However, for a random access, the expected (average) rotational latency is half a rotation, i.e., 2 ms, not 4 ms. Therefore, the statement is false because it uses the full rotation time instead of the average rotational latency.
+
+<strong>B. False</strong>
+
+The statement talks about transfer time, not access time.
+
+Access Time = Seek Time + Rotational Latency + Transfer Time
+
+Random access significantly increases seek time and rotational latency, but transfer time itself remains approximately the same for reading the same amount of data at the same disk speed. Hence, the statement is false. If it had said access time instead of transfer time, it would have been true.
+
+<strong>C. True</strong>
+
+Assuming the amount of data per rotation remains unchanged, doubling the disk's rotational speed doubles the number of rotations per second, thereby doubling the transfer rate.
+</pre><p data-end="46" data-start="0">Here's a simple numerical example you can use.</p><pre data-end="163" data-start="129">Example
+
+Suppose a disk stores 100 KB of data in one complete rotation.
+
+Case 1: Disk speed = 6000 RPM</pre><ul data-end="247" data-start="165"><li data-end="202" data-section-id="1vx261h" data-start="165"><pre>6000 RPM = 100 rotations/second</pre></li><li data-end="247" data-section-id="25qjkm" data-start="203"><pre>Data transferred per rotation = 100 KB</pre></li></ul><pre data-end="305" data-start="249">Transfer rate = 100 × 100 KB = 10,000 KB/s = 10 MB/s</pre><pre data-end="364" data-start="312">Case 2: Disk speed = 12000 RPM (double the RPM)</pre><ul data-end="449" data-start="366"><li data-end="404" data-section-id="t5eaxv" data-start="366"><pre>12000 RPM = 200 rotations/second</pre></li><li data-end="449" data-section-id="qhrshi" data-start="405"><pre>Data per rotation = 100 KB (unchanged)</pre></li></ul><pre data-end="507" data-start="451">Transfer rate = 200 × 100 KB = 20,000 KB/s = 20 MB/s</pre><pre data-end="517" data-start="514">So,</pre><ul data-end="591" data-start="519"><li data-end="547" data-section-id="1r9i532" data-start="519"><pre>RPM: 6000 → 12000 (2×)</pre></li><li data-end="591" data-section-id="1of231q" data-start="548"><pre>Transfer rate: 10 MB/s → 20 MB/s (2×)</pre></li></ul><pre data-end="881" data-is-last-node="" data-is-only-node="" data-start="858">Hence, doubling the rotational speed doubles the transfer rate, assuming the amount of data read per rotation remains the same.
+
+Therefore, if Data per Rotation is constant, then:
+
+Transfer Rate ∝ RPM</pre><pre data-end="1372" data-is-last-node="" data-is-only-node="" data-start="1319"><strong>D. True</strong>
+
+The Elevator (SCAN) algorithm schedules requests based on cylinder numbers to minimize seek time. It does not consider the rotational position of sectors while scheduling I/O requests. Hence, rotational latency is not taken into account by the algorithm.
+
+Therefore, the false statements are A and B only.</pre></section><div id="08FA6F55_83C5_001B_2D44_6CB55FE504C6"> </div><div> </div></div></section></div><p><a href="https://gateoverflow.in/534965" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

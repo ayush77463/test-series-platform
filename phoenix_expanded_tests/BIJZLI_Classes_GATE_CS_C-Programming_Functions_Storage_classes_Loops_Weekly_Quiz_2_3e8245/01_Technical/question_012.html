@@ -1,0 +1,32 @@
+<div><div id="playerQText"><p>Professor Greg wants to give assignments to his students to write a $C$ program for the $\text{XOR5}$ function. $\text{XOR5}$ is a function that returns true if and only if $\text{EXACTLY}$ one of the integers $A$ and $B$ is $5$.<br/>Using which of the following condition(s), $\text{XOR5}$ can be implemented?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$(A==5) != (B==5)$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$!(A==5) != ! (B==5)$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$(A==5) ? ! (B==5) : (B==5)$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$((A==5) || (B==5) )\; \&amp;\&amp;\; !((A==5)\; \&amp;\&amp;\; (B==5) )$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A, B, C, D</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Selected solution <small>(score: 31)</small></h4><a name="404542"></a><div itemprop="text">We can also solve this question using concepts from propositional logic.<br/>
+<br/>
+The logic underlying the == operator is the biconditional logical operator($\Leftrightarrow$).<br/>
+So, the != operator will be the negation of biconditional logical operator which is the xor logical operator($\oplus$).<br/>
+<br/>
+Now, let $A==5$ be the proposition $P$ and $B==5$ be the proposition $Q$.<br/>
+<br/>
+$XOR5$ is the proposition $P \oplus Q$.<br/>
+<br/>
+$\textbf{A.}$  $P != Q$ $\equiv P \oplus Q$.<br/>
+<br/>
+$\therefore$  $A.$ is correct.<br/>
+<br/>
+$\textbf{B.}$  $!P != !Q$ $\equiv \neg P \oplus \neg Q \equiv P \oplus Q$.<br/>
+<br/>
+$\therefore$  $B.$ is correct.<br/>
+<br/>
+$\textbf{C.}$  $(P\ ?\ !Q : \ Q)$ $\equiv (P \Rightarrow \neg Q)\land(\neg P \Rightarrow Q) \equiv (\neg P \lor \neg Q)\land(P \lor Q) \equiv P \oplus Q$.<br/>
+<br/>
+$\therefore$  $C.$ is correct.<br/>
+<br/>
+$\textbf{D.}$  $(P \lor Q) \land \neg(P \land Q) \equiv (P \lor Q) \land (\neg P \lor \neg Q)$ $\equiv P \oplus Q$.<br/>
+<br/>
+$\therefore$  $D.$ is correct.</div></section><section><h4>Source solution 2 <small>(score: 17)</small></h4><a name="373121"></a><div itemprop="text"><p><strong>Correct answer: A, B, C, D</strong></p>
+<p>Let’s see options one by one,</p>
+<ol style="list-style-type:upper-alpha" type="A">
+<li>$(A==5)!=(B==5)$ will return true only when one of the condition is true, if both are true and both are false it will return false. Hence this is a right option.</li>
+<li>It can also be seen as $(A!=5)!=(B!=5)$ it will return true when one of the condition is false, if both are false and both are true it will return false just as in option A. Hence this is also right option.</li>
+<li>Consider when $A==5$ it will return $!(B==5)$ if B is also 5 then it will return false else it will return true. Now if $A !=5$ it will return $(B==5)$ which only returns true when $B==5$. This is also a correct option.</li>
+<li>$((A==5)||(B==5))$ returns true if either one or both are equal to 5 but $!((A==5) \;\&amp;\&amp;\; (B==5))$ returns false when both are equal to 5, and we know $T \land F = F$. So this is also correct option.</li>
+</ol>
+<p> </p></div></section><section><h4>Source solution 3 <small>(score: 0)</small></h4><a name="494945"></a><div itemprop="text"><p>       To solve in better way.</p><p> <img alt="" height="355" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=8761515687151129563" width="254"/></p></div></section><section><h4>Source solution 4 <small>(score: 0)</small></h4><a name="533847"></a><div itemprop="text"><p>There are 2 methods </p><ol><li>Method-1(Simply make the <span style="background-color:#f1c40f;">TRUTH TABLE</span>)<br/><br/><img alt="" height="300" src="denied:blob:https://gateoverflow.in/44d9acd1-816c-4179-9ae0-7c15654b6a3c" style="max-width: 100%;" width="284"/></li><li><hr/><p>Method-2( <span style="background-color: rgb(241, 196, 15);">PROPOSTIONAL LOGIC</span>)<br/><br/><img alt="" height="711" src="denied:blob:https://gateoverflow.in/afd01229-960d-4f24-aba6-3280c3512a4f" width="300"/></p></li></ol><p>Answer: $A$$B$$C$$D$ </p></div></section></div><p><a href="https://gateoverflow.in/373095" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

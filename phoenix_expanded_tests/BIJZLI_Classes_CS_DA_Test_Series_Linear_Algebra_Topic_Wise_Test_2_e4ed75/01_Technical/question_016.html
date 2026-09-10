@@ -1,0 +1,35 @@
+<div><div id="playerQText"><p>It is known that $\boldsymbol{A} \in \mathbb{R}^{3 \times 3}$ has eigenvalues $\lambda_{1}=0, \lambda_{2}=1, \lambda_{3}=2$.<br/>Which of the following is true?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>Linear system $A x=b$ always has solution for any $b$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>Linear system $A x=b$ has solution for some $b \neq 0$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Linear system $A x=b$ can not have solution for any non zero $b$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Linear system $A x=b$ has solution iff $b=0$.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 10)</small></h4><a name="380397"></a><div itemprop="text">As we know that one of the eigen value is $0$ hence $A x=\lambda x$ would se same as $A x=0$.<br/>
+Here $x$ is eigen vector. By definition of eigen vectors, $x$ is a nonzero vector.<br/>
+<br/>
+$A x=0$ has non trivial solution. That means, Columns of $A$ are Linearly Dependent.<br/>
+Hence $\mathrm{A}$ is False.<br/>
+<br/>
+$A x=b$ can have solution for some b. Hence $B$ is true.</div></section><section><h4>Source solution 2 <small>(score: 9)</small></h4><a name="405379"></a><div itemprop="text">the characteristics equation will be λ(λ – 1)(λ – 2)=0.<br/>
+<br/>
+Now wrt λ= 0, we have exact 1 LI eigen vector in soln of (A – λI)x=0.<br/>
+i.e soln of Ax=0 has 1 LI vector= no of free variable in A.<br/>
+So rank(A)=3 – 1 = 2.<br/>
+ <br/>
+<br/>
+opt(a) wrong as since here [0 0 0 |non-zero] case is a possibility ,then there will not be any soln.<br/>
+Logically, since A belongs to $R^3$ yet it has 2 LI cols out of 3,so it will not cover all possible b. <br/>
+<br/>
+opt(b) true. For those b which are linear combination of columns of A ,there will exist solution.<br/>
+<br/>
+opt(c )wrong. For some b ,there will exist solution.<br/>
+<br/>
+opt(d) wrong. Since for $Ax=0$, there will exist trivial solution($ x=0$), but here x is eigen vector which can never be zero vector.</div></section><section><h4>Source solution 3 <small>(score: 0)</small></h4><a name="483090"></a><div itemprop="text">Taking A as the diagonal matrix, containing the eigen values as the diagonal elements, the det(A) = 0, so, here the unique solution won't be possible for any b...<br/>
+Hence, option A.) gets eliminated directly..<br/>
+Now, for option D, we're told iff part, which directly tells that if and only if b is zero, this flaws the option...<br/>
+<br/>
+Now, we are left with 2 options...<br/>
+We want to find the option which will match any one the values of A, being a matrix... Right?<br/>
+So, as per my knowledge, and thinking, option B matches the question correctly, as they have told that there is atleast 1 non zero b for which there is a solution...<br/>
+<br/>
+Let's take an example of the same A being diagonal matrix and X = [a,b,c]'..<br/>
+Now, we'll get the matrix B = [0,b,2c]', for any b and c...!!<br/>
+This also gives the counter example for A.<br/>
+That rather than fr any b, the solution is possible where a=0, specifically..<br/>
+And, for any non-zero b and c, the matrix B will be non zero...<br/>
+<br/>
+So, option B matches correctly..</div></section><section><h4>Source solution 4 <small>(score: 0)</small></h4><a name="500957"></a><div itemprop="text"><p data-end="1550" data-start="1462">Since one eigenvalue of A is 0, there exists a non-zero vector x such that</p><p>Ax=0.</p><p data-end="1747" data-start="1567">Thus, A has a nontrivial nullspace → columns of A are linearly dependent → A is singular.<br data-end="1671" data-start="1668"/>Therefore, <strong data-end="1727" data-start="1682">Ax = b cannot have a solution for every b</strong>, so <strong data-end="1746" data-start="1732">A is false</strong>.</p><p data-end="1983" data-start="1749">Since the rank of A is 2 (only one zero eigenvalue), the column space is 2-dimensional.<br data-end="1839" data-start="1836"/>Hence <strong data-end="1895" data-start="1845">some nonzero vectors b lie in the column space</strong>, and for those b the system Ax = b <strong data-end="1939" data-start="1931">does</strong> have a solution.<br data-end="1959" data-start="1956"/>Therefore <strong data-end="1982" data-start="1969">B is true</strong>.</p><p data-end="2152" data-start="1985">Option <strong data-end="2006" data-start="1992">C is false</strong> because Ax = b <em data-end="2028" data-start="2022">does</em> have solutions for some nonzero b.<br data-end="2066" data-start="2063"/>Option <strong data-end="2087" data-start="2073">D is false</strong> because Ax = b has solutions for many nonzero b, not only b = 0.</p></div></section></div><p><a href="https://gateoverflow.in/380396" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

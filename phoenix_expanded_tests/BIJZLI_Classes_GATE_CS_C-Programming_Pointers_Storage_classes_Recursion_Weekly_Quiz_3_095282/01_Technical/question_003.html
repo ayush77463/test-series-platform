@@ -1,0 +1,23 @@
+<div><div id="playerQText"><p>Consider the following declaration of pointer variable $p.$</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">int (*p)[5];</pre><p>If the initial value of $p$ is $1000,$ then what will be the value of $p+1?$</p><p>It is given that the system has $8$ bytes of address size and $4$ bytes of integer size.</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$1001$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$1004$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$1020$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$1008$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 13)</small></h4><a name="374764"></a><div itemprop="text"><p><strong>Answer: C</strong></p>
+<p>“p is the pointer to an array of five integers”.</p>
+<p>‘*p’ is THE ARRAY of five integers.</p>
+<p>so p + 1 = p + 1*sizeof(*p). = 1000 + 5 * sizeof(int), effectively = 1000 + 20 = 1020</p></div></section><section><h4>Source solution 2 <small>(score: 6)</small></h4><a name="405791"></a><div itemprop="text"><p>Initial value of $p$ is $1000$.</p><pre>int (*p)[5]; </pre><p>means $\color{Red}\text{p is pointer to an array of 5 integers}.$</p><p>$*p$ is a array of $5$ integers.</p><p>$\therefore p + 1 = p+1 \times sizeof(*p)=1000 + 5 \times sizeof(int) = 1000+ 5 \times 4 = \color{DarkBlue}1020$</p><p>$\color{Green}{Ans: C}$ </p></div></section><section><h4>Source solution 3 <small>(score: 0)</small></h4><a name="431649"></a><div itemprop="text">Answer Is C<br/>
+<br/>
+First of all it is asking that p+1 means the we have to include the size of whole array each of size 4bytes .<br/>
+<br/>
+ so, Base address +sizeof(*p)*No of elements in array<br/>
+<br/>
+1000+4*5=1020.</div></section><section><h4>Source solution 4 <small>(score: 0)</small></h4><a name="493756"></a><div itemprop="text">int (*p)[5] : P is a point to array of 5 integer<br/>
+<br/>
+then size of p or size of ptr or addrss size doesn't matter only matters array size which is 20 so<br/>
+<br/>
+1020</div></section><section><h4>Source solution 5 <small>(score: 0)</small></h4><a name="536339"></a><div itemprop="text"><p><img alt="" height="303" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=14547485611839172360" width="500"/></p><p>Option C</p></div></section><section><h4>Source solution 6 <small>(score: 0)</small></h4><a name="543859"></a><div itemprop="text">*p[5] is a pointer to an array of 5 integers<br/>
+<br/>
+p+1 results in p+[size of *p] i.e. 20 which results as 1020 [p points to the address of the whole array].<br/>
+ <br/>
+<br/>
+if *p+1 is asked then it results in p + 1*[sizeof int] which is 1004 because *p points to the address of the first element.<br/>
+<br/>
+if **p+1 is asked then it results the first value to be increased by 1. <br/>
+<br/>
+Correct me if I am wrong.</div></section></div><p><a href="https://gateoverflow.in/374736" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

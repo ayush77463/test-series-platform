@@ -1,0 +1,11 @@
+<div><div id="playerQText"><p>Let $G$ be a simple undirected graph and let $T_{B}$ be a breadth first search (BFS) tree of $G$. For every edge $(u, v)$ of $G$, let $d(u)$ and $d(v)$ denote the depths of $u$ and $v$ in $T_{B}$.<br/><br/>Which of the following must necessarily hold?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$|d(u)-d(v)| \leq 1$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$|d(u)-d(v)|=1$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$|d(u)-d(v)| \geq 1$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$|d(u)-d(v)|=0$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 0)</small></h4><a name="490604"></a><div itemprop="text">In BFS traversal :<br/>
+<br/>
+1. vertices are visited in increasing order of their distance from the root r<br/>
+<br/>
+2. So, if the vertices are at distance k then it means it k distance from the root r<br/>
+<br/>
+3. All edges of G connect vertices whose level differ by at most 1.<br/>
+<br/>
+So, that's beacause <br/>
+<br/>
+since (u,v) itself is an edge, r-&gt;u-&gt;v then.  d(u)&lt;=d(v)+1 = |d(u) - d(v)| &lt;= 1.</div></section></div><p><a href="https://gateoverflow.in/489456" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

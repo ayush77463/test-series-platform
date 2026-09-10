@@ -1,0 +1,26 @@
+<div><div id="playerQText"><ul><li>Class has $50$ students<br/> </li><li>$20$ male $(M), 25$ brown-eyed $(B)$</li></ul><p>For a randomly chosen student, what is the range of possible values for $p=P(M \cup B)?$</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$p \leq 0.4$<br/> </p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$0.4 \leq p \leq 0.5$<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$0.4 \leq p \leq 0.9$<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$0.5 \leq p \leq 0.9$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A, B</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Selected solution <small>(score: 67)</small></h4><a name="401895"></a><div itemprop="text">$p(M\cup B)$ will be the maximum when $M$ and $B$ are mutually exclusive. In this case,  $p(M\cup B)$ = $p(M)$ + $p(B)$ = 0.9<br/>
+<br/>
+$p(M\cup B)$ will be the minimum when one event is a proper subset of another.  Here $M$ has to be a proper subset of $B$ because the number of elements in $M$ is less than $B$. In this case, $p(M\cup B)$ = $p(B)$ = 0.5<br/>
+<br/>
+$\therefore$  0.5 &lt;= p &lt;= 0.9</div></section><section><h4>Source solution 2 <small>(score: 30)</small></h4><a name="402310"></a><div itemprop="text">The easy way to answer this is that $A \cup B$ has a minumum of 25 members (when all males are brown-eyed) and a maximum of 45 members (when no males have brown-eyes). So, the probability ranges from .5 to .9 Thinking about it in terms of the inclusion-exclusion principle we have<br/>
+$$<br/>
+P(M \cup B)=P(M)+P(B)-P(M \cap B)=.9-P(M \cap B) .<br/>
+$$<br/>
+So the maximum possible value of $P(M \cup B)$ happens if $\mathrm{M}$ and $B$ are disjoint, so $P(M \cap B)=0$. The minimum happens when $M \subset B$, so $P(M \cap B)=P(M)=.4$</div></section><section><h4>Source solution 3 <small>(score: 2)</small></h4><a name="401915"></a><div itemprop="text"><p>M = (M ∩ B ) U (M ∩ B’ ) and (M ∩ B ), (M ∩ B’ ) are disjoint from the venn diagram so p(M) = p(M ∩ B ) + p(M ∩ B’ ) it means<br/>
+<br/>
+p(M ∩ B ) =p(M) - p(M ∩ B’ )  which means p(M ∩ B ) &lt;=p(M)<br/>
+<br/>
+ <br/>
+<br/>
+ so p(M ∩ B ) &lt;= p(M)<br/>
+<br/>
+p( M ∩ B) &lt;=p(B)<br/>
+<br/>
+so p(M∩B) &lt;= min(p(M),p(B)) so p(M∩B) &lt;= min(0.4,0.5) so p(M∩B)&lt;=0.4 if M and B are not disjoint<br/>
+<br/>
+so if M and B are not disjoint then p(MUB) = 0.4 +0.5 -0.4 = 0.5 and<br/>
+<br/>
+if M and B are disjoint then p(MUB) = 0.4+0.5 =0.9<br/>
+<br/>
+so 0.5&lt;=p&lt;= 0.9 is range of p which is option D</p>
+<p><a data-test="loaded" href="https://gateoverflow.in/user/Sachin+Mittal+1" itemprop="url" rel="nofollow" target="_blank" title="">Sachin Mittal 1</a> sir can u please confirm is my method correct ?</p></div></section><section><h4>Source solution 4 <small>(score: 0)</small></h4><a name="473769"></a><div itemprop="text"><p><strong>First case</strong> When they are disjoint or mutually exclusive then P(M)=0.4 ,P(B)=0.5</p><p>Then P(M U B)= 0.9</p><p><strong>Second Case</strong> when they are not mutually exclusive that mean one of them is proper subset of another</p><p>P(M)&lt;P(B) then P(M U B)= P(B)=0.5</p><p>then answer<strong> [0.5 - 0.9]  </strong>Option D</p></div></section><section><h4>Source solution 5 <small>(score: 0)</small></h4><a name="528842"></a><div itemprop="text"><p><img alt="" height="387" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=13477784635791848027" width="777"/><br/>Answer: D</p></div></section><section><h4>Source solution 6 <small>(score: 0)</small></h4><a name="531221"></a><div itemprop="text"><p>Correct option is D<br/><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=10663703300534213051"/></p></div></section></div><p><a href="https://gateoverflow.in/401866" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

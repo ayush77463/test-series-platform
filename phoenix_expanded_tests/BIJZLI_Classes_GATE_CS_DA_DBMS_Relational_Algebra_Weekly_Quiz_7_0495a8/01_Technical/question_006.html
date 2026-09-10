@@ -1,0 +1,182 @@
+<div><div id="playerQText">Consider the following relations $P(X,Y,Z), Q(X,Y,T)$ and $R(Y,V)$.<br/>
+$$\overset{\textbf{Table: P}}{\begin{array}{|l|l|l|} \hline \textbf{X} &amp; \textbf{Y} &amp; \textbf{Z} \\\hline \text{X1} &amp; \text{Y1} &amp; \text{Z1} \\\hline \text{X1} &amp; \text{Y1} &amp; \text{Z2} \\\hline \text{X2} &amp; \text{Y2} &amp; \text{Z2} \\\hline \text{X2} &amp; \text{Y4} &amp; \text{Z4} \\\hline  \end{array}} \qquad \overset{\textbf{Table: Q}}{\begin{array}{|l|l|l|} \hline  \textbf{X} &amp; \textbf{Y} &amp; \textbf{T} \\\hline \text{X2} &amp; \text{Y1} &amp; 2 \\\hline \text{X1} &amp; \text{Y2} &amp; 5 \\\hline \text{X1} &amp; \text{Y1} &amp; 6 \\\hline \text{X3} &amp; \text{Y3} &amp; 1 \\\hline  \end{array}} \qquad \overset{\textbf{Table: R}}{\begin{array}{|l|l|} \hline \textbf{Y} &amp; \textbf{V}  \\\hline \text{Y1} &amp; \text{V1} \\\hline \text{Y3} &amp; \text{V2} \\\hline \text{Y2} &amp; \text{V3} \\\hline \text{Y2} &amp; \text{V2} \\\hline  \end{array}}$$<br/>
+How many tuples will be returned by the following relational algebra query?<br/>
+<br/>
+$\Pi_x (\sigma_{(P.Y=R.Y \wedge R.V=V2))} (P \times R)) – \Pi_x (\sigma_{(Q.Y = R.Y \wedge Q.T&gt;2))} (Q \times R))$<br/>
+<br/>
+Answer: ________</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> 1</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Selected solution <small>(score: 1)</small></h4><a name="522260"></a><div itemprop="text">Answer is $\boxed{1}$<br/>
+<br/>
+ <br/>
+<br/>
+ <br/>
+<br/>
+\[<br/>
+\pi_X \Big( \sigma_{P.Y = R.Y \wedge R.V = V2}(P \times R) \Big)<br/>
+-<br/>
+\pi_X \Big( \sigma_{Q.Y = R.Y \wedge Q.T &gt; 2}(Q \times R) \Big)<br/>
+\]<br/>
+$\textbf{Lets do this step by step.}$<br/>
+<br/>
+$\textbf{Query 1 :}$ $P \times R$<br/>
+<br/>
+\[<br/>
+\boxed{<br/>
+\begin{array}{|c|c|c|c|c|}<br/>
+\hline<br/>
+P.X &amp; P.Y &amp; P.Z &amp; R.Y &amp; R.V \\<br/>
+\hline<br/>
+x_1 &amp; y_1 &amp; z_1 &amp; y_1 &amp; v_1 \\<br/>
+x_1 &amp; y_1 &amp; z_1 &amp; y_3 &amp; v_2 \\<br/>
+x_1 &amp; y_1 &amp; z_1 &amp; y_2 &amp; v_3 \\<br/>
+x_1 &amp; y_1 &amp; z_1 &amp; y_2 &amp; v_2 \\<br/>
+\hline<br/>
+x_1 &amp; y_1 &amp; z_2 &amp; y_1 &amp; v_1 \\<br/>
+x_1 &amp; y_1 &amp; z_2 &amp; y_3 &amp; v_2 \\<br/>
+x_1 &amp; y_1 &amp; z_2 &amp; y_2 &amp; v_3 \\<br/>
+x_1 &amp; y_1 &amp; z_2 &amp; y_2 &amp; v_2 \\<br/>
+\hline<br/>
+x_2 &amp; y_2 &amp; z_2 &amp; y_1 &amp; v_1 \\<br/>
+x_2 &amp; y_2 &amp; z_2 &amp; y_3 &amp; v_2 \\<br/>
+x_2 &amp; y_2 &amp; z_2 &amp; y_2 &amp; v_3 \\<br/>
+x_2 &amp; y_2 &amp; z_2 &amp; y_2 &amp; v_2 \\<br/>
+\hline<br/>
+x_2 &amp; y_4 &amp; z_4 &amp; y_1 &amp; v_1 \\<br/>
+x_2 &amp; y_4 &amp; z_4 &amp; y_3 &amp; v_2 \\<br/>
+x_2 &amp; y_4 &amp; z_4 &amp; y_2 &amp; v_3 \\<br/>
+x_2 &amp; y_4 &amp; z_4 &amp; y_2 &amp; v_2 \\<br/>
+\hline<br/>
+\end{array}<br/>
+}<br/>
+\]<br/>
+<br/>
+$\textbf{Query 2 : Apply the given condition and project $X$}$<br/>
+<br/>
+\[<br/>
+\boxed{<br/>
+\begin{array}{|c|c|c|c|c|}<br/>
+\hline<br/>
+P.X &amp; P.Y &amp; P.Z &amp; R.Y &amp; R.V \\<br/>
+\hline<br/>
+x_2 &amp; y_2 &amp; z_2 &amp; y_2 &amp; v_2 \\<br/>
+\hline<br/>
+\end{array}<br/>
+}<br/>
+\]<br/>
+<br/>
+\[<br/>
+\pi_X = <br/>
+\boxed{<br/>
+\begin{array}{|c|}<br/>
+\hline<br/>
+P.X \\<br/>
+\hline<br/>
+x_2 \\<br/>
+\hline<br/>
+\end{array}<br/>
+}<br/>
+\]<br/>
+<br/>
+$\textbf{Query 3 :}$ $Q \times R$<br/>
+<br/>
+\[<br/>
+\boxed{<br/>
+\begin{array}{|c|c|c|c|c|}<br/>
+\hline<br/>
+Q.X &amp; Q.Y &amp; Q.T &amp; R.Y &amp; R.V \\<br/>
+\hline<br/>
+x_2 &amp; y_1 &amp; 2 &amp; y_1 &amp; v_1 \\<br/>
+x_2 &amp; y_1 &amp; 2 &amp; y_3 &amp; v_2 \\<br/>
+x_2 &amp; y_1 &amp; 2 &amp; y_2 &amp; v_3 \\<br/>
+x_2 &amp; y_1 &amp; 2 &amp; y_2 &amp; v_2 \\<br/>
+\hline<br/>
+x_1 &amp; y_2 &amp; 5 &amp; y_1 &amp; v_1 \\<br/>
+x_1 &amp; y_2 &amp; 5 &amp; y_3 &amp; v_2 \\<br/>
+x_1 &amp; y_2 &amp; 5 &amp; y_2 &amp; v_3 \\<br/>
+x_1 &amp; y_2 &amp; 5 &amp; y_2 &amp; v_2 \\<br/>
+\hline<br/>
+x_1 &amp; y_1 &amp; 6 &amp; y_1 &amp; v_1 \\<br/>
+x_1 &amp; y_1 &amp; 6 &amp; y_3 &amp; v_2 \\<br/>
+x_1 &amp; y_1 &amp; 6 &amp; y_2 &amp; v_3 \\<br/>
+x_1 &amp; y_1 &amp; 6 &amp; y_2 &amp; v_2 \\<br/>
+\hline<br/>
+x_3 &amp; y_3 &amp; 1 &amp; y_1 &amp; v_1 \\<br/>
+x_3 &amp; y_3 &amp; 1 &amp; y_3 &amp; v_2 \\<br/>
+x_3 &amp; y_3 &amp; 1 &amp; y_2 &amp; v_3 \\<br/>
+x_3 &amp; y_3 &amp; 1 &amp; y_2 &amp; v_2 \\<br/>
+\hline<br/>
+\end{array}<br/>
+}<br/>
+\]<br/>
+<br/>
+$\textbf{Query 4 : Apply the given condition and Project X}$<br/>
+<br/>
+\[<br/>
+\boxed{<br/>
+\begin{array}{|c|c|c|c|c|}<br/>
+\hline<br/>
+Q.X &amp; Q.Y &amp; Q.T &amp; R.Y &amp; R.V \\<br/>
+\hline<br/>
+x_1 &amp; y_2 &amp; 5 &amp; y_2 &amp; v_3 \\<br/>
+x_1 &amp; y_2 &amp; 5 &amp; y_2 &amp; v_2 \\<br/>
+x_1 &amp; y_1 &amp; 6 &amp; y_1 &amp; v_1 \\<br/>
+\hline<br/>
+\end{array}<br/>
+}<br/>
+\]<br/>
+<br/>
+\[<br/>
+\pi_X =<br/>
+\boxed{<br/>
+\begin{array}{|c|}<br/>
+\hline<br/>
+Q.X \\<br/>
+\hline<br/>
+x_1 \\<br/>
+\hline<br/>
+\end{array}<br/>
+}<br/>
+\]<br/>
+<br/>
+$\textbf{So effectively we are doing}$<br/>
+<br/>
+\[<br/>
+\boxed{<br/>
+\begin{array}{|c|}<br/>
+\hline<br/>
+P.X \\<br/>
+\hline<br/>
+x_2 \\<br/>
+\hline<br/>
+\end{array}<br/>
+}<br/>
+-<br/>
+\boxed{<br/>
+\begin{array}{|c|}<br/>
+\hline<br/>
+Q.X \\<br/>
+\hline<br/>
+x_1 \\<br/>
+\hline<br/>
+\end{array}<br/>
+}<br/>
+=<br/>
+\boxed{<br/>
+\begin{array}{|c|}<br/>
+\hline<br/>
+X \\<br/>
+\hline<br/>
+x_2 \\<br/>
+\hline<br/>
+\end{array}<br/>
+}<br/>
+\]<br/>
+<br/>
+\[<br/>
+\boxed{\text{Hence only one tuple is returned.}}<br/>
+\]</div></section><section><h4>Source solution 2 <small>(score: 1)</small></h4><a name="503578"></a><div itemprop="text">πX​(σP.Y=R.Y∧R.V=V2​(P×R)) gives - {X2}<br/>
+<br/>
+πX​(σQ.Y=R.Y∧Q.T&gt;2​(Q×R)) gives - {x1}<br/>
+ <br/>
+<br/>
+{X2}−{X1}={X2}<br/>
+Ans = 1</div></section></div><p><a href="https://gateoverflow.in/432190" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

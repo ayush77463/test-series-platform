@@ -1,0 +1,16 @@
+<div><div id="playerQText"><p>Which of the following statements is/are true?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>Let $\mathrm{M}=(\mathrm{Q}, \Sigma, \delta, q0, \mathrm{~F})$ be a DFA. If $\mathrm{F}$ contains at least one state, the language of $\text{M}$ must be nonempty.</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>Let $\text{A}$ and $\text{B}$ be regular languages. Let $\text{A-B}$ consist of all the strings in $\text{A}$ which are not in $\text{B}$ (this is sometimes written $\text{A} \backslash \text{B}$ and is also called the set difference). Then $\text{A-B}$ is regular.</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>Let $\text{M}=(\mathrm{Q}, \Sigma, \delta, q0, \text{F})$ be a DFA. If $F$ is empty (i.e. No final state), the language of $\text{M}$ must be empty.</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>Let $\mathrm{M}=(\mathrm{Q}, \Sigma, \delta,q0, \mathrm{~F})$ be a DFA. If $\mathrm{F}$ contains $q0,$ the language of $\mathrm{M}$ must be nonempty.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B, C, D</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 30)</small></h4><a name="412646"></a><div itemprop="text">Option A ). It is False because having a final state in DFA does not guarantee that language must be non-empty. Because if that final state is unreachable from the initial state, the language is empty. <br/>
+<br/>
+But instead of DFA if it is minimal DFA then this option must be true. Because in Minimal DFA unreachable states are not allowed. Language must be nonempty if the final state is there in minimal DFA.<br/>
+<br/>
+Option B). It is TRUE, As A and B are regular already given, then using Product Construction we can have A – B DFA also so if we have DFA then the language must be regular.<br/>
+<br/>
+Option C). It is trivially true. No final state means the language is empty.<br/>
+<br/>
+Option D). It is also true. Because the initial state is a final state there are two reasons of the language cannot be non-empty.<br/>
+<br/>
+1). Since the initial is final then the final is reachable from the initial.<br/>
+<br/>
+2). An empty string must belong to the language iff the initial state is a final state in the case of DFA. so the language is non-empty. <br/>
+<br/>
+The answer is B, C, D.</div></section><section><h4>Source solution 2 <small>(score: 16)</small></h4><a name="376563"></a><div itemprop="text"><p>If all final states are unreachable then $\text{L}$ is empty. If $\text{F}$ contains $q0,$ the language of $\text{M}$ must be nonempty because at least empty string will be in $\text{L}.$</p>
+<p><strong>Detailed Video Solution: <a href="https://www.youtube.com/watch?v=1MiJGnZluLs&amp;t=4161s" rel="nofollow" target="_blank">Detailed Video Solution (Click HERE)</a></strong></p></div></section></div><p><a href="https://gateoverflow.in/376562" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

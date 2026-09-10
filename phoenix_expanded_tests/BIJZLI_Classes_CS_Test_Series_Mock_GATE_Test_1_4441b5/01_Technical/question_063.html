@@ -1,0 +1,12 @@
+<div><div id="playerQText"><p>Refer to the given $3$-address code sequence. This code sequence is split into basic blocks. Let the number of basic blocks be $\mathrm{N}$.</p><pre class="prettyprint linenums lang-text" data-pbcklang="text" data-pbcktabsize="4"> 1: i = 1
+ 2: b = i + 2
+ 3: y = i + b
+ 4: L1: if i &gt; 20 then goto L2
+ 5:     print b+y
+ 6: L2: b = b+1
+ 7:     if b &gt; 10 then goto L3
+ 8:     i = i+1
+ 9:     y = b+1
+10:     goto L1
+11: L3: return y
+</pre><p><br/>Draw the control flow graph (CFG) $\mathrm{G}$ for the above program.<br/><br/>In the context of liveness analysis, liveness is associated with edges.<br/><br/>Let $\mathrm{M}$ be the number of edges in $\mathrm{G}$ where each of the variables $\mathrm{b}, \mathrm{i}$, and $\mathrm{y}$ are live.<br/><br/>What is $\mathrm{M}+\mathrm{N}$ ?</p></div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><p><a href="https://gateoverflow.in/504696" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

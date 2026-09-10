@@ -1,0 +1,15 @@
+<div><div id="playerQText"><p>Consider the following linked list of $\textsf{ListNode}$ objects, with a pointer named front that points to the first node:<br/>$$<br/>\text { front } \rightarrow[1] \rightarrow[2] \rightarrow[4] \rightarrow[3] \rightarrow[5] \rightarrow[7] \rightarrow[11] \rightarrow[0] \rightarrow[6] \rightarrow[1] \rightarrow[1] \rightarrow \text{NULL}<br/>$$<br/>What will be the state of the linked list after the following code run on it?</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">void linkedListMystery(ListNode *front){
+    ListNode *curr = front;
+    ListNode *prev = NULL;
+    while(curr → next != NULL){
+        if((curr → data)%2 ==0 &amp;&amp; prev!=NULL){
+            prev → next = curr → next;
+        }
+        else {
+            curr → data --;
+        }
+        prev = curr;
+        curr = curr → next;
+    }
+}
+</pre></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$0 \rightarrow 4 \rightarrow 2 \rightarrow 4 \rightarrow 6 \rightarrow 10 \rightarrow 6 \rightarrow 0 \rightarrow 0 \rightarrow$ NULL</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$0 \rightarrow 4 \rightarrow 2 \rightarrow 4 \rightarrow 6 \rightarrow 10 \rightarrow 6 \rightarrow 0 \rightarrow 1 \rightarrow$ NULL</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$0 \rightarrow 4 \rightarrow 2 \rightarrow 4 \rightarrow 6 \rightarrow 10 \rightarrow 0 \rightarrow 6 \rightarrow 0 \rightarrow$ NULL</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$0 \rightarrow 4 \rightarrow 2 \rightarrow 4 \rightarrow 6 \rightarrow 10 \rightarrow 0 \rightarrow 6 \rightarrow 1 \rightarrow$ NULL</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><p><a href="https://gateoverflow.in/396319" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

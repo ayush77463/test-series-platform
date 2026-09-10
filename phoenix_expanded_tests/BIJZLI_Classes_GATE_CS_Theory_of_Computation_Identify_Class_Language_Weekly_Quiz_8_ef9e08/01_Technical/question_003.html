@@ -1,0 +1,23 @@
+<div><div id="playerQText"><p>Let $L$ be any context-free language over an alphabet $\Sigma$. Let $\overline{L}$ denote the complement of $L$, such that $\overline{L} = \Sigma^* \setminus L$. Consider the language $L_{comb}$ defined as:<br/>$$L_{comb} = (\overline{L} \cdot L) \cup (L \cdot \overline{L}) \cup (L \cdot L) \cup (\overline{L} \cdot \overline{L})$$ Which of the following statement is correct about $L_{comb}$?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$L_{comb}$ is regular only if $L$ is a regular language.<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$L_{comb}$ is context-free but may not be regular.<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$L_{comb}$ may or may not be context free as context-free languages are not closed under complementation.<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$L_{comb}$ is always regular because it is same as the set of all strings $(\Sigma^*)$.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 1)</small></h4><a name="532144"></a><div itemprop="text">If language $L$ is context-free, then the language $(\overline{L}\cdot L)\cup(L\cdot\overline{L})\cup(L\cdot L)\cup(\overline{L}\cdot\overline{L})$ is regular.<br/>
+<br/>
+TRUE. Every string $x \in \Sigma^*$ can be rewritten as $x = yz$ where $y \in L$ or $y \in \overline{L}$, and $z \in L$ or $z \in \overline{L}$. Hence, $(\overline{L}\cdot L)\cup(L\cdot\overline{L})\cup(L\cdot L)\cup(\overline{L}\cdot\overline{L}) = \Sigma^*$, which is regular, regardless of what $L$ is.</div></section><section><h4>Source solution 2 <small>(score: 1)</small></h4><a name="535027"></a><div itemprop="text">\[<br/>
+\begin{aligned}<br/>
+(L' \cdot L)\cup(L \cdot L')\cup(L \cdot L)\cup(L' \cdot L')<br/>
+&amp;= (L \cup L') \cdot (L \cup L') \\<br/>
+&amp;= \Sigma^* \cdot \Sigma^* \\<br/>
+&amp;= \Sigma^*.<br/>
+\end{aligned}<br/>
+\]<br/>
+<br/>
+Since \(L'\) is the complement of \(L\), we have<br/>
+<br/>
+\[<br/>
+L \cup L' = \Sigma^*.<br/>
+\]<br/>
+<br/>
+Therefore,<br/>
+<br/>
+\[<br/>
+(L' \cdot L)\cup(L \cdot L')\cup(L \cdot L)\cup(L' \cdot L')<br/>
+= \Sigma^*.<br/>
+\]</div></section></div><p><a href="https://gateoverflow.in/532143" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

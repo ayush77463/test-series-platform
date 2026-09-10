@@ -1,0 +1,83 @@
+<div><div id="playerQText"><p>Which of the following statements is /are False?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\{2,3,4\} \in A$ and $\{2,3\} \in B$ implies that $\{4\} \subseteq A-B$.</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$A \cap B \supseteq\{2,3,4\}$ implies that $\{2,3,4\} \subseteq A$ and $\{2,3,4\} \subseteq B$.</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$A-B \supseteq\{3,4\}$ and $\{1,2\} \subseteq B$ implies that $\{1,2,3,4\} \subseteq A \cup B$.</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\{2,3\} \subseteq A \cup B$ implies that if $\{2,3\} \cap A=\emptyset$ then $\{2,3\} \subseteq B$.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Selected solution <small>(score: 11)</small></h4><a name="424728"></a><div itemprop="text">A)<br/>
+<br/>
+Let's say $\text{A} = \set{\set{2,3,4}} \text{ and B } = \set{\set{2,3}}$ then $\text{A -B} = \set{\set{2,3,4}} $ and moreover $\set{4} \not\subseteq \text{A-B}$.<br/>
+<br/>
+$ $<br/>
+<br/>
+$\text{Let A} = \set{4, \set{2,3,4}} \text{ and B } = \set{\set{2,3}}$ then $\text{A -B} = \set{4, \set{2,3,4}} $ and $\set{4} \subseteq \text{A-B}$.<br/>
+<br/>
+So I think option A is $\text{NOT always true and NOT always false}$.<br/>
+<br/>
+$ $<br/>
+<br/>
+B) $\text{S} \subseteq \text{A} \cap\text{B} $ then $\text{S} \subseteq \text{A}$ $  \land \subseteq \text{B} $.<br/>
+<br/>
+$ $<br/>
+<br/>
+Assume $\text{S} \subseteq \text{A} \cap \text{B} $.<br/>
+<br/>
+&lt;--&gt;$\forall \text{x}( \text{x} \in \text{S} \mapsto \text{x} \in \text{A} \cap\text{B})$<br/>
+<br/>
+$ $<br/>
+<br/>
+&lt;--&gt; $\forall \text{x}( \text{x} \in \text{S} \mapsto( \text{x} \in \text{A} \land \text{x} \in \text{B}))$<br/>
+<br/>
+$ $<br/>
+<br/>
+$\leftrightarrow$ $\forall \text{x}( \text{x} \notin \text{S} \lor( \text{x} \in \text{A} \land \text{x} \in \text{B}))$<br/>
+<br/>
+$ $<br/>
+<br/>
+$\leftrightarrow$ $\forall \text{x}( (\text{x} \notin \text{S} \lor \text{x} \in \text{A} )\land( \text{x} \notin S \lor \text{x} \in \text{B}))$<br/>
+<br/>
+$ $<br/>
+<br/>
+$\leftrightarrow$ $\forall \text{x}( (\text{x} \in \text{S} \mapsto \text{x} \in \text{A} )\land( \text{x} \in S \mapsto \text{x} \in \text{B}))$<br/>
+<br/>
+$ $<br/>
+<br/>
+$\leftrightarrow$ $\forall \text{x}( (\text{x} \in \text{S} \mapsto \text{x} \in \text{A} )) \land\forall \text{x}( \text{x} \in S \mapsto \text{x} \in \text{B})$<br/>
+<br/>
+(Since Universal Quantifier is distributive over Conjuction.)<br/>
+$ $<br/>
+<br/>
+$\leftrightarrow$ $\text{S} \subseteq \text{A} \land \text{S} \subseteq \text{B}$<br/>
+<br/>
+So  $\text{S} \subseteq \text{A} \cap \text{B} $ $\mapsto$ $\text{S} \subseteq \text{A} \land \text{S} \subseteq \text{B}$<br/>
+<br/>
+So option B is $\text{TRUE.}$.<br/>
+<br/>
+$ $<br/>
+<br/>
+C) Assume  $\set{3,4} \subseteq \text{ A-B } $ and $ \set{1,2} \subseteq \text{B} $ and $\set{1,2,3,4} \not\subseteq A \cup B$.<br/>
+<br/>
+$\mapsto \exists\text{x}( \text{x} \in \set{1,2,3,4} \land \text{x} \not\in A \cup B)$.<br/>
+<br/>
+$\text{Such an $\text{x}$ can't be 1 or 2 because there are already in B so they also will be a part of}$ $A \cup B$ $\text{ and it can't be 3 or 4 because there are already in A so they also will be a part of}$ $A \cup B$.<br/>
+<br/>
+So by proof by Contradiction<br/>
+<br/>
+$\set{3,4} \subseteq \text{ A-B } $ and $ \set{1,2} \subseteq \text{B} $ $\mapsto$ $\set{1,2,3,4} \subseteq A \cup B$<br/>
+<br/>
+So option C is true.<br/>
+<br/>
+$ $<br/>
+<br/>
+D) Similarly one can give proof for option D, it is also a True statement.<br/>
+<br/>
+So I think option A is closest one, rest of all are True.</div></section><section><h4>Source solution 2 <small>(score: 0)</small></h4><a name="528335"></a><div itemprop="text"><p>Refer to this counter example for clarity on option A<img alt="" height="907" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=16530903810279681323" width="1200"/></p></div></section><section><h4>Source solution 3 <small>(score: 0)</small></h4><a name="531207"></a><div itemprop="text">In option A,  <br/>
+<br/>
+{2,3,4} set is an element of set A i.e. A={{2, 3,4}} but not A ={2, 3,4}.<br/>
+<br/>
+So, A = {{2, 3,4}} , B={{2, 3}}<br/>
+<br/>
+A-B means elements which are in set A but not in B. So, A-B={{2,3,4}}.<br/>
+<br/>
+Now, question asked for $ \{4\} \subseteq{A-B}$<br/>
+<br/>
+Answer is No, becoz element 4 ∈ LHS set but Not ∈ RHS set A-B. in Set A-B only one element that is {2, 3,4}.<br/>
+<br/>
+Hence, $ \{4\} \subseteq{A-B}$ is FALSE. <br/>
+<br/>
+Remaining 3 options b, c, d are True. If you want then do comment I will explain.</div></section><section><h4>Source solution 4 <small>(score: 0)</small></h4><a name="532695"></a><div itemprop="text">My Take-aways <br/>
+belongs to indicates only a single element either it is set or an element .</div></section></div><p><a href="https://gateoverflow.in/424693" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

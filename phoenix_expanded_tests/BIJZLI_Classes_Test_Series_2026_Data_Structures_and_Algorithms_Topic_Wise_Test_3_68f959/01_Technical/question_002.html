@@ -1,0 +1,35 @@
+<div><div id="playerQText"><p><span id="cke_bm_99S" style="display: none;"> </span> </p><p>A $\textit{double}$ stack is a variation of a stack that allows access to the top and to the bottom of the stack. A double stack ADT provides operations $\textsf{pushTop} (\text{T}\; x)$ that adds $x$ to the top of the stack, $\textsf{pushBottom} (\mathrm{T}\; x)$ that adds $x$ to the bottom of the stack, $\textsf{popTop()}$ that removes the element at the top of the stack, and $\textsf{popBottom()}$ that removes the element at the bottom of the stack.</p><p>Consider a double-stack ds implemented using an array as shown in the following figure.</p><p style="text-align:center"><img alt="" height="106" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=8964072913138431231" width="360"/></p><p>When $\textsf{pushTop} (\text{T}\; x)\; \textsf{(popTop ())}$ is executed the value of $\textsf{top}$ is increased (decreased); similarly when $\textsf{pushBottom} (\text{T}\; x )\; \textsf{(popBottom ( ))}$ is executed the value of $\textsf{bottom}$ is decreased (increased). Consider the following code fragment.</p><pre class="prettyprint linenums lang-python" data-pbcklang="python" data-pbcktabsize="4">for i in range(3):
+        ds.pushTop(ds.popBottom());
+for i in range(2):
+        x= ds. popTop();
+ds.pushBottom(x)</pre><p><br/>After this code fragment is executed on the double stack $\textsf{ds}$ represented by the above figure which are the final values for $\text{top}$ and $\textsf{bottom}?$</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>top $=8,$ bottom $=4$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>top $=9,$ bottom $=5$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>top $=7,$ bottom $=3$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>top $=10,$ bottom $=3$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 3)</small></h4><a name="435101"></a><div itemprop="text">When we push at the top, the top increases, and when we pop at the top, then the top decreases.<br/>
+<br/>
+When we push at the bottom, the bottom decreases and when we pop at the bottom then, the bottom increases.<br/>
+<br/>
+First loop $\rightarrow$<br/>
+<br/>
+<br/>
+In this we are first popping the value from bottom and adding it to top<br/>
+<br/>
+<br/>
+<br/>
+- At $\mathrm{i}=0$ bottom $=3$ top $=8$<br/>
+<br/>
+- At $i=1$ bottom $=4$ top=9<br/>
+<br/>
+<br/>
+- At $\mathrm{i}=2$ bottom=5 top=10<br/>
+<br/>
+Second loop-&gt;<br/>
+<br/>
+- At $\mathrm{i}=0$ top $=9$<br/>
+<br/>
+- At $\mathrm{i}=1$ top=8<br/>
+<br/>
+ds.pushBottom(x)<br/>
+<br/>
+It will add value at the bottom so the bottom decreases and the bottom will become 4<br/>
+<br/>
+So after complete execution of the code fragment<br/>
+<br/>
+Option A: top $=8$ bottom $=4$</div></section></div><p><a href="https://gateoverflow.in/435100" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,16 @@
+<div><div id="playerQText"><p>Consider the following loop, written in $\textsf{C},$ which calculates the sum of all elements of a $16$ by $512$ matrix of $32$-bit integers:</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+int sum = 0;
+for (j = 0; j &lt; 512; j++)
+    for (i = 0; i &lt; 16; i++)
+        sum += A[i][j];
+</pre>
+<p>The matrix $\textsf{A}$ is stored contiguously in memory in row-major order. Row-major order means that elements in the same row of the matrix are adjacent in memory. You may assume $\textsf{A}$ starts at $\textsf{0x0}.$<br/>
+Assume:</p>
+<ul>
+<li> caches are initially empty.</li>
+<li>only accesses to matrix $\textsf{A}$ cause memory references and all other necessary variables are stored in registers.</li>
+<li>instructions are in a separate instruction cache.</li>
+</ul>
+<p>Consider a $\textsf{4 KB}$ direct-mapped data cache with $64$-byte cache lines.<br/>
+What will be the number of cache misses that will occur upon executing the above loop?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$512$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$8192$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$1024$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$2048$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><p><a href="https://gateoverflow.in/396329" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

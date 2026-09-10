@@ -1,0 +1,28 @@
+<div><div id="playerQText"><p>The following function operates on a linked list of Node objects, which is represented by a pointer called head that points to the first node in the list. The function is recursive in nature.</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+Node* mystryrecur(Node* head, int x)
+{
+   if (head == NULL)
+       return NULL;
+   
+   if (head → data == x)
+   {
+       Node* tmp = head → next;
+       free(head);
+       return mystryrecur(tmp, x);;
+   }
+   else
+   {
+       head → next = mystryrecur(head → next, x);
+       return head;
+   }
+}
+</pre>
+<p>Let the linked list be following and head points to the first node of the linked list.<br/>
+$$<br/>
+0 \rightarrow 4 \rightarrow 2 \rightarrow 4 \rightarrow 6 \rightarrow \text { NULL }<br/>
+$$<br/>
+What will be the result of the linked list after executing the following line and accessing it through the $\textsf{“head"}$ pointer?</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+ head = mystryrecur( head, 2); 
+</pre></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$0 \rightarrow 4 \rightarrow 6 \rightarrow \mathrm{NULL}$ </p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$0 \rightarrow 4 \rightarrow 4 \rightarrow 6 \rightarrow \mathrm{NULL}$ </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$0 \rightarrow 6 \rightarrow \mathrm{NULL}$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$10 \rightarrow \mathrm{NULL}$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><p><a href="https://gateoverflow.in/398116" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

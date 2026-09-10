@@ -1,0 +1,36 @@
+<div><div id="playerQText"><p>Assume that our OS uses $\textbf{Banker's Algorithm}$ to allocate resources in order to avoid deadlock. The system contains resources $\mathbf{A}, \mathbf{B}$, and $\mathbf{C}$, and there are threads $\mathbf{1}, \mathbf{2}$, and $\mathbf{3}$. The<br/><br/>The total amount of resources, the current allocation, and the maximum required by each thread are as follows:<br/><br/><b id="docs-internal-guid-b94a6749-7fff-1d37-74d2-5692d8e63900"><img alt="" height="205" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=6831486807909322392" width="624"/></b><br/>At this point, $\textbf{Thread 1}$ requests all the remaining resources it needs, and Banker's Algorithm must decide whether this request should be granted.<br/>However, the algorithm is $\textbf{buggy}$, whenever it simulates Thread $3$'s completion, it incorrectly assumes that Thread $3$ will fail to release $\mathbf{X}$ units of Resource $\mathbf{C}$ after finishing.<br/>For what value(s) of $\mathbf{X}$ will Thread $1$'s original request not be granted (select all that apply)?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$4$<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$5$<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$6$<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$7$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 4)</small></h4><a name="497383"></a><div itemprop="text">1. Compute currently available resources:<br/>
+$$<br/>
+\text { Available }=(8,9,10)-(3,3,3)=(5 A, 6 B, 7 C)<br/>
+$$<br/>
+2. $T_{1}$ requests all remaining resources:<br/>
+$$<br/>
+\text { Need }_{1}=(5-1,3-1,3-1)=(4 A, 2 B, 2 C)<br/>
+$$<br/>
+<br/>
+After granting and completing, $\mathrm{T}_{1}$ releases all of its resources:<br/>
+$$<br/>
+\text { New Available }=(5,6,7)+(1,1,1)=(6 A, 7 B, 8 C)<br/>
+$$<br/>
+3. Next, $T_{3}$ can complete since it needs:<br/>
+$$<br/>
+\text { Need }_{3}=(7-1,3-1,7-1)=(6 A, 2 B, 6 C)<br/>
+$$<br/>
+<br/>
+After completion, due to the bug, $\mathrm{T}_{3}$ fails to release $X$ units of Resource C :<br/>
+$$<br/>
+\text { Available }=(7 A, 8 B, 9-X C)<br/>
+$$<br/>
+4. Finally, $T_{2}$ requires:<br/>
+$$<br/>
+\text { Need }_{2}=(3 A, 8 B, 5 C)<br/>
+$$<br/>
+<br/>
+For the system to be in a safe state:<br/>
+$$<br/>
+9-X \geq 5 \quad \Rightarrow \quad X \leq 4<br/>
+$$<br/>
+<br/>
+Therefore, if $X=5,6$, or $7$, the system becomes unsafe and $\mathrm{T}_{1}$ 's request will not be granted.<br/>
+$$<br/>
+\boxed{X=5,6,7}<br/>
+$$</div></section></div><p><a href="https://gateoverflow.in/497382" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

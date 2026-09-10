@@ -1,0 +1,152 @@
+<div><div id="playerQText"><p>What will be the output of the following program?</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">#include&lt;stdio.h&gt;
+struct _myst{
+    char b[20];
+    char *a;
+    struct _myst *c;
+}x[2] = {"GATE", "Overflow", x+1, "GO", "Classes", x}, *p = x;
+typedef struct _myst myst;
+
+myst* mystry(myst *p, int n){
+    if (n&lt;=0) return p++;
+    if(n%2) return mystry(p-&gt;c, n-2);
+    else return mystry(p-&gt;c, n-1);
+}
+int main()
+{
+    printf("%s",mystry(p,2023)-&gt;a);
+}
+</pre></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>GATE</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>Overflow</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Run time error</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Compile-time error</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 8)</small></h4><a name="374341"></a><div itemprop="text"><p><strong>Answer: B</strong></p>
+<p>This one is interesting. Modulus 4 has cycle period of 4, i.e. it repeats the cycle after 4 iterations.</p>
+<p>Number: 0 1 2 3 4 5 6 7 8 9...</p>
+<p>Mod 4:    0 1 2 3 0 1 2 3 0 1…</p>
+<hr/>
+<p><strong>String literals: </strong></p>
+<p>add: 1000(say) <strong>“Overflow”</strong></p>
+<p>add: 2000(say) <strong>“Classes”</strong></p>
+<table border="1" cellpadding="1" style="width:284px; border-spacing: 1px;">
+<caption>struct x[2]</caption>
+<tbody>
+<tr>
+<td style="width:132px">“GATE”</td>
+<td style="width:140px">“GO”</td>
+</tr>
+<tr>
+<td style="width:132px">pointer to 1000</td>
+<td style="width:140px">pointer to 2000</td>
+</tr>
+<tr>
+<td style="width:132px">pointer to x+1</td>
+<td style="width:140px">pointer to x</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<p><strong>mystery(p, 2023)</strong>, effectively <strong>mystery(x, 2023)</strong>:</p>
+<p>    If(n &lt;= 0): False</p>
+<p>    if(n%2) = if(1): True: return <strong>mystery(p → c, n – 2), </strong>effectively <strong>mystery(x + 1, 2021)</strong></p>
+<p><strong>mystery(x + 1, 2021)</strong></p>
+<p>    If(n &lt;= 0): False</p>
+<p>    if(n%2) = if(1): True: return <strong>mystery(p → c, n - 2), </strong>effectively <strong>mystery(x, 2019)</strong></p>
+<hr/>
+<p>Started with mystery(x, 2023) and at mystery(x, 2019): Cycle period of 2, with n – 2 in each.</p>
+<p>Doing it exhaustively: 2023 mod 4 = 3. Finally we need to calculate <strong>mystery(x,3)</strong></p>
+<p> </p>
+<p><strong>mystery(x, 3):</strong></p>
+<p><strong>    </strong>if(n &lt;= 0): False</p>
+<p>    if(1): True: return mystery(p → c, n – 2) = <strong>mystery(x + 1, 1)</strong></p>
+<p><strong>mystery(x + 1, 1):</strong></p>
+<p>    if(n &lt;= 0): False</p>
+<p>    if(1): True: return mystery(p → c, n – 2) = <strong>mystery(x, -1)</strong></p>
+<p><strong>mystery(x, -1):</strong></p>
+<p>   if(n &lt;= 1): True: return p++; Here the p (which in x currently) will be returned first and then will be incremented (that also locally, though not effective in this question)</p>
+<hr/>
+<p>Inside main, return x, x → a = <strong>Overflow </strong>(pointer to string literal overflow)</p>
+<p> </p></div></section><section><h4>Source solution 2 <small>(score: 3)</small></h4><a name="405726"></a><div itemprop="text"><p>What we know $p$ is pointer to array of struct myst .</p>
+<h3>Observation: </h3>
+<h3> $p-&gt;c$ will be again pointer to ‘myst ‘ but if $p$ pointes to first element of struct array then $p→ c$ will point to second element and  $p→ c → c == p $ i.e will be pointer to 1<sup>st</sup> element again and so on  (Why? look at 3<sup>rd</sup> element of struct  this is the way struct is defined) </h3>
+<p> </p>
+<p> </p>
+<p>myst* mystry(myst *p, int n)    // this is a recursive function </p>
+<p>{</p>
+<p>        if (n&lt;=0) return p++;</p>
+<p>        if(n%2) return mystry(p-&gt;c, n-2);  // will be true when $n$ is even &amp;  $n  &gt; 0$</p>
+<p>       else return mystry(p-&gt;c, n-1); when $n$ odd and   $n  &gt; 0$</p>
+<p>}</p>
+<p>Now  we are passing address of 1<sup>st</sup> element of struct and 2023( odd) to mystry function</p>
+<p>$FLOW:$</p>
+<p><br/>
+mystry(p , 2023 )  →  mystry(p→ c  , 2021 )  → mystry((p → c)→ c , 2019 ) …... → mystry((p→ c) → c → c…..→ c , 1 ) → return    ((p→ c) → c → c…..→ c  ++</p>
+<p>we know ((p → c)→ c == pointer to first element (i.e x)  == p </p>
+<p><br/>
+$FLOW:$</p>
+<p>mystry(p , 2023 )  → mystry(p→ c , 2021 )  → mystry(p , 2019 ) → ……….  → {mystry(p , 1 )  ( when no of calls are odd  $ELSE $  mystry(p → c, 1 ) </p>
+<p><br/>
+Now lets find out number of calls :</p>
+<p><br/>
+From Arthimetic Progression $T_{m} = a + (m-1)d$ here a = 2023 ,$T_{m}$ = 1 ,d = -2 so m = 1012 which is even</p>
+<p>.<br/>
+Hence our last Call of the Function will be    $mystry(p → c, 1 ) $ and it will return (p→ c)++<br/>
+p→ c is pointer to 2<sup>nd</sup> element So, (p→ c)++ will be pointer to 1<sup>st</sup> element  == p only.</p>
+<h3>printf("%s",mystry(p,2023)-&gt;a); == printf("%s",p → a); = “Overflow”</h3>
+<p><br/>
+ </p></div></section><section><h4>Source solution 3 <small>(score: 3)</small></h4><a name="409688"></a><div itemprop="text"><p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=18078536672604736687"/></p>
+<p> </p>
+<p>Currently $mystry(p,n) \equiv mystry(x,n)$ </p>
+<p>As $p$ is currently pointing to the first element of the array of structure $x$.</p>
+<p> </p>
+<p>Similarly from the above structure we observe,</p>
+<p>$mystry(x \rightarrow c,n) \equiv mystry(x+1,n)$</p>
+<p>$mystry(x+1 \rightarrow c,n) \equiv mystry(x,n)$</p>
+<p> </p>
+<p>$mystry(x , 2023)$</p>
+<p>As $n=2023$ is an odd number and greater than 0, therefore it will execute</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">myst* mystry(myst *p, int n){
+    if (n&lt;=0) return p++;
+    if(n%2) return mystry(p-&gt;c, n-2); // ✅ EXECUTES 
+    else return mystry(p-&gt;c, n-1);
+}</pre>
+<p>Moreover, it also decrease the value of $n$ by 2 resulting in another odd number in recursion and execute same condition.</p>
+<p> </p>
+<p>Let’s analyse the flow till $n=1$</p>
+<p>$mystry(x , 2023)$</p>
+<p>$mystry(x+1 , 2021)$</p>
+<p>$mystry(x , 2019)$</p>
+<p>$mystry(x+1 , 2017)$</p>
+<p>$\cdots$</p>
+<p>$mystry( ? , 1)$</p>
+<p> </p>
+<p>To understand where the pointer points when $n=1$ we need to use modular arithmethic.</p>
+<p>$x = \{2023, 2019, 2015, \cdots, 11, 7, 3 \}$ which is equivalent to: $ n \equiv 3 mod(4)$</p>
+<p>$x+1 = \{2021, 2017, 2013, \cdots, 9, 5, 1 \}$ which is equivalent to: $ n \equiv 1 mod(4)$</p>
+<p>$\therefore$ At $n=1$ the pointer will be at $x+1$ i.e.</p>
+<p>$mystry( x+1 , 1)$</p>
+<p> </p>
+<p>Still $n=1$ enters the recursion at same condition resulting in </p>
+<p>$mystry( x , -1)$ </p>
+<p> </p>
+<p>At $n=-1$ it satisfies this condition and returns $p++$</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">myst* mystry(myst *p, int n){
+    if (n&lt;=0) return p++; // ✅ EXECUTES 
+    if(n%2) return mystry(p-&gt;c, n-2); 
+    else return mystry(p-&gt;c, n-1);
+}</pre>
+<p>🔴 ATTENTION: This is a post increment which means it returns $x$ and then increments to $x+1$</p>
+<p> </p>
+<p>$\therefore$ “$mystry(0,2023) \rightarrow a$” evaluates to “$x \rightarrow a$” which is “Overflow”</p>
+<p> </p>
+<p>ANSWER: B) Overflow</p></div></section><section><h4>Source solution 4 <small>(score: 1)</small></h4><a name="409952"></a><div itemprop="text"><p><u><strong><em>Method: </em></strong><em>by simple observation</em></u></p>
+<p>printf("%s",mystry(p,2023)-&gt;a);</p>
+<p>Clearly asking for value of ‘a’ →</p>
+<p>means, <strong>at x[0] : ‘a’ value is ”Overflow” and at x[1] : ‘a’ value is “Classes”</strong></p>
+<p><em>In given option only “Overflow” is given</em></p>
+<p><strong>And Option A: is incorrect (since it is value of char array b[ ] )</strong></p>
+<p><strong>Option C: is incorrect Since no run time error</strong></p>
+<p><strong>Option D: is incorrect Since no compiler error (by seeing Code)</strong></p>
+<p> </p>
+<p><strong>Option B is correct</strong></p></div></section><section><h4>Source solution 5 <small>(score: 1)</small></h4><a name="502894"></a><div itemprop="text"><p data-path-to-node="0"><b>Correct Answer: B. Overflow</b></p><p data-path-to-node="4"><b>Struct Definition:</b></p><p>C</p><p><button aria-label="Copy code"></button></p><pre><code data-test-id="code-content" role="text">struct _myst {
+    char b[20];       // Member 1
+    char *a;          // Member 2
+    struct _myst *c;  // Member 3
+};
+</code></pre><p data-path-to-node="6"><b>Initialization:</b> <code>x[2] = { {"GATE", "Overflow", x+1}, {"GO", "Classes", x} }</code></p><ul data-path-to-node="7"><li><p data-path-to-node="7,0,0"><b>Element <code>x[0]</code>:</b></p><ul data-path-to-node="7,0,1"><li><p data-path-to-node="7,0,1,0,0"><code>x[0].b</code> = <code>"GATE"</code></p></li><li><p data-path-to-node="7,0,1,1,0"><code>x[0].a</code> = <code>"Overflow"</code></p></li><li><p data-path-to-node="7,0,1,2,0"><code>x[0].c</code> = <code>x + 1</code> (Points to <code>x[1]</code>)</p></li></ul></li><li><p data-path-to-node="7,1,0"><b>Element <code>x[1]</code>:</b></p><ul data-path-to-node="7,1,1"><li><p data-path-to-node="7,1,1,0,0"><code>x[1].b</code> = <code>"GO"</code></p></li><li><p data-path-to-node="7,1,1,1,0"><code>x[1].a</code> = <code>"Classes"</code></p></li><li><p data-path-to-node="7,1,1,2,0"><code>x[1].c</code> = <code>x</code> (Points to <code>x[0]</code>)</p></li></ul></li></ul><p data-path-to-node="8">This creates a circular linked list: <code>x[0]</code> points to <code>x[1]</code>, and <code>x[1]</code> points back to <code>x[0]</code>.</p><hr data-path-to-node="9"/><h4 data-path-to-node="10"><b>2. Trace the Recursive Function</b></h4><p data-path-to-node="11">The function <code>mystry(myst *p, int n)</code> is called with <code>p = x</code> (pointing to <code>x[0]</code>) and <code>n = 2023</code>.</p><p data-path-to-node="12"><b>Logic:</b></p><ul data-path-to-node="13"><li><p data-path-to-node="13,0,0"><b>Base Case:</b> If <code>n &lt;= 0</code>, return <code>p++</code>. (Note: <code>p++</code> is a post-increment, so it returns the <b>current</b> value of <code>p</code> before incrementing).</p></li><li><p data-path-to-node="13,1,0"><b>Recursive Step:</b></p><ul data-path-to-node="13,1,1"><li><p data-path-to-node="13,1,1,0,0">If <code>n % 2</code> is true (odd), recurse with <code>mystry(p-&gt;c, n-2)</code>.</p></li><li><p data-path-to-node="13,1,1,1,0">Else (even), recurse with <code>mystry(p-&gt;c, n-1)</code>.</p></li></ul></li></ul><p data-path-to-node="14"><b>Execution Trace:</b></p><ol data-path-to-node="15" start="1"><li><p data-path-to-node="15,0,0"><b>Start:</b> <code>n = 2023</code>. Since 2023 is odd, we subtract 2. The next call uses <code>p-&gt;c</code> (which flips the pointer from <code>x[0]</code> to <code>x[1]</code>).</p></li><li><p data-path-to-node="15,1,0"><b>Pattern:</b> Since <code>n</code> starts odd and we subtract 2, <code>n</code> will <b>always be odd</b>. The <code>else</code> branch is never taken.</p><ul data-path-to-node="15,1,1"><li><p data-path-to-node="15,1,1,0,0">$n = 2023$: $p = x[0]$ $\rightarrow$ call next with $n=2021, p=x[1]$</p></li><li><p data-path-to-node="15,1,1,1,0">$n = 2021$: $p = x[1]$ $\rightarrow$ call next with $n=2019, p=x[0]$</p></li><li><p data-path-to-node="15,1,1,2,0">$n = 2019$: $p = x[0]$ $\rightarrow$ call next with $n=2017, p=x[1]$</p></li></ul><p data-path-to-node="15,1,2">Notice the pattern:</p><ul data-path-to-node="15,1,3"><li><p data-path-to-node="15,1,3,0,0">At step $k=0$ ($n=2023$): $p$ points to $x[0]$.</p></li><li><p data-path-to-node="15,1,3,1,0">At step $k=1$ ($n=2021$): $p$ points to $x[1]$.</p></li><li><p data-path-to-node="15,1,3,2,0">At step $k=2$ ($n=2019$): $p$ points to $x[0]$.</p></li></ul><p data-path-to-node="15,1,4">The pointer <code>p</code> corresponds to $x[k \pmod 2]$.</p></li><li><p>Find the Stop Condition:</p><p>We need to find how many steps $k$ it takes for $n$ to become $\le 0$.</p><p>The formula for $n$ at step $k$ is: $2023 - 2k$.</p><p>We solve for:</p><p> </p><p>$$2023 - 2k \le 0$$</p><p>$$2023 \le 2k$$</p><p>$$k \ge 1011.5$$</p><p data-path-to-node="15,2,5">The first integer step where this condition is met is <b>$k = 1012$</b>.</p></li><li><p>Determine Final Pointer State:</p><p>Since $k = 1012$ is an even number:</p><ul data-path-to-node="15,3,1"><li><p data-path-to-node="15,3,1,0,0">The pointer <code>p</code> will be $x[1012 \pmod 2]$ = $x[0]$.</p></li></ul><p data-path-to-node="15,3,2">The base case returns <code>p++</code>. Because of the post-increment operator, it returns the <b>original</b> pointer passed to that final call, which is a pointer to <b><code>x[0]</code></b>.</p></li></ol><hr data-path-to-node="16"/><h4 data-path-to-node="17"><b>3. Final Output</b></h4><p data-path-to-node="18">The <code>main</code> function executes: <code>printf("%s", mystry(p, 2023)-&gt;a);</code></p><ul data-path-to-node="19"><li><p data-path-to-node="19,0,0"><code>mystry</code> returns a pointer to <code>x[0]</code>.</p></li><li><p data-path-to-node="19,1,0">We access the member <code>-&gt;a</code> of <code>x[0]</code>.</p></li><li><p data-path-to-node="19,2,0">Looking back at the initialization: <code>x[0].a</code> is the string <b>"Overflow"</b>.</p></li></ul><p data-path-to-node="20"><b>Output:</b></p><pre><code data-test-id="code-content" role="text">Overflow
+</code></pre></div></section><section><h4>Source solution 6 <small>(score: 0)</small></h4><a name="543551"></a><div itemprop="text"><blockquote><p>Nice Question Spent 1 Hour Different Different approcach to try to solve nice question sir .</p><p> </p><p>.f(x,2023)-&gt;a----------------------------------------(1)</p><p> </p><p>f(x,2023)-&gt;f(x+1,2021)-&gt;f(x,2017)-&gt;f(x+1,2015).......f(x+1,3)-&gt; f(x,1)-&gt;f(x+1,-1) then </p><p> </p><p>Condition is true which is (-1&lt;=0) then return p++ mean <strong>return x then increment</strong></p></blockquote><p><strong>Here are give p++ (Return p after thtat increment aka Post increment....)</strong></p><p>from EQuation no (1)</p><p>x-&gt;a</p><p>as you can see in structure</p><blockquote><p><strong>(X is Pointing to structure and at ath element store String Literals that is "OVERFLOW")</strong></p></blockquote><p> </p><p> </p><p><strong>So ANS IS (B.)</strong></p><p>VERY NICE AND INTUTIVE QUESTION BIJZLI CLASSES ALWAYS ROCKS.........</p></div></section></div><p><a href="https://gateoverflow.in/374312" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

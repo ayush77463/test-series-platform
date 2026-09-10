@@ -1,0 +1,50 @@
+<div><div id="playerQText">The English alphabet has 26 letters of which 5 are vowels (A,E,I,O,U). How many seven letter words, with all letters distinct, can be formed that start with B, end with the letters ES, and have exactly three<br/>
+vowels? The "words" for this problem are just strings of letters and need not have linguistic meaning.</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> 6</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 13)</small></h4><a name="469065"></a><div itemprop="text">We are given a 7-letter word that must satisfy the following conditions:<br/>
+- It starts with the letter B.<br/>
+- It ends with the letters E and S.<br/>
+- All letters in the word are distinct.<br/>
+- It must contain exactly 3 vowels.<br/>
+<br/>
+There are 5 vowels in the English alphabet: A, E, I, O, and U.<br/>
+Let us fix the structure of the word:<br/>
+\[<br/>
+\text{B _ _ _ _ E S}<br/>
+\]<br/>
+<br/>
+Here, the first letter is B (a consonant) and the last two letters are E (a vowel) and S (a consonant). This means:<br/>
+- We have already used one vowel: E.<br/>
+- We have already used two consonants: B and S.<br/>
+<br/>
+Since the word must contain exactly 3 vowels, we need to select 2 more vowels from the remaining vowels: A, I, O, and U. So, we need to place 2 vowels and 2 consonants in the middle 4 positions (positions 2 to 5), ensuring all letters are distinct.<br/>
+<br/>
+Step 1: Choose 2 vowels from the remaining 4 vowels (A, I, O, U):<br/>
+\[<br/>
+\binom{4}{2}<br/>
+\]<br/>
+<br/>
+Step 2: Choose 2 consonants from the remaining 19 consonants (excluding B and S from the total of 21 consonants):<br/>
+\[<br/>
+\binom{19}{2}<br/>
+\]<br/>
+<br/>
+Step 3: Arrange the selected 4 letters (2 vowels and 2 consonants) in the 4 middle positions:<br/>
+\[<br/>
+4! = 24<br/>
+\]<br/>
+<br/>
+Now, multiply all these to get the total number of valid words:<br/>
+\[<br/>
+\text{Total} = \binom{4}{2} \times \binom{19}{2} \times 4!<br/>
+\]<br/>
+\[<br/>
+= 6 \times \frac{19 \times 18}{2} \times 24 = 6 \times 171 \times 24 = 1026 \times 24 = \boxed{24,\!624}<br/>
+\]<br/>
+<br/>
+Final answer: \(\boxed{24,\!624}\)<br/>
+ </div></section><section><h4>Source solution 2 <small>(score: 1)</small></h4><a name="468503"></a><div itemprop="text"><p>Already a vowel (E) is chosen, two consonants (B,S) are chosen.</p><div style="text-align: center;"><p><a href="https://www.youtube.com/playlist?list=PLIPZ2_p3RNHjlC6eceG_vWSu-oA6Dc6aX" rel="noopener noreferrer nofollow" style="display: inline-block; background-color: #008CBA; color: white; padding: 10px 20px;               text-align: center; text-decoration: none; font-size: 16px; border-radius: 6px;               border: none; font-family: sans-serif;" target="_blank">Combinatorics - Complete Summary, GATE PYQs, Practice Playlist: </a>   </p></div></div></section><section><h4>Source solution 3 <small>(score: 0)</small></h4><a name="477622"></a><div itemprop="text">we have structure like   B _ _ _ _ ES, 3 vowels must required in the 'word', 1 is already there . Four choices for vowels . Choosing any two vowels form A,I, O, U, total 6 ways<br/>
+<br/>
+each pair have 4C2.2! choices, in gaps. Remaining letters ( 26 - 5 = 19)<br/>
+<br/>
+ex..  B A I _ _ ES , 19 choices at 4th place and 18 choices at 5th place.<br/>
+<br/>
+Final answer = 6. 4C2.2!. 19. 18 = 24624</div></section><section><h4>Source solution 4 <small>(score: 0)</small></h4><a name="487075"></a><div itemprop="text"><p data-end="457" data-start="438">Count step-by-step:</p><ol data-end="803" data-start="459"><li data-end="536" data-start="459"><p data-end="536" data-start="462">Choose which 2 of the 4 middle slots will be vowels: <strong>C(4,2)=6.</strong></p></li><li data-end="633" data-start="537"><p data-end="633" data-start="540">Choose and order the 2 vowels from the remaining 4 vowels (A,I,O,U): <strong>P(4,2)=4⋅3=12</strong></p></li><li data-end="803" data-start="634"><p data-end="803" data-start="637">Choose and order the 2 consonants from the remaining consonants. There are 21 consonants total, but B and S are already used, so 19 remain: <strong>P(19,2)=19⋅18 = 342.</strong></p></li></ol><p data-end="853" data-start="805">Multiply: 6 × 12 × 342 = <strong>24,624</strong></p></div></section><section><h4>Source solution 5 <small>(score: 0)</small></h4><a name="534364"></a><div itemprop="text"><p><strong>Usable vowles = 4 (E already used)</strong></p><p><strong>usable consonant = 19 (B,S already used)</strong></p><p><strong>Remaining Spaces =&gt; 7-3 = 4 (3 spaces already used)</strong></p><p>No. Of required words =</p><p>4C2 {selecting 2 vowles from 4} * 4P2{permutating 2 spaces out of 4 - Position matters so permutation} * 19C2{Choosing 2 vowels from 19} * 2P2{permutating 2 spaces from remaing 2}</p><p>= 24,624</p></div></section></div><p><a href="https://gateoverflow.in/468502" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,10 @@
+<div><div id="playerQText"><p>Consider the following program that uses the variables $\verb|b|$, $\verb|i|$, and $\verb|y|$ :</p><pre class="prettyprint linenums lang-text" data-pbcklang="text" data-pbcktabsize="4">L1: i = 1
+L2: y = i + 2
+L3: if y &gt; 10 then goto L9
+L4: b = y + 3
+L5: if i &gt; 20 goto L7
+L6: i = i + 1
+L7: b = b + i
+L8: goto L2
+L9: y = b + 4
+L10: return y</pre><p><br/>In the control-flow graph for the program, which variables are live along any of the edges to $\verb|L7|$ ?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$\verb|b|$, $\verb|i|$, $\verb|y|$<br/></p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$\verb|b|$, $\verb|i|$<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\verb|b|$, $\verb|y|$<br/></p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\verb|i|$, $\verb|y|$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><p><a href="https://gateoverflow.in/511881" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,19 @@
+<div><div id="playerQText"><p>Suppose Alice rolls a $6$-sided die, and Bob rolls a $4$-sided die. Let $X$ denote the maximum value on the two dice. Find $P(X=6)$.</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$1 / 24$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$3 / 24$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$7 / 24$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$4 / 24$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 18)</small></h4><a name="403204"></a><div itemprop="text"><p><em>If in exam, no other logic strikes the mind, one can simply go for this method.</em></p>
+<p> </p>
+<p>Alice rolls 6 sided die so {1,2,3,4,5,6} is the sample space.</p>
+<p>Bob rolls a 4 sided die sor {1,2,3,4} is the sample space.</p>
+<p> </p>
+<p>All possible combinations which will have 6 are as follows,</p>
+<p>{6,1} {6,2} {6,3} {6,4} </p>
+<p> </p>
+<p><strong>So, the total number of such combinations where the MAXIMUM value is 6 = 4.</strong></p>
+<p><strong>Now, total size of the sample space of both Alice and Bob = 6 x 4 = 24</strong></p>
+<p> </p>
+<p>Therefore, the required probability = 4/24</p></div></section><section><h4>Source solution 2 <small>(score: 12)</small></h4><a name="403131"></a><div itemprop="text">There are $24$ equally likely outcomes. Exactly $1$ yields a maximum of $1;$  and $3$ yield a maximum of $2 ;$  and $5$ yield a maximum of $3 ;$ and $7$ yield a maximum of $4 ;$ and $4$ yield a maximum of $5 ;$ and $4$ yield a maximum of $6.$<br/>
+So $P(X=1)=1 / 24 ; P(X=2)=3 / 24$;<br/>
+$$<br/>
+\begin{aligned}<br/>
+&amp; P(X=3)=5 / 24 ; P(X=4)=7 / 24 ; \\<br/>
+&amp; P(X=5)=4 / 24 ; \text { and } P(X=6)=4 / 24 .<br/>
+\end{aligned}<br/>
+$$</div></section><section><h4>Source solution 3 <small>(score: 0)</small></h4><a name="527627"></a><div itemprop="text"><p data-path-to-node="2">let A = number shown when Alice rolls, B = number shown when Bob rolls</p><p data-path-to-node="2">$P(X=6) = P(A=6, B=1) + P(A=6, B=2) + \dots + P(A=6, B=4)$</p><p data-path-to-node="3">$= P(A=6)P(B=1) + P(A=6)P(B=2) + \dots + P(A=6)P(B=4)$</p><p data-path-to-node="3">$[\text{Bcoz Alice Rolls \&amp; Bob rolls are independent}]$</p><p data-path-to-node="4">$= P(A=6) [P(B=1) + P(B=2) + \dots + P(B=4)]$</p><p data-path-to-node="5">$= P(A=6) \times 1$ (by property of pmf)</p><p data-path-to-node="6">$= P(A=6)$</p><p data-path-to-node="7">$= \frac{1}{6} = \frac{4}{24}$</p></div></section></div><p><a href="https://gateoverflow.in/403130" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

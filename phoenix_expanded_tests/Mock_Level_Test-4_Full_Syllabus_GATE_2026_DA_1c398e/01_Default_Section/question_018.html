@@ -1,0 +1,9 @@
+<div><div id="playerQText"><p>Which of the following statements are correct?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>A.</b> Depth-limited search algorithm uses the stack data structure.</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>B.</b> Depth-first search (DFS) always finds a solution in infinite-depth search spaces without depth limit.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>C.</b> Uniform-cost search (UCS) may fail to find the least-cost solution if a stack is used instead of a priority queue.</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>D.</b> UCS always finds a solution even if step costs are negative.</span></label></div><div class="psb-details"><p>(a, c)<br/>
+• Depth-limited search is a DFS variant, and DFS uses a stack (explicitly or via recursion) to<br/>
+keep track of nodes. So, option (a) is correct.<br/>
+• Plain DFS can get stuck in infinite branches; without a depth limit, it is not guaranteed to find<br/>
+a solution. So, option (b) is incorrect.<br/>
+• UCS requires a priority queue to always expand the lowest-cost node first. Using a stack<br/>
+would break this property. So, option (c) is correct.<br/>
+• UCS assumes non-negative step costs. Negative costs can cause cycles and UCS may fail to<br/>
+terminate or find the correct solution. So, option (d) is incorrect.</p></div></div>

@@ -1,0 +1,20 @@
+<div><div id="playerQText"><p>Consider the following basic block, in which all variables are integers.</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+a := b + c
+z := a * a
+x := 0
+y := b + c
+w := y * y
+u := x + 3
+v := u + w</pre>
+<p>Assume that the only variables that are live at the exit of this block are $\textsf{v}$ and $\textsf{z}.$<br/>
+Consider the following transformation of the given basic block after applying a particular optimization.</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+a := b + c
+z := a * a
+x := 0
+y := a
+w := y * y
+u := x + 3
+v := u + w</pre>
+<p>Which of the following best describes the optimization that has been performed?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>algebraic simplification</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>common sub-expression elimination</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>copy propagation</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>dead code elimination</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><p><a href="https://gateoverflow.in/386924" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

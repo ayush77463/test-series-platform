@@ -1,0 +1,19 @@
+<div><div id="playerQText"><p>What will be the output of the program below-</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+int u[] = {1, 7, 8, 3};
+int v[] = {-4, 9, 33};
+int w[] = {12, 2, 57};
+
+struct t{
+    char *c;
+    int *t;
+}go[] = {"GATE", u, "GOClasses", v, "GATEOVERFLOW", w};
+
+main()
+{
+    struct t *p = go;
+    printf("%s ", ++p -&gt; c);
+    printf("%d ", ++*p -&gt; t);
+    printf("%d ", *++p[0].t);
+    printf("%s ", (++p) -&gt; c);
+}</pre></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>ATE $1\; 9$ GATEOVERFLOW</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>GATE $-4 \;2$ GATEOVERFLOW</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>ATE $2\; 7$ GOClasses</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>None of the above</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C</p><p><a href="https://gateoverflow.in/374722" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

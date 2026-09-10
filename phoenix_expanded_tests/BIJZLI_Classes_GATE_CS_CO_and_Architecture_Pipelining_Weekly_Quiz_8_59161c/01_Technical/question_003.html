@@ -1,0 +1,30 @@
+<div><div id="playerQText">Assume a basic instruction pipeline with four stages: Fetch Instruction $\text{(FI)}$, Decode Instruction and Calculate Addresses $\text{(DA)}$, Fetch Operand $\text{(FO)}$, and Execute $\text{(EX)}$. Consider a dynamic execution sequence of exactly $7$ valid instructions, where the third instruction in this sequence is a conditional branch that is taken. There are no data dependencies between any of the instructions.<br/>
+<br/>
+Assuming the branch condition and target address are strictly resolved at the end of the Execute $\text{(EX)}$ stage (meaning instructions fetched from the fall-through path are flushed), determine the total number of clock cycles required to completely execute this sequence of $7$ instructions.</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 1)</small></h4><a name="533547"></a><div itemprop="text"><p data-path-to-node="0"><b data-index-in-node="0" data-path-to-node="0">First Instruction</b>: Takes 4 cycles.</p><p data-path-to-node="2"><b data-index-in-node="0" data-path-to-node="2">Remaining Instructions</b>: Takes 6 cycles for the 6 remaining valid instructions.</p><p data-path-to-node="4"><b data-index-in-node="0" data-path-to-node="4">Branch Stalls</b>: Takes 3 stalls because the 3rd instruction is a branch that gets resolved in the 4th stage (EX).<br/>so stalls are $4 - 1 = 3$</p><p data-path-to-node="6"><b data-index-in-node="0" data-path-to-node="6">Total Cycles</b>: $4 + 6 + 3 = 13$</p></div></section><section><h4>Source solution 2 <small>(score: 0)</small></h4><a name="531747"></a><div itemprop="text">$$<br/>
+\begin{array}{|l|c|c|c|c|c|c|c|c|c|c|c|c|c|}<br/>
+\hline<br/>
+\textbf{Instruction} &amp; \textbf{1} &amp; \textbf{2} &amp; \textbf{3} &amp; \textbf{4} &amp; \textbf{5} &amp; \textbf{6} &amp; \textbf{7} &amp; \textbf{8} &amp; \textbf{9} &amp; \textbf{10} &amp; \textbf{11} &amp; \textbf{12} &amp; \textbf{13} \\<br/>
+\hline<br/>
+I_1 &amp; \text{FI} &amp; \text{DA} &amp; \text{FO} &amp; \text{EX} &amp;  &amp;  &amp;  &amp;  &amp;  &amp;  &amp;  &amp;  &amp;  \\<br/>
+\hline<br/>
+I_2 &amp;  &amp; \text{FI} &amp; \text{DA} &amp; \text{FO} &amp; \text{EX} &amp;  &amp;  &amp;  &amp;  &amp;  &amp;  &amp;  &amp;  \\<br/>
+\hline<br/>
+I_3\ \textbf{(Branch)} &amp;  &amp;  &amp; \text{FI} &amp; \text{DA} &amp; \text{FO} &amp; \text{EX} &amp;  &amp;  &amp;  &amp;  &amp;  &amp;  &amp;  \\<br/>
+\hline<br/>
+F_1\ \textit{(Flushed)} &amp;  &amp;  &amp;  &amp; \text{FI} &amp; \text{DA} &amp; \text{FO} &amp; - &amp;  &amp;  &amp;  &amp;  &amp;  &amp;  \\<br/>
+\hline<br/>
+F_2\ \textit{(Flushed)} &amp;  &amp;  &amp;  &amp;  &amp; \text{FI} &amp; \text{DA} &amp; - &amp;  &amp;  &amp;  &amp;  &amp;  &amp;  \\<br/>
+\hline<br/>
+F_3\ \textit{(Flushed)} &amp;  &amp;  &amp;  &amp;  &amp;  &amp; \text{FI} &amp; - &amp;  &amp;  &amp;  &amp;  &amp;  &amp;  \\<br/>
+\hline<br/>
+I_4\ \textbf{(Target)} &amp;  &amp;  &amp;  &amp;  &amp;  &amp;  &amp; \text{FI} &amp; \text{DA} &amp; \text{FO} &amp; \text{EX} &amp;  &amp;  &amp;  \\<br/>
+\hline<br/>
+I_5 &amp;  &amp;  &amp;  &amp;  &amp;  &amp;  &amp;  &amp; \text{FI} &amp; \text{DA} &amp; \text{FO} &amp; \text{EX} &amp;  &amp;  \\<br/>
+\hline<br/>
+I_6 &amp;  &amp;  &amp;  &amp;  &amp;  &amp;  &amp;  &amp;  &amp; \text{FI} &amp; \text{DA} &amp; \text{FO} &amp; \text{EX} &amp;  \\<br/>
+\hline<br/>
+I_7 &amp;  &amp;  &amp;  &amp;  &amp;  &amp;  &amp;  &amp;  &amp;  &amp; \text{FI} &amp; \text{DA} &amp; \text{FO} &amp; \text{EX} \\<br/>
+\hline<br/>
+\end{array}<br/>
+$$<br/>
+As shown in the diagram, the final instruction $I_7$ completes its $\text{EX}$ stage at cycle $13$. Therefore, the total cycles needed is $\mathbf{13}$.</div></section></div><p><a href="https://gateoverflow.in/531746" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,13 @@
+<div><div id="playerQText">Suppose Bob (a sneaky prankster) replaces Alice's laser printer with a toaster on April $1^{st}$. Unfortunately, Alice urgently needs to print lecture notes for the upcoming class, and decides that the easiest solution is to buy a new printer. The new printer has the same specifications as Alice's old printer: it can produce $45$ pages per minute, where each page consists of $5000$ characters. However, an upgrade in the system hardware allows the polling-driven implementation to take up only $10 \%$ of the CPU time instead. How long (in microseconds) should the interrupt-driven implementation take for each interrupt to "break even"? (Round off to $2$ decimal places.)</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 0)</small></h4><a name="540113"></a><div itemprop="text"><p>Assuming:</p><ul><li><p><strong>CPU clock rate</strong> = 1 MHz = <strong>1,000,000 cycles/second</strong></p></li><li><p><strong>Polling implementation uses 10% of CPU time</strong></p></li><li><p><strong>Printer speed</strong> = 45 pages/minute</p></li><li><p><strong>Characters per page</strong> = 5000</p></li><li><p><strong>One interrupt is generated per character printed</strong></p></li></ul><h3>Step 1: Calculate characters printed per second</h3><pre><code>Characters/minute = 45 × 5000
+                  = 225,000 characters/minute
+
+Characters/second = 225,000 ÷ 60
+                  = 3,750 characters/second
+</code></pre><h3>Step 2: Calculate CPU time available for interrupts</h3><pre><code>10% of CPU time = 10% × 1,000,000 cycles/second
+                = 100,000 cycles/second
+</code></pre><h3>Step 3: Calculate maximum cycles per interrupt</h3><pre><code>Cycles/interrupt = 100,000 ÷ 3,750
+                 = 26.67 cycles
+</code></pre><h3>Step 4: Convert cycles to time</h3><p>At <strong>1 MHz</strong>, one clock cycle = <strong>1 μs</strong>.</p><pre><code>Time per interrupt = 26.67 × 1 μs
+                   = 26.67 μs
+</code></pre><h3>Final Answer</h3><pre><code>The interrupt-driven implementation should take approximately 26.67 μs per interrupt to break even with the polling implementation.
+</code></pre></div></section></div><p><a href="https://gateoverflow.in/537996" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

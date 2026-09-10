@@ -1,0 +1,11 @@
+<div><div id="playerQText"><p>Consider the following function -</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+int abc(void) {
+    int a = 3;
+    static int b = 1;
+    if(++a &gt; ++b)
+        return a++;
+    else return ++b;
+}
+</pre>
+<p>Suppose $\textsf{main()}$ calls the function three times. What value is returned to $\textsf{main()}$ in the third call to $\textsf{abc()}?$</p></div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> 5</p><p><a href="https://gateoverflow.in/398130" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

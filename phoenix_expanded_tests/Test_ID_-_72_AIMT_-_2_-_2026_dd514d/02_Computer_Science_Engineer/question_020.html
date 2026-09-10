@@ -1,0 +1,26 @@
+<div><div id="playerQText"><p><img alt="" src="https://cms-cdn.classplus.co/parserImages/0ea6c143-e7f9-4b72-897e-a2d3fbc0a02c.png"/></p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>a</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>b</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>c</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>d</p></span></label></div><div class="psb-details"><p data-end="89" data-start="58"><span style="font-size: 14pt; font-family: 'times new roman', times;">S → Aa | bAc | dc | bda</span><br data-end="84" data-start="81"/><span style="font-size: 14pt; font-family: 'times new roman', times;"> A → d</span></p>
+<p data-end="130" data-start="91"><span style="font-size: 14pt; font-family: 'times new roman', times;">It is <strong data-end="110" data-start="97">NOT LR(0)</strong> and <strong data-end="129" data-start="115">NOT SLR(1)</strong>.</span></p>
+<p data-end="299" data-start="132"><span style="font-size: 14pt; font-family: 'times new roman', times;">Why NOT LR(0)</span><br/><span style="font-size: 14pt; font-family: 'times new roman', times;"> In the initial LR(0) closure, because of <code data-end="196" data-start="187">S → .Aa</code>, we also get <code data-end="218" data-start="210">A → .d</code>. Also we have <code data-end="242" data-start="233">S → .dc</code>.</span><br data-end="246" data-start="243"/><span style="font-size: 14pt; font-family: 'times new roman', times;"> So on input <code data-end="261" data-start="258">d</code>, we reach a state that contains both:</span></p>
+<ul data-end="362" data-start="301">
+<li data-end="328" data-start="301">
+<p data-end="328" data-start="303"><span style="font-size: 14pt; font-family: 'times new roman', times;"><code data-end="312" data-start="303">A → d .</code> (reduce item)</span></p>
+</li>
+<li data-end="362" data-start="329">
+<p data-end="362" data-start="331"><span style="font-size: 14pt; font-family: 'times new roman', times;"><code data-end="342" data-start="331">S → d . c</code> (shift item on <code data-end="361" data-start="358">c</code>)</span></p>
+</li>
+</ul>
+<p data-end="469" data-start="364"><span style="font-size: 14pt; font-family: 'times new roman', times;">LR(0) would want to <strong data-end="394" data-start="384">reduce</strong> (without lookahead) and also <strong data-end="433" data-start="424">shift</strong> on <code data-end="440" data-start="437">c</code> → <strong data-end="468" data-start="443">shift/reduce conflict</strong>.</span></p>
+<p data-end="531" data-start="471"><span style="font-size: 14pt; font-family: 'times new roman', times;">Why NOT SLR(1)</span><br/><span style="font-size: 14pt; font-family: 'times new roman', times;"> For SLR(1), reduce <code data-end="512" data-start="505">A → d</code> only on FOLLOW(A).</span></p>
+<p data-end="543" data-start="533"><span style="font-size: 14pt; font-family: 'times new roman', times;">FOLLOW(A):</span></p>
+<ul data-end="615" data-start="544">
+<li data-end="578" data-start="544">
+<p data-end="578" data-start="546"><span style="font-size: 14pt; font-family: 'times new roman', times;">From <code data-end="560" data-start="551">S → A a</code> ⇒ <code data-end="578" data-start="563">a ∈ FOLLOW(A)</code></span></p>
+</li>
+<li data-end="615" data-start="579">
+<p data-end="615" data-start="581"><span style="font-size: 14pt; font-family: 'times new roman', times;">From <code data-end="597" data-start="586">S → b A c</code> ⇒ <code data-end="615" data-start="600">c ∈ FOLLOW(A)</code></span></p>
+</li>
+</ul>
+<p data-end="645" data-start="617"><span style="font-size: 14pt; font-family: 'times new roman', times;">So <strong data-end="644" data-start="620">FOLLOW(A) = { a, c }</strong>.</span></p>
+<p data-end="779" data-start="647"><span style="font-size: 14pt; font-family: 'times new roman', times;">In the same conflicting state, shift is on <code data-end="693" data-start="690">c</code>, and because <code data-end="722" data-start="707">c ∈ FOLLOW(A)</code>, SLR(1) also places the reduce on <code data-end="760" data-start="757">c</code>. Conflict remains.</span></p>
+<p></p>
+<p data-end="832" data-is-last-node="" data-is-only-node="" data-start="781"><span style="font-size: 14pt; font-family: 'times new roman', times;">Final answer: <strong data-end="832" data-is-last-node="" data-start="795">(d) G is neither LR(0) nor SLR(1)</strong></span></p></div></div>

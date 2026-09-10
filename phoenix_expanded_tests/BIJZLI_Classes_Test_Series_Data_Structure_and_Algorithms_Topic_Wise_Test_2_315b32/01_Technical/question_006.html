@@ -1,0 +1,33 @@
+<div><div id="playerQText"><p>Consider $\text{Iterated logarithm}$ of $n,$ written $\log^\ast n$ (usually read "$\log$ star $n$"), is the number of times the logarithm (base $2$) function must be iteratively applied before the result is less than or equal to $1.$<br/>Mathematically,<br/>$$\lg ^{*} N=\min \{k \mid \underbrace{\lg \lg \cdots \lg }_{k} N \leq 1\}$$<br/>For example-<br/>$\begin{aligned} \lg ^{*} 2 &amp;=1,\\<br/>\lg ^{*} 4 &amp;=2,\\<br/>\lg ^{*} 16 &amp;=3,\\<br/>\lg ^{*} 65536 &amp;=4,\\<br/>\lg ^{*}\left(2^{65536}\right) &amp;=5 \end{aligned}$</p><p>Which of the following is/are correct about the implementation of $\log ^{*} n?$</p><p>In all options, $\log()$ is a function which calculates $\log$ base $2$ of a given number.</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p> &lt;pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4"&gt;int iteratedLog(double n)
+{
+    if (n &gt; 1.0) {
+        return 1 + iteratedLog( log(n));
+    }
+    else return 0;
+}
+&lt;/pre&gt;</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p> &lt;pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4"&gt;int iteratedLog(double n)
+{
+    int count=0;
+    while (n &gt; 1.0) {
+        n = log(n);
+        count++;
+    }
+    return count;
+}
+
+&lt;/pre&gt;</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$\log ^* n=\left\{\begin{array}{clc}0 \&amp; \text { if } \&amp; n \leq 1\\ 1+\log^*(\log n) \&amp; \text { if } \&amp; n&gt;1\end{array}\right.$<br/><br/> </p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$\log ^*\left(2^m\right)= \begin{cases}1+\log ^*(m) \&amp; \text { if } m&gt;1 \\ 0 \&amp; \text { if } m \leq 0 \\ 1 \&amp; \text { if } 0&lt;m \leq 1\end{cases}$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A, C, D</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 14)</small></h4><a name="375633"></a><div itemprop="text"><p>From the given definition of <strong>Iterated logarithm</strong> of $n$ we can write the formula of $log^{*}n$ as :-</p>
+<p>                                                         $log^{*}n = 1 + log^{*}(log n)$</p>
+<p>Now let us analyze each of the given options :- </p>
+<p>Option A :-     Lets call the recursive function as T(n)</p>
+<p>  $T(n)=\left\{\begin{matrix} 1 &amp;&amp;n\leqslant 1 \\ 1 + T(logn)&amp;&amp;n&gt;1 \end{matrix}\right.$</p>
+<p>this recursive function clearly follows the definition of the <strong>Iterated logarithm </strong>of $n$ .<strong> Hence correct option.</strong></p>
+<p> </p>
+<p>Option B :- If we look the loop carefully then we will observe that at each iteration the $logn$ is calculated and the count variable is increament by $1$ and this loop will continue on iterating till the value of $n$ gets $n\leqslant1$. </p>
+<p>this pseudo code clearly follows the definition of the <strong>Iterated logarithm </strong>of $n$ .<strong> Hence correct option.</strong></p>
+<p> </p>
+<p>Option C :-    Directly the formula that we computed above is given. <strong>Hence correct option.</strong></p>
+<p>Option D :-     As we know  $log^{*}n = 1 + log^{*}(log n)$</p>
+<p>                   replacing $n$ with $2^{m}$ we get :-</p>
+<p>                                          $log^{*}2^{m} = 1 + log^{*}(log 2^{m})$</p>
+<p>                                          $log^{*}2^{m} = 1 + log^{*}m$     . <strong>Hence correct option.</strong></p></div></section><section><h4>Source solution 2 <small>(score: 1)</small></h4><a name="407596"></a><div itemprop="text"><p style="text-align:center"><img alt="" height="1000" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=9619943347344435020" width="500"/></p>
+<p>ans A C D</p></div></section></div><p><a href="https://gateoverflow.in/375453" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

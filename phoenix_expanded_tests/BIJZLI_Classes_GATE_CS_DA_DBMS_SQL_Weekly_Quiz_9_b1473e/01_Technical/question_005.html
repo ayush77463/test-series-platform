@@ -1,0 +1,19 @@
+<div><div id="playerQText"><p>Consider the following ORACLE relations :</p><p>One $(x, y) = \{&lt;2, 5&gt;, &lt;1, 6&gt;, &lt;1, 6&gt;, &lt;1, 6&gt;, &lt;4, 8&gt;, &lt;4, 8&gt; \}$ </p><p>Two $(x, y) = \{&lt;2, 55&gt;, &lt;1, 1&gt;, &lt;4, 4&gt;, &lt;1, 6&gt;, &lt;4, 8&gt;, &lt;4, 8&gt;, &lt;9, 9&gt;, &lt;1, 6&gt; \}$</p><p>Consider the following two $SQL$ queries $SQ1$ and $SQ2$ :</p><p>SQ1 :   </p><pre class="prettyprint linenums lang-sql" data-pbcklang="sql" data-pbcktabsize="4">  (SELECT * FROM One)
+          EXCEPT
+  (SELECT * FROM Two);</pre><p>SQ2 :</p><pre class="prettyprint linenums lang-sql" data-pbcklang="sql" data-pbcktabsize="4">   (SELECT * FROM One)
+        EXCEPT ALL
+   (SELECT * FROM Two);</pre><p>For each of the SQL queries, what is the cardinality (number of rows) of the result obtained when applied to the instances above ?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>2 and 1 respectively</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>1 and 2 respectively</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>2 and 2 respectively</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>1 and 1 respectively</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Selected solution <small>(score: 17)</small></h4><a name="430059"></a><div itemprop="text">Here the difference of keywords only which are "EXCEPT" and "EXCEPT ALL" in both the queries.<br/>
+<br/>
+The EXCEPT keyword will work the same as SET DIFFERENCE of Set Theory. <br/>
+<br/>
+So it will return 1 tuple only which is &lt;2,5&gt;.<br/>
+<br/>
+The EXCEPT ALL keyword will have more to do it work on the frequency of that value, like &lt;2,5&gt; appears one time in relation X and &lt;2,5&gt; appears 0 times in relation Y. So 1 -0 = 1. so it will come into output 1 time.<br/>
+<br/>
+Now &lt;1,6&gt; appears 3 times in relation X and 2 times in relation Y so 3 - 2 = 1, so in the output it will come 1 time.<br/>
+<br/>
+In the output, we will get {&lt;2,5&gt; &lt;1,6&gt;}, 2 tuples.<br/>
+<br/>
+Now point to be noticed in the query we are taking all attributes so we are performing EXCEPT and EXCEPT ALL operations on all the attributes<br/>
+<br/>
+Option B is correct.</div></section></div><p><a href="https://gateoverflow.in/429986" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

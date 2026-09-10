@@ -1,0 +1,23 @@
+<div><div id="playerQText"><p>What will be the output of following program?</p>
+<p>Assume that all necessary libraries are included.</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+void myfunction(char *s, char *t)
+{
+    int i = 0, n = 0;
+    char p;
+    n = strlen(s);
+    while ( (p = *s) != '\0' )
+    {
+        t[n-i-1] = p;
+        i++;
+        s++;
+    }
+     return ;
+ }
+int main()
+{
+    char c[] = "hello";
+    myfunction(c, c);
+    printf("%s",c);
+}
+</pre></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$\textsf{hello}$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$\textsf{heleh}$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\textsf{olleh}$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\textsf{ollel}$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><p><a href="https://gateoverflow.in/396322" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

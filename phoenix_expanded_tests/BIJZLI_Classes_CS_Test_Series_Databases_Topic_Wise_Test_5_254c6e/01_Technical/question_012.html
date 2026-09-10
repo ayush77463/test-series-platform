@@ -1,0 +1,46 @@
+<div><div id="playerQText"><p>Consider the following schedule :<br/>
+$$\begin{array}{|c|c|c|c|}<br/>
+\hline \mathrm{T}_1 &amp; \mathrm{~T}_2 &amp; \mathrm{~T}_3 &amp; \mathrm{~T}_4 \\<br/>
+\hline \mathrm{W}(\mathrm{a}) &amp; &amp; &amp; \\<br/>
+\hline &amp; \mathrm{R}(\mathrm{a}) &amp; &amp; \\<br/>
+\hline &amp; &amp; \mathrm{W}(\mathrm{a}) &amp; \\ <br/>
+\hline \mathrm{W}(\mathrm{a}) &amp; &amp; &amp; \\<br/>
+\hline &amp; &amp; &amp; \mathrm{W}(\mathrm{a}) \\<br/>
+\hline \end{array}$$<br/>
+Which of the following is/are true for this schedule?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>It is conflict serializable but not view serializable.</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>It is view serializable but not conflict serializable.</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>It is neither conflict nor view serializable.</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>It is both conflict and view serializable.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 20)</small></h4><a name="385416"></a><div itemprop="text"><p>The precedence graph is as following :<br/>
+ </p>
+<p style="text-align:center"><img alt="" height="149" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=8655777007801782270" width="178"/></p>
+<p><br/>
+It is not conflict serializable because of a cycle in the precedence graph.<br/>
+<br/>
+It is Not view serializable because :<br/>
+$\mathrm{T}_2$ is reading "$a$" which is written by $\text{T}_1.$ So, If we do $\text{T}_2$ before $\text{T}_1$ then $\text{T}_2$ will NOT be reading write of a by $\text{T}_1.$ If we do $\mathrm{T}_1$ before $\mathrm{T}_2$ then $\mathrm{T}_2$ will be reading a different write of $\text{T}_1.$ So, there is a contradiction.<br/>
+<br/>
+NOTE that in view serializability,<br/>
+"For each data item $\text{Q},$ if transaction $\text{T}_i$ executes $\text{read(Q)}$ in schedule $\mathrm{S},$ and if that value was produced by a $\text{write(Q)}$ operation executed by transaction $\mathrm{T}_j$, then the $\text{read(Q)}$ operation of transaction $\text{T}_i$ must, in schedule $\text{S},$ also read the value of $\text{Q}$ that was produced by the same $\text{write(Q)}$ operation of transaction $\mathrm{T}_j$.<br/>
+<br/>
+Not only view from same transaction matters BUT also from SAME Write operation of same transaction matters.</p></div></section><section><h4>Source solution 2 <small>(score: 1)</small></h4><a name="454388"></a><div itemprop="text">Checking for view serializability<br/>
+<br/>
+Final write in a----  T4<br/>
+<br/>
+So possible serial schedules that CAN be view equivalent to given serial schedules are<br/>
+<br/>
+T1-T2-T3-T4<br/>
+<br/>
+T1-T3-T2-T4<br/>
+<br/>
+IN T1-T2-T3-T4 we are shifting W(a) operation of T1 above R(a) T2 which will be conflicting swap hence we can't do that .<br/>
+<br/>
+In T1-T3-T2-T4 we are shifting W(a) operation of T3 above R(a) of T2 which will be again a conflicting swap hence<br/>
+<br/>
+We cant have any serial schedules that is view equivalent to given schedule so not view serializalble.<br/>
+<br/>
+ADDITIONAL INFO - NOTE THAT THE SCHEDULE IS NOT CONFLICT SERIALIZABLE DUE TO PRESENCE OF CYCLE NOR VIEW SERIALIZALBLE BUT IS DEFINATELY SERIALIZALBLE.<br/>
+<br/>
+THIS IS BECAUSE T4 IS THE ONE WHO IS PERFORMING FINAL WRITE WITHOUT READING ANY VALUE ie BLIND WRITE , SO NO MATTER WHAT CONFLICTS ARE WITH T1,T2,T3 BUT T4 WILL ALWAYS UPDATE FINAL VALUE HENCE ITS RESULT EQUIVALENT SO SERIALIZALBLE.<br/>
+<br/>
+ITS A MAJOR MISCONCEPTIONS THAT IF A SCHEDULE IS NEITHER VIEW OR CONFLICT SERIAZIBILE THEN IT CANT BE SERIALIZALBLE BUT ITS NOT TRUE AS MENTIONED SCHEDULE IS SERIALIZALBLE HAVING NO CONFLICT AND VIEW EQUIVALENT SCHEDULES.<br/>
+<br/>
+ <br/>
+<br/>
+ </div></section></div><p><a href="https://gateoverflow.in/385415" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

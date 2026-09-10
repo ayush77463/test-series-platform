@@ -1,0 +1,9 @@
+<div><div id="playerQText"><p>Consider the following function that sorts an array of $\textsf{N}$ comparable keys.</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+ void sort(int a[], int N) {
+    for (int i = 0; i &lt; N; i++) // outer loop
+        for (int j = N-1; j &gt; i; j--)
+            if (a[j]swap(a[j], a[j-1]);
+}
+</pre>
+<p>Which of these invariants does the above code satisfy at the end of each outer $i$ loop? Mark all that apply:</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>Entries $a[0]$ through $a[i]$ are in sorted order.</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>Entries $a[0]$ through $a[i]$ contain the smallest keys in the entire array.</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>Entries $a[\text{N}-i-1]$ through $a[\mathrm{N}-1]$ are in sorted order.</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>Entries $a[\mathrm{~N}-i-1]$ through $a[\mathrm{N}-1]$ contain the largest keys in the entire array.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A, B</p><p><a href="https://gateoverflow.in/383504" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

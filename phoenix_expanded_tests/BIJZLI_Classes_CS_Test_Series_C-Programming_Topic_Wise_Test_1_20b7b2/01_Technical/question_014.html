@@ -1,0 +1,22 @@
+<div><div id="playerQText"><p>Consider two given C programs. Which of the following is/are true? It is also known that in C programming, $\&amp;\&amp;$ has higher precedence than $||.$</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">Program 1
+#include&lt;stdio.h&gt;
+void main()
+{
+    int i = 0;
+    if (++i &amp;&amp; (i==0))
+        printf(“BIJZLI Classes\n”);
+    else
+        printf(“GATEOverflow\n”);
+}</pre><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">Program 2
+#include&lt;stdio.h&gt;
+void main()
+{
+    int x, y, z;
+    x = 1;
+    y = z = 0;
+    ++x || ++y &amp;&amp; ++z;
+    if (y || z)
+        printf(“BIJZLI Classes\n”);
+    else
+        printf(“GATEOverflow\n”);
+}</pre></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>Program $1$ prints BIJZLI Classes</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>Program $1$ prints GATEOverflow</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>Program $2$ prints BIJZLI Classes</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>Program $2$ prints GATEOverflow</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B, D</p><p><a href="https://gateoverflow.in/374127" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,13 @@
+<div><div id="playerQText"><p>What will be the output of the following C program?<br/> </p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">#include &lt;stdio.h&gt;
+int mystery(int n) {
+    static int x = 1;
+    if (n &lt;= 0)
+        return 0;
+    x++;
+    return mystery(n-1) + x;
+}
+int main() {
+    printf("%d\n", mystery(3));
+    return 0;
+}
+</pre><p> </p></div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><p><a href="https://gateoverflow.in/475352" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

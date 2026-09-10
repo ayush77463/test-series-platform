@@ -1,0 +1,10 @@
+<div><div id="playerQText"><p>What will be the output of the following program?</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">int main()
+{
+    int arr[3][3] = {{1,2,3}, {4,5,6}, {7,8,9}};
+    int *p;
+    p = (int *)(arr+2);
+    printf("%d", *(p-2));
+}
+</pre></div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> 5</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 6)</small></h4><a name="373546"></a><div itemprop="text"><p><strong>Answer: 5</strong></p>
+<p>(arr+2) will be the address the pointing to 3<sup>rd</sup> row but we type-casted it so it will point to the starting integer of 3<sup>rd</sup> row.</p>
+<p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=9582610360095708882"/></p></div></section><section><h4>Source solution 2 <small>(score: 0)</small></h4><a name="532996"></a><div itemprop="text"><p style="text-align:center"><img alt="" height="443" src="https://cdn.mathpix.com/snip/images/n78kEJet4iWsGt2MZm4VZXxwpArG66wOVmCHoWdGZJI.original.fullsize.png" width="780"/></p><p><br/>The array is stored in row-major order as:</p><p>$\texttt{1,\ 2,\ 3,\ 4,\ 5,\ 6,\ 7,\ 8,\ 9}$</p><p>Here, $\texttt{arr}$ points to the first row, so $\texttt{arr+2}$ points to the third row, that is $\texttt{arr[2]}$.</p><p>So,</p><p>$\texttt{p\ =\ (int\ *)(arr+2);}$</p><p>makes $\texttt{p}$ point to $\texttt{arr[2][0]}$, whose value is $7$.</p><p>Now,</p><p>$\texttt{p-2}$ moves two $\texttt{int}$ positions back from $\texttt{arr[2][0]}$.</p><p>So it points to $\texttt{arr[1][1]}$, whose value is $5$.</p><p>Therefore,</p><p>$\texttt{*(p-2)}$ gives $5$.</p><p>Final output: $\boxed{\textbf{5}}$</p></div></section></div><p><a href="https://gateoverflow.in/373505" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

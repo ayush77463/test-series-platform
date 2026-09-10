@@ -1,0 +1,52 @@
+<div><div id="playerQText"><p>Let $\mathrm{G}$ be a finite group.</p><p>Which of the following statements are true?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>The number of elements $x$ of $\text{G}$ such that $x^3=e$ is odd.<br/> </p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>The number of elements $x$ of $\text{G}$ such that $x^3=e$ is even.<br/> </p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>The number of elements $x$ of $\text{G}$ such that $x^2 \neq e$ is odd.<br/> </p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>The number of elements $x$ of $\text{G}$ such that $x^2 \neq e$ is even.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A, B, C, D, E</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Selected solution <small>(score: 16)</small></h4><a name="409292"></a><div itemprop="text"><p><strong>The number of elements $x$ of G such that $x^3=e$ is  $\cdots$ </strong></p>
+<p><strong>$$ x^3 = e $$</strong></p>
+<p><u># <strong>CASE 1</strong></u>: $x=e$</p>
+<p>If $x$ is the identity element then it will always satisfy the above equation</p>
+<p>$e^3 = e*e*e = e$</p>
+<p>$\therefore$ No. of element such that $x = e$ and following $x^3 = e$ is 1</p>
+<p> </p>
+<p><u># <strong>CASE 2</strong></u>: $x \neq e$</p>
+<p>$x^3 = e$</p>
+<p>$x^2*x=e$</p>
+<p>$\therefore$ We get $x^{-1} = x^2$ and $(x^2)^{-1} = x$ using the property of inverse</p>
+<p>OR</p>
+<p>$&lt;x&gt; = \{x^1,x^2,x^3\} = \{x,x^2,e\} = &lt;x^2&gt;$</p>
+<p>As we know that if $a^n = e$ then $a^{-1} = a^{n-1}$ in a finite group.</p>
+<p>$\therefore$ We get $x^{-1} = x^2$ and $(x^2)^{-1} = x$</p>
+<p> </p>
+<p>$\because$ $x$ and $x^2$ are DISTINCT and exist in pair</p>
+<p>$\therefore$ No. of element such that $x \neq e$ and following $x^3 = e$ is EVEN</p>
+<p> </p>
+<p>From both the cases the no. of element $x$ of G such that $x^3 = e$</p>
+<p>= 1 + EVEN </p>
+<p>= ODD</p>
+<p> </p>
+<p>$\therefore $ Option “A” is CORRECT and Option “B” is INCORRECT.</p>
+<p>ANSWER = { A: ✅, B: ❌, C: ❔, D: ❔}</p>
+<p> </p>
+<hr/>
+<p><strong>The number of elements $x$ of G such that $x^2 \neq e$ is  $\cdots$ </strong></p>
+<p>$$x^2 \neq e$$</p>
+<p>Let’s understand what $x^2 = e$ means first</p>
+<p>$x^2 = x*x = e$</p>
+<p>This implies that $x$ is having a self-inverse i.e. $x^{-1} = x$</p>
+<p>Hence the question is asking to find the no. of element not having self-inverse.</p>
+<p>$\therefore x^2 \neq e$ means no. of element such that $x$ and $x^{-1}$ is DISTINCT.</p>
+<p> </p>
+<p>If $x$ and $x^{-1}$ is DISTINCT then they exist in form of pairs.</p>
+<p>$\therefore$ No. of element such that $x^2 \neq e$ is EVEN</p>
+<p>$\therefore $ Option “C” is INCORRECT and Option “D” is CORRECT.</p>
+<p>FINAL ANSWER = { A: ✅, B: ❌, C: ❌, D: ✅}</p>
+<p> </p>
+<p>Some Possible Variation:</p>
+<ol style="list-style-type:decimal" type="1">
+<li><strong>The number of elements $x$ of G such that $x^3=e$ excluding ‘e’ is  <em><u>EVEN</u></em></strong></li>
+<li><strong>The number of elements $x$ of G such that $x^3 \neq e $ is <em><u>either EVEN or ODD (exclusively) </u></em></strong></li>
+<li><strong>The number of elements $x$ of G such that $x^2 = e$ is <em><u>either EVEN or ODD (exclusively) </u></em></strong></li>
+</ol></div></section><section><h4>Source solution 2 <small>(score: 10)</small></h4><a name="404924"></a><div itemprop="text"><p>Answer will be A,D</p>
+<p>We will see why</p>
+<p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=18071311464459075003"/><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=8959278592896645174"/><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=3879722911593286465"/></p></div></section><section><h4>Source solution 3 <small>(score: 3)</small></h4><a name="404862"></a><div itemprop="text"><p><strong>A similar question in GATE:</strong></p>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=Ewdz0FQJ14w&amp;list=PLIPZ2_p3RNHhXves0XVa8d5O6F4rUi3KR&amp;index=18" rel="nofollow" target="_blank">https://www.youtube.com/watch?v=Ewdz0FQJ14w&amp;list=PLIPZ2_p3RNHhXves0XVa8d5O6F4rUi3KR&amp;index=18</a></li>
+</ul>
+<p>Let $\text{G}$ be a finite group. Show that the number of elements $x$ of $\text{G}$ such that $x^3=e$ is odd. Show that the number of elements $x$ of $\text{G}$ such that $x^2 \neq e$ is even.</p></div></section><section><h4>Source solution 4 <small>(score: 1)</small></h4><a name="432390"></a><div itemprop="text"><p><span style="color:#ffffff;"><span style="background-color:#e74c3c;">!! SHORTCUT !!</span></span></p><p>Simply draw templete-1 of order-4 and check yourself what is even and what is odd.</p><table border="1" cellpadding="1" style="width: 500px; border-spacing: 1px;"><thead><tr><th scope="col">       <span style="color:#e74c3c;">      *</span></th><th scope="col"><span style="color:#e74c3c;">             e</span></th><th scope="col"><span style="color:#e74c3c;">             a</span></th><th scope="col"><span style="color:#e74c3c;">             b</span></th><th scope="col"><span style="color:#e74c3c;">             c</span></th></tr></thead><tbody><tr><th scope="row">             <span style="color:#e74c3c;">e</span></th><td>             <span style="color:#3498db;">e</span></td><td>             a</td><td>             b</td><td>             c</td></tr><tr><th scope="row">            <span style="color:#e74c3c;"> a</span></th><td>             a</td><td>             <span style="color:#3498db;">e</span></td><td>             c</td><td>             b</td></tr><tr><th scope="row">           <span style="color:#e74c3c;">  b</span></th><td>             b</td><td>             c</td><td>             <span style="color:#3498db;">e</span></td><td>             a</td></tr><tr><th scope="row">        <span style="color:#e74c3c;">     c</span></th><td>             c</td><td>             b</td><td>             a</td><td>            <span style="color:#3498db;"> e</span></td></tr></tbody></table><p> </p><p><span style="background-color:#f1c40f;">x³ = e </span>: Only e is such element since for others x³ = x</p><p>Therefore number of such elements is odd.</p><p><span style="background-color:#f1c40f;">x² ≠ e </span>: There is no such element</p><p>Therefore number of such elements is even.</p></div></section></div><p><a href="https://gateoverflow.in/404861" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

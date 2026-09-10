@@ -1,0 +1,30 @@
+<div><div id="playerQText">A PC-relative mode branch instruction is stored in memory at address $620_{10}$. The branch is made to location $530_{10}$. The address field in the instruction is $10$ bits long. Assume the memory is word-addressable and the instruction occupies exactly one memory word (meaning the PC is incremented by $1$ to point to the next instruction).<br/>
+Determine the $10$-bit binary value stored in the address field. What is the decimal equivalent of this $10$ -bit binary value when interpreted as an unsigned integer?</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 2)</small></h4><a name="531400"></a><div itemprop="text">The current instruction is at address $620$ . Since memory is word-addressable and the instruction takes $1$ word, the updated Program Counter (PC) pointing to the next instruction is $620+1=621$.<br/>
+<br/>
+The branch target address $\mathrm{EA}$ is $530$.<br/>
+<br/>
+Using the formula $\mathrm{EA} =\mathrm{PC}+$ Displacement:<br/>
+$$<br/>
+530=621+\text { Displacement } \text {  Displacement }=530-621=-91<br/>
+$$<br/>
+We need to represent $-91$ as a $10$-bit two's complement binary number.<br/>
+First, find the $10$ -bit binary for $+91$ :<br/>
+$$<br/>
+91=64+16+8+2+1 \Longrightarrow 0001011011_{2}<br/>
+$$<br/>
+Find the $1's$ complement (invert all bits):<br/>
+$$<br/>
+1110100100_{2}<br/>
+$$<br/>
+Find the $2's$ complement (add 1 to the LSB):<br/>
+$$<br/>
+1110100101_{2}<br/>
+$$<br/>
+This is the $10$ -bit binary value stored in the instruction. The question asks for its value when interpreted as an unsigned integer:<br/>
+$$<br/>
+\begin{aligned}<br/>
+1110100101_{2}= &amp; \left(1 \times 2^{9}\right)+\left(1 \times 2^{8}\right)+\left(1 \times 2^{7}\right)+\left(0 \times 2^{6}\right)+\left(1 \times 2^{5}\right) \\<br/>
+&amp; +\left(0 \times 2^{4}\right)+\left(0 \times 2^{3}\right)+\left(1 \times 2^{2}\right)+\left(0 \times 2^{1}\right)+\left(1 \times 2^{0}\right) \\<br/>
+= &amp; 512+256+128+32+4+1=\mathbf{9 3 3}<br/>
+\end{aligned}<br/>
+$$</div></section></div><p><a href="https://gateoverflow.in/531399" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

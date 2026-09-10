@@ -1,0 +1,18 @@
+<div><div id="playerQText">Consider the following Syntax-Directed Definition $\text{(SDD)}$ based on a grammar suitable for top-down parsing:<br/>
+$$\begin{array}{|cl|l|}<br/>
+\hline<br/>
+&amp; \text{PRODUCTION} &amp; \text{SEMANTIC RULES} \\<br/>
+\hline<br/>
+1. &amp; T \to F\ T' &amp; T'.inh = F.val \\<br/>
+   &amp;             &amp; T.val = T'.syn \\<br/>
+   <br/>
+2. &amp; T' \to *\ F\ T_1' &amp; T_1'.inh = T'.inh \times F.val \\<br/>
+   &amp;                   &amp; T'.syn = T_1'.syn \\<br/>
+   <br/>
+3. &amp; T' \to \epsilon &amp; T'.syn = T'.inh \\<br/>
+ <br/>
+4. &amp; F \to \textbf{digit} &amp; F.val = \textbf{digit}.lexval \\<br/>
+   \hline<br/>
+   \end{array}$$<br/>
+In this $\text{SDD}$, nonterminals $T$ and $F$ have a synthesized attribute $val$. The terminal $\textbf{digit}$ has a synthesized attribute $lexval$. The nonterminal $T'$ has an inherited attribute $inh$ and a synthesized attribute $syn$.<br/>
+For the input string $\verb|3 * 5|$, an annotated parse tree is constructed. What is the evaluated value of the attribute $T.val$ at the root of the parse tree?</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 1)</small></h4><a name="532292"></a><div itemprop="text"><p data-path-to-node="0"><strong>Detailed Video Solution:</strong> <a href="https://www.youtube.com/watch?v=lnVaIiuurko&amp;t=1941s" rel="nofollow" target="_blank">https://www.youtube.com/watch?v=lnVaIiuurko&amp;t=1941s</a></p><p data-path-to-node="0"><br/><strong>Learn SDD, SDT - Fully - From this playlist:</strong> <a href="https://youtube.com/playlist?list=PLIPZ2_p3RNHjy3eH_qRImIs5dVUTpr9ga&amp;si=QAzDbSDuxlusg1GN" rel="nofollow" target="_blank">SDD, SDT ALL Lectures, GATE PYQs &amp; Practice Questions</a></p><p data-path-to-node="0"> </p><p style="text-align:center"><img alt="" src="https://cdn.mathpix.com/snip/images/yJyfobS_vmGlkMPd2MEkz8-1MmwuuKMHARh0P_VFFyI.original.fullsize.png" style="max-width: 100%;" width="461"/></p></div></section></div><p><a href="https://gateoverflow.in/532291" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

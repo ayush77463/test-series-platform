@@ -1,0 +1,27 @@
+<div><div id="playerQText"><p>What will be the time complexity of following code?</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">mystery(int N) {
+    int i = 1, s = 1;
+    while (s &lt;= N) {
+        i += 1
+        s = s + i;
+    }
+}
+</pre></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$\Theta(\sqrt{N})$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\Theta(N)$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\Theta(\log N)$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\Theta\left((\log N)^{ 2}\right)$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 33)</small></h4><a name="416895"></a><div itemprop="text"><p>Option A is correct</p>
+<p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=5102957096459621119"/></p></div></section><section><h4>Source solution 2 <small>(score: 19)</small></h4><a name="375524"></a><div itemprop="text">$\Theta(\sqrt{N})$.<br/>
+<br/>
+We know that each iteration of the while loop takes constant time, so we need to figure out how many iterations of the while loop occur; let this amount be $k$. At every step, $i$ increments by 1 so we are essentially accumulating in $s=1+2+3+\cdots+k$ until $s&gt;N$.<br/>
+<br/>
+Therefore, we want to solve for $1+2+3+\cdots+k=N$ which approximately simplifies to $k^2=N$, which we solve to obtain $k=\sqrt{N}$.<br/>
+<br/>
+Our runtime is determined by $k$ which is therefore $\Theta(\sqrt{N})$.</div></section><section><h4>Source solution 3 <small>(score: 0)</small></h4><a name="416415"></a><div itemprop="text"><p>i    = 1   2   3   4   5   6   7 …...K</p>
+<p>s  =  2 (for i=1)</p>
+<p>        2+2 (for i=2)</p>
+<p>        2+2+3 ( for i=3)</p>
+<p>        2+2+3+ 4( for i= 4)</p>
+<p><strong>        :</strong></p>
+<p><strong>        :</strong></p>
+<p><strong>         2+2+3+4+5+6+7…...K</strong></p>
+<p>  now summation of this is approximately equals to (K(K+1))/2 which is again approximates to K^2</p>
+<p>Now K^2 &lt;= N</p>
+<p>hence K= (N)^(1/2) </p>
+<p><strong>And hence option A is correct</strong></p></div></section></div><p><a href="https://gateoverflow.in/375441" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

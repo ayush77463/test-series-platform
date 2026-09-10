@@ -1,0 +1,25 @@
+<div><div id="playerQText">The island of Wantuutrewan is inhabited by exactly two types of natives: knights who always tell the truth and knaves who always lie. <br/>Every native is a knight or a knave, but not both. You meet four islanders Aiken, Benny, Candy and Dueet. Two of them speak.<br/>Aiken says: Benny never tells the truth.<br/>Aiken says: Candy always lies.<br/>Dueet says: Candy is a knave and I am a knave.<br/>Which of the following is true?<br/></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>Both Benny and Candy are knights.</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Benny is a knight and Candy is a knave.</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Benny is a knave and Candy is a knight.</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Both Benny and Candy are knaves.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 11)</small></h4><a name="437595"></a><div itemprop="text">First of all this is not a faulty question, but very tricky one.<br/>
+<br/>
+Case 1 : Aiken is a knight<br/>
+<br/>
+-&gt; Benny and candy are knaves.<br/>
+<br/>
+-&gt; Dueet's statement is in the form "p and q" where it becomes true iff both p and q true. Here if he is a knight, then he should not say "I'm a knave". If he is a knave, then both 'p and q' of his statement becomes true, and it ends up being agsinst his knaves nature. So this case is a contradiction.<br/>
+<br/>
+Case 2 : Aiken is a knave<br/>
+<br/>
+-&gt; Benny is a knight, Candy is a knight<br/>
+<br/>
+-&gt; if dueet is knight : he should not say candy is a knave. So clearly dueet is not knight.<br/>
+<br/>
+    If dueet is a knave : he should not tell a true statement. Here "Candy is a knave and I'm a knave" is a false statement, because it's in the form "p and q" and statement p is false here so overall statement is false. Everything falls into right places here.<br/>
+<br/>
+So final answer : Aiken -&gt; knave, Benny -&gt; knight, Candy -&gt; knight, Dueet -&gt; knave<br/>
+<br/>
+Option ( A )<br/>
+<br/>
+ <br/>
+<br/>
+ </div></section><section><h4>Source solution 2 <small>(score: 0)</small></h4><a name="433695"></a><div itemprop="text">faulty question<br/>
+<br/>
+ </div></section><section><h4>Source solution 3 <small>(score: 0)</small></h4><a name="513335"></a><div itemprop="text"><p>Let us go step by step</p><p><strong>Assuming : Aiken is a knight</strong></p><p>Both Benny and Candy are knaves. </p><p>Now if we look at dueet's statement, it is of the form (p and q). This statement becomes true iff both p and q are true. </p><p>In this case we already have p (Candy is a knave) is true. </p><p>(i) Say q is true (Dueet is a knave) -&gt; (p and q) is true -&gt; which means Dueet is a Knight -&gt; but this directly contradicts our assumption that q is true so this assumption is wrong. </p><p>(ii) Say q is false (Dueet is a knight) -&gt; (p and q) is false -&gt; which means Dueet is a knave -&gt; but this directly contradicts our assumption that q is false so this assumption is wrong.</p><p>So therefore our assumption that p is true is false -&gt; p has to be false. So if p is false, then <strong>Aiken has to be a knave. </strong></p><p>So, If Aiken is a knave, Benny and Candy are knights</p><p>Therefore, <span style="color:#2ecc71;">OPTION A </span>is correct</p><p> </p></div></section></div><p><a href="https://gateoverflow.in/433258" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

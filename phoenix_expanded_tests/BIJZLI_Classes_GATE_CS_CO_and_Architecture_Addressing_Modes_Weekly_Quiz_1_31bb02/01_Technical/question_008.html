@@ -1,0 +1,68 @@
+<div><div id="playerQText"><p>In the context of $8$-bit arithmetic operations, consider the following status flags and their meanings:</p><ul><li><strong>$\mathbf{C}\ \mathbf{(Carry)}$:</strong> Set to $1$ if there is a carry-out from the most significant bit (MSB) position; otherwise, $0$.<br/> </li><li><strong>$\mathbf{V}\ \mathbf{(Overflow)}$:</strong> Set to $1$ if a signed arithmetic overflow occurs $(\text{e.g., Pos} + \text{Pos} = \text{Neg, or Neg} + \text{Neg} = \text{Pos})$; otherwise, $0$.<br/> </li><li>$\mathbf{Z}\ \mathbf{(Zero)}$: Set to $1$ if the $8$ - bit result is exactly zero; otherwise, $0$.<br/> </li><li>$\mathbf{N}\ \mathbf{(Negative)}$: Set to $1$ if the most significant bit (MSB) of the result is $1$ ; otherwise, $0$ .</li></ul><p>Match the $8$-bit binary addition operations in $\mathbf{List\ I}$ with their resulting condition code flag states in $\mathbf{List\ II}$.</p><p>\[<br/>\begin{array}{|c|c|}<br/>\hline<br/>\mathbf{List\ I\ (8\text{-}bit\ Operation)} <br/>&amp; \mathbf{List\ II\ (Resulting\ Flags)} \\<br/>\hline<br/>\text{I. }01110001 + 01111001 <br/>&amp; \text{P. } C=1,\ V=0,\ Z=1,\ N=0 \\<br/>\hline<br/>\text{II. }11110101 + 11000111 <br/>&amp; \text{Q. } C=1,\ V=0,\ Z=0,\ N=1 \\<br/>\hline<br/>\text{III. }10100011 + 01011101 <br/>&amp; \text{R. } C=0,\ V=1,\ Z=0,\ N=1 \\<br/>\hline<br/>&amp; \text{S. } C=1,\ V=1,\ Z=0,\ N=0 \\<br/>\hline<br/>\end{array}<br/>\]</p><p><br/>Options:</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$\mathrm{I}$-$\mathrm{R}$, $\mathrm{II}$-$\mathrm{Q}$, $\mathrm{III}$-$\mathrm{P}$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\mathrm{I}$-$\mathrm{R}$, $\mathrm{II}$-$\mathrm{S}$, $\mathrm{III}$-$\mathrm{P}$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\mathrm{I}$-$\mathrm{Q}$, $\mathrm{II}$-$\mathrm{R}$, $\mathrm{III}$-$\mathrm{P}$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\mathrm{I}$-$\mathrm{S}$, $\mathrm{II}$-$\mathrm{Q}$, $\mathrm{III}$-$\mathrm{R}$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 1)</small></h4><a name="531406"></a><div itemprop="text">\[<br/>
+\textbf{I. Operation (a): } 01110001 + 01111001<br/>
+\]<br/>
+<br/>
+\[<br/>
+\begin{array}{r}<br/>
+01110001 \\<br/>
++\ \ 01111001 \\<br/>
+\hline<br/>
+11101010<br/>
+\end{array}<br/>
+\]<br/>
+<br/>
+$\bullet\ \mathbf{Carry\ (C)} = 0$: No carry-out from the 8th bit.<br/>
+<br/>
+$\bullet\ \mathbf{Overflow\ (V)} = 1$: Operand 1 is Positive (MSB=0), Operand 2 is Positive (MSB=0), but the Result is Negative (MSB=1). Adding two positive numbers and getting a negative result indicates a signed overflow.<br/>
+<br/>
+$\bullet\ \mathbf{Zero\ (Z)} = 0$: The result is not zero.<br/>
+<br/>
+$\bullet\ \mathbf{Negative\ (N)} = 1$: The MSB of the result is 1.<br/>
+<br/>
+$\bullet\ \mathit{Matches\ with\ R.}$<br/>
+<br/>
+\[<br/>
+\textbf{II. Operation (b): } 11110101 + 11000111<br/>
+\]<br/>
+<br/>
+\[<br/>
+\begin{array}{r}<br/>
+11110101 \\<br/>
++\ \ 11000111 \\<br/>
+\hline<br/>
+1]\ 10111100<br/>
+\end{array}<br/>
+\]<br/>
+<br/>
+$\bullet\ \mathbf{Carry\ (C)} = 1$: There is a carry-out of 1 from the 8th bit.<br/>
+<br/>
+$\bullet\ \mathbf{Overflow\ (V)} = 0$: Operand 1 is Negative (MSB=1), Operand 2 is Negative (MSB=1), and the Result is Negative (MSB=1). Since the sign matches the operands, there is NO overflow.<br/>
+<br/>
+$\bullet\ \mathbf{Zero\ (Z)} = 0$: The result is not zero.<br/>
+<br/>
+$\bullet\ \mathbf{Negative\ (N)} = 1$: The MSB of the result is 1.<br/>
+<br/>
+$\bullet\ \mathit{Matches\ with\ Q.}$<br/>
+<br/>
+\[<br/>
+\textbf{III. Operation (c): } 10100011 + 01011101<br/>
+\]<br/>
+<br/>
+\[<br/>
+\begin{array}{r}<br/>
+10100011 \\<br/>
++\ \ 01011101 \\<br/>
+\hline<br/>
+1]\ 00000000<br/>
+\end{array}<br/>
+\]<br/>
+<br/>
+$\bullet\ \mathbf{Carry\ (C)} = 1$: There is a carry-out of 1 from the 8th bit.<br/>
+<br/>
+$\bullet\ \mathbf{Overflow\ (V)} = 0$: You are adding a Negative number (MSB=1) and a Positive number (MSB=0). Adding numbers with opposite signs can never result in an arithmetic overflow.<br/>
+<br/>
+$\bullet\ \mathbf{Zero\ (Z)} = 1$: All 8 bits of the result are exactly zero.<br/>
+<br/>
+$\bullet\ \mathbf{Negative\ (N)} = 0$: The MSB of the result is 0.<br/>
+<br/>
+$\bullet\ \mathit{Matches\ with\ P.}$</div></section></div><p><a href="https://gateoverflow.in/531405" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

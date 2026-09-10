@@ -1,0 +1,7 @@
+<div><div id="playerQText"><p>Consider a search tree with branching factor <em>b</em> and solution at depth <em>d</em>. Which statements are correct?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>A.</b> BFS has space complexity Ο(<em>b<sup>d</sup></em>).</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>B.</b> DFS has space complexity Ο(<em>b</em> ⋅ <em>d</em>).</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>C.</b> Depth-limited search has space complexity Ο(<em>b<sup>d</sup></em>).</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>D.</b> UCS has space complexity proportional to the number of nodes in the frontier, which may be exponential.</span></label></div><div class="psb-details"><p>(a, b, d)<br/>
+• BFS stores all nodes at the current level; space grows exponentially with depth d. So, option<br/>
+(a) is correct.<br/>
+• DFS only stores nodes along the current path; space is Ο(<em>b</em> ⋅ <em>d</em>). So, option (b) is correct.<br/>
+• Depth-limited search stores nodes along the path, so space is Ο(b ⋅ <em>l</em>), not Ο(<em>b<sup>d</sup></em>). So, option (c) is incorrect.<br/>
+• UCS stores all frontier nodes in a priority queue; space can be exponential in worst case.<br/>
+So, option (d) is correct.</p></div></div>

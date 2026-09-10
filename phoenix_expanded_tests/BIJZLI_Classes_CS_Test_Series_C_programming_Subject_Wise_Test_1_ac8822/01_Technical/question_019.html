@@ -1,0 +1,22 @@
+<div><div id="playerQText"><p>Mark all options which are likely to create problems with memory, i.e., run time error or have a memory leak. Assume malloc is always successful, and sizes are as follows -</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">sizeof(int *) = 8 bytes
+sizeof(double) = 8 bytes
+sizeof(char) = 1 byte
+sizeof(int) = 4 byte
+</pre><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">Program 1
+int **p;
+p = (int **)malloc( 4 * sizeof(int) );
+for (int i = 0; i &lt; 4; i++) {
+    p[i] = (int *)malloc( sizeof(int) );
+}
+</pre><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">Program 2
+int *p = malloc(sizeof(double));
+*p = 0;
+free(p);
+</pre><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">Program 3
+struct p { double x; double y; };
+struct p *array = malloc(n * sizeof(struct p *));
+for (int i=0; i&lt;n; i+=1) array[i].x=2.3
+</pre><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">Program 4
+int *p = malloc(sizeof(char));
+*p = 0;
+</pre></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>Program $1$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>Program $2$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>Program $3$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>Program $4$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A, C, D</p><p><a href="https://gateoverflow.in/374716" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

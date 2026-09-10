@@ -1,0 +1,37 @@
+<div><div id="playerQText"><p>Consider the scenario where you keep tossing the coin until you get a head. Let $p$ represent the probability of getting a head and $q \;($which equals $1-p)$ represent the probability of getting a tail.</p><p>Let $Y$ be a random variable that counts the number of tosses until the head appears. What is the probability that $Y$ is a multiple of $3?$ To calculate this probability assume the coin is fair.</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$1 / 3$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$1 / 4$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$3 / 4$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$1 / 7$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> D</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 31)</small></h4><a name="403112"></a><div itemprop="text"><blockquote>
+<p>This question has been asked in recent IISc CDS interview to one our previous year enrolled student (Rajkamal AIR 180).</p>
+</blockquote>
+<p>Professors were more interested in writing down PMF of $Y$. Which is as follow as-<br/>
+$P(Y=y)=p q^{y-1}$ for integers $y \geq 1$, where $q=1-p$.<br/>
+The probability $Y$ is a multiple of $3$ is $p q^2+p q^5+p q^8+p q^{11}+\cdots=p q^2\left(1+q^3+q^6+\right.$ $\left.q^9+\cdots\right)=\dfrac{p q^2}{1-q^3}$.</p></div></section><section><h4>Source solution 2 <small>(score: 23)</small></h4><a name="432823"></a><div itemprop="text"><p><img alt="" height="1600" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=2738290447466056203" width="1051"/>My approach</p><p> </p></div></section><section><h4>Source solution 3 <small>(score: 4)</small></h4><a name="441273"></a><div itemprop="text"><p>Using infinite tree method : <br/><img alt="" height="824" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=14504844556078014151" width="1200"/></p></div></section><section><h4>Source solution 4 <small>(score: 1)</small></h4><a name="496887"></a><div itemprop="text"><p>The correct answer is <b>D. 1/7</b>.</p><p>Here is the step-by-step solution:</p><p> </p><h3>1. Understanding the Problem</h3><p> </p><ul><li><p><b>Y</b>: The number of tosses until the first head appears.</p></li><li><p><b>Fair Coin</b>: The probability of a head ($p$) is $0.5$ (or $1/2$), and the probability of a tail ($q$) is also $0.5$ (or $1/2$).</p></li><li><p><b>Goal</b>: Find the probability that $Y$ is a multiple of 3. This means we want to find $P(Y=3) + P(Y=6) + P(Y=9) + ...$</p></li></ul><p> </p><h3>2. Method 1: Summing the Geometric Series</h3><p> </p><p>We can calculate the probability for each successful outcome and add them up.</p><ul><li><p><b>$P(Y=3)$</b>: This means getting "Tail, Tail, Head" (TTH).</p><ul><li><p>Probability = $q \times q \times p = (1/2) \times (1/2) \times (1/2) = 1/8$</p></li></ul></li><li><p><b>$P(Y=6)$</b>: This means getting "Tail, Tail, Tail, Tail, Tail, Head" (TTTTTH).</p><ul><li><p>Probability = $q^5 \times p = (1/2)^5 \times (1/2) = (1/2)^6 = 1/64$</p></li></ul></li><li><p><b>$P(Y=9)$</b>: This means getting 8 tails followed by a head.</p><ul><li><p>Probability = $q^8 \times p = (1/2)^8 \times (1/2) = (1/2)^9 = 1/512$</p></li></ul></li></ul><p>We need to calculate the sum of this infinite series:</p><p> </p><p>$$\text{Total P} = 1/8 + 1/64 + 1/512 + ...$$</p><p> </p><p>This is an infinite geometric series with:</p><ul><li><p>First term ($a$) = $1/8$</p></li><li><p>Common ratio ($r$) = $\frac{1/64}{1/8} = 1/8$</p></li></ul><p>The sum of an infinite geometric series is $\frac{a}{1 - r}$.</p><p> </p><p>$$\text{Total P} = \frac{1/8}{1 - 1/8} = \frac{1/8}{7/8} = \frac{1}{7}$$</p><hr/><p> </p><h3>3. Method 2: Using a Recursive Equation</h3><p> </p><p>This is a faster way to think about it. Let $P$ be the probability that we will eventually get a head on a toss that is a multiple of 3.</p><p>Consider the first three tosses:</p><ul><li><p><b>Case 1: H</b> (Head on 1st toss). $Y=1$. We fail. (Prob = $1/2$)</p></li><li><p><b>Case 2: TH</b> (Head on 2nd toss). $Y=2$. We fail. (Prob = $(1/2)(1/2) = 1/4$)</p></li><li><p><b>Case 3: TTH</b> (Head on 3rd toss). $Y=3$. We <b>succeed</b>. (Prob = $(1/2)(1/2)(1/2) = 1/8$)</p></li><li><p><b>Case 4: TTT</b> (Tail on 3rd toss). We have now made 3 tosses and haven't gotten a head. The game "resets." The probability of success from this point is the same as it was from the beginning, which is $P$. (Prob of this path = $(1/2)(1/2)(1/2) \times P = (1/8)P$)</p></li></ul><p>The total probability of success ($P$) is the sum of all successful paths.</p><p> </p><p>$$P = (\text{Case 3}) + (\text{Case 4})$$</p><p>$$P = 1/8 + (1/8)P$$</p><p>Now, we just solve this equation for $P$:</p><p> </p><p>$$P - (1/8)P = 1/8$$</p><p>$$(7/8)P = 1/8$$</p><p>$$7P = 1$$</p><p>$$P = 1/7$$</p></div></section><section><h4>Source solution 5 <small>(score: 0)</small></h4><a name="496327"></a><div itemprop="text">\(p = P(\text{Head}) = \frac{1}{2}\) and \(q = P(\text{Tail}) = 1 - p = \frac{1}{2}\). <br/>
+<br/>
+Let \(Y\) denote the number of tosses until the first head appears. Then \(Y\) follows a geometric distribution: \[ P(Y = k) = q^{k-1}p = \left(\frac{1}{2}\right)^k, \quad k = 1, 2, 3, \dots \] We need the probability that \(Y\) is a multiple of 3: \[ P(Y \text{ is a multiple of } 3) = P(Y= 3) + P(Y=6) + P(Y=9) + ... \]<br/>
+<br/>
+\[= \sum_{k=1}^{\infty} P(Y = 3k) \]<br/>
+<br/>
+\[ = \sum_{k=1}^{\infty} \left(\frac{1}{2}\right)^{3k} \]<br/>
+<br/>
+\[= \frac{(1/2)^3}{1 - (1/2)^3} \] Simplifying: \[ P = \frac{1/8}{1 - 1/8} = \frac{1/8}{7/8} = \frac{1}{7}. \] \[ \boxed{P(Y \text{ is a multiple of } 3) = \frac{1}{7}} \]</div></section><section><h4>Source solution 6 <small>(score: 0)</small></h4><a name="512546"></a><div itemprop="text">The probability that \(Y\) is a multiple of 3 is \(\frac{1}{7}\).<br/>
+<br/>
+1. Understanding the Distribution:  <br/>
+   The random variable \(Y\) follows a geometric distribution, where \(Y\) is the number of tosses needed to get the first head. For a fair coin, \(p = \frac{1}{2}\) (probability of heads) and \(q = 1 - p = \frac{1}{2}\) (probability of tails). The probability mass function is:<br/>
+   \[<br/>
+   P(Y = k) = q^{k-1} p = \left(\frac{1}{2}\right)^{k-1} \cdot \frac{1}{2} = \left(\frac{1}{2}\right)^k.<br/>
+   \]<br/>
+<br/>
+2. Event of Interest:  <br/>
+   We want \(Y\) to be a multiple of 3, i.e., \(Y = 3, 6, 9, \dots\). So, we sum the probabilities for all positive integers \(n\):<br/>
+   \[<br/>
+   P(Y \text{ is multiple of } 3) = \sum_{n=1}^{\infty} P(Y = 3n) = \sum_{n=1}^{\infty} \left(\frac{1}{2}\right)^{3n}.<br/>
+   \]<br/>
+<br/>
+3. Evaluating the Series:  <br/>
+   \[<br/>
+   \sum_{n=1}^{\infty} \left(\frac{1}{2}\right)^{3n} = \sum_{n=1}^{\infty} \left(\frac{1}{8}\right)^n.<br/>
+   \]<br/>
+   This is an infinite geometric series with first term \(a = \frac{1}{8}\) and common ratio \(r = \frac{1}{8}\). The sum is:<br/>
+   \[<br/>
+   \frac{a}{1 - r} = \frac{\frac{1}{8}}{1 - \frac{1}{8}} = \frac{\frac{1}{8}}{\frac{7}{8}} = \frac{1}{7}.<br/>
+   \]<br/>
+<br/>
+Thus, the required probability is \(\frac{1}{7}\).</div></section></div><p><a href="https://gateoverflow.in/403111" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

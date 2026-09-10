@@ -1,0 +1,19 @@
+<div><div id="playerQText">An $8$-bit register $A$ contains the hexadecimal value $C6_{16}$. A Rotate Right (ROR) operation by $4$ bits is performed on register $A$. What is the unsigned decimal value of the resulting number?</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 0)</small></h4><a name="531671"></a><div itemprop="text">Convert initial value $C6_{16}$ to binary:<br/>
+<br/>
+$$<br/>
+\mathrm{C}=1100, \quad 6=0110 \Longrightarrow A=11000110_{2}<br/>
+$$<br/>
+<br/>
+ROR by $4$ bits: Rotating an $8$-bit value by $4$ bits is effectively swapping its upper and lower $4$-bit nibbles. The rightmost $4$ bits ($0110$) wrap around to become the leftmost $4$ bits.<br/>
+<br/>
+$$<br/>
+11000110 \xrightarrow{\text { ROR } 4} 01101100_{2}<br/>
+$$<br/>
+<br/>
+Convert $01101100_{2}$ to hexadecimal: $6C_{16}$.<br/>
+<br/>
+Convert to unsigned decimal:<br/>
+<br/>
+$$<br/>
+6 \times 16^{1}+12 \times 16^{0}=96+12=108_{10}<br/>
+$$</div></section></div><p><a href="https://gateoverflow.in/531670" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

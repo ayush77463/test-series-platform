@@ -1,0 +1,11 @@
+<div><div id="playerQText"><p>Which of the following regular expressions describes a language different from the others?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$(a \cup b)^*$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\left(a^* b^*\right)^*$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$\left(b^* a^*\right)^*$</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$\left(a^* \cup b^*\right)$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> D</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 3)</small></h4><a name="408458"></a><div itemprop="text">Note that<br/>
+$$<br/>
+\mathcal{L}\left((a \cup b)^*\right)=\mathcal{L}\left(\left(a^* b^*\right)^*\right)=\mathcal{L}\left(\left(b^* a^*\right)^*\right)=\{a, b\}^*<br/>
+$$<br/>
+and that<br/>
+$$<br/>
+\mathcal{L}\left(a^* \cup b^*\right)=\{a\}^* \cup\{b\}^*<br/>
+$$<br/>
+So in particular $a b \notin\{a\}^* \cup\{b\}^*$, but $a b \in\{a, b\}^*$.<br/>
+<br/>
+Correct Answer: D</div></section></div><p><a href="https://gateoverflow.in/408457" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

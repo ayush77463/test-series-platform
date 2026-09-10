@@ -1,0 +1,14 @@
+<div><div id="playerQText"><p>Consider a following recursive function $\textsf{f()}.$</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+#include&lt;stdio.h&gt;
+int f(int *a, int n)
+{
+    if(n &lt;= 0) return 0;
+    if(*a % 2 == 0)
+        return *a + f(a+1, n-1);
+    else
+        return *a -f(a+1, n-1);
+}
+</pre>
+<p><br/>
+Let array a contain numbers from $1$ to $10$ then what will be the output $\textsf{f(a,10)}?$</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$-1$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$11$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$9$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>None of these</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><p><a href="https://gateoverflow.in/396321" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

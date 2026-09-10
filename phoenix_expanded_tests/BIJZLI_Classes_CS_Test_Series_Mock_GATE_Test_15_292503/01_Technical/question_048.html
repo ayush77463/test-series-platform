@@ -1,0 +1,11 @@
+<div><div id="playerQText"><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+#include &lt;stdio.h&gt;
+int main()
+{
+    int i= 255;
+    short int *s= (short int *)&amp;i;
+    printf("%d\n", *s);
+}
+</pre>
+<p>What will be the output of the above program in little-endian and big-endian, respectively?</p>
+<p>$(65280\text{ is } 255\times2^8)$</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$255,\; 0$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$65280,\; 0$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$0,\;0$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$0,\; 65280$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><p><a href="https://gateoverflow.in/421148" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

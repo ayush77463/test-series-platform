@@ -1,0 +1,9 @@
+<div><div id="playerQText"><p>Which of the following statements is/are correct?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>A.</b> Exact inference in Bayesian networks is always tractable when the network is a polytree.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>B.</b> The presence of undirected cycles in a Bayesian network can lead to exponential inference complexity.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>C.</b> Polytrees support exact marginal computation using message passing in constant time.</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>D.</b> None of these</span></label></div><div class="psb-details"><p>(b)<br/>
+• Although polytrees (singly connected DAGs) allow for tractable inference using belief propagation, tractability is not unconditional.<br/>
+Algorithmic complexity still scales linearly with network size; thus, the term “always tractable” is an over generalization. So, option (a) is incorrect.<br/>
+• In multiply connected Bayesian networks (with undirected cycles), inference requires computational resources that grow exponentially in the worst case.<br/>
+This problem is proven to be NP-hard, due to the combinatorial explosion of joint dependencies.<br/>
+So, option (b) is correct.<br/>
+• While belief propagation enables exact inference in polytrees, the run time is linear in the<br/>
+number of nodes and edges.<br/>
+Claiming it works in constant time is incorrect, as complexity still depends on the network’s topological structure. So, option (c) is incorrect.</p></div></div>

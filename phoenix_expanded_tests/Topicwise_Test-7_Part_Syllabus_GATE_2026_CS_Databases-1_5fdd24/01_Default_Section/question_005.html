@@ -1,0 +1,7 @@
+<div><div id="playerQText"><p>Consider a relation R(A, B, C, D, E, F) with the following functional dependencies.<br/>
+{AB → C, C → D, AF → B, B → E}<br/>
+Which of the following is/are true?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>A.</b> Relation is in 2NF, but not in 3NF.</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>B.</b> {B → E} is a partial dependency, so relation violates 2NF.</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>C.</b> The FD : {C → D} violates BCNF, as C is not a super key.</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>D.</b> Replacing {C → D} with {AB → D} and keeping all other FD’s, make the relation BCNF complaint.</span></label></div><div class="psb-details"><p>(a, c)<br/>
+AF is the only candidate key.<br/>
+• No partial dependency exist, so relation is in 2NF.<br/>
+• There exist transitive dependency from AF → B → E hence relation is not in 3NF.<br/>
+• Replacing FD : {C → D} with {AB → D} do not make relation in BCNF.</p></div></div>

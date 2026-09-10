@@ -1,0 +1,39 @@
+<div><div id="playerQText"><p>Consider $3$ processes having synchronization primitives with counting semaphores $\text{L}$ and $\text{R}.$</p><p style="text-align:center"><img alt="" height="212" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=17082435876351648721" width="631"/></p><p><br/>Which of the following is False?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\text{CABACD}$ is possible output</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\text{CABABD}$ is possible output</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\text{CDABCA}$ is possible output</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\text{CCADBC}$ is possible output</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 7)</small></h4><a name="410784"></a><div itemprop="text"><p>Given L=3, R=0.</p>
+<p>Let’s check options one by one.</p>
+<p>Since these are infinite executions, we need to check the given sequence till that point is valid or not</p>
+<p>Option A – CABACD:</p>
+<ul>
+<li>Execute P1 – prints “C”.( L=2, R=1). So sequence till now – “C”</li>
+<li>Execute P2 – prints A,B (L=2, R=1). So sequence till now – “CAB”.</li>
+<li>Execute P2 – print A and then preempt (L=2, R=0). So sequence till now – “CABA”.</li>
+<li>Execute P1 – prints “C”.( L=1, R=1). So sequence till now – “CABAC”.</li>
+<li>Execute P3 – prints “D”.( L=1, R=0). So sequence till now – “CABACD”</li>
+<li>So VALID.</li>
+</ul>
+<p>Option B – CABABD:</p>
+<ul>
+<li>Execute P1 – prints “C”.( L=2, R=1). So sequence till now – “C”</li>
+<li>Execute P2 – prints A,B (L=2, R=1). So sequence till now – “CAB”.</li>
+<li>Execute P2 – prints A,B.(L=2, R=1). So sequence till now – “CABAB”.</li>
+<li>Execute P3 – prints “D”.( L=2, R=0). So sequence till now – “CABABD”</li>
+<li>So VALID.</li>
+</ul>
+<p>Option C – CDABCA:</p>
+<ul>
+<li>Execute P1 – prints “C”.( L=2, R=1). So sequence till now – “C”</li>
+<li>Execute P3 – prints “D”.( L=2, R=0). So sequence till now – “CD”</li>
+<li>Since R=0, we can’t execute P2 directly. We can make R=1 by executing P1 again. But it prints C before making R=1. Then, the sequence looks like “CDC..” Hnece we can’t produce sequence as “CDAB..”.</li>
+<li>So INVALID.</li>
+</ul>
+<p>Option D – CCADBC</p>
+<ul>
+<li>Execute P1 – prints “C”.( L=2, R=1). So sequence till now – “C”</li>
+<li>Execute P1 – prints “C”.( L=1, R=2). So sequence till now – “CC”</li>
+<li>Execute P2 – print A and then preempt (L=1, R=1). So sequence till now – “CCA”.</li>
+<li>Execute P3 – prints “D”.( L=1, R=0). So sequence till now – “CCAD”</li>
+<li>Execute P2 remaining part – print B (L=1, R=1). So sequence till now – “CCADB”.</li>
+<li>Execute P1 – prints “C”.( L=0, R=1). So sequence till now – “CCADBC”</li>
+<li>So VALID</li>
+</ul>
+<p>        </p>
+<p> </p></div></section></div><p><a href="https://gateoverflow.in/410210" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

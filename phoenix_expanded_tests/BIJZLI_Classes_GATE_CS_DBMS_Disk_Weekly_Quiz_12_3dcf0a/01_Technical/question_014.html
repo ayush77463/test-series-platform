@@ -1,0 +1,61 @@
+<div><div id="playerQText">Suppose that we are scheduling I/O requests for the disk. The average seek, latency and transfer times are $6.5$, $7.8$, and $0.5$ milliseconds. The time it takes the head to move $n$ tracks is $1 + \frac{n}{500}$ ms.<br/>
+<br/>
+Initially the head is at cylinder $4000$, and then the following requests come in this order:<br/>
+<br/>
+$4000,\ 6000,\ 1000,\ 7000,\ 3000$<br/>
+<br/>
+If we use the FCFS algorithm, what is the total time (in ms) required to completely service all the requests? (Consider the seek time, rotational latency, and data transfer time wherever applicable).</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 1)</small></h4><a name="534956"></a><div itemprop="text">Avg. latency + transfer time $= 7.8 + 0.5 = 8.3$ ms<br/>
+<br/>
+seek time $= 1 + \frac{n}{500}$, where $n =$ number of tracks to travel<br/>
+<br/>
+Request $1$: Cylinder $4000$<br/>
+<br/>
+access time $= 8.3$ ms<br/>
+<br/>
+since the disk head is already on cylinder $4000$, no seek is needed.<br/>
+<br/>
+completion time $= 8.3$ ms<br/>
+<br/>
+------<br/>
+<br/>
+Request $2$: Cylinder $6000$<br/>
+<br/>
+access time $=$ seek time $+ 8.3$<br/>
+<br/>
+$\phantom{\text{access time}} = 1 + \frac{2000}{500} + 8.3$<br/>
+<br/>
+$\phantom{\text{access time}} = 13.3$ ms<br/>
+<br/>
+Completion time $= 8.3 + 13.3 = 21.6$ ms<br/>
+<br/>
+------<br/>
+<br/>
+Request $3$: Cylinder $1000$<br/>
+<br/>
+access time $=$ seek time $+ 8.3$<br/>
+<br/>
+$\phantom{\text{access time}} = 1 + \frac{5000}{500} + 8.3 = 19.3$ ms<br/>
+<br/>
+completion time $= 21.6 + 19.3 = 40.9$ ms<br/>
+<br/>
+------<br/>
+<br/>
+Request $4$: Cylinder $7000$<br/>
+<br/>
+access time $=$ seek time $+ 8.3$<br/>
+<br/>
+$\phantom{\text{access time}} = 1 + \frac{6000}{500} + 8.3$<br/>
+<br/>
+$\phantom{\text{access time}} = 21.3$ ms<br/>
+<br/>
+completion time $= 40.9 + 21.3 = 62.2$ ms<br/>
+<br/>
+------<br/>
+<br/>
+Request $5$: Cylinder $3000$<br/>
+<br/>
+access time $=$ seek time $+ 8.3$<br/>
+<br/>
+$\phantom{\text{access time}} = 1 + \frac{4000}{500} + 8.3 = 17.3$ ms<br/>
+<br/>
+completion time $= 62.2 + 17.3 = 79.5$ ms</div></section></div><p><a href="https://gateoverflow.in/534955" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

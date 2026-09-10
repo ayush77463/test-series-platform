@@ -1,0 +1,38 @@
+<div><div id="playerQText"><p>You take the bus, walk, or ride your bike to school. In the morning you toss a fair, six-sided die.</p><ul><li>If you get a $1$ or $2,$ you take the bus.</li><li>If you get a $3,4,$ or $5,$ you walk.</li><li>If you get a $6,$ you ride your bike.</li></ul><p>On average, it takes you $12$ minutes if you take the bus, $14$ minutes if you walk, and $6$ minutes if you ride your bike. What is the expected amount of time it takes you to get to campus?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$9$ minutes</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$10$ minutes</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$11$ minutes</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$12$ minutes</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> D</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 7)</small></h4><a name="403108"></a><div itemprop="text">$$<br/>
+\mathbf{E}[X]=\sum_{i=1}^n \mathbf{P}\left(A_i\right) \mathbf{E}\left[X \mid A_i\right]=\frac{1}{3} \cdot 12+\frac{1}{2} \cdot 14+\frac{1}{6} \cdot 6=4+7+1=12.<br/>
+$$</div></section><section><h4>Source solution 2 <small>(score: 6)</small></h4><a name="403469"></a><div itemprop="text"><p>Let $X$ be Random variable denoting time it takes to get to the campus</p>
+<table border="1" cellpadding="1" style="width:300px; margin: auto; border-spacing: 1px;">
+<thead>
+<tr>
+<th scope="col" style="text-align: center; vertical-align: middle;">$X$</th>
+<th scope="col" style="text-align: center; vertical-align: middle;">Event associated with $X$</th>
+<th scope="col" style="text-align: center; vertical-align: middle;">$P(X)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center; vertical-align:middle">12 min</td>
+<td style="text-align:center; vertical-align:middle">$\left \{ 1,2 \right \}$ and bus</td>
+<td style="text-align:center; vertical-align:middle">$2/6$</td>
+</tr>
+<tr>
+<td style="text-align:center; vertical-align:middle">14 min</td>
+<td style="text-align:center; vertical-align:middle">$\left \{ 3,4,5 \right \}$ and walk</td>
+<td style="text-align:center; vertical-align:middle">$3/6$</td>
+</tr>
+<tr>
+<td style="text-align:center; vertical-align:middle">6 min</td>
+<td style="text-align:center; vertical-align:middle">$\left \{ 6 \right \}$ and bike</td>
+<td style="text-align:center; vertical-align:middle">$1/6$</td>
+</tr>
+</tbody>
+</table>
+<p>$E[x]=\frac{12*2+14*3+6}{6} = \frac{72}{6} = 12$</p></div></section><section><h4>Source solution 3 <small>(score: 3)</small></h4><a name="403209"></a><div itemprop="text"><p>I tossed a fair six-sided die and got this sample space $\{1,2,3,4,5,6\}$ where each having probability $\frac{1}{6}.$</p>
+<ul>
+<li>If I got $1$ or $2$ then take bus, which take $12$ minutes.</li>
+<li>If I got $3,4$ or $5$ then walk, which take $14$ minutes.</li>
+<li>If I got $6$ then ride bike, which take $6$ minutes.</li>
+</ul>
+<p>So, expected amount of time I get to campus = $12 \times (\frac{1}{6} + \frac{1}{6}) + 14 \times (\frac{1}{6}+\frac{1}{6}+\frac{1}{6}) + 6 \times \frac{1}{6}$</p>
+<p>$= 12 \times \frac{1}{3} + 14 \times \frac{1}{2} + 6 \times \frac{1}{6} = 4 + 7 +1= \color{DarkBlue}\text{12}$ </p>
+<p>${\color{Green}\text{Ans: D}}$</p></div></section></div><p><a href="https://gateoverflow.in/403107" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

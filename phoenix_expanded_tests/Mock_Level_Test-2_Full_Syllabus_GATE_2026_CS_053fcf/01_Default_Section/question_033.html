@@ -1,0 +1,9 @@
+<div><div id="playerQText"><p>Consider 4 processes P, Q, R and S scheduled on a CPU as per Round-Robin algorithm with a time quantum of 8 units. The processes arrive in the order P, Q, R, S all at time t = 0. There is exactly one context switch from S to Q, one context switch from R to Q and exactly two context switches from Q to R. There is no context switch from S to P. Switching to a ready process after the termination of another process is also a context switch. Which of the following is NOT possible as<br/>
+CPU burst time of these processes?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><b>A.</b> P = 8, Q = 18, R = 10, S = 4</span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>B.</b> P = 3, Q = 15, R = 15, S = 7</span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>C.</b> P = 8, Q = 24, R = 9, S = 8</span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>D.</b> P = 4, Q = 17, R = 9, S = 3</span></label></div><div class="psb-details"><p>(b)<br/>
+Given that processes arrive in the order P, Q, R and S. Since there is no context switch from S to P.<br/>
+P must complete within 1 time quantum. There are 2 context switches from Q to R and exactly one<br/>
+context switch from R to Q.<br/>
+Q take longer to finish as compared to R. There is exactly one context switch from S to Q.<br/>
+S must finish in a single time quantum. The sequence of jobs is P Q R S Q R Q.<br/>
+Hence option (b) is incorrect as Q = 15 is not possible.<br/>
+Q must take atleast 2 × 8 + 1 = 17 time units.</p></div></div>

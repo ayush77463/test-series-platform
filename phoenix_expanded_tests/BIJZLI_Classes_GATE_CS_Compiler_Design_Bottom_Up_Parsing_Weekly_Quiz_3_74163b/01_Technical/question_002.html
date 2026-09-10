@@ -1,0 +1,21 @@
+<div><div id="playerQText"><p>Identify the correct statements regarding the structure and functions of an LR parsing table. (Select all that apply)</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>The ACTION function is indexed by a state $i$ and a terminal $a$ (or the endmarker $\$$).<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>In a Shift $j$ action, the parser consumes the current input symbol and transitions to state $j$.<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>The GOTO function maps a state and a terminal to a new state.<br/> </p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>A Reduce $A \rightarrow \beta$ action involves replacing the sequence of symbols $\beta$ on the stack with the non-terminal $A$.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 1)</small></h4><a name="532466"></a><div itemprop="text">$\textbf{Structure\ of\ the\ LR\ Parsing\ Table}$<br/>
+<br/>
+The parsing table consists of two parts: a parsing-action function $ACTION$ and a goto function $GOTO$.<br/>
+<br/>
+$1.$ The $ACTION$ function takes as arguments a state $i$ and a terminal $a$ (or $\$ $, the input endmarker). The value of $ACTION[i,a]$ can have one of four forms:<br/>
+<br/>
+$\qquad (a)$ Shift $j$, where $j$ is a state. The action taken by the parser effectively shifts input $a$ to the stack, but uses state $j$ to represent $a$.<br/>
+<br/>
+$\qquad (b)$ Reduce $A\to\beta$. The action of the parser effectively reduces $\beta$ on the top of the stack to head $A$.<br/>
+<br/>
+$\qquad (c)$ Accept. The parser accepts the input and finishes parsing.<br/>
+<br/>
+$\qquad (d)$ Error. The parser discovers an error in its input and takes some corrective action. We shall have more to say about how such error-recovery routines work in Sections $4.8.3$ and $4.9.4$.<br/>
+<br/>
+$2.$ We extend the $GOTO$ function, defined on sets of items, to states: if<br/>
+<br/>
+\[<br/>
+GOTO[I_i,A]=I_j,<br/>
+\]<br/>
+<br/>
+then $GOTO$ also maps a state $i$ and a nonterminal $A$ to state $j$.</div></section></div><p><a href="https://gateoverflow.in/532465" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

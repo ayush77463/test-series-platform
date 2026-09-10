@@ -1,0 +1,12 @@
+<div><div id="playerQText"><p>
+	TCP client P successfully establishes a connection to TCP server <em>Q</em>. Let <em>N<sub>P</sub></em> denote the sequence number in the SYN sent from <em>P</em> to <em>Q</em>. Let <em>N<sub>Q</sub></em> denote the acknowledgement number in the SYN ACK from <em>Q</em> to <em>P</em>. Which of the following statements is/are CORRECT?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><b>A.</b> <p>
+	The acknowledgement number <em>N<sub>Q</sub></em> is equal to <em>N<sub>P</sub></em></p>
+</span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><b>B.</b> <p>
+	The sequence number <em>N<sub>Q</sub></em> is always 0 for a new connection</p>
+</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>C.</b> <p>
+	The acknowledgement number <em>N<sub>Q</sub></em> is equal to <em>N<sub>P</sub></em> + 1</p>
+</span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><b>D.</b> <p>
+	The sequence number <em>N<sub>P</sub></em> is chosen randomly by <em>P</em></p>
+</span></label></div><div class="psb-details"><p>
+	(c, d)<br/>
+	The acknowledgment number will always be sequence number of the next expected data. The initial sequence number will always be random number within range of 0 to 2<sup>32 </sup>– 1.</p></div></div>

@@ -1,0 +1,16 @@
+<div><div id="playerQText"><p>Consider a Ordered file with number of records $r=300000$.</p><p>Let ordering key field is $\text{9 bytes},$ block pointer is $\text{6 bytes;}$</p><ul><li>Disk block size $=\mathrm{B}=4096$ bytes.</li><li>File records are fixed size and unspanned.</li><li>Record length $=\text{R}=100 \;\text{bytes}$</li></ul><p>The I/O cost, in terms of maximum number of blocks needed to fetch into main memory in worst case, when there is NO index over the file is $\mathrm{X}$ and the $\mathrm{I} / \mathrm{O}$ cost when there is single level primary index built for the file is $\mathrm{Y}$. Then $\mathrm{X}-\mathrm{Y}$ is _______</p></div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 42)</small></h4><a name="385220"></a><div itemprop="text"><ul>
+<li>Ordered file with records $r=300000$</li>
+<li>Disk block size $=\mathrm{B}=4096$ bytes</li>
+<li>File records are fixed size and unspanned</li>
+<li>Record length $=\text{R}=100$ bytes</li>
+<li>Blocking factor $\text{bfr}=[\text{B / R}]$ (lower ceiling) $=4096 / 100=40$ records per block</li>
+</ul>
+<p>The number of blocks needed for the file $=[\mathrm{r} / \mathrm{bfr}]$ (upper ceiling) $=300000 / 40=7500$ blocks<br/>
+A binary search on the data file $=\log_2(7500)($ upper ceiling) $=13$<br/>
+Let ordering key field is $\text{9 bytes},$ block pointer is $\text{6 bytes};$ total $\text{15 bytes}$ in each entry of index file bfr for index file is $4095 / 15$ (lower ceiling) $=273$</p>
+<p>Total number of index entries $=$ total no of blocks</p>
+<ul>
+<li>The number of index blocks $=[7500 / 273]$ ( upper ceiling) $=28$</li>
+<li>To perform binary search on index file: $\log_2(28)$ (upper ceiling) $=5$</li>
+</ul>
+<p>To search for a record, we need one additional access to read the data block, thus we need $5+1=6$ block accesses using a binary search Whereas, we need $13$ block accesses without an index file.</p></div></section></div><p><a href="https://gateoverflow.in/385219" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

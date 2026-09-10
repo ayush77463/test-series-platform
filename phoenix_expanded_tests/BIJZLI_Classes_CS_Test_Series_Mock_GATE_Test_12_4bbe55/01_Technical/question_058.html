@@ -1,0 +1,17 @@
+<div><div id="playerQText"><p>Consider the following notation for operations of transactions:<br/>
+$$<br/>
+\begin{array}{cl}<br/>
+w_1(A) &amp; \text { transaction } 1 \text { wrote item } A \\<br/>
+r_1(A) &amp; \text { transaction } 1 \text { read item } A \\<br/>
+c_1 &amp; \text { transaction } 1 \text { commits }<br/>
+\end{array}<br/>
+$$<br/>
+Consider the following schedules:<br/>
+$$<br/>
+\begin{aligned}<br/>
+&amp; S_1=r_1(C), w_1(C), r_1(A), w_1(A), r_2(B), r_2(A), w_2(B), c_2, w_1(C), c_1 \\<br/>
+&amp; S_2=w_1(A), r_1(B), r_3(B), w_2(A), r_2(B), w_1(C), c_1, w_3(B), c_2, c_3 \\<br/>
+&amp; S_3=r_1(A), w_1(A), r_2(A), w_2(A), r_3(A), w_3(A), r_2(B), w_2(B), c_2, r_1(B), w_1(B), c_1, c_3<br/>
+\end{aligned}<br/>
+$$<br/>
+Which of the above schedules is/are recoverable?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>Only $\text{S}_2$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Only $\text{S}_3$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Only $\text{S}_1, \text{S}_3$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>None</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><p><a href="https://gateoverflow.in/419203" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

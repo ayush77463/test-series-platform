@@ -1,0 +1,25 @@
+<div><div id="playerQText"><p>What will be the output of the program below-</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">int i = 1;
+void my_extern1(void);
+void my_extern2(void);
+
+int main() {
+    int count = 0;
+    
+    while (i++&lt;5) {
+        static int i = 3;
+        i++;
+        count +=i;
+        my_extern1();
+    }
+    printf("%d", count);
+}
+
+void my_extern1(){
+    extern int i;
+    if(i++ &gt; 0) my_extern2();
+}
+
+void my_extern2(){
+    extern int i;
+    if (i++ &lt; 3) my_extern1();
+}</pre></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>Infinite recursion</p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$9$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$4$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$5$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B</p><p><a href="https://gateoverflow.in/374439" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

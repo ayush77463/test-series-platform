@@ -1,0 +1,76 @@
+<div><div id="playerQText">Let $A \in \mathbb{R}^{n \times n}$ be a real square matrix such that the entry in the $(i, j)$-th position is given by:<br/>
+$$<br/>
+A(i, j)=i-j<br/>
+$$<br/>
+for all $1 \leq i, j \leq n$, where $n \geq 2$.<br/>
+What is the rank of $A$ ?</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 14)</small></h4><a name="474378"></a><div itemprop="text">To understand the structure, consider a small case like $A_{3}$. The entries become:<br/>
+$$<br/>
+A_{3}=\left[\begin{array}{ccc}<br/>
+1-1 &amp; 1-2 &amp; 1-3 \\<br/>
+2-1 &amp; 2-2 &amp; 2-3 \\<br/>
+3-1 &amp; 3-2 &amp; 3-3<br/>
+\end{array}\right]=\left[\begin{array}{ccc}<br/>
+0 &amp; -1 &amp; -2 \\<br/>
+1 &amp; 0 &amp; -1 \\<br/>
+2 &amp; 1 &amp; 0<br/>
+\end{array}\right]<br/>
+$$<br/>
+<br/>
+Looking closely at the rows:<br/>
+$$<br/>
+R_{1}=[0,-1,-2], \quad R_{2}=[1,0,-1], \quad R_{3}=[2,1,0]<br/>
+$$<br/>
+<br/>
+We notice that each row is increasing by a fixed amount compared to the previous one. Specifically, the difference between any two consecutive rows is:<br/>
+$$<br/>
+R_{2}-R_{1}=[1,1,1], \quad R_{3}-R_{2}=[1,1,1]<br/>
+$$<br/>
+<br/>
+This means every row can be written as the first row plus some multiple of the vector $[1,1, \ldots, 1]$. So, all the rows lie in the span of just two vectors: the first row $R_{1}$, and the all-ones vector.<br/>
+Every row after the first can be written as:<br/>
+$$<br/>
+R_{k}=R_{1}+(k-1) \cdot[1,1,1]<br/>
+$$<br/>
+<br/>
+Therefore, no matter how large $n$ is, the row space of $A_{n}$ is always two-dimensional, and the rank of the matrix remains constant.<br/>
+$$<br/>
+\operatorname{rank}\left(A_{n}\right)=2 \quad \text { for all } n \geq 2<br/>
+$$</div></section><section><h4>Source solution 2 <small>(score: 1)</small></h4><a name="527622"></a><div itemprop="text">\[ A = <br/>
+\begin{bmatrix}<br/>
+1-1 &amp;1-2 &amp; 1-3 \\<br/>
+2-1 &amp;2-2 &amp; 2-3\\<br/>
+3-1 &amp;3-2 &amp; 3-3\\<br/>
+\end{bmatrix}<br/>
+\]<br/>
+<br/>
+Here Each column itself can be written as linear combination of two independent vectors. <br/>
+For Example - <br/>
+<br/>
+\[ 1 * <br/>
+<br/>
+\begin{bmatrix}<br/>
+<br/>
+1\\2\\3<br/>
+<br/>
+\end{bmatrix}<br/>
+<br/>
++ -1 * <br/>
+<br/>
+\begin{bmatrix}<br/>
+<br/>
+1\\1\\1<br/>
+<br/>
+\end{bmatrix}<br/>
+<br/>
+= <br/>
+<br/>
+\begin{bmatrix}<br/>
+<br/>
+0\\1\\2<br/>
+<br/>
+\end{bmatrix}<br/>
+<br/>
+\]<br/>
+<br/>
+So a linear combination of columns of A will be a linear combination of these two independent vectors. <br/>
+So rank of A is 2. We can say the same for what ever order of matrix we take.</div></section><section><h4>Source solution 3 <small>(score: 0)</small></h4><a name="538042"></a><div itemprop="text"><p><span style="background-color:#f39c12;">very easy observation</span></p><p data-path-to-node="3">Let the rows of the $n \times n$ matrix $A$ be denoted by $R_1, R_2, \ldots, R_n$. By definition, the element at the $i$-th row and $j$-th column is given by:</p><p>$$A_{ij} = i - j$$</p><p>the difference between any two consecutive rows $R_i$ and $R_{i-1}$ for $i = 2, 3, \ldots, n$: (j remains constant )</p><p>$$R_i - R_{i-1} = \begin{bmatrix} (i) - 1 \end{bmatrix} - \begin{bmatrix} (i-1) - 1 \end{bmatrix} = \begin{bmatrix} 1, 1, \ldots, 1 \end{bmatrix}$$</p><p data-end="554" data-start="478">Since elementary row operations preserve the rank, the transformed matrix is</p><p>$$A' = \begin{bmatrix} 0 &amp; -1 &amp; -2 &amp; \cdots &amp; -(n-1) \\ 1 &amp; 1 &amp; 1 &amp; \cdots &amp; 1 \\ 1 &amp; 1 &amp; 1 &amp; \cdots &amp; 1 \\ \vdots &amp; \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\ 1 &amp; 1 &amp; 1 &amp; \cdots &amp; 1 \end{bmatrix}$$</p><p>All rows from the second row onward are identical. Hence, there are at most two linearly independent rows, implying</p><p>$$\operatorname{rank}(A) \le 2$$ : </p><p>Moreover, the first row: $R_1 = \begin{bmatrix} 0 &amp; -1 &amp; -2 &amp; \ldots &amp; -(n-1) \end{bmatrix}$</p><p>is not a scalar multiple of the second row $R_2 = \begin{bmatrix} 1 &amp; \hphantom{-}1 &amp; \hphantom{-}1 &amp; \ldots &amp; \hphantom{-(}1\hphantom{)} \end{bmatrix}$</p><p data-path-to-node="21">Because there exists no scalar $c \in \mathbb{R}$ such that $R_1 = c \cdot R_2$, these two rows are linearly independent.</p><p data-path-to-node="21">Therefore, these two rows are linearly independent, so</p><p>$$\operatorname{rank}(A) \ge 2$$</p><p>Combining both inequalities,</p><p>$$2 \le \operatorname{rank}(A) \le 2 \implies \boxed{\operatorname{rank}(A) = 2}$$</p><p> </p></div></section></div><p><a href="https://gateoverflow.in/474377" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

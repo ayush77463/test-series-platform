@@ -1,0 +1,13 @@
+<div><div id="playerQText"><meta/><p>Consider two processes attempting to enter the critical section using the following protocol:</p><p style="line-height:1.55;">• Each process \(P_i\) sets \(\text{flag[i] = true}\) to declare intent.<br/>• Then it waits while \(\text{flag[1 - i] = true}\).</p><table cellpadding="8" style="border-collapse: collapse; width:100%; line-height:1.55; margin-top:10px; border-spacing: 0px;"><tbody><tr><td style="text-align:center; font-weight:bold;">Process \(P_0\)</td><td style="text-align:center; font-weight:bold;">Process \(P_1\)</td></tr><tr><td><pre style="line-height:1.55;">flag[0] = true;
+while (flag[1]==true);
+
+/* Critical Section */
+
+flag[0] = false;
+        </pre></td><td><pre style="line-height:1.55;">flag[1] = true;
+while (flag[0]==true);
+
+/* Critical Section */
+
+flag[1] = false;
+        </pre></td></tr></tbody></table><p style="line-height:1.6;">Both \(\text{flag[0]}\) and \(\text{flag[1]}\) are initially <b>false</b>.</p><p>Which of the following statements is/are TRUE?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>It guarantees mutual exclusion.<br/></p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>It guarantees progress but violates mutual exclusion.<br/></p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>It may cause both threads to wait forever, violating progress.<br/></p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>It guarantees bounded waiting.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A, C, D</p><p><a href="https://gateoverflow.in/504770" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

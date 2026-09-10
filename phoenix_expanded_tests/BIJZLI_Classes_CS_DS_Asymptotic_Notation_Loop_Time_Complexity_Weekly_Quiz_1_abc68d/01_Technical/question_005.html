@@ -1,0 +1,37 @@
+<div><div id="playerQText"><p>Consider functions $f()$ and $g()$ which are positive increasing functions.</p><p>Which of the following(s) is/are correct?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="checkbox"/><span><p>If $f(n)=o(g(n))$ then $\log (f(n))=o(\log (g(n))$, here $o$ is small-oh</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>If $f(n)=\mathrm{O}(g(n))$ then $e^{f(n)}=\mathrm{O}\left(e^{g(n)}\right)$, here $\mathrm{O}$ is big-oh</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>If $f(n)=O(g(n))$ then $\log (f(n))=O(\log (g(n))$, here $O$ is big-oh</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>If $f(n)=o(g(n))$ then $e^{f(n)}=o\left(e^{g(n)}\right)$, here $o$ is small-oh</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C, D</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 16)</small></h4><a name="375636"></a><div itemprop="text"><p>Lets analyze each options one by one :-</p>
+<p>Option A :-   Given  $f(n)=o(g(n))$   means  $f(n) &lt; g(n)$ </p>
+<p>now if we take $log$ on both the sides and compare <strong>asymptotically</strong> then two cases can be possible :-</p>
+<p>case 1 :-  $log(f(n)) &lt; log(g(n)$ </p>
+<p>            ex :-  $f(n)=n^{logn}$  and   $g(n)=n^{n}$</p>
+<p>            $logf(n)=(logn)^{2}$                    $logg(n)=nlogn$</p>
+<p>                so we got     $log(f(n)) &lt; log(g(n)$</p>
+<p>case 2 :- $log(f(n)) = log(g(n)$ </p>
+<p>            ex :-  $f(n)=n!$  and   $g(n)=n^{n}$</p>
+<p>            $logf(n)=log(n!)=nlogn$                    $logg(n)=nlogn$</p>
+<p>                so we got     $log(f(n)) = log(g(n)$</p>
+<p><strong>Hence option A is incorrect.</strong></p>
+<p> </p>
+<p>Option B :-   Given  $f(n)=O(g(n))$</p>
+<p>Lets take $f(n)=n$  and  $g(n)=\frac{n}{2}$</p>
+<p>So   $e^{f(n)}=e^n$           and            $e^{g(n)}=e^{\frac{n}{2}}=(\sqrt{e})^{n}$</p>
+<p>$\therefore$ from above we get  $e^{f(n)}=\Omega (e^{g(n)})$</p>
+<p><strong>Hence option B is incorrect.</strong></p>
+<p> </p>
+<p>Option C :-   Given  $f(n)=O(g(n))$   means  $f(n) \leq g(n)$ </p>
+<p>now if we take $log$ on both the sides and compare <strong>asymptotically</strong> then two cases can be possible :-</p>
+<p>case 1 :-  $log(f(n)) &lt; log(g(n)$ </p>
+<p>            ex :-  $f(n)=n^{n}$  and   $g(n)=n^{logn}$</p>
+<p>            $logf(n)=nlogn$                    $logg(n)=(logn)^{2}$</p>
+<p>                so we got     $log(f(n)) &lt; log(g(n)$</p>
+<p>case 2 :- $log(f(n)) = log(g(n)$ </p>
+<p>            ex :-  $f(n)=n^{n}$  and   $g(n)=n!$</p>
+<p>            $logf(n)=nlogn$                    $logg(n)=log(n!)=nlogn$</p>
+<p>                so we got     $log(f(n)) = log(g(n)$</p>
+<p><strong>Hence option C is correct.</strong></p>
+<p> </p>
+<p>Option D :-  Given  $f(n)=o(g(n))$</p>
+<p>Lets take $f(n)=n$  and  $g(n)=n^{2}$</p>
+<p>So   $e^{f(n)}=e^n$           and            $e^{g(n)}=e^{n^{2}}$</p>
+<p>$\therefore$ from above we get  $e^{f(n)}=o(e^{f(n)})$</p>
+<p>this will always hold as higher the power of exponential function higher is the growth.</p>
+<p><strong>Hence option D is correct.</strong></p></div></section><section><h4>Source solution 2 <small>(score: 1)</small></h4><a name="502761"></a><div itemprop="text"><p style="text-align:center"><img alt="" height="760" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=2708691671980255297" width="1200"/></p><p> </p></div></section></div><p><a href="https://gateoverflow.in/375588" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

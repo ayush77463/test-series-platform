@@ -1,0 +1,29 @@
+<div><div id="playerQText"><p>Consider the following code fragment.</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">struct node {
+    int data;
+    struct node *next;
+};
+    struct node *curr, *prev, *next;
+    //front is pointing to the head of the linked list as shown
+       in figure.
+    curr = front;
+    next = curr-&gt;next;
+    prev = NULL;
+    while (curr != NULL) {
+    (*)
+}
+front = prev;
+</pre>
+<p>Which code must be added in the part marked (*) so the above code correctly inverts a non-empty singly linked list? See the figure to understand what ”invert” means.<br/>
+ </p>
+<p><strong><img alt="" height="62" src="https://lh5.googleusercontent.com/ExMplg9UNY-Df-uR_21bRFcr2ebe_V0MpzLyk6rKzmuPhGTGCZ-Bae9rDxak9bucs4lZO7wDhHfUPY1035kA_lIjo8o8feu7hLWLuTmDxe_JRZESbSddAj-kJXTyavSHvkaDfULmuMtL-XJOSw" width="756"/></strong></p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">next-&gt;next = prev; prev = curr; curr = next; 
+if (next != NULL) next = next-&gt;next;</pre>
+<p> </p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">curr-&gt;next= prev; prev = curr; curr = next; 
+if (next != NULL) next = next-&gt;next;</pre>
+<p> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">next-&gt;next=curr; prev = curr; curr = next; 
+if (next != NULL) next = next-&gt;next;</pre>
+<p> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">prev = curr; curr = next; curr-&gt;next= prev; 
+if (next != NULL) next = next-&gt;next;
+</pre></span></label></div><div class="psb-details"><p><strong>Answer:</strong> B, E</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 8)</small></h4><a name="384322"></a><div itemprop="text">Answer is B:<br/>
+<br/>
+By elimination: In all other options, node 6 is getting lost(i.e. address of node 6 isn’t accessible.)</div></section><section><h4>Source solution 2 <small>(score: 6)</small></h4><a name="491867"></a><div itemprop="text"><p>Ask yourself: "When reversing a linked list, what am I doing to each node?”</p><p>We’re flipping the next pointer of each node to point backward instead of forward.</p><p>So, for every node:<strong>curr-&gt;next = prev;</strong></p><p>That’s the core line — always. So directly <strong>option A and C cuts</strong> here they don't have this.</p><p>Then think: After flipping, we must move ahead in the list. So, to move safely:</p><p> 1.Save next node before overwriting (<strong>next = curr-&gt;next</strong>)</p><p> 2.Reverse pointer (<strong>curr-&gt;next = prev</strong>)</p><p> 3. Move pointers ahead (<strong>prev = curr; curr = next</strong>)</p><p>So <strong>option D cuts</strong> here too , because in D we moved pointer first then reverse it. </p><p>Hence <strong>option B is correct</strong>. </p><p>Easy memory pattern : <strong>Save → Reverse → Move Prev → Move Curr</strong></p></div></section><section><h4>Source solution 3 <small>(score: 3)</small></h4><a name="451035"></a><div itemprop="text"><p><img alt="" height="1065" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=6454962766941630211" width="1200"/>Tried my best</p></div></section></div><p><a href="https://gateoverflow.in/375108" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

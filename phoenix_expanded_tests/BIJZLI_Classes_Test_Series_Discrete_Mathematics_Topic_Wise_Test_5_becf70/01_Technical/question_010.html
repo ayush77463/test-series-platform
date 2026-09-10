@@ -1,0 +1,45 @@
+<div><div id="playerQText">A simple graph is an undirected graph in which each edge connects two different vertices and no two edges connect the same pair of vertices.<br/>
+An “oriented simple graph” is a simple graph which has been converted to a digraph by assigning an orientation to each edge. The orientation of $\{u, v\}$ can be thought of as a mapping of it to either $(u, v)$ or $(v, u)$ but not to both.<br/>
+Note that if $u$ and $v$ are different vertices then the orientation of $\{u, v\}$ is a mapping of it to either $(u, v)$ or $(v, u)$ but not to both. So, the following digraph is Not a oriented simple graph $:\text{V} = \{u, v\}$ and $\text{E} = \{(u, v),(v, u) \}$<br/>
+<br/>
+What is the number of oriented simple graphs on $5$ vertices?</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 46)</small></h4><a name="375257"></a><div itemprop="text">For each  pair of vertices $\{u, v\}$  we have three choices: $(i)$ select the edge $(u, v),\; (ii)$ select the edge $(v, u)$ or $(iii)$ have no edge between $u$ and $v.$<br/>
+<br/>
+Total possible pair of vertices is $^n\text{C}_{2}.$ So, There are $3^{(^{n}\text{C}_2)}$ oriented simple graphs.<br/>
+<br/>
+So, $3^{(10)} = 59049.$</div></section><section><h4>Source solution 2 <small>(score: 5)</small></h4><a name="438289"></a><div itemprop="text"><p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=8339253770869855356"/>ans:</p></div></section><section><h4>Source solution 3 <small>(score: 0)</small></h4><a name="479556"></a><div itemprop="text">No. of anti Symmetric relations which is not reflexive  = no. of oriented simple Graphs          { by given defination}<br/>
+<br/>
+ 1 choice  ---&gt; to be not reflexive<br/>
+<br/>
+  3 choice ----&gt; to be antisymmetric<br/>
+<br/>
+total non diagonal elements = n^2 -n<br/>
+<br/>
+                               so pairs  = n^2-n /2 = 10       [n=5]<br/>
+<br/>
+             total such graphs =   1 *  3 ^ 10</div></section><section><h4>Source solution 4 <small>(score: 0)</small></h4><a name="485695"></a><div itemprop="text">Perfect thought like symmetric with modification like<br/>
+You have {(1,2)(2,1)} and you can take either 12 or 21 or phi   there is 3 choices <br/>
+<br/>
+Now symm. formula is 2^n * 2(^(n^2-n2)/2)<br/>
+But you have to leave refflexive pairs and every element has 3 choices so <br/>
+Ans would be : 1* 3^((n^2-n)/2)</div></section><section><h4>Source solution 5 <small>(score: 0)</small></h4><a name="506680"></a><div itemprop="text"><p data-path-to-node="0">An <b data-index-in-node="3" data-path-to-node="13">oriented simple graph</b> is formed by taking a simple undirected graph and, for every edge $\{u, v\}$, choosing exactly one direction: either $(u, v)$ or $(v, u)$.</p><h3 data-path-to-node="14">Step 1: Determine the number of possible vertex pairs</h3><p>For a graph with $5$ vertices, the number of possible unordered pairs of vertices $\{u, v\}$ is:</p><p> </p><p>$$\binom{5}{2} = \frac{5 \times 4}{2} = 10 \text{ pairs}$$</p><h3 data-path-to-node="17">Step 2: Determine choices for each pair</h3><p data-path-to-node="18">For every pair of vertices $\{u, v\}$, there are exactly <b data-index-in-node="55" data-path-to-node="18">three</b> possibilities in an oriented simple graph:</p><ol data-path-to-node="19" start="1"><li><p data-path-to-node="19,0,0">There is <b data-index-in-node="9" data-path-to-node="19,0,0">no edge</b> between $u$ and $v$.</p></li><li><p data-path-to-node="19,1,0">There is an edge oriented from <b data-index-in-node="31" data-path-to-node="19,1,0">$u$ to $v$</b> (the ordered pair $(u, v)$).</p></li><li><p data-path-to-node="19,2,0">There is an edge oriented from <b data-index-in-node="31" data-path-to-node="19,2,0">$v$ to $u$</b> (the ordered pair $(v, u)$).</p></li></ol><p data-path-to-node="20">Note: The definition explicitly forbids having both $(u, v)$ and $(v, u)$ (which would make it a general directed graph rather than an oriented simple graph).</p><h3 data-path-to-node="21">Step 3: Calculate the total</h3><p>Since there are 10 pairs and each pair has 3 independent choices:</p><p> </p><p>$$\text{Total oriented graphs} = 3^{10}$$</p><p>$$3^{10} = 59,049$$</p><p data-path-to-node="25"><b data-index-in-node="0" data-path-to-node="25">The number of oriented simple graphs on 5 vertices is 59,049.</b></p><p data-path-to-node="26"> </p></div></section><section><h4>Source solution 6 <small>(score: 0)</small></h4><a name="543042"></a><div itemprop="text">It is given that we have $5$ vertices. $\newline$<br/>
+Maximum possible edges in a Simple Undirected Graph with $5$ vertices $= {}^{5}C_{2} = 10 \\$<br/>
+Therefore, every possible simple undirected graph with $5$ vertices has anywhere between $[0,10]$ edges.$\\$<br/>
+When we orient an edge $\{u,v\}$, we have 2 choices for each edge $(u,v)$  or $(v,u)\\$<br/>
+$\newline$<br/>
+Concluding the above results,$\\$<br/>
+For a graph with $0$ edges we have ${2}^{0} = 1$ oriented graphs.$\\$<br/>
+For a graph with $1$ edge we have ${2}^{1} = 2$ oriented graphs.$\\$<br/>
+in general, for a graph with $n$ edges we have ${2}^{n}$ oriented graphs.$\\$<br/>
+$\newline$<br/>
+Let $G(i)$ denote the number of graphs with 5 vertices (meaning ${}^{5}C_{2} = 10 $ edges to choose from) and $i$ edges $\\$<br/>
+$G(0)= {}^{10}C_{0} = 1 \\$<br/>
+$G(1) = {}^{10}C_{1} = 10 \\$<br/>
+in general, $G(i) = {}^{10}C_{i} \\$<br/>
+<br/>
+Therefore, total number of oriented simple graphs =  $\sum_{i=0}^{10} G(i)\, 2^{i}$<br/>
+$\newline$<br/>
+$\sum_{i=0}^{10} {}^{10}C_{i}\, 2^{i}$<br/>
+$\newline$<br/>
+Notice that the above expression is equal to the binomial expansion of ${(1+2)^{10}}$<br/>
+$\newline$<br/>
+Required answer = ${3}^{10} = 59049$</div></section></div><p><a href="https://gateoverflow.in/375256" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

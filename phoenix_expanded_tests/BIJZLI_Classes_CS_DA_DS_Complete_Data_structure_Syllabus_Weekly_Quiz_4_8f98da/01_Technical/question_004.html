@@ -1,0 +1,18 @@
+<div><div id="playerQText"><p>Suppose you wanted to insert the following elements into a binary search tree of integers: $90,3,16,7,12,38,50$. Which of the following insertion orders will result in a <em>complete binary tree?</em></p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$16,7,3,12,50,38,90$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$16,38,3,12,50,90,7$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$7,16,3,90,12,50,38$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$16,3,12,50,90,7,38$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 4)</small></h4><a name="380871"></a><div itemprop="text"><p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=12275408061229401994"/>Complete binary search tree</p></div></section><section><h4>Source solution 2 <small>(score: 4)</small></h4><a name="380984"></a><div itemprop="text"><p>Answer will be option A </p>
+<p>we will see why</p>
+<p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=2480232999221180843"/></p></div></section><section><h4>Source solution 3 <small>(score: 2)</small></h4><a name="409296"></a><div itemprop="text">The elements of Binary search tree should form a $Complete$ $binary$ $tree.$<br/>
+<br/>
+We have $Inorder$ $traversal$ (by squishing nodes) is $3,7,12,16,38,50,90$<br/>
+<br/>
+$16$ must be the root  of the tree, hence $16$ should necessarily arrive $1^{st}$ in the insertion order.<br/>
+<br/>
+Option $C$ is eliminated.<br/>
+<br/>
+Left sub tree has nodes with values in $Inorder$ is $3,7,12$. In any insertion order $7$ should necessarily arrive earlier than values $3,12$<br/>
+<br/>
+Option $B$ and $D$ are eliminated.<br/>
+<br/>
+$Answer$ $is$ $A$</div></section><section><h4>Source solution 4 <small>(score: 0)</small></h4><a name="541130"></a><div itemprop="text">1. Sort the order of the given bst as inorder gives always sorted form<br/>
+2. Try to make the bst from the inorder with compare to each insertion order in options<br/>
+<br/>
+3.Try LEFT ROOT RIGHT  format and eliminate options</div></section></div><p><a href="https://gateoverflow.in/380826" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

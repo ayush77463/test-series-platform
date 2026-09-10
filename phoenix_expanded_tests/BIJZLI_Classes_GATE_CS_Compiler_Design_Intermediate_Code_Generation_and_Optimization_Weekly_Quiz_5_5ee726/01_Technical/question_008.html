@@ -1,0 +1,52 @@
+<div><div id="playerQText"><p>Consider the following original code segment:</p><p>\[ \begin{array}{l} x = 5 \\ x = x - 3 \\ \text{if } x &lt; 3 \\ \quad y = x * 2 \\ \quad w = y \\ \text{else} \\ \quad y = x - 3 \\ w = x - y \\ z = x + y \end{array} \]</p><p>Which of the following represents the correct translation of the original code into SSA form?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><pre><div class="bijzli-math-block">\[
+\begin{array}{l}
+\texttt{x\_1 = 5}\\
+\texttt{x\_2 = x\_1 - 3}\\
+\texttt{if x\_2 &lt; 3}\\
+\qquad \texttt{y\_1 = x\_2 * 2}\\
+\qquad \texttt{w\_1 = y\_1}\\
+\texttt{else}\\
+\qquad \texttt{y\_1 = x\_2 - 3}\\
+\texttt{w\_2 = x\_2 - y\_1}\\
+\texttt{z\_1 = x\_2 + y\_1}
+\end{array}
+\]</div></pre></span></label><label class="player-opt"><input name="opt" type="radio"/><span><pre><div class="bijzli-math-block">\[
+\begin{array}{l}
+\texttt{x\_1 = 5}\\
+\texttt{x\_2 = x\_1 - 3}\\
+\texttt{if x\_2 &lt; 3}\\
+\qquad \texttt{y\_1 = x\_2 * 2}\\
+\qquad \texttt{w\_1 = y\_1}\\
+\texttt{else}\\
+\qquad \texttt{y\_2 = x\_2 - 3}\\
+\texttt{w\_2 = x\_2 - y\_1}\\
+\texttt{z\_1 = x\_2 + y\_2}
+\end{array}
+\]</div></pre></span></label><label class="player-opt"><input name="opt" type="radio"/><span><pre><div class="bijzli-math-block">\[
+\begin{array}{l}
+\texttt{x\_1 = 5}\\
+\texttt{x\_2 = x\_1 - 3}\\
+\texttt{if x\_2 &lt; 3}\\
+\qquad \texttt{y\_1 = x\_2 * 2}\\
+\qquad \texttt{w\_1 = y\_1}\\
+\texttt{else}\\
+\qquad \texttt{y\_2 = x\_2 - 3}\\
+\texttt{y\_3 = }\Phi\texttt{(y\_1, y\_2)}\\
+\texttt{w\_2 = x\_2 - y\_3}\\
+\texttt{z\_1 = x\_2 + y\_3}
+\end{array}
+\]</div></pre></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><pre><div class="bijzli-math-block">\[
+\begin{array}{l}
+\texttt{x\_1 = 5}\\
+\texttt{x\_2 = x\_1 - 3}\\
+\texttt{if x\_2 &lt; 3}\\
+\qquad \texttt{y\_1 = x\_2 * 2}\\
+\qquad \texttt{w\_1 = y\_1}\\
+\texttt{else}\\
+\qquad \texttt{y\_2 = x\_2 - 3}\\
+\texttt{w\_2 = }\Phi\texttt{(w\_1, 0)}\\
+\texttt{y\_3 = }\Phi\texttt{(y\_1, y\_2)}\\
+\texttt{w\_3 = x\_2 - y\_3}\\
+\texttt{z\_1 = x\_2 + y\_3}
+\end{array}
+\]</div></pre></span></label></div><div class="psb-details"><p><strong>Answer:</strong> D</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 0)</small></h4><a name="532384"></a><div itemprop="text"><p>$\textbf{Converting to SSA}$</p><p style="text-align:center"><img alt="" height="167" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=3482545861947169808" width="250"/></p><p><br/><br/>$\Phi(y_1, y_2)$ is defined as $y_1$ if we arrive at this instruction through the THEN branch, $y_2$ if through the ELSE branch.</p><p>One needs to introduce $\Phi$ functions at every point of the program where several "paths'' merge.<br/> </p></div></section><section><h4>Source solution 2 <small>(score: 0)</small></h4><a name="533235"></a><div itemprop="text"><p><span class="pupi_dm_user_mention" data-pupi_dm_user_id="181161"><a class="pupi_dm_user_mention" href="https://gateoverflow.in/user/GO%20Classes" rel="nofollow" target="_blank">@BIJZLI Classes</a>..</span>In <strong>C option,w2 is not there...Then,How C is right answer..?..Best option is D..It is correct and there is spell mistake y3 instead of w2</strong></p></div></section></div><p><a href="https://gateoverflow.in/532383" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

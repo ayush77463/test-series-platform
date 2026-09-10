@@ -1,0 +1,30 @@
+<div><div id="playerQText"><p>Suppose you have a $\textsf{2-D}$ grid of dimensions $\mathrm{h} \times \mathrm{w}$, where $\mathrm{h}$ is the height and $\text{w}$ is the width. You are at the bottom left corner which is position $(0,0)$ and want to go to the top right corner which is position $\text{(h-1, w-1)}.$ You are only allowed to go right or up.</p>
+<p>For example: Given below is  $2 \times 2$ grid which total $2$ paths to go from $\text { Position }(0,0) $ to $\text { Position }(1,1)$.</p>
+<p>\begin{array}{|c|c|}<br/>
+\hline \text { Position (0,1) } &amp; \text { Position (1,1) } \\<br/>
+\hline \text { Position }(0,0) &amp; \text { Position }(1,0) \\<br/>
+\hline<br/>
+\end{array}</p>
+<p>Similarly,  $3 \times 3$  has total $6$ paths, and so on.</p>
+<p><br/>
+Consider the following algorithm that calculates the number of paths from the bottom left corner to the top right corner of a given grid.</p>
+<p> </p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+int size(int h, int w) {
+
+    if (h == 0 &amp;&amp; w == 0)
+        return 0; //base case
+    if (h == 1 ||w == 1)         
+        return 1; //base case
+    return P
+}
+</pre>
+<p>What should be substituted at  $\textsf{P}$ to ensure the algorithm functions properly?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+size(h-1, w) + size(h, w-1);
+</pre></span></label><label class="player-opt"><input name="opt" type="radio"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+1+ size(h-1, w-1);
+</pre></span></label><label class="player-opt"><input name="opt" type="radio"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+1+ 2*size(h-1, w-1);
+</pre></span></label><label class="player-opt"><input name="opt" type="radio"/><span><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+1+(size(h-1, w) + size(h, w-1));
+</pre></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><p><a href="https://gateoverflow.in/396704" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

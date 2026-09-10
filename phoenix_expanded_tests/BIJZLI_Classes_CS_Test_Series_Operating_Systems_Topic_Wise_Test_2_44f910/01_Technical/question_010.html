@@ -1,0 +1,24 @@
+<div><div id="playerQText"><p>Consider the following algorithm for a solution to the critical section problem for two processes. The solution for process $\textsf{P}_\textsf{i} \;\textsf{(i = 0 or 1)}$ with $\textsf{P}_\textsf{j}\; \textsf{(j = 1 or 0)}$ is shown below:</p>
+<pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">
+boolean flag[2];
+flag[0] = 0, flag[1]=0;
+int turn = 0;
+
+Code for P_i:
+repeat forever
+flag[i] = 1;
+while (flag[j])
+{
+    if (turn == j)
+    {
+        flag[i] = 0;
+        while(turn == j);
+        flag[i] = 1;
+    }
+}
+/* enter C.S. */
+/* exit C.S. */
+turn = j;
+flag[i] = 0;
+</pre>
+<p>Which of the following is true?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>Mutual exclusion is satisfied.</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>Progress is satisfied.</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>Bounded waiting is satisfied.</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>Deadlock may occur.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A, B, C</p><p><a href="https://gateoverflow.in/384374" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

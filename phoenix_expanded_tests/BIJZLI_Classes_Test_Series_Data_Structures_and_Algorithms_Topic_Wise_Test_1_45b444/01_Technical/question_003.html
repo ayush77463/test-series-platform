@@ -1,0 +1,25 @@
+<div><div id="playerQText"><p>Given a circular, doubly-linked list whose contents are sorted in ascending order, what is the run-time complexity for inserting a new element into the list so that it remains correctly sorted? (Including the time required to search for the element’s correct position.)</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$O(1)$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$O(\log \text{N})$<br/> </p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>$O(N)$<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$O(\text{N}^{2})$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 34)</small></h4><a name="375014"></a><div itemprop="text">It’s better to take the worst case possible<br/>
+<br/>
+Assume we have $1&lt;-&gt;3&lt;-&gt;4&lt;-&gt;6 &lt;-&gt; 8$ <br/>
+<br/>
+ new node to be added is say 5<br/>
+<br/>
+so to maintain the linked list in the sorted order we have to go to the middle  node to insert this new node<br/>
+<br/>
+which takes $O(N/2) = O(N)$ time if we $N$ elements<br/>
+<br/>
+so option c is correct</div></section><section><h4>Source solution 2 <small>(score: 4)</small></h4><a name="407563"></a><div itemprop="text">total time  = time to search suitable postion + time to reach to that position + time to insert node <br/>
+                   =  O(logn) {Binary search} + O(n) + O(1)<br/>
+                   = O(n)</div></section><section><h4>Source solution 3 <small>(score: 3)</small></h4><a name="407328"></a><div itemprop="text"><p>Assume you had circular linked list had 1,2,4,5. Suppose you want to insert and element 3 for this you should traverse and insert 3 after 2 because we should maintain sorted list even after inserting it takes approximately O(N/2) time which is O(N) and in worst case you should insert new node after last node which takes O(N) time and insertion takes O(1) which add up’s to O(N).</p>
+<p><strong>correct ans)C</strong></p></div></section><section><h4>Source solution 4 <small>(score: 2)</small></h4><a name="409013"></a><div itemprop="text"><p>General case, binary search possible on the array which gives random access of an element but in case of linkedlist it don’t.</p>
+<p>Even if we apply binary search, after finding mid() we will have to traverse till mid element that’s why in worst case time complexity would be O(n) instead of O(log n)</p>
+<p>Reference:</p>
+<p><a href="https://stackoverflow.com/questions/5281053/how-to-apply-binary-search-olog-n-on-a-sorted-linked-list" rel="nofollow" target="_blank">https://stackoverflow.com/questions/5281053/how-to-apply-binary-search-olog-n-on-a-sorted-linked-list</a></p></div></section><section><h4>Source solution 5 <small>(score: 0)</small></h4><a name="408914"></a><div itemprop="text"><p><img alt="" height="118" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=6652188242538071972" width="488"/></p>
+<p>In above circular doubly linked list if we want to insert a new node 6 then we have to maintain whole linked list as we have to arrange in ascending order and find the correct position.</p>
+<p>So, in worst case if we want to insert a new node at the end of a linked list then we have to traverse whole linked list and if it has $N$ elements then it will take $O(N)$ time complexity.</p>
+<p>$\color{Green} Ans: C$</p></div></section><section><h4>Source solution 6 <small>(score: 0)</small></h4><a name="409614"></a><div itemprop="text">Suppose we have to insert new node at the end of list then tc would be O(1). The head of circular doubly linked list stores a previous pointer to end node so this can be done in constant time. so what is the worst case scenario here? It would be inserting a node in the middle of list, because either you reach to end node from head and then traverse back through previous pointer or go from the head using next pointer to get at the middle node, it would take O(N/2) which accounts O(N). <br/>
+<br/>
+A. O(1) – only when we are inserting at end, or on the head<br/>
+B. O(log N) – This case is never possible in a linked list because even applying Binary Search to find correct position and divide the list in half we would have to traverse the list till middle which is O(N/2) = O(N)<br/>
+C. O(N) – After insertion at end and in the beginning the situation left is insertion in the middle so this is the correct option<br/>
+D. O(N^2) – traversing a list twice would never be the case for performing insertion operation</div></section></div><p><a href="https://gateoverflow.in/374991" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

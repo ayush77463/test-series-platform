@@ -1,0 +1,6 @@
+<div><div id="playerQText"><p>During an Active FTP session, a user can successfully log in to the FTP server and list directory contents, but file uploads and downloads fail. Which of the following is most likely cause?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><b>A.</b> The FTP client’s firewall is blocking incoming TCP connections from the server.</span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>B.</b> The FTP server’s port 21 is closed.</span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><b>C.</b> The FTP server’s port 20 is not listening for outbound connections.</span></label><label class="player-opt"><input name="opt" type="radio"/><span><b>D.</b> The PASV command initiates the data connection from the server.</span></label></div><div class="psb-details"><p>(a)<br/>
+In Active FTP, the server initiates the data connection back to the client. This means:<br/>
+Control connection: Client → Server port 21<br/>
+Data connection: Server port 20 → Client (random port specified via PORT command)<br/>
+If the client’s firewall blocks incoming connections, the server’s attempt to create the data channel<br/>
+fails.</p></div></div>

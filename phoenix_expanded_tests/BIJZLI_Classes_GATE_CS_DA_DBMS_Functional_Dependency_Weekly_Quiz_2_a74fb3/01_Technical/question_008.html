@@ -1,0 +1,39 @@
+<div><div id="playerQText">A functional dependency $F: X \rightarrow Y$ is termed as a useful functional dependency if and only if it satisfies all the following three conditions:<br/>
+    $\text{X}$ is not the empty set.<br/>
+    $\text{Y}$ is not the empty set.<br/>
+    Intersection of $\text{X}$ and $\text{Y}$ is the empty set.<br/>
+<br/>
+For a relation $\text{R}$ with $4$ attributes, the total number of possible useful functional dependencies is _______.</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 24)</small></h4><a name="428458"></a><div itemprop="text"><p>let the relation be R(A,B,C,D) with 4 attributes.<br/><br/>The <strong>conditions </strong>mentioned in the question</p><ol><li>X is not empty set </li><li>Y is not empty set</li><li>Interesection of X and Y is empty set</li></ol><p>Based on the <strong>3rd condition </strong>we are not including  the <strong>Trival functional depedency(</strong><em>example A-&gt;A, &gt;B-B, C-&gt;C,D-&gt;D) </em>and functional depedency where there is common attribute between LHS and RHS is non empty example (<strong>A-&gt;ABC </strong>should not be included and functional depedency like A-&gt;BC can be counted) <br/><br/>We will be using Combinatorics to count the total function depdencies.</p><ul><li>Case 1: Single attribute on <strong>(LHS)</strong> -&gt; Single attribute on <strong>(RHS)</strong><br/> for LHS we have <b>4C1 i.e., </b>Total 4 possibilities and for RHS we have <strong>3C1=3 </strong>possibilities. Total possible useful functional                 depedencies in Case 1 are <b>12 </b>possibilities. <br/> </li><li>Case 2: Single attribute on <strong>(LHS)</strong>-&gt; Double attribute on <strong>(RHS)</strong><br/>   for LHS we have <b>4C1 i.e., </b>Total 4 possibilities and for RHS we have <strong>3C2=3 </strong>possibilities. Total possible useful functional depedencies     in Case 2 are <strong>4*3=</strong><b>12 </b>possibilities<br/> </li><li>Case 3: Single attribute on <strong>(LHS)</strong>-&gt; Triple Attributes on <strong>(RHS)</strong><br/>for LHS we have <b>4C1 i.e., </b>Total 4 possibilities and for RHS we have <strong>3C3=1 </strong>possibilty. Total possible useful functional depedencies            in Case 3 are <strong>4*1=4 </strong>possibilities<br/> </li><li>Case 4: Double attribute on <strong>(LHS)</strong>-&gt; Single attribute on<strong> (RHS)</strong><br/>for LHS we have <b>4C2 i.e., </b>Total 6 possibilities and for RHS we have <strong>2C1=2 </strong>possibilities Total possible useful functional depedencies in Case 4 are 6<strong>*2=</strong><b>12 </b>possibilities<br/> </li><li>Case 5: Double attribute on <strong>(LHS)</strong>-&gt; Double attribute on <strong>(RHS)</strong><br/>   for LHS we have <b>4C2 i.e., </b>Total 6 possibilities and for RHS we have <strong>2C2=</strong><b>1 </b>possibilities. Total possible useful functional depedencies        in Case 4 are <strong>6*1=6 </strong>possibilities<br/> </li><li>Case 5: Triple attribute on <strong>(LHS)</strong>-&gt; Single attribute on <strong>(RHS)</strong><br/>   for LHS we have <b>4C3 i.e., </b>Total 4 possibilities and for RHS we have <strong>1 </strong>possibility.Total possible useful functional depedencies        in Case 4 are 4*1=4<b> </b>possibilities</li></ul><p>Total of alll the cases as discussed above Total useful functional depedencies are <strong>12+12+4+12+6+4=50.</strong></p><p> </p><div class="qa-c-list-item-wrapper"><div class="qa-c-item-content no-truncate qa-post-content"><a id="gdev-id-428662" title=""></a><div itemprop="text"><p><strong>Detailed Video Solution with Complete Analysis: <a href="https://youtu.be/fS_rBVlMlSs?feature=shared" rel="nofollow" target="_blank" title="">https://youtu.be/fS_rBVlMlSs?feature=shared</a></strong></p><p><strong>Source</strong> of the question: <a href="https://gateoverflow.in/422851/gate-cse-2024-set-2-question-46" rel="nofollow" target="_blank" title="">https://gateoverflow.in/422851/gate-cse-2024-set-2-question-46</a> </p></div></div></div></div></section><section><h4>Source solution 2 <small>(score: 11)</small></h4><a name="429242"></a><div itemprop="text"><p><img alt="" height="595" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=4375767104084498201" width="800"/></p><p>Simple </p></div></section><section><h4>Source solution 3 <small>(score: 7)</small></h4><a name="428479"></a><div itemprop="text"><p>So, There are 4 attributes Let's Assume A,B,C,D.<br/>Firstly take the cases.<br/>i.  in LHS, 1 attribute that can be done in 4c1 ways(A,B,C,D) and in RHS, there should be subset of remaining 3 elemnts except empty set bcz one of the condition is "Y is not the Empty set.<br/>                              <br/>For Example( A---&gt;B, A--&gt;C, A---&gt;D, A--&gt;BC, A---&gt;CD, A--&gt;BD, A--&gt;BCD)<br/><span style=""><span data-darkreader-inline-color="" style="color: rgb(231, 76, 60); --darkreader-inline-color: #e95849;"><strong>So, In this Case 4C1*7=28 Ways</strong></span><br/><br/><span data-darkreader-inline-color="" style="--darkreader-inline-color: #d1cdc7; color: #dedbd6;">ii. now in LHS, 2 attribute that can be done in 4C2 ways and in RHS, There should be subset of remaining 2 elements except empty set. </span><span data-darkreader-inline-color="" style="color: rgb(236, 240, 241); --darkreader-inline-color: #dedbd6;"> </span><span style=""><span style=""><span data-darkreader-inline-color="" style="color: rgb(231, 76, 60); --darkreader-inline-color: #e95849;"><strong>So in this case 4C2*3= 18 ways</strong></span><br/><br/>iii. And lastly in LHS,  3 attributes can take place which can be done in 4C3 ways and In RHS there should be subset of remaining 1 element except empty set so. In rhs there should be only 1 element. <strong><span data-darkreader-inline-color="" style="color: rgb(231, 76, 60); --darkreader-inline-color: #e95849;">So in this case 4c3*1 ways=4 ways</span></strong><br/><br/>there can not be 4 elemnts in LHS because then RHS would be empty.<br/><span data-darkreader-inline-color="" style="color: rgb(231, 76, 60); --darkreader-inline-color: #e95849;"><strong>So, Finally Total No of FD's possible= 28+18+4= 50</strong></span></span></span></span></p></div></section><section><h4>Source solution 4 <small>(score: 1)</small></h4><a name="486923"></a><div itemprop="text"><p>General formula </p><p>general case</p><p><br/><img alt="" height="984" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=770398159017748701" width="1200"/></p></div></section><section><h4>Source solution 5 <small>(score: 1)</small></h4><a name="497252"></a><div itemprop="text"> <br/>
+<br/>
+for an FD to be usefull an attribute can either be on the left side or on the right but not both.<br/>
+<br/>
+so an attribute as 3 choices:<br/>
+<br/>
+1.   go right<br/>
+2.  go left<br/>
+3.  dont go in either.<br/>
+<br/>
+so we shall have  3^N possibilities. <br/>
+<br/>
+but since there cannot be a case where we have a empty set on left side .. either on right side.. or both....<br/>
+<br/>
+so we need to subtract some.<br/>
+<br/>
+so these cases will be.<br/>
+<br/>
+left is empty  OR  right is empty.<br/>
+<br/>
+2^N + 2^N = 2^(N+1)<br/>
+<br/>
+but we have an overlapping case heere that is one both left and right are empty so that will be subtracted :<br/>
+<br/>
+2^(N+1) - 1.<br/>
+<br/>
+now the general formula derived from my approach is :<br/>
+<br/>
+3^N  — (  2^(N+1) -1)<br/>
+<br/>
+3^N — 2^(N+1) + 1.<br/>
+<br/>
+ </div></section><section><h4>Source solution 6 <small>(score: 0)</small></h4><a name="500735"></a><div itemprop="text">can be solved by |LHS|=1,2,3<br/>
+4C1*(2^3 -1) + 4C2*(2^2 -1 ) +  4C1*(2-1) = 50</div></section></div><p><a href="https://gateoverflow.in/428442" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

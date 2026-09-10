@@ -1,0 +1,54 @@
+<div><div id="playerQText">Suppose relation $R(A, B, C, D, E)$ has the functional dependencies:<br/>
+<br/>
+$\mathrm{A} \rightarrow \mathrm{B} ; \mathrm{BC} \rightarrow \mathrm{D} ; \mathrm{BE} \rightarrow \mathrm{C} ; \mathrm{AD} \rightarrow \mathrm{E} ; \mathrm{CE} \rightarrow \mathrm{A}$<br/>
+ <br/>
+<br/>
+Let the number of candidate keys of R be M .<br/>
+Of the five given FDs, let the number of FDs that violate the BCNF condition be N .<br/>
+What is $\mathrm{M}+\mathrm{N}$ ??</div><div id="playerOptions"></div><div class="psb-details"><p><strong>Answer:</strong> 7</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Selected solution <small>(score: 1)</small></h4><a name="523442"></a><div itemprop="text">Answer is $\boxed{\textbf{7}}$<br/>
+<br/>
+ <br/>
+<br/>
+R(A,B,C,D,E)<br/>
+<br/>
+$\textbf{Given FD:}$<br/>
+<br/>
+$$<br/>
+A \rightarrow B,\; BC \rightarrow D,\; BE \rightarrow C,\; AD \rightarrow E,\; CE \rightarrow A<br/>
+$$<br/>
+<br/>
+$\textbf{Closures:}$<br/>
+<br/>
+$$ AE^+ = ABECD \;\checkmark $$<br/>
+<br/>
+$$ AC^+ = ACBDE \;\checkmark $$<br/>
+<br/>
+$$ AD^+ = ADBEC \;\checkmark $$<br/>
+<br/>
+$$ BE^+ = ABCDE \;\checkmark $$<br/>
+<br/>
+$$ CE^+ = ABCDE \;\checkmark $$<br/>
+<br/>
+All these are candidate keys.<br/>
+<br/>
+In an BCNF Relation all functional dependency should be of type,<br/>
+<br/>
+$$<br/>
+\text{some superkey} \longrightarrow \text{Everything}<br/>
+$$<br/>
+<br/>
+$$ A \rightarrow B $$<br/>
+<br/>
+$$ BC \rightarrow D $$<br/>
+<br/>
+are the violation in given Functional Dependency.<br/>
+<br/>
+$$ M = 5, \quad N = 2 $$<br/>
+<br/>
+$$ M + N = 7 $$<br/>
+<br/>
+$$ \boxed{\text{Hence answer is 7.}} $$</div></section><section><h4>Source solution 2 <small>(score: 9)</small></h4><a name="429231"></a><div itemprop="text">Candidate keys are AD,BE,CE,AC and AE. The Fds which violates the BCNF condition are A--&gt;B, BC--&gt;D<br/>
+<br/>
+so M=5 N=2 <br/>
+<br/>
+M+N=7</div></section><section><h4>Source solution 3 <small>(score: 6)</small></h4><a name="429224"></a><div itemprop="text"><p><strong>Detailed Video Solution:</strong> <a href="https://youtu.be/eNgxG27ECqU" rel="nofollow" target="_blank">https://youtu.be/eNgxG27ECqU</a></p><p>Number of CKs = M = 5<br/>Of the five given FDs, the number of FDs that violate the BCNF condition = N = 2</p></div></section></div><p><a href="https://gateoverflow.in/429191" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

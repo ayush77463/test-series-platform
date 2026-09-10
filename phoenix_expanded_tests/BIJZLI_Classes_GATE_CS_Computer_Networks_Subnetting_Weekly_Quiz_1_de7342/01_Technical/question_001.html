@@ -1,0 +1,8 @@
+<div><div id="playerQText"><p>An organisation has been assigned the Class A network $12.0.0.0$.  The network administrator wants to divide this network into 32 equal-sized subnets.<br/>What would be the subnet mask of the subnet to which the IP address $12.45.78.10$ belongs?<br/> </p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>$255.255 .0 .0$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$255.248 .0 .0$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$255.255 .248 .0$</p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>$255.254 .0 .0$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> Not available</p><div class="source-solutions" data-answer-source="solution_only"><section><h4>Source solution 1 <small>(score: 10)</small></h4><a name="475989"></a><div itemprop="text">The given IP address 12.45.78.10 belongs to a Class A network.<br/>
+<br/>
+The default subnet mask for Class A is / 8 or 255.0.0.0.<br/>
+<br/>
+To create 32 subnets, we need at least $2^{5}=32$, so we borrow 5 bits from the host portion.<br/>
+<br/>
+New subnet prefix $=8+5=13$, which is $/ 13$.<br/>
+/13 in dotted decimal is 255.248.0.0.</div></section></div><p><a href="https://gateoverflow.in/475988" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

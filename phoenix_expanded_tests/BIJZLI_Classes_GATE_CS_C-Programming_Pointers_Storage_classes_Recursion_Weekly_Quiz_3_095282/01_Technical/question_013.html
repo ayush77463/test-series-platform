@@ -1,0 +1,29 @@
+<div><div id="playerQText"><p>Which of the following(s) are true for following function</p><pre class="prettyprint linenums lang-c_cpp" data-pbcklang="c_cpp" data-pbcktabsize="4">int mystery(int a) {
+if(a == 256) return 3;
+    return 1 + 2 * mystery(a*4); //line 3
+}
+</pre></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>$\text{mystery(255)}$ is an example of infinite recursion</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>if we replace line $3$ by following line return $1 +\text{ mystery(a*4)+ mystery(a*4)};$ then also output is same</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>Only possible outputs are $3, 7, 15, 31$</p></span></label><label class="player-opt"><input name="opt" type="checkbox"/><span><p>$\text{mystery(i)}$ gives output if and only if $i$ is $1$ or multiple of $4$</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 19)</small></h4><a name="373126"></a><div itemprop="text"><p>Option A is true.</p>
+<p>if we give input as 255 then the it is not equal to 256 so it will call mystery(4*255) and now it will never be equal to 256 and it will now infinitely call itself eat up the program stack and give you segmentation fault if you try to run it .</p>
+<p>so it is example of infinite recursion.</p>
+<p>Option B is also true.</p>
+<p>if we replace the line with </p>
+<p><strong> return 1+ mystery(a*4)+ mystery(a*4); </strong>it will not effect output of the program.</p>
+<p> </p>
+<p>option C is false .</p>
+<p>if we call mystery(1) then output is 63. which is also possible .</p>
+<p>option D is false.</p>
+<p>now it will only give output if and only  it is 1 or multiple of 4 .</p>
+<p>now say if it 8 which is multiple of 4.</p>
+<p>now it is 1 or multiple of 4 it is true but still it will not show output.</p>
+<p>we only get output if i=1,4,16,64,256.</p>
+<p> </p></div></section><section><h4>Source solution 2 <small>(score: 5)</small></h4><a name="405815"></a><div itemprop="text"><p><strong>option A</strong>: mystery(256) , when we call this function the function will try to run 1+2+mystery(4*255), so this leads to <strong>infinite recursion</strong>.</p>
+<p><strong>option B</strong>: Replacing the code with the given code will not change anything, because we are not using any static var to count something or track something. <strong>so 2*mystery(a*4) is equivalent to mystery(a*4)+mystery(a*4).</strong></p>
+<p><strong>option C: </strong>if we call mystery(1), the output is 63, therefore this option is wrong.</p>
+<p><strong>option D: </strong>Lets check when we will get the output.</p>
+<p>                 256/4 = 64/4 = 16/4 = 4/4 = 1</p>
+<p>               so for the value <strong>256,64,16,4,1, </strong>we are getting the output, these are all multiple of 4. But <strong>256*4</strong> is also multiple of 4 and for this we don’t get the output, so this option is wrong.</p>
+<p> </p>
+<p>So, Correct option are <strong>A,B</strong></p>
+<p> </p></div></section><section><h4>Source solution 3 <small>(score: 0)</small></h4><a name="380286"></a><div itemprop="text">Option D: FALSE<br/>
+<br/>
+BUT “if a is Power of 4” then we can say that it is true.</div></section><section><h4>Source solution 4 <small>(score: 0)</small></h4><a name="507586"></a><div itemprop="text">Any number multiplied by a power of 2 enough times will eventually be zero, since multiplying by power of two shifts bits to the left, so will the whole number is shifted to the left enough times, all that will be left is zeros.</div></section><section><h4>Source solution 5 <small>(score: 0)</small></h4><a name="533323"></a><div itemprop="text"><p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=16664634421213260201" style="max-width: 100%;" width="450"/></p><p>Note to self:</p><ol><li>Focus on Option B: if the function uses any static, global, or heap variable, the statement may not hold true.</li><li>Focus on Option C: we are also getting output when <code dir="ltr">a = 1</code>.</li><li>Focus on Option D: we will not get output for multiples of 4 that are greater than 256.</li></ol></div></section></div><p><a href="https://gateoverflow.in/373088" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,11 @@
+<div><div id="playerQText"><p>Consider the following array:<br/>$$<br/>12,18,27,35,46,58,72,85<br/>$$<br/>Which algorithm out of the following options uses the least number of comparisons (among the array elements) to sort the above array in ascending order?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>Selection sort<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Mergesort<br/> </p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>Insertion sort<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>Quicksort using the last element as pivot</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 6)</small></h4><a name="489283"></a><div itemprop="text">The given array is already sorted in ascending order. In selection sort, the number of comparisons does not depend on the order of input. It will always perform $(n-1)+(n-2)+\cdots+1=\frac{n(n-1)}{2} \in \Theta\left(n^{2}\right)$ comparisons.<br/>
+<br/>
+In merge sort, the array is divided into halves and merged back, and even if it is sorted, merging requires comparisons. Therefore, the number of comparisons will always be $O(n \log n)$.<br/>
+<br/>
+In insertion sort, when the array is already sorted, each element requires only one comparison with its predecessor. Hence, the total number of comparisons is $n-1 \in \Theta(n)$, with no swaps required.<br/>
+<br/>
+In quicksort with the last element chosen as pivot, a sorted array gives the worst-case performance, leading to $O\left(n^{2}\right)$ comparisons.<br/>
+<br/>
+Therefore, among the given algorithms, insertion sort performs the least number of comparisons.<br/>
+<br/>
+Answer: C. Insertion Sort</div></section></div><p><a href="https://gateoverflow.in/489282" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

@@ -1,0 +1,15 @@
+<div><div id="playerQText"><p>Consider the following ambiguous grammar.</p>
+<ol>
+<li>$\mathrm{E} \rightarrow \mathrm{E}+\mathrm{E}$</li>
+<li>$\text{E} \rightarrow \text{E} \ast   \text{E}$</li>
+<li>$\text{E} \rightarrow \text{id}$</li>
+</ol>
+<p>Given below is $\text{SLR(1)}$ parsing table $\text{M}$  for the above grammar.</p>
+<p style="text-align:center"><img alt="" height="343" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=2352256502827334284" width="354"/></p>
+<p>As we see that state $5$ and state $6$ have Shift-Reduce conflicts. We want to manually resolve these conflicts by imposing below precedence and associativity rules.</p>
+<ul>
+<li>$+$ to be left associative</li>
+<li>$ \ast $ to be left associative</li>
+<li>$ \ast $ should have higher precedence than $+$</li>
+</ul>
+<p>Which of the following options are CORRECT if we want to apply above described rules?</p></div><div id="playerOptions"><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>Parser needs to resolve the conflict in $\text{M}[5,+]$ in favor of reduce to make $+$ as left-associative.</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>Parser needs to resolve the conflict in $\text{M}\left[5, \ast \right]$ in favor of shift to give $ \ast $ as higher precedence than $+$.</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>Parser needs to resolve the conflict in $\mathrm{M}[6,+]$ in favor of reduce to give $ \ast $ as higher precedence than $+$.</p></span></label><label class="player-opt correct-bg"><input name="opt" type="checkbox"/><span><p>Parser needs to resolve the conflict in $\text{M}\left[6, \ast \right]$ in favor of reduce to make $ \ast $ as left-associative.</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> A, B, C, D</p><p><a href="https://gateoverflow.in/396692" rel="noopener" target="_blank">Official discussion page</a></p></div></div>

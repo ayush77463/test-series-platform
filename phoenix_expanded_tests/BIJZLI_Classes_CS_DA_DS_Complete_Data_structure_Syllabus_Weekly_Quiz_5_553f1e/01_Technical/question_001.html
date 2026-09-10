@@ -1,0 +1,46 @@
+<div><div id="playerQText"><p>We found a new implementation of a priority queue where insert takes constant time and $\textsf{extractMin}$ takes $O(\log n)$ time. Which of the following is true?</p></div><div id="playerOptions"><label class="player-opt"><input name="opt" type="radio"/><span><p>This can be used to sort in constant time<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>This can be used to sort in linear time<br/> </p></span></label><label class="player-opt correct-bg"><input name="opt" type="radio"/><span><p>This can be used to sort in $O(n \log n)$ time<br/> </p></span></label><label class="player-opt"><input name="opt" type="radio"/><span><p>For sorting, one needs a hash table, not a priority queue</p></span></label></div><div class="psb-details"><p><strong>Answer:</strong> C</p><div class="source-solutions" data-answer-source="inferred"><section><h4>Source solution 1 <small>(score: 6)</small></h4><a name="380936"></a><div itemprop="text"><p>To sort $K$ elements using priority queue – </p>
+<ol style="list-style-type:decimal" type="1">
+<li>insert() one by one all $K$ elements in the priority queue – $O(1)$ time each.</li>
+<li>extractMin() one by one all $K$ elements from the priority queue – $O(log(n))$ time each, where $n$ is number of elements currently present in priority queue.</li>
+</ol>
+<p>NOT every extractMin() will take same time, since after every extractMin() the number of elements in priority queue will change.</p>
+<p>Step $1$ takes total – $K*O(1) = O(K)$ time.</p>
+<p>Step $2$ takes total – $\sum_{n=K}^{1}O(log(n)) = O(\sum_{n=K}^1log(n)) = O(log(\prod_{n=K}^1n)) = O(log(K!)) = O(KlogK)$ time.</p>
+<p>$\therefore$ total time taken to sort $n$ elements is $O(nlogn)$.</p>
+<p><strong>Answer :- C.</strong></p></div></section><section><h4>Source solution 2 <small>(score: 2)</small></h4><a name="380888"></a><div itemprop="text">To sort we need n-1 minimum values and remaining 1 will be already be sorted.<br/>
+<br/>
+So total n-1 time extractMin operation need to be performed and each extractMin takes O(logn)<br/>
+<br/>
+ <br/>
+<br/>
+So (n-1) * O(logn) = O(nlogn)</div></section><section><h4>Source solution 3 <small>(score: 1)</small></h4><a name="380938"></a><div itemprop="text"><p>Answer will be option C </p>
+<p>we will see why</p>
+<p><img alt="" src="https://gateoverflow.in/?qa=blob&amp;qa_blobid=12194929681358280591"/></p></div></section><section><h4>Source solution 4 <small>(score: 1)</small></h4><a name="491576"></a><div itemprop="text">extractMin takes O(log N) for one operation.<br/>
+<br/>
+1st extraction Cost = log N<br/>
+<br/>
+2nd extraction Cost = log (N-1) (1 node is extracted in the previous Operation)<br/>
+<br/>
+3rd extraction Cost = log (N-2) (2 nodes are extracted in the previous Operations)<br/>
+<br/>
+. .<br/>
+<br/>
+nth extraction Cost = log (1) (Only one node is available at the nth extraction)<br/>
+<br/>
+So total Cost = O(log N + Log (N-1) + ... + Log 1)<br/>
+<br/>
+ <br/>
+<br/>
+= O(log(N!))<br/>
+<br/>
+ <br/>
+<br/>
+= O(log ($N^N$))<br/>
+<br/>
+ <br/>
+<br/>
+= O(N log N)<br/>
+<br/>
+ </div></section><section><h4>Source solution 5 <small>(score: 0)</small></h4><a name="493726"></a><div itemprop="text">Ans : (C)<br/>
+<br/>
+More or less each "ExtractMin" Operation take log(N) time . To sort an array of N element we Extract Min each time append into array , which lead to non decreasing array. Therefore for N element it takes O(N*log(N)) time.</div></section></div><p><a href="https://gateoverflow.in/380831" rel="noopener" target="_blank">Official discussion page</a></p></div></div>
