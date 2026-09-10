@@ -115,7 +115,7 @@
                         <div class="stat-icon-wrapper" style="background: rgba(139, 92, 246, 0.15);">
                             <div class="stat-icon" style="color:var(--accent-purple)">📋</div>
                         </div>
-                        <div class="stat-value">{{ total_tests }}</div>
+                        <div class="stat-value">500+</div>
                         <div class="stat-label">Tests Available</div>
                     </div>
                     <div class="stat-card">
@@ -184,78 +184,98 @@
     </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <!-- Client-side Logic -->
 <script>
+    let performanceChartInstance = null;
+
+    function initPerformanceChart() {
+        const canvas = document.getElementById('performanceChart');
+        if (!canvas) return;
+        if (typeof Chart === 'undefined') {
+            setTimeout(initPerformanceChart, 200);
+            return;
+        }
+        if (performanceChartInstance) {
+            performanceChartInstance.resize();
+            return;
+        }
+        const ctx = canvas.getContext('2d');
+        const labels = {{ chart_labels|tojson|safe }};
+        const data = {{ chart_data|tojson|safe }};
+        const dates = {{ chart_dates|tojson|safe }};
+
+        performanceChartInstance = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Score Percentage (%)',
+                    data: data,
+                    borderColor: '#00E5FF',
+                    backgroundColor: 'rgba(0, 229, 255, 0.1)',
+                    borderWidth: 2,
+                    tension: 0.3,
+                    fill: true,
+                    pointBackgroundColor: '#00E5FF',
+                    pointBorderColor: '#fff',
+                    pointRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                        ticks: { color: '#94A3B8' }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: {
+                            color: '#94A3B8',
+                            callback: function(value) {
+                                let label = this.getLabelForValue(value);
+                                return label && label.length > 15 ? label.substr(0, 15) + '...' : label;
+                            }
+                        }
+                    }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let score = context.parsed.y;
+                                let dateStr = dates[context.dataIndex] || '';
+                                return [
+                                    'Score: ' + score + '%',
+                                    'Date: ' + dateStr
+                                ];
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    }
+
     // Performance panel toggle
     function togglePerformance() {
         const panel = document.getElementById('perfPanel');
         const arrow = document.getElementById('perfArrow');
         panel.classList.toggle('open');
         arrow.classList.toggle('open');
+        if (panel.classList.contains('open')) {
+            setTimeout(initPerformanceChart, 150);
+        }
     }
 
     // Render Chart if data exists
     document.addEventListener('DOMContentLoaded', function() {
-        if (typeof Chart !== 'undefined' && document.getElementById('performanceChart')) {
-            const ctx = document.getElementById('performanceChart').getContext('2d');
-            new Chart(ctx, {
-                type: 'line',
-                data: {
-                    labels: {{ chart_labels|tojson|safe }},
-                    datasets: [{
-                        label: 'Score Percentage (%)',
-                        data: {{ chart_data|tojson|safe }},
-                        borderColor: '#00E5FF',
-                        backgroundColor: 'rgba(0, 229, 255, 0.1)',
-                        borderWidth: 2,
-                        tension: 0.3,
-                        fill: true,
-                        pointBackgroundColor: '#00E5FF',
-                        pointBorderColor: '#fff',
-                        pointRadius: 4
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            max: 100,
-                            grid: { color: 'rgba(255, 255, 255, 0.05)' },
-                            ticks: { color: '#94A3B8' }
-                        },
-                        x: {
-                            grid: { display: false },
-                            ticks: {
-                                color: '#94A3B8',
-                                callback: function(value, index, values) {
-                                    let label = this.getLabelForValue(value);
-                                    return label.length > 15 ? label.substr(0, 15) + '...' : label;
-                                }
-                            }
-                        }
-                    },
-                    plugins: {
-                        legend: { display: false },
-                        tooltip: {
-                            callbacks: {
-                                label: function(context) {
-                                    let dates = {{ chart_dates|tojson|safe }};
-                                    let score = context.parsed.y;
-                                    let dateStr = dates[context.dataIndex] || '';
-                                    return [
-                                        'Score: ' + score + '%',
-                                        'Date: ' + dateStr
-                                    ];
-                                }
-                            }
-                        }
-                    }
-                }
-            });
-        }
+        setTimeout(initPerformanceChart, 200);
     });
 </script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 {% endblock %}

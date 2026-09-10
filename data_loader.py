@@ -141,14 +141,20 @@ def _load_test_metadata(manifest_path, folder_name):
     is_original = ('questions' in folder_path.split(os.sep)[-2:]) if folder_path else False
 
     if is_original:
-        # User requested Phoenix tests to be named 'Phoenix cse'
-        branch = manifest.get('branch', 'Phoenix cse')
+        # Phoenix tests branch named 'PHOENIX CSE' in capital letters
+        branch = manifest.get('branch', 'PHOENIX CSE')
+        if branch.lower() in ('phoenix cse', 'csit', 'cse'):
+            branch = 'PHOENIX CSE'
+        else:
+            branch = branch.upper()
     else:
-        branch = manifest.get('branch', 'cse')
-        if branch == 'DS/AI' or branch == 'DA':
-            branch = 'da'
-        elif branch == 'CSE':
-            branch = 'cse'
+        raw_branch = manifest.get('branch', 'CSE')
+        if raw_branch.upper() in ('DS/AI', 'DA'):
+            branch = 'DA'
+        elif raw_branch.upper() in ('CSE', 'CS'):
+            branch = 'CSE'
+        else:
+            branch = raw_branch.upper()
 
     provider = manifest.get('provider', 'PHOENIX' if is_original else 'OTHER')
     year = manifest.get('year', '2027' if is_original else '2025')

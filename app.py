@@ -456,6 +456,21 @@ def home():
         if tid not in attempts_by_test:
             attempts_by_test[tid] = []
         attempts_by_test[tid].append(r)
+        
+        try:
+            res = json.loads(r['result_json']) if r['result_json'] else {}
+            res['timestamp'] = r['submitted_at']
+            res['test_id'] = tid
+            if not res.get('title'):
+                res['title'] = clean_title_filter(tid)
+            else:
+                res['title'] = clean_title_filter(res['title'])
+            res['score'] = r['score'] if r['score'] is not None else res.get('score', 0)
+            res['max_score'] = r['max_score'] if r['max_score'] is not None else res.get('max_score', 1)
+            res['time_taken_seconds'] = res.get('time_taken_seconds', 0)
+            global_history.append(res)
+        except Exception:
+            pass
 
     for t in tests:
         test_id = t['test_id']
@@ -463,16 +478,15 @@ def home():
             
         # Use pre-fetched results from memory instead of hitting the DB
         rows = attempts_by_test.get(test_id, [])
-        
         history = []
         for r in rows:
-            res = json.loads(r['result_json'])
-            res['timestamp'] = r['submitted_at']
-            history.append(res)
-            global_history.append(res)
+            try:
+                res = json.loads(r['result_json']) if r['result_json'] else {}
+                history.append(res)
+            except Exception:
+                pass
             
         if history:
-            total_tests_attempted += 1
             best_attempt = max(history, key=lambda x: x.get('score', 0))
             t['best_score'] = best_attempt.get('score', 0)
             t['best_max'] = best_attempt.get('max_score', 0)
@@ -491,6 +505,8 @@ def home():
         
     conn.close()
 
+    total_tests_attempted = len(attempts_by_test)
+
     import re
     def natural_sort_key(t):
         return [int(text) if text.isdigit() else text.lower() for text in re.split(r'(\d+)', t['title'])]
@@ -506,11 +522,11 @@ def home():
     global_history.sort(key=lambda x: x.get('timestamp', 0))
     import datetime
     chart_labels = [h.get('title', 'Test') for h in global_history]
-    chart_data = [round((h.get('score', 0) / h.get('max_score', 1)) * 100, 1) for h in global_history]
+    chart_data = [round((h.get('score', 0) / (h.get('max_score', 1) or 1)) * 100, 1) for h in global_history]
     chart_dates = [datetime.datetime.fromtimestamp(h.get('timestamp', 0)).strftime('%d %b %Y, %I:%M %p') for h in global_history]
 
     user = auth.get_current_user()
-    return render_template('index.html', categories=ordered_cats, total_tests=len(tests), total_attempted=total_tests_attempted, overall_accuracy=overall_accuracy, total_minutes_spent=total_minutes_spent, chart_labels=chart_labels, chart_data=chart_data, chart_dates=chart_dates, user=user)
+    return render_template('index.html', categories=ordered_cats, total_tests="500+", total_attempted=total_tests_attempted, overall_accuracy=overall_accuracy, total_minutes_spent=total_minutes_spent, chart_labels=chart_labels, chart_data=chart_data, chart_dates=chart_dates, user=user)
 
 @app.route('/more-tests')
 @auth.login_required
@@ -528,8 +544,10 @@ def more_tests():
             unique_tests.append(t)
     tests = unique_tests
 
-    user_history = load_local_data(user['id'], 'history', [])
-    attempted_test_ids = {h['test_id'] for h in user_history}
+    conn = db.get_db()
+    attempted_rows = conn.execute('SELECT DISTINCT test_id FROM attempts WHERE user_id = ? AND status = ?', (user['id'], 'submitted')).fetchall()
+    conn.close()
+    attempted_test_ids = {r['test_id'] for r in attempted_rows}
 
     for t in tests:
         test_id = t['test_id']
