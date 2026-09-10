@@ -460,10 +460,6 @@ def home():
     for t in tests:
         test_id = t['test_id']
         t['allowed'] = auth.can_access_test(user, test_id, t.get('provider'), t.get('year'))
-        
-        # Presentation correction for Phoenix tests
-        if t.get('provider') == 'PHOENIX' and t.get('branch') == 'CSIT':
-            t['branch'] = 'PHOENIX'
             
         # Use pre-fetched results from memory instead of hitting the DB
         rows = attempts_by_test.get(test_id, [])
@@ -539,10 +535,6 @@ def more_tests():
         test_id = t['test_id']
         t['allowed'] = auth.can_access_test(user, test_id, t.get('provider'), t.get('year'))
         t['attempted'] = test_id in attempted_test_ids
-        
-        # Presentation correction for Phoenix tests
-        if t.get('provider') == 'PHOENIX' and t.get('branch') == 'CSIT':
-            t['branch'] = 'PHOENIX'
         
     import re
     def natural_sort_key(t):
@@ -1045,14 +1037,23 @@ def master_controls_dashboard():
     for t in all_tests:
         t['enabled'] = auth.is_test_enabled(t['test_id'])
         
-    # Gather unique provider/year combinations
-    provider_years = set()
+    # Gather unique provider/year combinations and their branches
+    provider_access_inventory = {}
     for t in all_tests:
         p = t.get('provider')
         y = t.get('year')
-        if p and y:
-            provider_years.add((p, y))
-    provider_years = sorted(list(provider_years))
+        b = t.get('branch')
+        if p and y and b:
+            key = (p, y)
+            if key not in provider_access_inventory:
+                provider_access_inventory[key] = set()
+            provider_access_inventory[key].add(b)
+            
+    provider_years = []
+    for (p, y), branches in provider_access_inventory.items():
+        branch_str = ", ".join(sorted(list(branches)))
+        provider_years.append({'provider': p, 'year': y, 'branches': branch_str})
+    provider_years.sort(key=lambda x: (x['provider'], x['year']))
     
     # Load all provider access rules
     conn = db.get_db()

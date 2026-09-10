@@ -269,8 +269,8 @@
 
     const urlParams = new URLSearchParams(window.location.search);
     
-    // Default to PHOENIX Subjectwise unless URL overrides
-    let currentBranch = urlParams.has('branch') ? urlParams.get('branch') : 'PHOENIX';
+    // Default to PHOENIX Provider, All Branches, Subjectwise unless URL overrides
+    let currentBranch = urlParams.has('branch') ? urlParams.get('branch') : '';
     let currentProvider = urlParams.has('provider') ? urlParams.get('provider') : 'PHOENIX';
     let currentYear = urlParams.has('year') ? urlParams.get('year') : '';
     let currentTestType = urlParams.has('type') ? urlParams.get('type') : 'Subjectwise';
@@ -321,9 +321,9 @@
 
         // 1. Branch
         const branches = getUniqueValues(testsData, 'branch');
-        if (!currentBranch || !branches.includes(currentBranch)) currentBranch = branches[0] || '';
-        populateSelects(selects.branch, branches, currentBranch, false);
-        filtered = filtered.filter(t => t.branch === currentBranch);
+        if (currentBranch && !branches.includes(currentBranch)) currentBranch = '';
+        populateSelects(selects.branch, branches, currentBranch, true);
+        if (currentBranch) filtered = filtered.filter(t => t.branch === currentBranch);
 
         // 2. Provider (dependent on branch)
         const providers = getUniqueValues(filtered, 'provider');

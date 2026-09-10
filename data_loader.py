@@ -140,7 +140,12 @@ def _load_test_metadata(manifest_path, folder_name):
     # Detect if this is an original phoenix test
     is_original = ('questions' in folder_path.split(os.sep)[-2:]) if folder_path else False
 
-    branch = manifest.get('branch', 'CSIT' if is_original else 'CSE')
+    if is_original:
+        extracted_branch = folder_name.split(' ')[0] if ' ' in folder_name else 'CSE'
+        branch = manifest.get('branch', extracted_branch)
+    else:
+        branch = manifest.get('branch', 'CSE')
+
     provider = manifest.get('provider', 'PHOENIX' if is_original else 'OTHER')
     year = manifest.get('year', '2027' if is_original else '2025')
     test_type = manifest.get('test_type', category if is_original else 'Full Test')
