@@ -3,6 +3,78 @@
 
 {% block head %}
 <link rel="stylesheet" href="{{ url_for('static', filename='phoenix_home.css') }}?v=1">
+<style>
+    /* Action Row */
+    .action-row {
+        display: flex;
+        gap: 0.75rem;
+        margin-bottom: 1.5rem;
+    }
+    .action-btn {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.7rem 1.2rem;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 0.95rem;
+        transition: all 0.2s ease;
+        white-space: nowrap;
+        border: 1px solid rgba(255,255,255,0.08);
+        background: rgba(30, 41, 59, 0.6);
+        color: #CBD5E1;
+        cursor: pointer;
+    }
+    .action-btn:hover {
+        background: rgba(51, 65, 85, 0.8);
+        color: white;
+        border-color: rgba(255,255,255,0.15);
+        transform: translateY(-1px);
+    }
+    .action-btn .action-icon { font-size: 1.1rem; }
+    .action-btn.accent-cyan {
+        border-color: rgba(14, 165, 233, 0.3);
+        color: var(--accent-cyan, #0ea5e9);
+    }
+    .action-btn.accent-cyan:hover {
+        background: rgba(14, 165, 233, 0.15);
+        border-color: var(--accent-cyan, #0ea5e9);
+    }
+
+    /* Performance Panel */
+    .perf-panel {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+        opacity: 0;
+    }
+    .perf-panel.open {
+        max-height: 500px;
+        opacity: 1;
+    }
+    .perf-toggle-indicator {
+        display: inline-block;
+        transition: transform 0.3s ease;
+        font-size: 0.8rem;
+    }
+    .perf-toggle-indicator.open {
+        transform: rotate(180deg);
+    }
+
+    @media (max-width: 640px) {
+        .action-row {
+            flex-wrap: wrap;
+        }
+        .action-btn {
+            flex: 1 1 auto;
+            min-width: 0;
+            justify-content: center;
+            font-size: 0.9rem;
+            padding: 0.65rem 0.8rem;
+        }
+    }
+</style>
 {% endblock %}
 
 {% block body_class %}page-home{% endblock %}
@@ -15,9 +87,7 @@
             <span><strong style="font-size: 1.4rem;">PHOENIX</strong><br><span style="font-size: 0.7rem; letter-spacing: 1px; color: var(--accent-cyan);">GATE TEST SERIES</span></span>
         </a>
         <div class="header-actions">
-            {% if user and user.get('is_admin') %}
-            <a href="{{ url_for('master_controls_dashboard') }}" class="btn-outline">⚙ Master Control</a>
-            {% endif %}
+
             <form action="{{ url_for('logout') }}" method="POST" style="margin: 0; padding: 0;">
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
                 <button type="submit" class="btn-outline" style="cursor:pointer; display:inline-flex; align-items:center;">Logout</button>
@@ -38,7 +108,6 @@
                     <div>
                         <h1 class="hero-greeting" style="margin-bottom: 0.5rem;">Hii, <span class="highlight-cyan">{{ user.get('name', user.get('id', 'User')).split(' ')[0] }}!</span> 👋</h1>
                     </div>
-                    <a href="{{ url_for('saved_questions') }}" class="btn-outline" style="background: var(--surface-color); border-color: var(--primary-color); display: flex; align-items: center; gap: 0.5rem;">🔖 Saved Questions</a>
                 </div>
                 
                 <div class="stats-grid">
@@ -77,104 +146,28 @@
             </div>
         </section>
 
-        <!-- Motivation Banner -->
-        <div class="motivation-banner">
-            <div class="motivation-text">
-                🚀 Every test brings you one step closer. Stay consistent.
-            </div>
-            <a href="#test-section-wrapper" class="motivation-action">
-                Continue Your Journey →
+        <!-- Action Row -->
+        <div class="action-row">
+            <a href="{{ url_for('more_tests') }}" class="action-btn accent-cyan">
+                <span class="action-icon">📚</span> Explore Tests
             </a>
-        </div>
-
-        <!-- Dashboard Controls (Tabs) -->
-        <div class="tabs-container" id="categoryTabs">
-            {% for category_name, _ in categories %}
-                <div class="tab-btn {% if loop.first %}active{% endif %}" data-target="cat-{{ loop.index }}">
-                    <span class="tab-icon">
-                        {% if 'Full' in category_name %}🎯{% elif 'Subject' in category_name %}📚{% elif 'Topic' in category_name %}💡{% else %}📋{% endif %}
-                    </span>
-                    <span class="tab-title">{{ category_name }}</span>
-                </div>
-            {% endfor %}
-        </div>
-        
-        <!-- Filters & Search -->
-        <div class="filters-search-row" id="test-section-wrapper">
-            <div class="search-box">
-                <span class="search-icon">🔍</span>
-                <input type="text" id="searchInput" placeholder="Search tests..." autocomplete="off">
-            </div>
-            
-            <div class="filters" id="statusFilters">
-                <button class="filter-btn active" data-filter="all">All</button>
-                <button class="filter-btn" data-filter="unattempted">Not Attempted</button>
-                <button class="filter-btn" data-filter="attempted">Attempted</button>
-            </div>
-        </div>
-
-        <!-- Test Grid Sections -->
-        <main>
-            {% if total_tests == 0 %}
-            <div class="empty-state">
-                <p style="font-size: 3rem;">📭</p>
-                <p>No tests found.</p>
-            </div>
-            {% else %}
-            
-            {% for category_name, tests in categories %}
-            <section class="test-section {% if loop.first %}active{% endif %}" id="cat-{{ loop.index }}">
-                <div class="test-grid">
-                    {% for test in tests %}
-                    <article class="test-card {% if test.attempts > 0 %}is-attempted{% else %}is-unattempted{% endif %}" data-title="{{ test.title|lower }}">
-                        <div class="card-header">
-                            <span class="card-badge-category">{{ test.category|upper }}</span>
-                            {% if test.attempts > 0 %}
-                            <span class="card-badge attempted">✓ ATTEMPTED</span>
-                            {% endif %}
-                        </div>
-                        
-                        {% set title_parts = test.title.split(' (') %}
-                        <h3 class="card-title">{{ title_parts[0] }}</h3>
-                        {% if title_parts|length > 1 %}
-                        <p class="card-subtitle">({{ title_parts[1] }}</p>
-                        {% else %}
-                        <p class="card-subtitle">&nbsp;</p>
-                        {% endif %}
-                        
-                        <div class="card-details">
-                            <div class="detail-item">📄 {{ test.total_questions }} Questions</div>
-                            <div class="detail-item">⏱ {{ test.duration_minutes }} Minutes</div>
-                            <div class="detail-item">🏆 Marks</div>
-                            {% if test.attempts > 0 %}
-                            <div class="detail-item" style="color: var(--accent-cyan); font-weight: 500;">📈 Best: {{ "%.2f"|format(test.best_score) }} ({{ "%.0f"|format(test.best_accuracy) }}%)</div>
-                            {% endif %}
-                        </div>
-                        
-                        <div class="card-actions">
-                            {% if test.attempts > 0 %}
-                                <a href="/test/{{ test.test_id }}/result" class="btn-secondary">View Result</a>
-                                <a href="/test/{{ test.test_id }}/instructions" class="btn-primary" style="background: var(--bg-card); border: 1px solid var(--accent-cyan); color: var(--accent-cyan);">Reattempt</a>
-                            {% else %}
-                                <a href="/test/{{ test.test_id }}/instructions" class="btn-primary">Start Test →</a>
-                            {% endif %}
-                        </div>
-                    </article>
-                    {% endfor %}
-                </div>
-                <div class="load-more-container" style="display: none;">
-                    <button class="btn-load-more">Load More →</button>
-                </div>
-            </section>
-            {% endfor %}
-            
+            <a href="{{ url_for('saved_questions') }}" class="action-btn">
+                <span class="action-icon">🔖</span> Saved Questions
+            </a>
+            <button class="action-btn" id="perfToggleBtn" onclick="togglePerformance()">
+                <span class="action-icon">📊</span> Performance History
+                <span class="perf-toggle-indicator" id="perfArrow">▼</span>
+            </button>
+            {% if user and user.get('is_admin') %}
+            <a href="{{ url_for('master_controls_dashboard') }}" class="action-btn" style="border-color: rgba(236, 72, 153, 0.3); color: #fbcfe8;">
+                <span class="action-icon">⚙</span> Master Control
+            </a>
             {% endif %}
-        </main>
+        </div>
 
-        <!-- Analytics -->
-        <section class="performance-section">
-            <div class="analytics-card">
-                <h2 style="font-size: 1.3rem; margin-bottom: 2rem; font-weight: 600;">Performance History</h2>
+        <!-- Performance Panel (slide-down) -->
+        <div class="perf-panel" id="perfPanel">
+            <div class="analytics-card" style="margin-bottom: 1.5rem;">
                 {% if chart_data and chart_data|length > 0 %}
                 <div style="position: relative; height: 300px; width: 100%;">
                     <canvas id="performanceChart"></canvas>
@@ -187,118 +180,22 @@
                 </div>
                 {% endif %}
             </div>
-        </section>
+        </div>
     </div>
 </div>
 
 <!-- Client-side Logic -->
 <script>
+    // Performance panel toggle
+    function togglePerformance() {
+        const panel = document.getElementById('perfPanel');
+        const arrow = document.getElementById('perfArrow');
+        panel.classList.toggle('open');
+        arrow.classList.toggle('open');
+    }
+
+    // Render Chart if data exists
     document.addEventListener('DOMContentLoaded', function() {
-        const tabs = document.querySelectorAll('.tab-btn');
-        const sections = document.querySelectorAll('.test-section');
-        const filters = document.querySelectorAll('.filter-btn');
-        const searchInput = document.getElementById('searchInput');
-        
-        let currentTabId = document.querySelector('.tab-btn.active')?.getAttribute('data-target');
-        let currentFilter = 'all';
-        let currentSearch = '';
-        
-        const PAGE_SIZE = 24;
-        
-        function renderCurrentSection() {
-            if (!currentTabId) return;
-            
-            const section = document.getElementById(currentTabId);
-            const allCards = Array.from(section.querySelectorAll('.test-card'));
-            const loadMoreBtn = section.querySelector('.btn-load-more');
-            const loadMoreContainer = section.querySelector('.load-more-container');
-            
-            // 1. Filter cards
-            const visibleCards = allCards.filter(card => {
-                const title = card.getAttribute('data-title');
-                const matchesSearch = title.includes(currentSearch);
-                
-                let matchesFilter = true;
-                if (currentFilter === 'attempted') matchesFilter = card.classList.contains('is-attempted');
-                if (currentFilter === 'unattempted') matchesFilter = card.classList.contains('is-unattempted');
-                
-                if (matchesSearch && matchesFilter) {
-                    card.style.display = 'flex'; // Reset display to compute visibility
-                    return true;
-                } else {
-                    card.style.display = 'none';
-                    return false;
-                }
-            });
-            
-            // 2. Paginate visible cards
-            let currentlyShowing = parseInt(section.getAttribute('data-showing') || PAGE_SIZE);
-            
-            visibleCards.forEach((card, index) => {
-                if (index < currentlyShowing) {
-                    card.style.display = 'flex';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-            
-            // 3. Handle Load More button
-            if (currentlyShowing < visibleCards.length) {
-                loadMoreContainer.style.display = 'block';
-                loadMoreBtn.onclick = () => {
-                    section.setAttribute('data-showing', currentlyShowing + PAGE_SIZE);
-                    renderCurrentSection();
-                };
-            } else {
-                loadMoreContainer.style.display = 'none';
-            }
-        }
-        
-        // Initial render
-        sections.forEach(sec => sec.setAttribute('data-showing', PAGE_SIZE));
-        renderCurrentSection();
-        
-        // Tab logic
-        tabs.forEach(tab => {
-            tab.addEventListener('click', () => {
-                tabs.forEach(t => t.classList.remove('active'));
-                tab.classList.add('active');
-                
-                sections.forEach(s => s.classList.remove('active'));
-                currentTabId = tab.getAttribute('data-target');
-                document.getElementById(currentTabId).classList.add('active');
-                
-                // Reset pagination for the new tab
-                document.getElementById(currentTabId).setAttribute('data-showing', PAGE_SIZE);
-                searchInput.value = '';
-                currentSearch = '';
-                
-                renderCurrentSection();
-            });
-        });
-        
-        // Filter logic
-        filters.forEach(btn => {
-            btn.addEventListener('click', () => {
-                filters.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                currentFilter = btn.getAttribute('data-filter');
-                
-                // Reset pagination on filter change
-                document.getElementById(currentTabId).setAttribute('data-showing', PAGE_SIZE);
-                renderCurrentSection();
-            });
-        });
-        
-        // Search logic
-        searchInput.addEventListener('input', (e) => {
-            currentSearch = e.target.value.toLowerCase().trim();
-            // Reset pagination on search change
-            document.getElementById(currentTabId).setAttribute('data-showing', PAGE_SIZE);
-            renderCurrentSection();
-        });
-        
-        // Render Chart if data exists
         if (typeof Chart !== 'undefined' && document.getElementById('performanceChart')) {
             const ctx = document.getElementById('performanceChart').getContext('2d');
             new Chart(ctx, {
@@ -340,7 +237,20 @@
                         }
                     },
                     plugins: {
-                        legend: { display: false }
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let dates = {{ chart_dates|tojson|safe }};
+                                    let score = context.parsed.y;
+                                    let dateStr = dates[context.dataIndex] || '';
+                                    return [
+                                        'Score: ' + score + '%',
+                                        'Date: ' + dateStr
+                                    ];
+                                }
+                            }
+                        }
                     }
                 }
             });

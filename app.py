@@ -54,12 +54,46 @@ csrf = CSRFProtect(app)
 def inject_user():
     return dict(current_user=auth.get_current_user())
 
+@app.template_filter('clean_title')
+def clean_title_filter(s):
+    if not s:
+        return ''
+    import re
+    # Remove BIJZLI_ prefix/suffix
+    s = re.sub(r'(?i)BIJZLI_?(?:Classes_)?', '', s)
+    # Remove trailing hashes like _e4ed75
+    s = re.sub(r'_[a-f0-9]{6}$', '', s)
+    s = s.replace('_', ' ').strip()
+    return s
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 QUESTIONS_DIR = os.path.join(BASE_DIR, 'questions')
 SESSIONS_DIR = os.path.join(BASE_DIR, 'sessions')
+EXPANDED_DIR = os.path.join(BASE_DIR, 'phoenix_expanded_tests')
 os.makedirs(SESSIONS_DIR, exist_ok=True)
+os.makedirs(EXPANDED_DIR, exist_ok=True)
 
+def prewarm_folder_cache():
+    """Ensure data_loader's cache has both standard and expanded test IDs."""
+    if not data_loader._folder_id_cache:
+        # Trigger standard cache build
+        data_loader._find_folder_for_test_id(QUESTIONS_DIR, 'dummy')
+    
+    # Inject expanded tests
+    if os.path.isdir(EXPANDED_DIR):
+        for name in os.listdir(EXPANDED_DIR):
+            path = os.path.join(EXPANDED_DIR, name)
+            if os.path.isdir(path):
+                fid = data_loader._make_test_id(name)
+                data_loader._folder_id_cache[fid] = name
+
+def load_test_from_any_source(test_id):
+    """Safely loads from existing questions/ first, falls back to expanded."""
+    prewarm_folder_cache()
+    test = data_loader.load_test(QUESTIONS_DIR, test_id)
+    if not test:
+        test = data_loader.load_test(EXPANDED_DIR, test_id)
+    return test
 
 def save_local_data(test_id, key, data):
     filepath = os.path.join(SESSIONS_DIR, f"{test_id}_{key}.json")
@@ -272,6 +306,15 @@ def calculate_result(test, submitted_answers, time_taken_seconds=None):
 def health_check():
     return jsonify({"status": "ok"}), 200
 
+def get_client_ip(req):
+    remote = req.remote_addr
+    # Trust X-Forwarded-For only if originating from localhost/private network
+    if remote and (remote == '127.0.0.1' or remote == '::1' or remote.startswith('10.') or remote.startswith('192.168.') or remote.startswith('172.')):
+        forwarded = req.headers.get('X-Forwarded-For')
+        if forwarded:
+            return forwarded.split(',')[0].strip()
+    return remote
+
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':
@@ -301,7 +344,7 @@ def login():
                     
                 conn.execute(
                     'INSERT INTO active_sessions (session_id, user_id, started_at, last_activity, ip_address, user_agent) VALUES (?, ?, ?, ?, ?, ?)',
-                    (session_id, actual_username, int(time.time()), int(time.time()), request.remote_addr, request.user_agent.string)
+                    (session_id, actual_username, int(time.time()), int(time.time()), get_client_ip(request), request.user_agent.string)
                 )
                 
                 conn.execute(
@@ -416,8 +459,12 @@ def home():
 
     for t in tests:
         test_id = t['test_id']
-        t['allowed'] = auth.can_access_test(user, test_id)
+        t['allowed'] = auth.can_access_test(user, test_id, t.get('provider'), t.get('year'))
         
+        # Presentation correction for Phoenix tests
+        if t.get('provider') == 'PHOENIX' and t.get('branch') == 'CSIT':
+            t['branch'] = 'PHOENIX'
+            
         # Use pre-fetched results from memory instead of hitting the DB
         rows = attempts_by_test.get(test_id, [])
         
@@ -461,12 +508,70 @@ def home():
     total_minutes_spent = sum(h.get('time_taken_seconds', 0) for h in global_history) // 60
     
     global_history.sort(key=lambda x: x.get('timestamp', 0))
+    import datetime
     chart_labels = [h.get('title', 'Test') for h in global_history]
     chart_data = [round((h.get('score', 0) / h.get('max_score', 1)) * 100, 1) for h in global_history]
+    chart_dates = [datetime.datetime.fromtimestamp(h.get('timestamp', 0)).strftime('%d %b %Y, %I:%M %p') for h in global_history]
 
     user = auth.get_current_user()
-    return render_template('index.html', categories=ordered_cats, total_tests=len(tests), total_attempted=total_tests_attempted, overall_accuracy=overall_accuracy, total_minutes_spent=total_minutes_spent, chart_labels=chart_labels, chart_data=chart_data, user=user)
+    return render_template('index.html', categories=ordered_cats, total_tests=len(tests), total_attempted=total_tests_attempted, overall_accuracy=overall_accuracy, total_minutes_spent=total_minutes_spent, chart_labels=chart_labels, chart_data=chart_data, chart_dates=chart_dates, user=user)
 
+@app.route('/more-tests')
+@auth.login_required
+def more_tests():
+    """Gateway to the 550 Expanded Tests Library."""
+    user = auth.get_current_user()
+    tests = data_loader.discover_tests(QUESTIONS_DIR) + data_loader.discover_tests(EXPANDED_DIR)
+    
+    # Optional: ensure unique tests if test_id overlaps
+    unique_tests = []
+    seen = set()
+    for t in tests:
+        if t['test_id'] not in seen:
+            seen.add(t['test_id'])
+            unique_tests.append(t)
+    tests = unique_tests
+
+    user_history = load_local_data(user['id'], 'history', [])
+    attempted_test_ids = {h['test_id'] for h in user_history}
+
+    for t in tests:
+        test_id = t['test_id']
+        t['allowed'] = auth.can_access_test(user, test_id, t.get('provider'), t.get('year'))
+        t['attempted'] = test_id in attempted_test_ids
+        
+        # Presentation correction for Phoenix tests
+        if t.get('provider') == 'PHOENIX' and t.get('branch') == 'CSIT':
+            t['branch'] = 'PHOENIX'
+        
+    import re
+    def natural_sort_key(t):
+        return [int(text) if text.isdigit() else text.lower() for text in re.split(r'(\d+)', t['title'])]
+    
+    tests.sort(key=natural_sort_key)
+        
+    import json
+    tests_json = json.dumps(tests)
+
+    # We use a customized more_tests template that matches the branding
+    return render_template('more_tests.html', tests_json=tests_json, total_tests=len(tests), user=user)
+
+@app.route('/questions/<path:filepath>')
+@auth.login_required
+def serve_question_file(filepath):
+    """Serve files from either standard questions/ or phoenix_expanded_tests/ directory (assets only)."""
+    if '/assets/' not in filepath and '\\assets\\' not in filepath:
+        abort(403, description="Access denied. Only asset files can be served directly.")
+        
+    target_path = os.path.join(QUESTIONS_DIR, filepath)
+    if os.path.exists(target_path):
+        return send_from_directory(QUESTIONS_DIR, filepath)
+        
+    expanded_path = os.path.join(EXPANDED_DIR, filepath)
+    if os.path.exists(expanded_path):
+        return send_from_directory(EXPANDED_DIR, filepath)
+        
+    abort(404)
 
 @app.route('/saved')
 @auth.login_required
@@ -487,7 +592,7 @@ def saved_questions():
     bookmarks_dict = {}
     for test_id, q_indices in by_test.items():
         if auth.can_access_test(user, test_id):
-            test = data_loader.load_test(QUESTIONS_DIR, test_id)
+            test = load_test_from_any_source(test_id)
             if test:
                 for q_idx in q_indices:
                     if q_idx < len(test.get('questions', [])):
@@ -535,9 +640,9 @@ def instructions(test_id):
     """Instructions page before starting the test."""
     user = auth.get_current_user()
     if not auth.can_access_test(user, test_id):
-        abort(403, description="You do not have access to this test.")
+        return render_template('locked.html', test_id=test_id)
         
-    test = data_loader.load_test(QUESTIONS_DIR, test_id)
+    test = load_test_from_any_source(test_id)
     if test is None:
         abort(404)
 
@@ -560,9 +665,9 @@ def start_test(test_id):
     """Start a test — create attempt in DB."""
     user = auth.get_current_user()
     if not auth.can_access_test(user, test_id):
-        abort(403, description="You do not have access to this test.")
+        return render_template('locked.html', test_id=test_id)
         
-    test = data_loader.load_test(QUESTIONS_DIR, test_id)
+    test = load_test_from_any_source(test_id)
     if test is None:
         abort(404)
         
@@ -603,9 +708,9 @@ def take_test(test_id):
     """The actual exam interface."""
     user = auth.get_current_user()
     if not auth.can_access_test(user, test_id):
-        abort(403, description="You do not have access to this test.")
+        return render_template('locked.html', test_id=test_id)
         
-    test = data_loader.load_test(QUESTIONS_DIR, test_id)
+    test = load_test_from_any_source(test_id)
     if test is None:
         abort(404)
 
@@ -663,9 +768,9 @@ def submit_test(test_id):
     """Submit test answers for scoring."""
     user = auth.get_current_user()
     if not auth.can_access_test(user, test_id):
-        abort(403, description="You do not have access to this test.")
+        return render_template('locked.html', test_id=test_id)
         
-    test = data_loader.load_test(QUESTIONS_DIR, test_id)
+    test = load_test_from_any_source(test_id)
     if test is None:
         abort(404)
 
@@ -714,6 +819,9 @@ def submit_test(test_id):
 def result(test_id):
     """Result / report card page."""
     user = auth.get_current_user()
+    if not auth.can_access_test(user, test_id):
+        return render_template('locked.html', test_id=test_id)
+        
     attempt_id = request.args.get('attempt_id')
     
     conn = db.get_db()
@@ -737,6 +845,9 @@ def reattempt_test(test_id):
     Start a fresh attempt. Old unsubmitted attempts are marked abandoned.
     """
     user = auth.get_current_user()
+    if not auth.can_access_test(user, test_id):
+        return render_template('locked.html', test_id=test_id)
+        
     conn = db.get_db()
     # Abandon any currently active attempt
     conn.execute('UPDATE attempts SET status = ? WHERE user_id = ? AND test_id = ? AND status = ?', ('abandoned', user['id'], test_id, 'active'))
@@ -754,6 +865,9 @@ def reattempt_test(test_id):
 def review(test_id):
     """Question-by-question review with solutions."""
     user = auth.get_current_user()
+    if not auth.can_access_test(user, test_id):
+        return render_template('locked.html', test_id=test_id)
+        
     attempt_id = request.args.get('attempt_id')
     
     conn = db.get_db()
@@ -773,7 +887,7 @@ def review(test_id):
     result_data = json.loads(attempt['result_json'])
 
     # Re-fetch fresh solution_html from data_loader to override stale stored values
-    test = data_loader.load_test(QUESTIONS_DIR, test_id)
+    test = load_test_from_any_source(test_id)
     if test:
         test_questions = test.get('questions', [])
         for rq in result_data.get('questions', []):
@@ -783,7 +897,7 @@ def review(test_id):
                 if fresh_solution:
                     rq['solution_html'] = fresh_solution
 
-    return render_template('review.html', result=result_data, test_id=test_id, bookmarked_indices=bookmarked_indices)
+    return render_template('review.html', result=result_data, test_id=test_id, bookmarked_indices=bookmarked_indices, has_pdf=test.get('has_pdf', False) if test else False)
 
 
 @app.route('/test/<test_id>/save-answers', methods=['POST'])
@@ -792,6 +906,9 @@ def save_answers(test_id):
     """Periodically save answers from the client (for crash recovery)."""
     try:
         user = auth.get_current_user()
+        if not auth.can_access_test(user, test_id):
+            return jsonify({'status': 'error', 'message': 'Access denied'}), 403
+            
         attempt_id = session.get(f'active_attempt_{test_id}')
         if not attempt_id:
             return jsonify({'status': 'error', 'message': 'No active attempt'}), 400
@@ -813,6 +930,9 @@ def toggle_bookmark(test_id, q_index):
     """Toggle a bookmark for a specific question."""
     try:
         user = auth.get_current_user()
+        if not auth.can_access_test(user, test_id) and test_id != 'saved':
+            return jsonify({'status': 'error', 'message': 'Access denied'}), 403
+            
         data = request.get_json() or {}
         is_bookmarked = data.get('bookmarked', False)
         
@@ -851,15 +971,6 @@ def time_remaining(test_id):
     return jsonify({'remaining': remaining})
 
 
-@app.route('/questions/<path:filepath>')
-@auth.login_required
-def serve_question_file(filepath):
-    """Serve files from the questions/ directory (assets only)."""
-    # Security: Only allow serving files from assets/ directories
-    if '/assets/' not in filepath and '\\assets\\' not in filepath:
-        abort(403, description="Access denied. Only asset files can be served directly.")
-        
-    return send_from_directory(QUESTIONS_DIR, filepath)
 
 
 @app.route('/snapshot/<test_id>')
@@ -871,16 +982,30 @@ def serve_snapshot(test_id):
         abort(403, description="You do not have access to this test.")
         
     folder_name = data_loader._find_folder_for_test_id(QUESTIONS_DIR, test_id)
-    if not folder_name:
+    folder_name_exp = data_loader._find_folder_for_test_id(EXPANDED_DIR, test_id)
+    
+    if not folder_name and not folder_name_exp:
         abort(404)
         
-    pdf_filename = f"{folder_name}.pdf"
     snapshot_dir = os.path.join(BASE_DIR, 'questions_snapshot')
     
-    if not os.path.exists(os.path.join(snapshot_dir, pdf_filename)):
-        abort(404, description="Original snapshot not available for this test.")
+    # Check standard snapshot directory
+    if folder_name and os.path.exists(os.path.join(snapshot_dir, f"{folder_name}.pdf")):
+        return send_from_directory(snapshot_dir, f"{folder_name}.pdf")
+    if folder_name_exp and os.path.exists(os.path.join(snapshot_dir, f"{folder_name_exp}.pdf")):
+        return send_from_directory(snapshot_dir, f"{folder_name_exp}.pdf")
+    if os.path.exists(os.path.join(snapshot_dir, f"{test_id}.pdf")):
+        return send_from_directory(snapshot_dir, f"{test_id}.pdf")
         
-    return send_from_directory(snapshot_dir, pdf_filename)
+    # Check within expanded test folder directly
+    if folder_name_exp:
+        exp_dir = os.path.join(EXPANDED_DIR, folder_name_exp)
+        if os.path.exists(os.path.join(exp_dir, f"{folder_name_exp}.pdf")):
+            return send_from_directory(exp_dir, f"{folder_name_exp}.pdf")
+        if os.path.exists(os.path.join(exp_dir, f"{test_id}.pdf")):
+            return send_from_directory(exp_dir, f"{test_id}.pdf")
+
+    abort(404, description="Original snapshot not available for this test.")
 
 
 
@@ -904,20 +1029,110 @@ def master_controls_dashboard():
     # Active sessions
     rows = conn.execute('SELECT * FROM active_sessions ORDER BY started_at DESC').fetchall()
     active_sessions = []
+    import datetime
     for r in rows:
-        active_sessions.append(dict(r))
+        d = dict(r)
+        d['formatted_time'] = datetime.datetime.fromtimestamp(d['started_at']).strftime('%d %b %Y, %I:%M %p')
+        active_sessions.append(d)
         
     audit_logs = conn.execute("SELECT * FROM audit_log ORDER BY timestamp DESC LIMIT 50").fetchall()
     conn.close()
     
     users = auth.load_users()
-    all_tests = data_loader.discover_tests(QUESTIONS_DIR)
+    all_tests = data_loader.discover_tests(QUESTIONS_DIR) + data_loader.discover_tests(EXPANDED_DIR)
     
     # attach 'enabled' status to tests
     for t in all_tests:
         t['enabled'] = auth.is_test_enabled(t['test_id'])
+        
+    # Gather unique provider/year combinations
+    provider_years = set()
+    for t in all_tests:
+        p = t.get('provider')
+        y = t.get('year')
+        if p and y:
+            provider_years.add((p, y))
+    provider_years = sorted(list(provider_years))
     
-    return render_template('admin.html', active_sessions=active_sessions, users=users, audit_logs=audit_logs, all_tests=all_tests)
+    # Load all provider access rules
+    conn = db.get_db()
+    access_rows = conn.execute('SELECT user_id, provider, year FROM provider_access').fetchall()
+    
+    user_access = {}
+    for r in access_rows:
+        uid = r['user_id']
+        if uid not in user_access:
+            user_access[uid] = []
+        user_access[uid].append({'provider': r['provider'], 'year': r['year']})
+        
+    conn.close()
+    
+    return render_template('admin.html', active_sessions=active_sessions, users=users, audit_logs=audit_logs, all_tests=all_tests, provider_years=provider_years, user_access=user_access)
+
+@app.route('/master-controls/clear_logs', methods=['POST'])
+@auth.admin_required
+def admin_clear_logs():
+    conn = db.get_db()
+    try:
+        conn.execute('DELETE FROM audit_log')
+        conn.execute("INSERT INTO audit_log (timestamp, admin_id, action, target_user, details) VALUES (?, ?, ?, ?, ?)",
+                     (int(time.time()), auth.get_current_user()['id'], 'Clear Logs', 'SYSTEM', "Cleared all audit logs"))
+        conn.commit()
+    except Exception:
+        conn.rollback()
+    finally:
+        conn.close()
+    return redirect(url_for('master_controls_dashboard'))
+
+@app.route('/master-controls/provider-access/grant', methods=['POST'])
+@auth.admin_required
+def admin_grant_provider_access():
+    user_id = request.form.get('user_id')
+    provider_years = request.form.getlist('provider_year')
+    if user_id and provider_years:
+        conn = db.get_db()
+        try:
+            for py in provider_years:
+                if '|' not in py: continue
+                provider, year = py.split('|')
+                
+                # Check existence to avoid unique constraint errors breaking the transaction
+                row = conn.execute('SELECT 1 FROM provider_access WHERE user_id = ? AND provider = ? AND year = ?', (user_id, provider, year)).fetchone()
+                if not row:
+                    conn.execute('INSERT INTO provider_access (user_id, provider, year, granted_at) VALUES (?, ?, ?, ?)',
+                                 (user_id, provider, year, int(time.time())))
+                    conn.execute("INSERT INTO audit_log (timestamp, admin_id, action, target_user, details) VALUES (?, ?, ?, ?, ?)",
+                                 (int(time.time()), auth.get_current_user()['id'], 'Grant Provider Access', user_id, f"Granted access to {provider} {year}"))
+            conn.commit()
+        except Exception as e:
+            conn.rollback()
+            raise e
+        finally:
+            conn.close()
+    return redirect(url_for('master_controls_dashboard'))
+
+@app.route('/master-controls/provider-access/revoke', methods=['POST'])
+@auth.admin_required
+def admin_revoke_provider_access():
+    user_id = request.form.get('user_id')
+    provider_years = request.form.getlist('provider_year')
+    if user_id and provider_years:
+        conn = db.get_db()
+        try:
+            for py in provider_years:
+                if '|' not in py: continue
+                provider, year = py.split('|')
+                conn.execute('DELETE FROM provider_access WHERE user_id = ? AND provider = ? AND year = ?',
+                             (user_id, provider, year))
+                conn.execute("INSERT INTO audit_log (timestamp, admin_id, action, target_user, details) VALUES (?, ?, ?, ?, ?)",
+                             (int(time.time()), auth.get_current_user()['id'], 'Revoke Provider Access', user_id, f"Revoked access to {provider} {year}"))
+            conn.commit()
+        except Exception as e:
+            conn.rollback()
+            raise e
+        finally:
+            conn.close()
+    return redirect(url_for('master_controls_dashboard'))
 
 
 @app.route('/master-controls/test/<test_id>/toggle', methods=['POST'])

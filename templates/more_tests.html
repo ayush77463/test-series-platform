@@ -1,0 +1,462 @@
+{% extends "base.html" %}
+{% block title %}Phoenix — Test Library{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='phoenix_home.css') }}?v=1">
+<style>
+    /* Compact Header */
+    .lib-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+    .lib-header h1 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: white;
+        margin: 0;
+    }
+    .lib-badge {
+        background: rgba(14, 165, 233, 0.15);
+        color: var(--accent-cyan);
+        padding: 0.4rem 0.9rem;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        border: 1px solid rgba(14, 165, 233, 0.25);
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+        background: rgba(30, 41, 59, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 12px;
+        padding: 0.9rem 1.2rem;
+        display: flex;
+        gap: 1rem;
+        align-items: flex-end;
+        margin-bottom: 1.5rem;
+        backdrop-filter: blur(10px);
+        flex-wrap: wrap;
+    }
+    .filter-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+        flex: 1;
+        min-width: 120px;
+    }
+    .filter-group label {
+        font-size: 0.7rem;
+        color: #64748B;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        font-weight: 600;
+    }
+    .filter-select {
+        background: rgba(15, 23, 42, 0.8);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: white;
+        padding: 0.55rem 2rem 0.55rem 0.8rem;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        cursor: pointer;
+        width: 100%;
+        appearance: none;
+        background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%2394A3B8%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+        background-repeat: no-repeat;
+        background-position: right 0.7rem top 50%;
+        background-size: 0.6rem auto;
+        transition: all 0.2s;
+    }
+    .filter-select:focus {
+        outline: none;
+        border-color: var(--accent-cyan);
+    }
+
+    /* Mobile Controls */
+    .mobile-controls {
+        display: none;
+        gap: 0.5rem;
+        margin-bottom: 1.5rem;
+    }
+    .mobile-filter-btn {
+        background: rgba(30, 41, 59, 0.9);
+        border: 1px solid rgba(255,255,255,0.1);
+        color: white;
+        padding: 0.7rem 1rem;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        cursor: pointer;
+        font-weight: 500;
+        flex: 0 0 auto;
+        justify-content: center;
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+        position: fixed;
+        bottom: -100%;
+        left: 0; right: 0;
+        background: #0f172a;
+        border-top: 1px solid rgba(255,255,255,0.1);
+        padding: 1.5rem;
+        border-radius: 24px 24px 0 0;
+        z-index: 1000;
+        transition: bottom 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        display: flex;
+        flex-direction: column;
+        gap: 1.2rem;
+        box-shadow: 0 -10px 40px rgba(0,0,0,0.5);
+    }
+    .mobile-drawer.open { bottom: 0; }
+    .drawer-overlay {
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(0,0,0,0.6);
+        z-index: 999;
+        display: none;
+        opacity: 0;
+        transition: opacity 0.3s;
+    }
+    .drawer-overlay.open { display: block; opacity: 1; }
+    .drawer-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        padding-bottom: 0.8rem;
+    }
+    .drawer-close {
+        background: none;
+        border: none;
+        color: #94A3B8;
+        font-size: 1.5rem;
+        cursor: pointer;
+    }
+
+    /* Test Grid */
+    .test-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 1.5rem;
+        margin-top: 0.5rem;
+    }
+    .card-meta-line {
+        color: #64748B;
+        font-size: 0.8rem;
+        margin-top: 0.3rem;
+    }
+
+    @media (max-width: 768px) {
+        .filter-bar { display: none !important; }
+        .mobile-controls { display: flex !important; }
+    }
+</style>
+{% endblock %}
+
+{% block body_class %}page-home{% endblock %}
+
+{% block body %}
+<div class="phoenix-home">
+    <header class="site-header">
+        <a href="/" class="brand" style="line-height: 1;">
+            <span><strong style="font-size: 1.4rem;">PHOENIX</strong><br><span style="font-size: 0.7rem; letter-spacing: 1px; color: var(--accent-cyan);">TEST LIBRARY</span></span>
+        </a>
+        <div class="header-actions">
+            <a href="/" class="btn-outline">← Dashboard</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Compact Header -->
+        <div class="lib-header">
+            <h1>Test Library</h1>
+            <span class="lib-badge" id="testCountBadge">{{ total_tests }} Tests</span>
+        </div>
+
+        <!-- Mobile Controls -->
+        <div class="mobile-controls">
+            <div class="search-box" style="flex: 1;">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="mobileSearchInput" placeholder="Search tests..." autocomplete="off">
+            </div>
+            <button class="mobile-filter-btn" onclick="toggleDrawer()">
+                <span>☰</span> Filters
+            </button>
+        </div>
+
+        <!-- Desktop Filter Bar -->
+        <div class="filter-bar">
+            <div class="filter-group" style="flex: 1.5;">
+                <label>Search</label>
+                <div class="search-box" style="margin: 0;">
+                    <span class="search-icon" style="font-size: 0.85rem;">🔍</span>
+                    <input type="text" id="desktopSearchInput" placeholder="Search tests..." autocomplete="off" style="background: rgba(15, 23, 42, 0.8); font-size: 0.9rem; padding: 0.55rem 0.8rem 0.55rem 2rem;">
+                </div>
+            </div>
+            <div class="filter-group">
+                <label>Branch</label>
+                <select id="branchSelect" class="filter-select"></select>
+            </div>
+            <div class="filter-group">
+                <label>Provider</label>
+                <select id="providerSelect" class="filter-select"></select>
+            </div>
+            <div class="filter-group">
+                <label>Year</label>
+                <select id="yearSelect" class="filter-select"></select>
+            </div>
+            <div class="filter-group">
+                <label>Category</label>
+                <select id="typeSelect" class="filter-select"></select>
+            </div>
+            <div class="filter-group">
+                <label>Status</label>
+                <select id="statusSelect" class="filter-select"></select>
+            </div>
+        </div>
+
+        <main>
+            <div id="test-results-container" class="test-grid"></div>
+            <div id="empty-state" style="display: none; text-align: center; padding: 3rem; color: #64748B;">
+                No tests match your current selection.
+            </div>
+            <div style="text-align: center; margin-top: 2rem;">
+                <button id="loadMoreBtn" class="btn-primary" style="display: none; margin: 0 auto; padding: 0.8rem 2rem;">Load More</button>
+            </div>
+        </main>
+    </div>
+</div>
+
+<!-- Mobile Drawer -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="toggleDrawer()"></div>
+<div class="mobile-drawer" id="mobileDrawer">
+    <div class="drawer-header">
+        <h3 style="margin: 0; color: white;">Filter Tests</h3>
+        <button class="drawer-close" onclick="toggleDrawer()">✕</button>
+    </div>
+    <div class="filter-group">
+        <label>Branch</label>
+        <select id="mobBranchSelect" class="filter-select"></select>
+    </div>
+    <div class="filter-group">
+        <label>Provider</label>
+        <select id="mobProviderSelect" class="filter-select"></select>
+    </div>
+    <div class="filter-group">
+        <label>Year</label>
+        <select id="mobYearSelect" class="filter-select"></select>
+    </div>
+    <div class="filter-group">
+        <label>Category</label>
+        <select id="mobTypeSelect" class="filter-select"></select>
+    </div>
+    <div class="filter-group">
+        <label>Status</label>
+        <select id="mobStatusSelect" class="filter-select"></select>
+    </div>
+    <button class="btn-primary" onclick="toggleDrawer()" style="margin-top: 0.5rem; width: 100%; justify-content: center;">Apply Filters</button>
+</div>
+
+<script>
+    const testsData = {{ tests_json | safe }};
+
+    const urlParams = new URLSearchParams(window.location.search);
+    
+    // Default to PHOENIX Subjectwise unless URL overrides
+    let currentBranch = urlParams.has('branch') ? urlParams.get('branch') : 'PHOENIX';
+    let currentProvider = urlParams.has('provider') ? urlParams.get('provider') : 'PHOENIX';
+    let currentYear = urlParams.has('year') ? urlParams.get('year') : '';
+    let currentTestType = urlParams.has('type') ? urlParams.get('type') : 'Subjectwise';
+    let currentStatus = urlParams.has('status') ? urlParams.get('status') : '';
+    let searchQuery = urlParams.has('search') ? urlParams.get('search') : '';
+    
+    let currentPage = 1;
+    const PAGE_SIZE = 24;
+    let filteredData = [];
+
+    const desktopSearch = document.getElementById('desktopSearchInput');
+    const mobileSearch = document.getElementById('mobileSearchInput');
+    const resultsContainer = document.getElementById('test-results-container');
+    const emptyState = document.getElementById('empty-state');
+    const drawer = document.getElementById('mobileDrawer');
+    const overlay = document.getElementById('drawerOverlay');
+    const countBadge = document.getElementById('testCountBadge');
+
+    const selects = {
+        branch: [document.getElementById('branchSelect'), document.getElementById('mobBranchSelect')],
+        provider: [document.getElementById('providerSelect'), document.getElementById('mobProviderSelect')],
+        year: [document.getElementById('yearSelect'), document.getElementById('mobYearSelect')],
+        type: [document.getElementById('typeSelect'), document.getElementById('mobTypeSelect')],
+        status: [document.getElementById('statusSelect'), document.getElementById('mobStatusSelect')]
+    };
+
+    function toggleDrawer() {
+        drawer.classList.toggle('open');
+        overlay.classList.toggle('open');
+    }
+
+    function getUniqueValues(tests, field) {
+        return [...new Set(tests.map(t => t[field]).filter(Boolean))].sort();
+    }
+
+    function populateSelects(selectElements, options, selectedValue, includeAll) {
+        let html = '';
+        if (includeAll) html = '<option value="">All</option>';
+        html += options.map(opt =>
+            `<option value="${opt}" ${opt === selectedValue ? 'selected' : ''}>${opt}</option>`
+        ).join('');
+        selectElements.forEach(el => { el.innerHTML = html; });
+    }
+
+    function renderUI(resetPage = true) {
+        if (resetPage) currentPage = 1;
+        let filtered = [...testsData];
+
+        // 1. Branch
+        const branches = getUniqueValues(testsData, 'branch');
+        if (!currentBranch || !branches.includes(currentBranch)) currentBranch = branches[0] || '';
+        populateSelects(selects.branch, branches, currentBranch, false);
+        filtered = filtered.filter(t => t.branch === currentBranch);
+
+        // 2. Provider (dependent on branch)
+        const providers = getUniqueValues(filtered, 'provider');
+        if (currentProvider && !providers.includes(currentProvider)) currentProvider = '';
+        populateSelects(selects.provider, providers, currentProvider, true);
+        if (currentProvider) filtered = filtered.filter(t => t.provider === currentProvider);
+
+        // 3. Year (dependent on branch + provider)
+        const years = getUniqueValues(filtered, 'year').sort().reverse();
+        if (currentYear && !years.includes(currentYear)) currentYear = '';
+        populateSelects(selects.year, years, currentYear, true);
+        if (currentYear) filtered = filtered.filter(t => t.year === currentYear);
+
+        // 4. Category (dependent on branch + provider + year)
+        const types = getUniqueValues(filtered, 'test_type');
+        if (currentTestType && !types.includes(currentTestType)) currentTestType = '';
+        populateSelects(selects.type, types, currentTestType, true);
+        if (currentTestType) filtered = filtered.filter(t => t.test_type === currentTestType);
+
+        // 5. Status (Attempted / Not Attempted)
+        const statuses = ['Attempted', 'Not Attempted'];
+        populateSelects(selects.status, statuses, currentStatus, true);
+        if (currentStatus === 'Attempted') {
+            filtered = filtered.filter(t => t.attempted);
+        } else if (currentStatus === 'Not Attempted') {
+            filtered = filtered.filter(t => !t.attempted);
+        }
+
+        // 6. Search (cooperates with filters)
+        if (searchQuery) {
+            filtered = filtered.filter(t =>
+                t.title.toLowerCase().includes(searchQuery) ||
+                t.provider.toLowerCase().includes(searchQuery) ||
+                t.test_type.toLowerCase().includes(searchQuery) ||
+                t.branch.toLowerCase().includes(searchQuery) ||
+                (t.year || '').includes(searchQuery)
+            );
+        }
+
+        filteredData = filtered;
+        countBadge.textContent = filtered.length + ' Tests';
+        renderCards(resetPage);
+    }
+
+    function cleanTitle(s) {
+        if (!s) return '';
+        // Remove BIJZLI prefix/suffix (case insensitive)
+        s = s.replace(/bijzli_?(classes_)?/gi, '');
+        // Remove trailing hashes like _e4ed75
+        s = s.replace(/_[a-f0-9]{6}$/i, '');
+        return s.replace(/_/g, ' ').trim();
+    }
+
+    function renderCards(resetPage) {
+        if (filteredData.length === 0) {
+            resultsContainer.innerHTML = '';
+            emptyState.style.display = 'block';
+            document.getElementById('loadMoreBtn').style.display = 'none';
+            return;
+        }
+        emptyState.style.display = 'none';
+
+        const startIndex = 0;
+        const endIndex = currentPage * PAGE_SIZE;
+        const paginated = filteredData.slice(startIndex, endIndex);
+
+        let html = '';
+        paginated.forEach(t => {
+            const cleanT = cleanTitle(t.title);
+            const cleanCat = cleanTitle(t.test_type || 'TEST');
+            
+            // Check if user has permission
+            const isAllowed = t.allowed;
+            const btnHtml = isAllowed 
+                ? `<a href="/test/${t.test_id}/instructions" class="btn-primary" style="background: rgba(14, 165, 233, 0.1); border: 1px solid var(--accent-cyan); color: white;">Start Test →</a>`
+                : `<a href="/test/${t.test_id}/instructions" class="btn-primary" style="background: rgba(255,255,255,0.05); color: #94a3b8; text-decoration: none;">🔒 Locked</a>`;
+
+            html += `
+            <article class="test-card ${t.attempted ? 'is-attempted' : 'is-unattempted'}">
+                <div class="card-header">
+                    <span class="card-badge-category">${cleanCat}</span>
+                </div>
+                <h3 class="card-title" style="font-size: 1.05rem; line-height: 1.4;">${cleanT}</h3>
+                <div class="card-meta-line">${t.provider} · ${t.year} · ${t.branch}</div>
+                <div class="card-details" style="margin-top: 0.8rem;">
+                    <div class="detail-item">📄 ${t.total_questions} Questions</div>
+                    <div class="detail-item">⏱ ${t.duration_minutes} Min</div>
+                </div>
+                <div class="card-actions">
+                    ${btnHtml}
+                </div>
+            </article>`;
+        });
+        resultsContainer.innerHTML = html;
+
+        if (endIndex < filteredData.length) {
+            document.getElementById('loadMoreBtn').style.display = 'block';
+        } else {
+            document.getElementById('loadMoreBtn').style.display = 'none';
+        }
+    }
+
+    document.getElementById('loadMoreBtn').addEventListener('click', () => {
+        currentPage++;
+        renderCards(false);
+    });
+
+    // Search handlers
+    function handleSearch(e) {
+        searchQuery = e.target.value.toLowerCase().trim();
+        if (e.target === desktopSearch && mobileSearch) mobileSearch.value = e.target.value;
+        if (e.target === mobileSearch && desktopSearch) desktopSearch.value = e.target.value;
+        renderUI();
+    }
+    desktopSearch.addEventListener('input', handleSearch);
+    mobileSearch.addEventListener('input', handleSearch);
+
+    // Select handlers with dependency cascade
+    function bindSelects(selectElements, setterFunc) {
+        selectElements.forEach(el => {
+            el.addEventListener('change', (e) => {
+                setterFunc(e.target.value);
+                selectElements.forEach(other => { if (other !== el) other.value = e.target.value; });
+                renderUI();
+            });
+        });
+    }
+    bindSelects(selects.branch, val => { currentBranch = val; currentProvider = ''; currentYear = ''; currentTestType = ''; });
+    bindSelects(selects.provider, val => { currentProvider = val; currentYear = ''; currentTestType = ''; });
+    bindSelects(selects.year, val => { currentYear = val; currentTestType = ''; });
+    bindSelects(selects.type, val => { currentTestType = val; });
+    bindSelects(selects.status, val => { currentStatus = val; });
+
+    document.addEventListener('DOMContentLoaded', () => renderUI(true));
+</script>
+{% endblock %}

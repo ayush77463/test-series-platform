@@ -1,11 +1,11 @@
 {% extends "base.html" %}
-{% block title %}{{ result.title }} — Result{% endblock %}
+{% block title %}{{ result.title | clean_title }} — Result{% endblock %}
 
 {% block body %}
     <header class="site-header">
         <div class="header-content">
             <h1 class="site-title">Test Completed</h1>
-            <p class="site-subtitle">{{ result.title }}</p>
+            <p class="site-subtitle">{{ result.title | clean_title }}</p>
         </div>
     </header>
 

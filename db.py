@@ -186,6 +186,17 @@ def init_db():
         )
     ''')
     
+    # Provider Access
+    conn.execute(f'''
+        CREATE TABLE IF NOT EXISTS provider_access (
+            user_id TEXT NOT NULL,
+            provider TEXT NOT NULL,
+            year TEXT NOT NULL,
+            granted_at {"BIGINT" if is_postgres else "INTEGER"} NOT NULL,
+            PRIMARY KEY (user_id, provider, year)
+        )
+    ''')
+    
     conn.commit()
     conn.close()
 

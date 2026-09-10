@@ -5,69 +5,7 @@
 {% block head %}
 <style>
     /* Prevent horizontal scroll on exam page, allow natural vertical scroll */
-    body.exam-page { overflow-x: hidden; min-height: 100vh; background-color: #f8fafc !important; color: #0f172a !important; }
-    
-    /* Phase 7 Force Light Mode */
-    body.exam-page .exam-wrapper,
-    body.exam-page .exam-body,
-    body.exam-page .exam-question-area,
-    body.exam-page .question-nav {
-        background: #ffffff !important;
-    }
-    body.exam-page .exam-header {
-        background: #ffffff !important;
-        border-bottom: 1px solid #e2e8f0 !important;
-    }
-    
-    /* Input and text colors */
-    body.exam-page .question-content * {
-        color: #1e293b !important;
-    }
-    body.exam-page .option-item {
-        background: #f1f5f9 !important;
-        border: 1px solid #cbd5e1 !important;
-        color: #1e293b !important;
-        border-radius: 8px !important;
-    }
-    body.exam-page .option-item:hover {
-        background: #e2e8f0 !important;
-    }
-    body.exam-page .option-item.option-selected {
-        background: #eff6ff !important;
-        border-color: #3b82f6 !important;
-        color: #1e3a8a !important;
-    }
-    body.exam-page .option-content,
-    body.exam-page .option-content * {
-        color: #1e293b !important;
-    }
-    
-    /* Palette Buttons correctly matching JS states */
-    body.exam-page .palette-btn.state-not-visited {
-        background: #f1f5f9 !important;
-        color: #64748b !important;
-        border-color: #e2e8f0 !important;
-    }
-    body.exam-page .palette-btn.state-not-answered {
-        background: #f1f5f9 !important; /* In practice mode, we just show gray */
-        color: #64748b !important;
-        border-color: #e2e8f0 !important;
-    }
-    body.exam-page .palette-btn.state-answered {
-        background: #dcfce7 !important;
-        color: #15803d !important;
-        border-color: #86efac !important;
-    }
-    body.exam-page .palette-btn.state-marked {
-        background: #f1f5f9 !important;
-        color: #64748b !important;
-        border-color: #e2e8f0 !important;
-    }
-    body.exam-page .palette-btn.state-answered_marked {
-        background: #dcfce7 !important;
-        color: #15803d !important;
-        border-color: #86efac !important;
-    }
+    body.exam-page { overflow-x: hidden; min-height: 100vh; }
 
     .empty-state {
         display: flex;
@@ -79,6 +17,32 @@
         color: #64748b;
     }
 </style>
+<script>
+    function getThemePreference() {
+        const stored = localStorage.getItem('phoenix_theme');
+        return stored ? stored : 'light';
+    }
+    function applyTheme() {
+        const btn = document.getElementById('themeToggleBtn');
+        if (getThemePreference() === 'dark') {
+            document.body.classList.add('dark-theme');
+            if(btn) btn.innerHTML = '☀';
+        } else {
+            document.body.classList.remove('dark-theme');
+            if(btn) btn.innerHTML = '🌙';
+        }
+    }
+    function toggleTheme() {
+        const current = getThemePreference();
+        const next = current === 'light' ? 'dark' : 'light';
+        localStorage.setItem('phoenix_theme', next);
+        applyTheme();
+    }
+    // Apply instantly on load to avoid flashing
+    document.addEventListener('DOMContentLoaded', applyTheme);
+    // Also apply right now since body might be parsed
+    if(document.body) applyTheme();
+</script>
 {% endblock %}
 
 {% block body %}
@@ -95,6 +59,9 @@
             <div class="exam-question-label" id="questionLabel"></div>
         </div>
         <div class="exam-header-right" style="display: flex; gap: 10px; align-items: center;">
+            <button id="themeToggleBtn" onclick="toggleTheme()" class="btn-action" style="background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-color); border-radius: 6px; cursor: pointer; padding: 6px 10px; font-size: 1.1rem; display: flex; align-items: center; justify-content: center;" title="Toggle Light/Dark Theme">
+                ☀
+            </button>
             <button class="header-palette-toggle" id="mobilePaletteToggle" onclick="togglePalette()">
                 ☰ <span class="hide-mobile">Palette</span>
             </button>

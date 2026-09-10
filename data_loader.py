@@ -80,8 +80,12 @@ def discover_tests(questions_dir):
         except Exception as e:
             logger.error(f"Error loading {folder_name}: {e}")
 
-    # Sort by category order, then title
-    tests.sort(key=lambda t: (t['category_order'], t['title']))
+    def natural_sort_key(t):
+        import re
+        return (t['category_order'], [int(c) if c.isdigit() else c.lower() for c in re.split(r'(\d+)', t['title'])])
+        
+    # Sort by category order, then natural title
+    tests.sort(key=natural_sort_key)
     return tests
 
 
@@ -95,24 +99,69 @@ def _load_test_metadata(manifest_path, folder_name):
 
     test_name = manifest.get('test_name', folder_name)
     test_id = _make_test_id(folder_name)
+    folder_path = os.path.dirname(manifest_path)
 
     # Count total questions and build section summary
     sections = manifest.get('sections', [])
     total_questions = sum(s.get('question_count', 0) for s in sections)
 
+    # Auto-discover question count if metadata says 0
+    if total_questions == 0:
+        for root, dirs, files in os.walk(folder_path):
+            total_questions += sum(1 for f in files if f.startswith('question_') and f.endswith('.html'))
+
     # Determine category from folder name
-    category, category_order = _categorize_test(folder_name)
+    category = manifest.get('category')
+    category_order = manifest.get('category_order', 10)
+    if not category:
+        category, category_order = _categorize_test(folder_name)
+
+    # Use actual title if it exists, and strip 'BIJZLI'
+    actual_title = manifest.get('title', test_name)
+    import re
+    actual_title = re.sub(r'(?i)BIJZLI_?', '', actual_title).strip()
+    
+    # Check for PDF snapshot (recursive discovery)
+    has_pdf = False
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    snapshot_dir = os.path.join(base_dir, 'questions_snapshot')
+    
+    # 1. Check questions_snapshot/ by folder_name or test_id
+    if os.path.exists(os.path.join(snapshot_dir, f"{folder_name}.pdf")):
+        has_pdf = True
+    elif os.path.exists(os.path.join(snapshot_dir, f"{test_id}.pdf")):
+        has_pdf = True
+    # 2. Check inside the test's own folder for any .pdf (expanded tests)
+    elif folder_path and os.path.isdir(folder_path):
+        import glob
+        if glob.glob(os.path.join(folder_path, '**', '*.pdf'), recursive=True):
+            has_pdf = True
+
+    # Detect if this is an original phoenix test
+    is_original = ('questions' in folder_path.split(os.sep)[-2:]) if folder_path else False
+
+    branch = manifest.get('branch', 'CSIT' if is_original else 'CSE')
+    provider = manifest.get('provider', 'PHOENIX' if is_original else 'OTHER')
+    year = manifest.get('year', '2027' if is_original else '2025')
+    test_type = manifest.get('test_type', category if is_original else 'Full Test')
 
     return {
         'test_id': test_id,
         'folder': folder_name,
-        'title': test_name,
+        'title': actual_title,
         'total_questions': total_questions,
-        'duration_minutes': DEFAULT_DURATION_MINUTES,
+        'duration_minutes': manifest.get('duration_minutes', DEFAULT_DURATION_MINUTES),
         'category': category,
         'category_order': category_order,
         'section_count': len(sections),
         'section_names': [s.get('name', '') for s in sections],
+        
+        # New hierarchy fields for Expanded Library
+        'branch': branch,
+        'provider': provider,
+        'year': year,
+        'test_type': test_type,
+        'has_pdf': has_pdf
     }
 
 
@@ -164,10 +213,23 @@ def load_test(questions_dir, test_id):
     for sec_idx, section in enumerate(sections_data):
         sec_name = section.get('name', f'Section {sec_idx + 1}')
         sec_questions = section.get('questions', [])
-        sec_question_count = section.get('question_count', len(sec_questions))
 
         # Find the section folder on disk
         sec_folder = _find_section_folder(folder_path, sec_idx, sec_name)
+        
+        # Auto-discover questions for expanded tests if manifest lacks them
+        if not sec_questions and sec_folder:
+            sec_folder_path = os.path.join(folder_path, sec_folder)
+            if os.path.isdir(sec_folder_path):
+                import glob
+                html_files = sorted([f for f in os.listdir(sec_folder_path) if f.startswith('question_') and f.endswith('.html')])
+                for q_idx, f in enumerate(html_files):
+                    sec_questions.append({
+                        'number': q_idx + 1,
+                        'html_file': f
+                    })
+                    
+        sec_question_count = section.get('question_count', len(sec_questions))
 
         sections_meta.append({
             'index': sec_idx,
@@ -212,6 +274,19 @@ def load_test(questions_dir, test_id):
             all_questions.append(question)
             global_index += 1
 
+    # Check for PDF snapshot (recursive discovery)
+    has_pdf = False
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    snapshot_dir = os.path.join(base_dir, 'questions_snapshot')
+    if os.path.exists(os.path.join(snapshot_dir, f"{folder_name}.pdf")):
+        has_pdf = True
+    elif os.path.exists(os.path.join(snapshot_dir, f"{test_id}.pdf")):
+        has_pdf = True
+    elif folder_path and os.path.isdir(folder_path):
+        import glob
+        if glob.glob(os.path.join(folder_path, '**', '*.pdf'), recursive=True):
+            has_pdf = True
+
     return {
         'test_id': test_id,
         'folder': folder_name,
@@ -220,6 +295,7 @@ def load_test(questions_dir, test_id):
         'total_questions': len(all_questions),
         'sections': sections_meta,
         'questions': all_questions,
+        'has_pdf': has_pdf,
     }
 
 
@@ -363,24 +439,40 @@ def _parse_question_html(html_path, test_folder, section_folder):
 
     # ── NAT detection ──
     nat_range = None
+    # Check the specific wrapper first
     if options_el:
         nat_wrap = options_el.select_one('.player-nat-wrap')
         if nat_wrap:
             nat_range = _extract_nat_range(nat_wrap)
+    
+    # If not found, check the entire soup for NAT clues in details
+    if not nat_range:
+        details_el = soup.select_one('.psb-details')
+        if details_el:
+            nat_range = _extract_nat_range(details_el)
+            
+    # As a last resort, check the options text if no options exist
+    if not nat_range and not options and options_el:
+        nat_range = _extract_nat_range(options_el)
+
+    # Very strict fallback if it's completely UNKNOWN, requiring the word "Correct"
+    if not nat_range and not options:
+        text = soup.get_text(' ', strip=True)
+        # Try range
+        match = re.search(r'Correct\s*Answer\s*(?:Range)?\s*:\s*([-+]?\d*\.?\d+)\s*(?:to|-)\s*([-+]?\d*\.?\d+)', text, re.IGNORECASE)
+        if match:
+            nat_range = (float(match.group(1)), float(match.group(2)))
+        else:
+            match_exact = re.search(r'Correct\s*Answer\s*:\s*([-+]?\d*\.?\d+)', text, re.IGNORECASE)
+            if match_exact:
+                val = float(match_exact.group(1))
+                nat_range = (val, val)
 
     # ── Determine question type ──
     if nat_range is not None:
         qtype = 'nat'
     elif not options:
-        # No options and no NAT → check if it's a NAT from the options text
-        if options_el:
-            nat_range = _extract_nat_range(options_el)
-            if nat_range:
-                qtype = 'nat'
-            else:
-                qtype = 'unknown'
-        else:
-            qtype = 'unknown'
+        qtype = 'unknown'
     else:
         # Check input type: radio=MCQ, checkbox=MSQ
         first_input = options_el.find('input') if options_el else None
@@ -447,21 +539,54 @@ def _extract_nat_range(container):
     """
     Extract NAT answer range from text like:
         Correct Answer Range: 360 to 360
+    Or exact match:
+        Correct Answer: 15.5
     """
     text = container.get_text(' ', strip=True)
+    
+    # Try range first
     match = re.search(
-        r'Correct\s*Answer\s*Range\s*:\s*'
+        r'(?:Correct\s*)?Answer\s*(?:Range)?\s*:\s*'
         r'([-+]?\d*\.?\d+)'
         r'\s*(?:to|-)\s*'
         r'([-+]?\d*\.?\d+)',
         text,
         re.IGNORECASE
     )
-    if not match:
-        return None
-
-    min_val = float(match.group(1))
-    max_val = float(match.group(2))
+    
+    if match:
+        min_val = float(match.group(1))
+        max_val = float(match.group(2))
+    else:
+        # Try exact answer
+        match_exact = re.search(
+            r'(?:Correct\s*)?Answer\s*:\s*([-+]?\d*\.?\d+)',
+            text,
+            re.IGNORECASE
+        )
+        if match_exact:
+            val = float(match_exact.group(1))
+            min_val = val
+            max_val = val
+        else:
+            # Maybe the text itself is just a number (e.g. '81.50') or a range ('1.5 to 2.5')
+            match_bare_range = re.match(r'^([-+]?\d*\.?\d+)\s*(?:to|-)\s*([-+]?\d*\.?\d+)$', text.strip(), re.IGNORECASE)
+            if match_bare_range:
+                min_val = float(match_bare_range.group(1))
+                max_val = float(match_bare_range.group(2))
+            else:
+                match_val_with_range = re.match(r'^([-+]?\d*\.?\d+)\s*\(\s*([-+]?\d*\.?\d+)\s*(?:to|-)\s*([-+]?\d*\.?\d+)\s*\)$', text.strip(), re.IGNORECASE)
+                if match_val_with_range:
+                    min_val = float(match_val_with_range.group(2))
+                    max_val = float(match_val_with_range.group(3))
+                else:
+                    match_bare = re.match(r'^([-+]?\d*\.?\d+)$', text.strip())
+                    if match_bare:
+                        val = float(match_bare.group(1))
+                        min_val = val
+                        max_val = val
+                    else:
+                        return None
 
     # Clean up: 150.0 → 150
     if min_val == int(min_val):
@@ -595,7 +720,7 @@ def _categorize_test(folder_name):
     elif 'demo' in name_lower:
         return 'Demo', 4
     else:
-        return 'Other', 5
+        return 'Practice Test', 5
 
 
 _folder_id_cache = {}

@@ -60,21 +60,22 @@
     <!-- Active Sessions -->
     <div class="admin-card">
         <h3>Active Sessions</h3>
-        <table class="admin-table">
-            <thead>
-                <tr>
-                    <th>User ID</th>
-                    <th>IP Address</th>
-                    <th>Started</th>
-                    <th>Action</th>
-                </tr>
+        <div class="admin-table-scroll">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>User ID</th>
+                        <th>IP Address</th>
+                        <th>LOGIN SESSION</th>
+                        <th>Action</th>
+                    </tr>
             </thead>
             <tbody>
                 {% for s in active_sessions %}
                 <tr>
                     <td>{{ s.user_id }}</td>
                     <td>{{ s.ip_address }}</td>
-                    <td>{{ s.started_at }}</td>
+                    <td>{{ s.formatted_time }}</td>
                     <td>
                         <form method="POST" action="{{ url_for('admin_terminate_session', session_id=s.session_id) }}" style="display:inline;">
                             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
@@ -87,13 +88,15 @@
                 {% endfor %}
             </tbody>
         </table>
+        </div>
     </div>
 
     <!-- Users Management -->
     <div class="admin-card">
         <h3>Users</h3>
-        <table class="admin-table">
-            <thead>
+        <div class="admin-table-scroll">
+            <table class="admin-table">
+                <thead>
                 <tr>
                     <th>Username</th>
                     <th>Name</th>
@@ -119,16 +122,6 @@
                             </button>
                         </form>
                         <button class="btn-sm btn-secondary" onclick="openEditModal('{{ uid }}', '{{ u.name }}')">Edit</button>
-                        <form method="POST" action="{{ url_for('master_set_all_access', user_id=uid) }}" style="display:inline;">
-                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                            <input type="hidden" name="grant" value="true">
-                            <button type="submit" class="btn-sm" style="background: #2563eb; color: white;" onclick="return confirm('Are you sure you want to GRANT all tests for {{ uid }}?');">Grant All</button>
-                        </form>
-                        <form method="POST" action="{{ url_for('master_set_all_access', user_id=uid) }}" style="display:inline;">
-                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                            <input type="hidden" name="grant" value="false">
-                            <button type="submit" class="btn-sm" style="background: #ea580c; color: white;" onclick="return confirm('Are you sure you want to REVOKE all tests for {{ uid }}?');">Revoke All</button>
-                        </form>
                         <button class="btn-sm btn-secondary" onclick="confirmClearData('{{ uid }}')" style="background: #eab308; color: black;">Clear Data</button>
                         <button class="btn-sm btn-danger" onclick="confirmDeleteUser('{{ uid }}')">Delete</button>
                     </td>
@@ -136,6 +129,7 @@
                 {% endfor %}
             </tbody>
         </table>
+        </div>
         
         <h4 style="margin-top:2rem;">Add New User</h4>
         <form method="POST" action="{{ url_for('admin_create_user') }}" style="display:flex; gap:1rem; align-items:end;">
@@ -156,9 +150,100 @@
         </form>
     </div>
 
+    <!-- Provider Access Control -->
+    <div class="admin-card">
+        <h3>Provider Access Control</h3>
+        <p style="margin-bottom: 1rem; color: var(--text-secondary);">Manage access to external test providers for users.</p>
+        
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>User</th>
+                    <th>Granted Access</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for uid, u in users.items() %}
+                <tr>
+                    <td><strong>{{ uid }}</strong><br><small>{{ u.name }}</small></td>
+                    <td>
+                        {% if user_access.get(uid) %}
+                            {% for acc in user_access[uid] %}
+                            <span class="badge" style="background: rgba(14, 165, 233, 0.2); color: #0ea5e9; border: 1px solid rgba(14, 165, 233, 0.3); padding: 2px 6px; border-radius: 4px; margin: 2px; display: inline-block;">
+                                {{ acc.provider }} {{ acc.year }}
+                            </span>
+                            {% endfor %}
+                        {% else %}
+                            <span style="color: var(--text-muted); font-size: 0.9em;">None</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <!-- Grant Form -->
+                        <form method="POST" action="{{ url_for('admin_grant_provider_access') }}" style="display:inline-flex; align-items:center; gap: 0.5rem; margin-right: 1rem;">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                            <input type="hidden" name="user_id" value="{{ uid }}"/>
+                            <div class="multi-select-container">
+                                <button type="button" class="multi-select-btn" onclick="toggleMultiSelect('grant-{{ uid }}')">Grant Provider + Year ▼</button>
+                                <div id="grant-{{ uid }}" class="multi-select-dropdown">
+                                    <div class="multi-select-options">
+                                        {% for py in provider_years %}
+                                        <label class="multi-select-option">
+                                            <input type="checkbox" name="provider_year" value="{{ py[0] }}|{{ py[1] }}">
+                                            {{ py[0] }} · {{ py[1] }}
+                                        </label>
+                                        {% endfor %}
+                                    </div>
+                                    <div class="multi-select-actions">
+                                        <button type="button" class="btn-sm btn-secondary" onclick="selectAll('grant-{{ uid }}')">Select All</button>
+                                        <button type="button" class="btn-sm btn-secondary" onclick="clearSelection('grant-{{ uid }}')">Clear</button>
+                                        <button type="submit" class="btn-sm btn-success">Grant</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                        
+                        <!-- Revoke Form -->
+                        {% if user_access.get(uid) %}
+                        <form method="POST" action="{{ url_for('admin_revoke_provider_access') }}" style="display:inline-flex; align-items:center; gap: 0.5rem;">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                            <input type="hidden" name="user_id" value="{{ uid }}"/>
+                            <div class="multi-select-container">
+                                <button type="button" class="multi-select-btn" onclick="toggleMultiSelect('revoke-{{ uid }}')">Revoke Access ▼</button>
+                                <div id="revoke-{{ uid }}" class="multi-select-dropdown">
+                                    <div class="multi-select-options">
+                                        {% for acc in user_access[uid] %}
+                                        <label class="multi-select-option">
+                                            <input type="checkbox" name="provider_year" value="{{ acc.provider }}|{{ acc.year }}">
+                                            {{ acc.provider }} · {{ acc.year }}
+                                        </label>
+                                        {% endfor %}
+                                    </div>
+                                    <div class="multi-select-actions">
+                                        <button type="button" class="btn-sm btn-secondary" onclick="selectAll('revoke-{{ uid }}')">Select All</button>
+                                        <button type="button" class="btn-sm btn-secondary" onclick="clearSelection('revoke-{{ uid }}')">Clear</button>
+                                        <button type="submit" class="btn-sm btn-danger">Revoke</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
     <!-- Audit Logs -->
     <div class="admin-card">
-        <h3>Audit Logs</h3>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <h3 style="margin: 0;">Audit Logs</h3>
+            <form method="POST" action="{{ url_for('admin_clear_logs') }}" onsubmit="return confirm('Are you sure you want to clear all audit logs? This action cannot be undone.');" style="margin: 0;">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                <button type="submit" class="btn-sm btn-danger">Clear Logs</button>
+            </form>
+        </div>
         <table class="admin-table">
             <thead>
                 <tr>
@@ -195,7 +280,45 @@
         </div>
     </div>
     
+    <style>
+    .multi-select-container { position: relative; display: inline-block; }
+    .multi-select-btn { padding: 6px 12px; background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-color); border-radius: 4px; cursor: pointer; font-size: 0.9rem; }
+    .multi-select-dropdown { display: none; position: absolute; top: 100%; left: 0; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px; padding: 0.5rem; z-index: 1000; min-width: 250px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); margin-top: 0.5rem; }
+    .multi-select-dropdown.show { display: block; }
+    .multi-select-options { max-height: 250px; overflow-y: auto; padding-right: 5px; }
+    .multi-select-option { display: flex; align-items: center; gap: 0.5rem; padding: 0.3rem 0; cursor: pointer; }
+    .multi-select-option:hover { background: rgba(255,255,255,0.05); }
+    .multi-select-actions { display: flex; gap: 0.5rem; margin-top: 0.5rem; border-top: 1px solid var(--border-color); padding-top: 0.5rem; justify-content: flex-end; }
+    .multi-select-option label { color: var(--text-primary); cursor: pointer; user-select: none; font-size: 0.9rem; margin: 0; }
+    .multi-select-option input[type="checkbox"]:checked + label { color: var(--accent-cyan); font-weight: 600; }
+    </style>
     <script>
+    function toggleMultiSelect(id) {
+        document.getElementById(id).classList.toggle('show');
+    }
+    function selectAll(id) {
+        const container = document.getElementById(id);
+        const checkboxes = container.querySelectorAll('input[type="checkbox"]');
+        checkboxes.forEach(cb => cb.checked = true);
+    }
+    function clearSelection(id) {
+        const container = document.getElementById(id);
+        const checkboxes = container.querySelectorAll('input[type="checkbox"]');
+        checkboxes.forEach(cb => cb.checked = false);
+    }
+    // Close dropdowns when clicking outside
+    window.addEventListener('click', function(e) {
+        if (!e.target.matches('.multi-select-btn') && !e.target.closest('.multi-select-dropdown')) {
+            document.querySelectorAll('.multi-select-dropdown.show').forEach(el => el.classList.remove('show'));
+        }
+    });
+    // Close on Escape key
+    window.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            document.querySelectorAll('.multi-select-dropdown.show').forEach(el => el.classList.remove('show'));
+        }
+    });
+
     function openEditModal(uid, currentName) {
         document.getElementById('modalTitle').innerText = 'Edit User: ' + uid;
         document.getElementById('modalBody').innerHTML = `

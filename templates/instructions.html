@@ -1,11 +1,11 @@
 {% extends "base.html" %}
-{% block title %}{{ test.title }} — Instructions{% endblock %}
+{% block title %}{{ test.title | clean_title }} — Instructions{% endblock %}
 
 {% block body %}
     <header class="site-header">
         <div class="header-content">
             <a href="/" class="back-link">← Back to Tests</a>
-            <h1 class="site-title">{{ test.title }}</h1>
+            <h1 class="site-title">{{ test.title | clean_title }}</h1>
         </div>
     </header>
 

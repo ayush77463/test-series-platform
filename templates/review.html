@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}{{ result.title }} — Review{% endblock %}
+{% block title %}{{ result.title | clean_title }} — Review{% endblock %}
 
 {% block body %}
     <header class="site-header">
@@ -9,7 +9,7 @@
                 <span class="review-score">Score: {{ "%.2f"|format(result.score) }} / {{ result.max_score }}</span>
             </div>
             <h1 class="site-title">Question Review</h1>
-            <p class="site-subtitle">{{ result.title }}</p>
+            <p class="site-subtitle">{{ result.title | clean_title }}</p>
         </div>
     </header>
 
@@ -19,9 +19,11 @@
         <button class="filter-btn" onclick="filterReview('correct', this)" id="filterCorrect">✓ Correct ({{ result.correct }})</button>
         <button class="filter-btn" onclick="filterReview('incorrect', this)" id="filterIncorrect">✗ Incorrect ({{ result.incorrect }})</button>
         <button class="filter-btn" onclick="filterReview('unattempted', this)" id="filterUnattempted">— Unattempted ({{ result.unattempted }})</button>
-        <a href="/snapshot/{{ test_id }}#page=1" target="_blank" class="filter-btn" style="margin-left: auto; color: #a5b4fc; border-color: #a5b4fc;">
+        {% if has_pdf %}
+        <a href="/snapshot/{{ test_id }}#page=1" target="_blank" class="filter-btn" style="margin-left: auto; color: var(--accent-cyan); border-color: var(--accent-cyan);">
             📄 View Original PDF
         </a>
+        {% endif %}
     </div>
 
     <main class="container review-container">
@@ -106,7 +108,7 @@
                 </button>
             </div>
 
-            <div class="inline-solution-container" id="solution-container-{{ q.index }}" style="display: none; margin-top: 1rem; padding: 1rem; background: var(--bg-color); border: 1px solid var(--border-color); border-radius: 8px;">
+            <div class="inline-solution-container" id="solution-container-{{ q.index }}" style="display: none; margin-top: 1rem; padding: 1rem; background: var(--bg-card-alt); border: 1px solid var(--border-color); border-radius: 8px;">
                 <template id="solution-tpl-{{ q.index }}">
                     {% if q.solution_html %}
                         {{ q.solution_html|safe }}
@@ -149,7 +151,7 @@
 
             if (container.style.display === 'none') {
                 // Expand
-                if (content.children.length === 0) {
+                if (content.innerHTML.trim() === '') {
                     if (template) {
                         content.appendChild(template.content.cloneNode(true));
                     }

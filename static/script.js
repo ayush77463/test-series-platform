@@ -258,7 +258,7 @@ function renderNAT(q, index) {
             <p class="nat-hint">Enter a numerical answer (integers, decimals, or negative numbers)</p>
             <div class="nat-input-wrapper">
                 <label for="nat-${index}" class="nat-label">Answer:</label>
-                <input type="text" id="nat-${index}" class="nat-input" value="${escapeHtml(String(saved))}"
+                <input type="text" inputmode="decimal" id="nat-${index}" class="nat-input" value="${escapeHtml(String(saved))}"
                        placeholder="Enter your answer"
                        oninput="onNATChange(${index})"
                        onkeydown="natKeyFilter(event)">
