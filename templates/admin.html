@@ -213,9 +213,9 @@
                                 <div id="revoke-{{ uid }}" class="multi-select-dropdown">
                                     <div class="multi-select-options">
                                         {% for acc in user_access[uid] %}
-                                        <label class="multi-select-option">
+                                        <label style="display:flex; align-items:center; gap:0.5rem; white-space:nowrap; padding: 0.25rem 0.5rem;">
                                             <input type="checkbox" name="provider_year" value="{{ acc.provider }}|{{ acc.year }}">
-                                            {{ acc.provider }} · {{ acc.year }}
+                                            {{ acc.provider }} {{ acc.year }} <small style="color:#64748B;">({{ acc.branches }})</small>
                                         </label>
                                         {% endfor %}
                                     </div>

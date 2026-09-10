@@ -1064,7 +1064,13 @@ def master_controls_dashboard():
         uid = r['user_id']
         if uid not in user_access:
             user_access[uid] = []
-        user_access[uid].append({'provider': r['provider'], 'year': r['year']})
+        p, y = r['provider'], r['year']
+        b = ""
+        for py in provider_years:
+            if py['provider'] == p and py['year'] == y:
+                b = py['branches']
+                break
+        user_access[uid].append({'provider': p, 'year': y, 'branches': b})
         
     conn.close()
     
