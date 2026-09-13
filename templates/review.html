@@ -116,9 +116,7 @@
                         <div class="solution-unavailable">Solution image unavailable.</div>
                     {% endif %}
                 </template>
-                <div class="solution-content" id="solution-content-{{ q.index }}">
-                    <!-- Content injected via JS -->
-                </div>
+                <div class="solution-content" id="solution-content-{{ q.index }}"></div>
             </div>
         </div>
         {% endfor %}
@@ -151,9 +149,20 @@
 
             if (container.style.display === 'none') {
                 // Expand
-                if (content.innerHTML.trim() === '') {
+                if (!content.dataset.loaded) {
                     if (template) {
-                        content.appendChild(template.content.cloneNode(true));
+                        content.innerHTML = '';
+                        if (template.content && template.content.childNodes.length > 0) {
+                            content.appendChild(template.content.cloneNode(true));
+                        } else {
+                            content.innerHTML = template.innerHTML;
+                        }
+                        content.dataset.loaded = 'true';
+                        if (window.MathJax && MathJax.typesetPromise) {
+                            MathJax.typesetPromise([content]).catch(function(err) {
+                                console.warn('MathJax review solution typeset failed:', err);
+                            });
+                        }
                     }
                 }
                 container.style.display = 'block';
