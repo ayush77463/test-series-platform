@@ -180,6 +180,7 @@
 <script>
     const EXAM_DATA = {
         testId: {{ test_id|tojson }},
+        attemptId: {{ attempt_id|tojson }},
         questions: {{ questions_json|safe }},
         remainingSeconds: {{ remaining_seconds }},
         startTime: {{ start_time }},
@@ -187,9 +188,14 @@
         hasSections: {{ has_sections|tojson }},
         title: {{ test.title|tojson }},
         bookmarks: {{ bookmarks_json|safe if bookmarks_json else '{}' }},
+        savedAnswers: {{ saved_answers_json|safe if saved_answers_json else '{}' }},
+        savedStates: {{ saved_states_json|safe if saved_states_json else '{}' }},
+        currentQuestion: {{ current_question|default(0) }},
+        stateVersion: {{ state_version|default(1) }},
         submitUrl: {{ url_for('submit_test', test_id=test_id)|tojson }},
         saveUrl: {{ url_for('save_answers', test_id=test_id)|tojson }},
         timeUrl: {{ url_for('time_remaining', test_id=test_id)|tojson }},
+        pauseUrl: {{ url_for('pause_test', test_id=test_id)|tojson }},
         resultUrl: {{ url_for('result', test_id=test_id)|tojson }}
     };
 </script>

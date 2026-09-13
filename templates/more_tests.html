@@ -77,6 +77,26 @@
         border-color: var(--accent-cyan);
     }
 
+    /* Skeleton Loading State */
+    .skeleton-card {
+        background: rgba(30, 41, 59, 0.35);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 12px;
+        padding: 1.25rem;
+        min-height: 190px;
+        display: flex;
+        flex-direction: column;
+    }
+    .skeleton-shimmer {
+        background: linear-gradient(90deg, rgba(30, 41, 59, 0.6) 25%, rgba(51, 65, 85, 0.6) 50%, rgba(30, 41, 59, 0.6) 75%);
+        background-size: 200% 100%;
+        animation: skeletonShimmer 1.5s infinite linear;
+    }
+    @keyframes skeletonShimmer {
+        0% { background-position: 200% 0; }
+        100% { background-position: -200% 0; }
+    }
+
     /* Mobile Controls */
     .mobile-controls {
         display: none;
@@ -202,28 +222,90 @@
             </div>
             <div class="filter-group">
                 <label>Branch</label>
-                <select id="branchSelect" class="filter-select"></select>
+                <select id="branchSelect" class="filter-select">
+                    <option value="PHOENIX CSE" selected>PHOENIX CSE</option>
+                    <option value="PHOENIX DA">PHOENIX DA</option>
+                    <option value="">All</option>
+                </select>
             </div>
             <div class="filter-group">
                 <label>Provider</label>
-                <select id="providerSelect" class="filter-select"></select>
+                <select id="providerSelect" class="filter-select">
+                    <option value="PHOENIX" selected>PHOENIX</option>
+                    <option value="BIJZLI">BIJZLI</option>
+                    <option value="">All</option>
+                </select>
             </div>
             <div class="filter-group">
                 <label>Year</label>
-                <select id="yearSelect" class="filter-select"></select>
+                <select id="yearSelect" class="filter-select">
+                    <option value="" selected>All</option>
+                    <option value="2027">2027</option>
+                    <option value="2026">2026</option>
+                    <option value="2025">2025</option>
+                </select>
             </div>
             <div class="filter-group">
                 <label>Category</label>
-                <select id="typeSelect" class="filter-select"></select>
+                <select id="typeSelect" class="filter-select">
+                    <option value="Subjectwise" selected>Subjectwise</option>
+                    <option value="Topicwise">Topicwise</option>
+                    <option value="Full Length">Full Length</option>
+                    <option value="Mock">Mock</option>
+                    <option value="">All</option>
+                </select>
             </div>
             <div class="filter-group">
                 <label>Status</label>
-                <select id="statusSelect" class="filter-select"></select>
+                <select id="statusSelect" class="filter-select">
+                    <option value="" selected>All</option>
+                    <option value="Ongoing">Ongoing</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Not Attempted">Not Attempted</option>
+                </select>
             </div>
         </div>
 
         <main>
-            <div id="test-results-container" class="test-grid"></div>
+            <div id="test-results-container" class="test-grid">
+                <!-- Sleek midnight skeleton cards for cold visits -->
+                <div class="test-card skeleton-card">
+                    <div class="skeleton-shimmer" style="width: 75px; height: 18px; border-radius: 4px; margin-bottom: 0.8rem;"></div>
+                    <div class="skeleton-shimmer" style="width: 85%; height: 20px; border-radius: 4px; margin-bottom: 0.6rem;"></div>
+                    <div class="skeleton-shimmer" style="width: 60%; height: 14px; border-radius: 4px; margin-bottom: 1.2rem;"></div>
+                    <div class="skeleton-shimmer" style="width: 100%; height: 36px; border-radius: 8px; margin-top: auto;"></div>
+                </div>
+                <div class="test-card skeleton-card">
+                    <div class="skeleton-shimmer" style="width: 75px; height: 18px; border-radius: 4px; margin-bottom: 0.8rem;"></div>
+                    <div class="skeleton-shimmer" style="width: 80%; height: 20px; border-radius: 4px; margin-bottom: 0.6rem;"></div>
+                    <div class="skeleton-shimmer" style="width: 55%; height: 14px; border-radius: 4px; margin-bottom: 1.2rem;"></div>
+                    <div class="skeleton-shimmer" style="width: 100%; height: 36px; border-radius: 8px; margin-top: auto;"></div>
+                </div>
+                <div class="test-card skeleton-card">
+                    <div class="skeleton-shimmer" style="width: 75px; height: 18px; border-radius: 4px; margin-bottom: 0.8rem;"></div>
+                    <div class="skeleton-shimmer" style="width: 90%; height: 20px; border-radius: 4px; margin-bottom: 0.6rem;"></div>
+                    <div class="skeleton-shimmer" style="width: 65%; height: 14px; border-radius: 4px; margin-bottom: 1.2rem;"></div>
+                    <div class="skeleton-shimmer" style="width: 100%; height: 36px; border-radius: 8px; margin-top: auto;"></div>
+                </div>
+                <div class="test-card skeleton-card">
+                    <div class="skeleton-shimmer" style="width: 75px; height: 18px; border-radius: 4px; margin-bottom: 0.8rem;"></div>
+                    <div class="skeleton-shimmer" style="width: 75%; height: 20px; border-radius: 4px; margin-bottom: 0.6rem;"></div>
+                    <div class="skeleton-shimmer" style="width: 50%; height: 14px; border-radius: 4px; margin-bottom: 1.2rem;"></div>
+                    <div class="skeleton-shimmer" style="width: 100%; height: 36px; border-radius: 8px; margin-top: auto;"></div>
+                </div>
+                <div class="test-card skeleton-card">
+                    <div class="skeleton-shimmer" style="width: 75px; height: 18px; border-radius: 4px; margin-bottom: 0.8rem;"></div>
+                    <div class="skeleton-shimmer" style="width: 85%; height: 20px; border-radius: 4px; margin-bottom: 0.6rem;"></div>
+                    <div class="skeleton-shimmer" style="width: 60%; height: 14px; border-radius: 4px; margin-bottom: 1.2rem;"></div>
+                    <div class="skeleton-shimmer" style="width: 100%; height: 36px; border-radius: 8px; margin-top: auto;"></div>
+                </div>
+                <div class="test-card skeleton-card">
+                    <div class="skeleton-shimmer" style="width: 75px; height: 18px; border-radius: 4px; margin-bottom: 0.8rem;"></div>
+                    <div class="skeleton-shimmer" style="width: 80%; height: 20px; border-radius: 4px; margin-bottom: 0.6rem;"></div>
+                    <div class="skeleton-shimmer" style="width: 55%; height: 14px; border-radius: 4px; margin-bottom: 1.2rem;"></div>
+                    <div class="skeleton-shimmer" style="width: 100%; height: 36px; border-radius: 8px; margin-top: auto;"></div>
+                </div>
+            </div>
             <div id="empty-state" style="display: none; text-align: center; padding: 3rem; color: #64748B;">
                 No tests match your current selection.
             </div>
@@ -243,43 +325,76 @@
     </div>
     <div class="filter-group">
         <label>Branch</label>
-        <select id="mobBranchSelect" class="filter-select"></select>
+        <select id="mobBranchSelect" class="filter-select">
+            <option value="PHOENIX CSE" selected>PHOENIX CSE</option>
+            <option value="PHOENIX DA">PHOENIX DA</option>
+            <option value="">All</option>
+        </select>
     </div>
     <div class="filter-group">
         <label>Provider</label>
-        <select id="mobProviderSelect" class="filter-select"></select>
+        <select id="mobProviderSelect" class="filter-select">
+            <option value="PHOENIX" selected>PHOENIX</option>
+            <option value="BIJZLI">BIJZLI</option>
+            <option value="">All</option>
+        </select>
     </div>
     <div class="filter-group">
         <label>Year</label>
-        <select id="mobYearSelect" class="filter-select"></select>
+        <select id="mobYearSelect" class="filter-select">
+            <option value="" selected>All</option>
+            <option value="2027">2027</option>
+            <option value="2026">2026</option>
+            <option value="2025">2025</option>
+        </select>
     </div>
     <div class="filter-group">
         <label>Category</label>
-        <select id="mobTypeSelect" class="filter-select"></select>
+        <select id="mobTypeSelect" class="filter-select">
+            <option value="Subjectwise" selected>Subjectwise</option>
+            <option value="Topicwise">Topicwise</option>
+            <option value="Full Length">Full Length</option>
+            <option value="Mock">Mock</option>
+            <option value="">All</option>
+        </select>
     </div>
     <div class="filter-group">
         <label>Status</label>
-        <select id="mobStatusSelect" class="filter-select"></select>
+        <select id="mobStatusSelect" class="filter-select">
+            <option value="" selected>All</option>
+            <option value="Ongoing">Ongoing</option>
+            <option value="Completed">Completed</option>
+            <option value="Not Attempted">Not Attempted</option>
+        </select>
     </div>
     <button class="btn-primary" onclick="toggleDrawer()" style="margin-top: 0.5rem; width: 100%; justify-content: center;">Apply Filters</button>
 </div>
 
 <script>
-    const testsData = {{ tests_json | safe }};
-
     const urlParams = new URLSearchParams(window.location.search);
     
-    // Default to PHOENIX CSE Branch, PHOENIX Provider, Subjectwise Category unless URL overrides
-    let currentBranch = urlParams.has('branch') ? urlParams.get('branch') : 'PHOENIX CSE';
-    let currentProvider = urlParams.has('provider') ? urlParams.get('provider') : 'PHOENIX';
-    let currentYear = urlParams.has('year') ? urlParams.get('year') : '';
-    let currentTestType = urlParams.has('type') ? urlParams.get('type') : 'Subjectwise';
-    let currentStatus = urlParams.has('status') ? urlParams.get('status') : '';
-    let searchQuery = urlParams.has('search') ? urlParams.get('search') : '';
+    // Default filter state as required by Phoenix V3.7:
+    // Branch: PHOENIX CSE
+    // Provider: PHOENIX
+    // Year: All ('')
+    // Category / Test Type: Subjectwise
+    // Status: All ('')
+    // Search: empty ('')
+    const hasBranchParam = urlParams.has('branch');
+    const hasProviderParam = urlParams.has('provider');
+    const hasTypeParam = urlParams.has('type');
+
+    let currentBranch = hasBranchParam ? (urlParams.get('branch') || '') : 'PHOENIX CSE';
+    let currentProvider = hasProviderParam ? (urlParams.get('provider') || '') : 'PHOENIX';
+    let currentYear = urlParams.get('year') || '';
+    let currentTestType = hasTypeParam ? (urlParams.get('type') || '') : 'Subjectwise';
+    let currentStatus = urlParams.get('status') || '';
+    let searchQuery = urlParams.get('search') || '';
     
     let currentPage = 1;
     const PAGE_SIZE = 24;
-    let filteredData = [];
+    let isLoading = false;
+    let hasMore = true;
 
     const desktopSearch = document.getElementById('desktopSearchInput');
     const mobileSearch = document.getElementById('mobileSearchInput');
@@ -288,6 +403,7 @@
     const drawer = document.getElementById('mobileDrawer');
     const overlay = document.getElementById('drawerOverlay');
     const countBadge = document.getElementById('testCountBadge');
+    const loadMoreBtn = document.getElementById('loadMoreBtn');
 
     const selects = {
         branch: [document.getElementById('branchSelect'), document.getElementById('mobBranchSelect')],
@@ -302,107 +418,245 @@
         overlay.classList.toggle('open');
     }
 
-    function getUniqueValues(tests, field) {
-        return [...new Set(tests.map(t => t[field]).filter(Boolean))].sort();
-    }
-
-    function populateSelects(selectElements, options, selectedValue, includeAll) {
-        let html = '';
-        if (includeAll) html = '<option value="">All</option>';
+    function populateSelects(selectElements, options, selectedValue, allLabel = 'All') {
+        let html = `<option value="">${allLabel}</option>`;
         html += options.map(opt =>
             `<option value="${opt}" ${opt === selectedValue ? 'selected' : ''}>${opt}</option>`
         ).join('');
-        selectElements.forEach(el => { el.innerHTML = html; });
+        selectElements.forEach(el => {
+            if (el) {
+                el.innerHTML = html;
+                el.value = selectedValue || '';
+            }
+        });
     }
 
-    function renderUI(resetPage = true) {
+    function getCsrfToken() {
+        const meta = document.querySelector('meta[name="csrf-token"]');
+        return meta ? meta.getAttribute('content') : '';
+    }
+
+    let allTests = [];
+    let filteredTests = [];
+    const CATALOG_CACHE_KEY = 'phoenix_catalog_cache_v37';
+
+    function initFromCache() {
+        try {
+            const cachedRaw = sessionStorage.getItem(CATALOG_CACHE_KEY);
+            if (cachedRaw) {
+                const data = JSON.parse(cachedRaw);
+                if (data && data.tests && data.tests.length > 0) {
+                    allTests = data.tests;
+                    applyFilters(true);
+                    return true;
+                }
+            }
+        } catch(e) {
+            console.warn("Catalog cache read error", e);
+        }
+        return false;
+    }
+
+    async function fetchCatalog() {
+        const hasCached = initFromCache();
+        if (!hasCached) {
+            if (isLoading) return;
+            isLoading = true;
+            countBadge.textContent = 'Loading...';
+        }
+
+        try {
+            const res = await fetch('/api/tests?catalog=1');
+            const data = await res.json();
+            if (data && data.tests) {
+                allTests = data.tests;
+                try {
+                    sessionStorage.setItem(CATALOG_CACHE_KEY, JSON.stringify(data));
+                } catch(e) {}
+                applyFilters(!hasCached);
+            }
+        } catch(e) {
+            console.error("Error loading test catalog", e);
+            if (!allTests || allTests.length === 0) {
+                countBadge.textContent = 'Error loading tests';
+            }
+        } finally {
+            isLoading = false;
+        }
+    }
+
+    function getFilteredSubset(ignoreFacet = null) {
+        return allTests.filter(t => {
+            if (searchQuery) {
+                const q = searchQuery.toLowerCase();
+                const match = (t.title && t.title.toLowerCase().includes(q)) ||
+                              (t.provider && t.provider.toLowerCase().includes(q)) ||
+                              (t.branch && t.branch.toLowerCase().includes(q)) ||
+                              (t.test_type && t.test_type.toLowerCase().includes(q)) ||
+                              (t.year && String(t.year).includes(q));
+                if (!match) return false;
+            }
+            if (ignoreFacet !== 'branch' && currentBranch && t.branch !== currentBranch) return false;
+            if (ignoreFacet !== 'provider' && currentProvider && t.provider !== currentProvider) return false;
+            if (ignoreFacet !== 'year' && currentYear && String(t.year) !== currentYear) return false;
+            if (ignoreFacet !== 'type' && currentTestType) {
+                if (!t.test_type || t.test_type.toLowerCase() !== currentTestType.toLowerCase()) return false;
+            }
+            if (ignoreFacet !== 'status' && currentStatus) {
+                const st = currentStatus.toLowerCase();
+                if (st === 'ongoing' && t.status !== 'ongoing') return false;
+                if (st === 'completed' && t.status !== 'completed') return false;
+                if ((st === 'not attempted' || st === 'unattempted') && t.status !== 'unattempted') return false;
+            }
+            return true;
+        });
+    }
+
+    function updateCascadingFilters() {
+        // Step 1: Detect and auto-clear invalid selections based on other active filters
+        const allCatalogBranches = new Set(allTests.map(t => t.branch).filter(Boolean));
+        const validBranches = allCatalogBranches;
+        if (currentBranch && !validBranches.has(currentBranch)) {
+            currentBranch = '';
+        }
+
+        const testsForProvider = getFilteredSubset('provider');
+        const validProviders = new Set(testsForProvider.map(t => t.provider).filter(Boolean));
+        if (currentProvider && !validProviders.has(currentProvider)) {
+            currentProvider = '';
+        }
+
+        const testsForYear = getFilteredSubset('year');
+        const validYears = new Set(testsForYear.map(t => String(t.year)).filter(Boolean));
+        if (currentYear && !validYears.has(currentYear)) {
+            currentYear = '';
+        }
+
+        const testsForType = getFilteredSubset('type');
+        const validTypes = new Set(testsForType.map(t => t.test_type).filter(Boolean));
+        if (currentTestType) {
+            const matchedType = Array.from(validTypes).find(opt => opt.toLowerCase() === currentTestType.toLowerCase());
+            if (matchedType) {
+                currentTestType = matchedType;
+            } else {
+                currentTestType = '';
+            }
+        }
+
+        const testsForStatus = getFilteredSubset('status');
+        const validStatuses = new Set();
+        if (testsForStatus.some(t => t.status === 'ongoing')) validStatuses.add('Ongoing');
+        if (testsForStatus.some(t => t.status === 'completed')) validStatuses.add('Completed');
+        if (testsForStatus.some(t => t.status === 'unattempted')) validStatuses.add('Not Attempted');
+        if (currentStatus && !validStatuses.has(currentStatus)) {
+            currentStatus = '';
+        }
+
+        // Step 2: Stable, deterministic sorting for all dropdown facets
+        const branchPriority = ['PHOENIX CSE', 'PHOENIX DA'];
+        const branchList = Array.from(validBranches).sort((a, b) => {
+            let idxA = branchPriority.indexOf(a);
+            let idxB = branchPriority.indexOf(b);
+            if (idxA !== -1 && idxB !== -1) return idxA - idxB;
+            if (idxA !== -1) return -1;
+            if (idxB !== -1) return 1;
+            return a.localeCompare(b);
+        });
+
+        const providerList = Array.from(validProviders).sort((a, b) => a.localeCompare(b));
+
+        const yearList = Array.from(validYears).sort((a, b) => (parseInt(b) || 0) - (parseInt(a) || 0));
+
+        const typePriority = ['Subjectwise', 'Topicwise', 'Full Length', 'Mock', 'Mixed', 'Standard'];
+        const typeList = Array.from(validTypes).sort((a, b) => {
+            let idxA = typePriority.indexOf(a);
+            let idxB = typePriority.indexOf(b);
+            if (idxA !== -1 && idxB !== -1) return idxA - idxB;
+            if (idxA !== -1) return -1;
+            if (idxB !== -1) return 1;
+            return a.localeCompare(b);
+        });
+
+        const statusPriority = ['Ongoing', 'Completed', 'Not Attempted'];
+        const statusList = statusPriority.filter(s => validStatuses.has(s));
+
+        // Step 3: Populate all dropdowns (desktop and mobile)
+        populateSelects(selects.branch, branchList, currentBranch, 'All');
+        populateSelects(selects.provider, providerList, currentProvider, 'All');
+        populateSelects(selects.year, yearList, currentYear, 'All');
+        populateSelects(selects.type, typeList, currentTestType, 'All');
+        populateSelects(selects.status, statusList, currentStatus, 'All');
+    }
+
+    function applyFilters(resetPage = true) {
         if (resetPage) currentPage = 1;
-        let filtered = [...testsData];
 
-        // 1. Branch
-        const branches = getUniqueValues(testsData, 'branch');
-        if (currentBranch && !branches.includes(currentBranch)) {
-            const match = branches.find(b => b.toLowerCase() === currentBranch.toLowerCase());
-            currentBranch = match || '';
-        }
-        populateSelects(selects.branch, branches, currentBranch, true);
-        if (currentBranch) filtered = filtered.filter(t => t.branch === currentBranch);
+        updateCascadingFilters();
+        filteredTests = getFilteredSubset(null);
 
-        // 2. Provider (dependent on branch)
-        const providers = getUniqueValues(filtered, 'provider');
-        if (currentProvider && !providers.includes(currentProvider)) currentProvider = '';
-        populateSelects(selects.provider, providers, currentProvider, true);
-        if (currentProvider) filtered = filtered.filter(t => t.provider === currentProvider);
-
-        // 3. Year (dependent on branch + provider)
-        const years = getUniqueValues(filtered, 'year').sort().reverse();
-        if (currentYear && !years.includes(currentYear)) currentYear = '';
-        populateSelects(selects.year, years, currentYear, true);
-        if (currentYear) filtered = filtered.filter(t => t.year === currentYear);
-
-        // 4. Category (dependent on branch + provider + year)
-        const types = getUniqueValues(filtered, 'test_type');
-        if (currentTestType && !types.includes(currentTestType)) currentTestType = '';
-        populateSelects(selects.type, types, currentTestType, true);
-        if (currentTestType) filtered = filtered.filter(t => t.test_type === currentTestType);
-
-        // 5. Status (Attempted / Not Attempted)
-        const statuses = ['Attempted', 'Not Attempted'];
-        populateSelects(selects.status, statuses, currentStatus, true);
-        if (currentStatus === 'Attempted') {
-            filtered = filtered.filter(t => t.attempted);
-        } else if (currentStatus === 'Not Attempted') {
-            filtered = filtered.filter(t => !t.attempted);
-        }
-
-        // 6. Search (cooperates with filters)
-        if (searchQuery) {
-            filtered = filtered.filter(t =>
-                t.title.toLowerCase().includes(searchQuery) ||
-                t.provider.toLowerCase().includes(searchQuery) ||
-                t.test_type.toLowerCase().includes(searchQuery) ||
-                t.branch.toLowerCase().includes(searchQuery) ||
-                (t.year || '').includes(searchQuery)
-            );
-        }
-
-        filteredData = filtered;
-        countBadge.textContent = filtered.length + ' Tests';
+        countBadge.textContent = filteredTests.length + ' Tests';
         renderCards(resetPage);
     }
 
     function cleanTitle(s) {
         if (!s) return '';
-        // Remove BIJZLI prefix/suffix (case insensitive)
         s = s.replace(/bijzli_?(classes_)?/gi, '');
-        // Remove trailing hashes like _e4ed75
         s = s.replace(/_[a-f0-9]{6}$/i, '');
         return s.replace(/_/g, ' ').trim();
     }
 
     function renderCards(resetPage) {
-        if (filteredData.length === 0) {
-            resultsContainer.innerHTML = '';
+        if (resetPage) resultsContainer.innerHTML = '';
+        
+        if (filteredTests.length === 0) {
             emptyState.style.display = 'block';
-            document.getElementById('loadMoreBtn').style.display = 'none';
+            loadMoreBtn.style.display = 'none';
             return;
         }
         emptyState.style.display = 'none';
 
-        const startIndex = 0;
-        const endIndex = currentPage * PAGE_SIZE;
-        const paginated = filteredData.slice(startIndex, endIndex);
+        const startIdx = resetPage ? 0 : (currentPage - 1) * PAGE_SIZE;
+        const endIdx = currentPage * PAGE_SIZE;
+        const pageItems = filteredTests.slice(startIdx, endIdx);
+        const csrfToken = getCsrfToken();
 
         let html = '';
-        paginated.forEach(t => {
+        pageItems.forEach(t => {
             const cleanT = cleanTitle(t.title);
             const cleanCat = cleanTitle(t.test_type || 'TEST');
             
-            // Check if user has permission
             const isAllowed = t.allowed;
-            const btnHtml = isAllowed 
-                ? `<a href="/test/${t.test_id}/instructions" class="btn-primary" style="background: rgba(14, 165, 233, 0.1); border: 1px solid var(--accent-cyan); color: white;">Start Test →</a>`
-                : `<a href="/test/${t.test_id}/instructions" class="btn-primary" style="background: rgba(255,255,255,0.05); color: #94a3b8; text-decoration: none;">🔒 Locked</a>`;
+            let btnHtml = '';
+            if (!isAllowed) {
+                btnHtml = `<a href="/test/${t.test_id}/instructions" class="btn-primary" style="background: rgba(255,255,255,0.05); color: #94a3b8; text-decoration: none; width: 100%; text-align: center;">🔒 Locked</a>`;
+            } else if (t.status === 'ongoing') {
+                btnHtml = `
+                <div style="display: flex; gap: 0.5rem; width: 100%;">
+                    <a href="/test/${t.test_id}" class="btn-primary" style="flex: 1; background: rgba(245, 158, 11, 0.15); border: 1px solid #f59e0b; color: #f59e0b; text-decoration: none; text-align: center; padding: 0.5rem 0.75rem;">Continue →</a>
+                    <form method="POST" action="/test/${t.test_id}/restart" onsubmit="try{localStorage.removeItem('phoenix_state_' + '${t.test_id}');}catch(e){} return confirm('Restart this test from scratch? Ongoing attempt progress will be discarded.');" style="margin:0;">
+                        <input type="hidden" name="csrf_token" value="${csrfToken}">
+                        <button type="submit" class="btn-secondary" style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); color: #fca5a5; padding: 0.5rem 0.75rem; cursor: pointer; border-radius: 8px; font-weight: 500;">Restart</button>
+                    </form>
+                </div>`;
+            } else if (t.status === 'completed') {
+                const scoreText = (t.best_score !== undefined && t.best_score !== null) ? `${t.best_score}%` : 'N/A';
+                btnHtml = `
+                <div style="display: flex; flex-direction: column; gap: 0.4rem; width: 100%;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; font-weight: 600;">
+                        <span style="color: var(--accent-green);">✓ Completed</span>
+                        <span style="color: var(--accent-cyan); background: rgba(14, 165, 233, 0.1); padding: 2px 6px; border-radius: 4px;">Best: ${scoreText}</span>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem; width: 100%;">
+                        <a href="/test/${t.test_id}/result" class="btn-primary" style="flex: 1; background: rgba(16, 185, 129, 0.15); border: 1px solid var(--accent-green); color: var(--accent-green); text-decoration: none; text-align: center; padding: 0.5rem 0.75rem;">View Result</a>
+                        <form method="POST" action="/test/${t.test_id}/restart" onsubmit="try{localStorage.removeItem('phoenix_state_' + '${t.test_id}');}catch(e){} return confirm('Start a fresh reattempt?');" style="margin:0;">
+                            <input type="hidden" name="csrf_token" value="${csrfToken}">
+                            <button type="submit" class="btn-secondary" style="background: rgba(14, 165, 233, 0.1); border: 1px solid rgba(14, 165, 233, 0.3); color: var(--accent-cyan); padding: 0.5rem 0.75rem; cursor: pointer; border-radius: 8px; font-weight: 500;">Reattempt</button>
+                        </form>
+                    </div>
+                </div>`;
+            } else {
+                btnHtml = `<a href="/test/${t.test_id}/instructions" class="btn-primary" style="background: rgba(14, 165, 233, 0.1); border: 1px solid var(--accent-cyan); color: white; text-decoration: none; width: 100%; text-align: center; padding: 0.5rem;">Start Test →</a>`;
+            }
 
             html += `
             <article class="test-card ${t.attempted ? 'is-attempted' : 'is-unattempted'}">
@@ -420,46 +674,59 @@
                 </div>
             </article>`;
         });
-        resultsContainer.innerHTML = html;
+        
+        resultsContainer.insertAdjacentHTML('beforeend', html);
 
-        if (endIndex < filteredData.length) {
-            document.getElementById('loadMoreBtn').style.display = 'block';
+        if (endIdx < filteredTests.length) {
+            loadMoreBtn.style.display = 'block';
         } else {
-            document.getElementById('loadMoreBtn').style.display = 'none';
+            loadMoreBtn.style.display = 'none';
         }
     }
 
-    document.getElementById('loadMoreBtn').addEventListener('click', () => {
-        currentPage++;
-        renderCards(false);
+    loadMoreBtn.addEventListener('click', () => {
+        if (currentPage * PAGE_SIZE < filteredTests.length) {
+            currentPage++;
+            renderCards(false);
+        }
     });
 
-    // Search handlers
+    let searchTimeout;
     function handleSearch(e) {
         searchQuery = e.target.value.toLowerCase().trim();
         if (e.target === desktopSearch && mobileSearch) mobileSearch.value = e.target.value;
         if (e.target === mobileSearch && desktopSearch) desktopSearch.value = e.target.value;
-        renderUI();
+        
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(() => {
+            applyFilters(true);
+        }, 150);
     }
     desktopSearch.addEventListener('input', handleSearch);
     mobileSearch.addEventListener('input', handleSearch);
 
-    // Select handlers with dependency cascade
-    function bindSelects(selectElements, setterFunc) {
+    function bindSelects(selectElements, key) {
         selectElements.forEach(el => {
+            if (!el) return;
             el.addEventListener('change', (e) => {
-                setterFunc(e.target.value);
-                selectElements.forEach(other => { if (other !== el) other.value = e.target.value; });
-                renderUI();
+                const val = e.target.value;
+                if (key === 'branch') currentBranch = val;
+                else if (key === 'provider') currentProvider = val;
+                else if (key === 'year') currentYear = val;
+                else if (key === 'type') currentTestType = val;
+                else if (key === 'status') currentStatus = val;
+
+                applyFilters(true);
             });
         });
     }
-    bindSelects(selects.branch, val => { currentBranch = val; currentProvider = ''; currentYear = ''; currentTestType = ''; });
-    bindSelects(selects.provider, val => { currentProvider = val; currentYear = ''; currentTestType = ''; });
-    bindSelects(selects.year, val => { currentYear = val; currentTestType = ''; });
-    bindSelects(selects.type, val => { currentTestType = val; });
-    bindSelects(selects.status, val => { currentStatus = val; });
+    
+    bindSelects(selects.branch, 'branch');
+    bindSelects(selects.provider, 'provider');
+    bindSelects(selects.year, 'year');
+    bindSelects(selects.type, 'type');
+    bindSelects(selects.status, 'status');
 
-    document.addEventListener('DOMContentLoaded', () => renderUI(true));
+    document.addEventListener('DOMContentLoaded', () => fetchCatalog());
 </script>
 {% endblock %}

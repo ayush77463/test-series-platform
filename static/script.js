@@ -25,6 +25,7 @@ let bookmarks = {};     // { index: true/false }
 let timerInterval = null;
 let remainingSeconds = 0;
 let autoSaveInterval = null;
+let stateVersion = 1;
 
 function getCsrfToken() {
     const meta = document.querySelector('meta[name="csrf-token"]');
@@ -51,14 +52,45 @@ function initExam() {
     const questions = EXAM_DATA.questions;
     remainingSeconds = EXAM_DATA.remainingSeconds;
     
-    // Load initial bookmarks
+    // Load initial bookmarks and states
     if (EXAM_DATA.bookmarks) {
         bookmarks = Object.assign({}, EXAM_DATA.bookmarks);
     }
+    if (EXAM_DATA.savedAnswers) {
+        answers = Object.assign({}, EXAM_DATA.savedAnswers);
+    }
+    if (EXAM_DATA.savedStates) {
+        questionStates = Object.assign({}, EXAM_DATA.savedStates);
+    }
+    if (EXAM_DATA.stateVersion) {
+        stateVersion = parseInt(EXAM_DATA.stateVersion);
+    }
 
-    // Initialize all questions as not_visited
+    // Check localStorage recovery backup: server state is authoritative, only use backup if it belongs to the EXACT same attempt_id and version is strictly higher
+    try {
+        const backupStr = localStorage.getItem(`phoenix_state_${EXAM_DATA.testId}`);
+        if (backupStr) {
+            const backup = JSON.parse(backupStr);
+            if (backup && backup.attempt_id && EXAM_DATA.attemptId && backup.attempt_id !== EXAM_DATA.attemptId) {
+                console.log('Purged stale localStorage backup from a different attempt');
+                localStorage.removeItem(`phoenix_state_${EXAM_DATA.testId}`);
+            } else if (backup && !backup.attempt_id && EXAM_DATA.attemptId) {
+                console.log('Purged legacy unversioned localStorage backup');
+                localStorage.removeItem(`phoenix_state_${EXAM_DATA.testId}`);
+            } else if (backup && backup.state_version && backup.state_version > stateVersion) {
+                console.log('Reconciled newer uncommitted answers from local backup for this attempt');
+                answers = Object.assign({}, answers, backup.answers || {});
+                questionStates = Object.assign({}, questionStates, backup.question_states || {});
+                stateVersion = backup.state_version;
+            }
+        }
+    } catch (e) {}
+
+    // Initialize all questions as not_visited if not already set
     for (let i = 0; i < questions.length; i++) {
-        questionStates[i] = 'not_visited';
+        if (!questionStates[i]) {
+            questionStates[i] = 'not_visited';
+        }
     }
 
     // Build palette
@@ -69,14 +101,35 @@ function initExam() {
         document.getElementById('examPalette').classList.remove('mobile-open');
     }
 
-    // Load first question
-    loadQuestion(0);
+    // Load initial question (or first)
+    const initialIndex = EXAM_DATA.currentQuestion !== undefined ? parseInt(EXAM_DATA.currentQuestion) : 0;
+    loadQuestion(initialIndex);
 
     // Start timer and autosave only if not in practice mode
     if (!EXAM_DATA.isPracticeMode) {
         startTimer();
         autoSaveInterval = setInterval(autoSave, 30000);
         setInterval(syncTimer, 60000);
+        
+        // Handle pause on exit
+        window.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'hidden') {
+                if (navigator.sendBeacon) {
+                    navigator.sendBeacon(EXAM_DATA.pauseUrl);
+                } else {
+                    fetch(EXAM_DATA.pauseUrl, {method: 'POST'}).catch(()=>{});
+                }
+            } else {
+                // Return to active, force a sync and autosave
+                syncTimer();
+                autoSave();
+            }
+        });
+        window.addEventListener('beforeunload', () => {
+            if (navigator.sendBeacon) {
+                navigator.sendBeacon(EXAM_DATA.pauseUrl);
+            }
+        });
     }
 }
 
@@ -272,6 +325,8 @@ function renderNAT(q, index) {
 // ANSWER CHANGE HANDLERS
 // ──────────────────────────────────────────────────────────
 
+let natDebounceTimer = null;
+
 function onMCQChange(index, optionIndex) {
     answers[index] = optionIndex;
     updateQuestionState(index, true);
@@ -282,6 +337,8 @@ function onMCQChange(index, optionIndex) {
     });
     const selected = document.getElementById(`option-${index}-${optionIndex}`);
     if (selected) selected.classList.add('option-selected');
+
+    saveAnswersImmediately();
 }
 
 
@@ -300,14 +357,22 @@ function onMSQChange(index) {
             el.classList.remove('option-selected');
         }
     });
+
+    saveAnswersImmediately();
 }
 
 
 function onNATChange(index) {
     const input = document.getElementById(`nat-${index}`);
-    const val = input ? input.value.trim() : '';
+    const rawVal = input ? input.value : '';
+    const val = rawVal.trim();
     answers[index] = val !== '' ? val : undefined;
     updateQuestionState(index, val !== '');
+
+    clearTimeout(natDebounceTimer);
+    natDebounceTimer = setTimeout(() => {
+        saveAnswersImmediately();
+    }, 300);
 }
 
 
@@ -354,6 +419,7 @@ function hasAnswer(index) {
 // ──────────────────────────────────────────────────────────
 
 function prevQuestion() {
+    saveAnswersImmediately();
     let nextIdx = currentIndex - 1;
     while (nextIdx >= 0 && EXAM_DATA.questions[nextIdx].deleted) {
         nextIdx--;
@@ -365,6 +431,7 @@ function prevQuestion() {
 
 
 function saveAndNext() {
+    saveAnswersImmediately();
     const questions = EXAM_DATA.questions;
     let nextIdx = currentIndex + 1;
     while (nextIdx < questions.length && questions[nextIdx].deleted) {
@@ -377,6 +444,7 @@ function saveAndNext() {
 
 
 function goToQuestion(index) {
+    saveAnswersImmediately();
     loadQuestion(index);
     if (window.innerWidth <= 768) {
         document.getElementById('examPalette').classList.remove('mobile-open');
@@ -412,6 +480,8 @@ function clearResponse() {
     const isMarked = (questionStates[currentIndex] === 'marked' || questionStates[currentIndex] === 'answered_marked');
     questionStates[currentIndex] = isMarked ? 'marked' : 'not_answered';
     updatePalette();
+
+    saveAnswersImmediately();
 }
 
 
@@ -465,6 +535,7 @@ function toggleMarkForReview() {
 
     updateMarkReviewButton(currentIndex);
     updatePalette();
+    saveAnswersImmediately();
 }
 
 
@@ -695,6 +766,13 @@ let isSubmitting = false;
 function submitAnswers() {
     if (isSubmitting) return;
     isSubmitting = true;
+
+    // Flush any pending NAT debounce immediately
+    if (natDebounceTimer) {
+        clearTimeout(natDebounceTimer);
+        natDebounceTimer = null;
+    }
+
     // Prepare answers for server
     const payload = {};
     for (const [idx, val] of Object.entries(answers)) {
@@ -718,8 +796,12 @@ function submitAnswers() {
         },
         body: JSON.stringify(payload)
     })
-    .then(r => r.json())
+    .then(r => {
+        if (!r.ok) throw new Error(`HTTP error ${r.status}`);
+        return r.json();
+    })
     .then(data => {
+        try { localStorage.removeItem(`phoenix_state_${EXAM_DATA.testId}`); } catch(e){}
         if (data.redirect) {
             window.location.href = data.redirect;
         } else {
@@ -728,23 +810,65 @@ function submitAnswers() {
     })
     .catch(err => {
         console.error('Submit error:', err);
-        alert('Error submitting test. Please try again.');
+        isSubmitting = false;
         if (submitBtn) {
             submitBtn.disabled = false;
             submitBtn.textContent = '📤 Submit Test';
         }
+
+        // Show submission failure retry modal keeping attempt intact
+        let retryModal = document.getElementById('submitRetryModal');
+        if (!retryModal) {
+            retryModal = document.createElement('div');
+            retryModal.id = 'submitRetryModal';
+            retryModal.className = 'modal-overlay';
+            retryModal.innerHTML = `
+                <div class="modal-box" style="border: 1px solid #ef4444; max-width: 420px;">
+                    <h3 style="color: #ef4444; margin-top: 0;">⚠ Submission Failed</h3>
+                    <p style="margin: 1rem 0; line-height: 1.5; color: #cbd5e1; font-size: 0.95rem;">
+                        Could not reach the server to record your test submission.
+                        <br><br>
+                        <strong>Your answers are safely preserved.</strong>
+                        Please check your internet connection and click <em>Retry Submission</em>.
+                    </p>
+                    <div class="modal-actions" style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
+                        <button class="btn-modal btn-cancel" onclick="document.getElementById('submitRetryModal').style.display='none'">Dismiss</button>
+                        <button class="btn-modal btn-confirm" style="background: #22c55e; color: #0f172a; font-weight: 700;" onclick="document.getElementById('submitRetryModal').style.display='none'; submitAnswers();">🔄 Retry Submission</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(retryModal);
+        }
+        retryModal.style.display = 'flex';
     });
 }
 
 
-function autoSave() {
-    const payload = {};
+function saveAnswersImmediately() {
+    stateVersion++;
+    const payload = {
+        attempt_id: EXAM_DATA.attemptId || null,
+        answers: {},
+        question_states: questionStates,
+        bookmarks: bookmarks,
+        current_question: currentIndex,
+        remaining_seconds: remainingSeconds,
+        state_version: stateVersion,
+        timestamp: Date.now()
+    };
+    
     for (const [idx, val] of Object.entries(answers)) {
         if (val !== undefined && val !== null) {
-            payload[idx] = val;
+            payload.answers[idx] = val;
         }
     }
 
+    // LocalStorage recovery backup
+    try {
+        localStorage.setItem(`phoenix_state_${EXAM_DATA.testId}`, JSON.stringify(payload));
+    } catch (e) {}
+
+    // Authoritative Server Save
     fetch(EXAM_DATA.saveUrl, {
         method: 'POST',
         headers: {
@@ -752,8 +876,60 @@ function autoSave() {
             'X-CSRFToken': getCsrfToken()
         },
         body: JSON.stringify(payload)
-    }).catch(() => {}); // Fail silently
+    }).then(async r => {
+        if (r.status === 409) {
+            console.warn('Server rejected stale state version, reconciling with server state...');
+            try {
+                const res = await fetch(`/test/${EXAM_DATA.testId}/state`);
+                const serverState = await res.json();
+                if (serverState && serverState.status === 'ok') {
+                    if (serverState.state_version >= stateVersion) {
+                        stateVersion = serverState.state_version;
+                    }
+                }
+            } catch(e) {}
+            return r.json();
+        }
+        return r.json();
+    }).then(data => {
+        if (data && data.conflict) {
+            console.warn('Stale write rejected by server, server version is:', data.server_state_version);
+        }
+    }).catch(err => {
+        console.warn('Background save failed, localStorage retained as backup:', err);
+    });
 }
+
+function autoSave() {
+    saveAnswersImmediately();
+}
+
+// Bfcache reconciliation on page navigation
+window.addEventListener('pageshow', function (event) {
+    if (typeof EXAM_DATA === 'undefined') return;
+    if (event.persisted || performance.getEntriesByType("navigation")[0]?.type === "back_forward") {
+        fetch(`/test/${EXAM_DATA.testId}/state`)
+            .then(r => r.json())
+            .then(serverState => {
+                if (serverState && serverState.status === 'ok') {
+                    if (serverState.state_version >= stateVersion) {
+                        answers = Object.assign({}, serverState.answers || {});
+                        questionStates = Object.assign({}, serverState.question_states || {});
+                        bookmarks = Object.assign({}, serverState.bookmarks || {});
+                        stateVersion = serverState.state_version;
+                        if (serverState.remaining_seconds !== undefined) {
+                            remainingSeconds = serverState.remaining_seconds;
+                        }
+                        loadQuestion(currentIndex);
+                        updatePalette();
+                    }
+                }
+            })
+            .catch(err => {
+                console.warn('Bfcache state reconciliation failed:', err);
+            });
+    }
+});
 
 
 // ──────────────────────────────────────────────────────────

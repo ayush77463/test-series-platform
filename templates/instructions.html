@@ -108,13 +108,27 @@
                 </ul>
             </div>
 
-            <!-- Start Button -->
+            <!-- Action Buttons -->
+            {% if is_ongoing %}
+            <div class="ongoing-actions" style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem;">
+                <a href="/test/{{ test_id }}" class="btn-start btn-start-large" id="continueTestBtn" style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center; background: #f59e0b; color: #0f172a; border: none; font-weight: 700; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.4);">
+                    ▶ CONTINUE TEST
+                </a>
+                <form method="POST" action="/test/{{ test_id }}/restart" onsubmit="try{localStorage.removeItem('phoenix_state_{{ test_id }}');}catch(e){} return confirm('Restart this test? Your ongoing attempt progress will be discarded and a fresh attempt will start.');" style="margin: 0;">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                    <button type="submit" class="btn-start btn-start-large" id="restartTestBtn" style="background: rgba(239, 68, 68, 0.2); border: 1px solid #ef4444; color: #fca5a5; cursor: pointer;">
+                        🔄 RESTART TEST
+                    </button>
+                </form>
+            </div>
+            {% else %}
             <form method="POST" action="/test/{{ test_id }}/start" class="start-form">
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
                 <button type="submit" class="btn-start btn-start-large" id="startTestBtn">
                     🚀 START TEST
                 </button>
             </form>
+            {% endif %}
         </div>
     </main>
 

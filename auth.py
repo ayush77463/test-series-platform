@@ -31,7 +31,7 @@ def save_users(users_data):
     print("WARNING: auth.save_users() called, but user storage is now in PostgreSQL.")
     pass
 
-def get_current_user():
+def _fetch_current_user_from_db():
     user_id = session.get('user_id')
     session_id = session.get('session_id')
     if not user_id or not session_id:
@@ -41,18 +41,15 @@ def get_current_user():
     import json
     conn = db.get_db()
     
-    # 1. Verify active session
-    active = conn.execute('SELECT 1 FROM active_sessions WHERE session_id = ? AND user_id = ?', (session_id, user_id)).fetchone()
+    # 1. Verify active session and fetch user in a single query
+    r = conn.execute('''
+        SELECT u.* 
+        FROM users u 
+        JOIN active_sessions s ON s.user_id = u.username 
+        WHERE s.session_id = ? AND s.user_id = ? AND u.is_active = 1
+    ''', (session_id, user_id)).fetchone()
     
-    if not active:
-        conn.close()
-        session.clear()
-        return None
-
-    # 2. Fetch ONLY the current user
-    r = conn.execute('SELECT * FROM users WHERE username = ?', (user_id,)).fetchone()
-    
-    if r and r['is_active']:
+    if r:
         # Fetch provider access list cleanly
         pa_rows = conn.execute('SELECT provider, year FROM provider_access WHERE user_id = ?', (user_id,)).fetchall()
         provider_access = [(row['provider'], str(row['year'])) for row in pa_rows]
@@ -74,12 +71,16 @@ def get_current_user():
     conn.close()
     session.clear()
     return None
-    users = load_users()
-    user = users.get(user_id)
-    if user and user.get('is_active'):
-        user['id'] = user_id
-        return user
-    return None
+
+def get_current_user():
+    from flask import has_request_context, g
+    if has_request_context() and hasattr(g, '_current_user'):
+        return g._current_user
+
+    user = _fetch_current_user_from_db()
+    if has_request_context():
+        g._current_user = user
+    return user
 
 def login_required(f):
     @wraps(f)
@@ -98,38 +99,58 @@ def admin_required(f):
         return f(*args, **kwargs)
     return decorated_function
 
-def is_test_enabled(test_id):
-    import json
-    import os
+_tests_json_cache = None
+_tests_json_mtime = 0
+
+def _get_tests_metadata():
+    global _tests_json_cache, _tests_json_mtime
     tests_json = os.path.join(os.path.dirname(__file__), 'data', 'tests.json')
     if not os.path.exists(tests_json):
-        return True
+        return {}
     try:
+        current_mtime = os.path.getmtime(tests_json)
+        if _tests_json_cache is not None and current_mtime == _tests_json_mtime:
+            return _tests_json_cache
+
         with open(tests_json, 'r', encoding='utf-8') as f:
             data = json.load(f)
-            # Default to true if not explicitly disabled
-            return data.get(test_id, {}).get('enabled', True)
-    except:
-        return True
+
+        _tests_json_cache = data
+        _tests_json_mtime = current_mtime
+        return _tests_json_cache
+    except Exception:
+        return _tests_json_cache if _tests_json_cache is not None else {}
+
+def is_test_enabled(test_id):
+    data = _get_tests_metadata()
+    return data.get(test_id, {}).get('enabled', True)
 
 def set_test_enabled(test_id, enabled):
-    import json
-    import os
+    global _tests_json_cache, _tests_json_mtime
+    import tempfile
     tests_json = os.path.join(os.path.dirname(__file__), 'data', 'tests.json')
-    data = {}
-    if os.path.exists(tests_json):
-        try:
-            with open(tests_json, 'r', encoding='utf-8') as f:
-                data = json.load(f)
-        except:
-            pass
-            
+    data = dict(_get_tests_metadata())
+
     if test_id not in data:
         data[test_id] = {}
     data[test_id]['enabled'] = enabled
-    
-    with open(tests_json, 'w', encoding='utf-8') as f:
-        json.dump(data, f, indent=4)
+
+    data_dir = os.path.dirname(tests_json)
+    os.makedirs(data_dir, exist_ok=True)
+    temp_fd, temp_path = tempfile.mkstemp(dir=data_dir, prefix='tests_', suffix='.tmp')
+    try:
+        with os.fdopen(temp_fd, 'w', encoding='utf-8') as f:
+            json.dump(data, f, indent=4)
+        os.replace(temp_path, tests_json)
+        _tests_json_cache = data
+        _tests_json_mtime = os.path.getmtime(tests_json)
+    except Exception:
+        if os.path.exists(temp_path):
+            try:
+                os.remove(temp_path)
+            except Exception:
+                pass
+        raise
 
 def can_access_test(user, test_id, test_provider=None, test_year=None):
     if not is_test_enabled(test_id):

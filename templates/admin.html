@@ -2,6 +2,7 @@
 {% block title %}Admin Dashboard — GATE Practice Platform{% endblock %}
 
 {% block head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
     .admin-container { padding: 2rem; max-width: 1200px; margin: 0 auto; }
     .admin-header {
@@ -150,7 +151,29 @@
         </form>
     </div>
 
-    <!-- Provider Access Control -->
+    <!-- User Performance History Card -->
+    <div class="admin-card">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.75rem; margin-bottom: 1.5rem;">
+            <h3 style="margin: 0; border-bottom: none; padding: 0;">User Performance History</h3>
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+                <label for="adminUserPerfSelect" style="font-size: 0.85rem; color: var(--text-secondary); font-weight: 600;">Select User:</label>
+                <select id="adminUserPerfSelect" class="filter-select" style="background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(255, 255, 255, 0.15); color: white; padding: 0.5rem 1rem; border-radius: 8px; font-size: 0.9rem; cursor: pointer;">
+                    {% for uid, u in users.items() %}
+                    <option value="{{ uid }}" {% if uid == current_user.id %}selected{% endif %}>{{ u.name or uid }} ({{ uid }}){% if uid == current_user.id %} — (You){% endif %}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+        
+        <div id="adminPerfContainer" style="position: relative; height: 320px; width: 100%;">
+            <canvas id="adminPerformanceChart"></canvas>
+            <div id="adminPerfEmpty" class="empty-state" style="display: none; text-align: center; padding: 3rem 1rem;">
+                <p style="font-size: 2.5rem; margin-bottom: 1rem;">📈</p>
+                <p style="font-size: 1.1rem; color: white; margin-bottom: 0.5rem;">No completed attempts for this user.</p>
+                <p style="color: var(--text-secondary);">When this user completes tests, their progress graph will appear here.</p>
+            </div>
+        </div>
+    </div>
     <div class="admin-card">
         <h3>Provider Access Control</h3>
         <p style="margin-bottom: 1rem; color: var(--text-secondary);">Manage access to external test providers for users.</p>
@@ -406,6 +429,113 @@
     function closeAdminModal() {
         document.getElementById('adminModal').style.display = 'none';
     }
+
+    let adminPerfChart = null;
+    let currentAdminPerfUserId = null;
+
+    async function loadAdminUserPerformance(userId) {
+        if (!userId) return;
+        currentAdminPerfUserId = userId;
+        try {
+            const res = await fetch(`/api/performance/admin/${userId}`);
+            const data = await res.json();
+            if (currentAdminPerfUserId !== userId) return;
+            
+            const canvas = document.getElementById('adminPerformanceChart');
+            const emptyEl = document.getElementById('adminPerfEmpty');
+            
+            if (!data || !data.data || data.data.length === 0) {
+                canvas.style.display = 'none';
+                emptyEl.style.display = 'block';
+                if (adminPerfChart) {
+                    adminPerfChart.destroy();
+                    adminPerfChart = null;
+                }
+                return;
+            }
+            
+            canvas.style.display = 'block';
+            emptyEl.style.display = 'none';
+            
+            if (adminPerfChart) {
+                adminPerfChart.data.labels = data.labels;
+                adminPerfChart.data.datasets[0].data = data.data;
+                adminPerfChart.options.plugins.tooltip.callbacks.label = function(context) {
+                    let score = context.parsed.y;
+                    let dateStr = data.dates[context.dataIndex] || '';
+                    return ['Score: ' + score + '%', 'Date: ' + dateStr];
+                };
+                adminPerfChart.update();
+                return;
+            }
+            
+            const ctx = canvas.getContext('2d');
+            adminPerfChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: data.labels,
+                    datasets: [{
+                        label: 'Score Percentage (%)',
+                        data: data.data,
+                        borderColor: '#00E5FF',
+                        backgroundColor: 'rgba(0, 229, 255, 0.1)',
+                        borderWidth: 2,
+                        tension: 0.3,
+                        fill: true,
+                        pointBackgroundColor: '#00E5FF',
+                        pointBorderColor: '#fff',
+                        pointRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                            ticks: { color: '#94A3B8' }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: {
+                                color: '#94A3B8',
+                                callback: function(value) {
+                                    let label = this.getLabelForValue(value);
+                                    return label && label.length > 15 ? label.substr(0, 15) + '...' : label;
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let score = context.parsed.y;
+                                    let dateStr = data.dates[context.dataIndex] || '';
+                                    return ['Score: ' + score + '%', 'Date: ' + dateStr];
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        } catch (e) {
+            console.error("Error loading admin user performance", e);
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const select = document.getElementById('adminUserPerfSelect');
+        if (select) {
+            select.addEventListener('change', (e) => {
+                loadAdminUserPerformance(e.target.value);
+            });
+            loadAdminUserPerformance(select.value);
+        }
+    });
     </script>
 
 </div>
