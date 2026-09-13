@@ -168,43 +168,101 @@
         <!-- Performance Panel (slide-down) -->
         <div class="perf-panel" id="perfPanel">
             <div class="analytics-card" style="margin-bottom: 1.5rem;">
-                {% if chart_data and chart_data|length > 0 %}
-                <div style="position: relative; height: 300px; width: 100%;">
+                <div id="perfChartWrapper" style="position: relative; height: 300px; width: 100%; {% if not chart_data or chart_data|length == 0 %}display:none;{% endif %}">
                     <canvas id="performanceChart"></canvas>
                 </div>
-                {% else %}
-                <div class="empty-state">
+                <div id="perfEmptyState" class="empty-state" style="{% if chart_data and chart_data|length > 0 %}display:none;{% endif %}">
                     <p style="font-size: 2.5rem; margin-bottom: 1rem;">📈</p>
                     <p style="font-size: 1.1rem; color: white; margin-bottom: 0.5rem;">No attempts yet.</p>
                     <p>Complete your first test to start tracking your progress.</p>
                 </div>
-                {% endif %}
             </div>
         </div>
     </div>
 </div>
 
+<!-- Release Announcement Notification Modal -->
+<div id="releaseOverlay" style="display: none; position: fixed; inset: 0; background: rgba(5, 11, 26, 0.7); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); z-index: 10000; align-items: center; justify-content: center;">
+    <div id="releaseModal" style="position: relative; width: 350px; max-width: 88vw; background: linear-gradient(160deg, #0b1329 0%, #080d1e 100%); border-radius: 16px; border: 1px solid rgba(14, 165, 233, 0.4); box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.85), 0 0 35px rgba(14, 165, 233, 0.22); padding: 1.5rem 1.4rem 1.4rem; font-family: 'Inter', -apple-system, sans-serif; animation: popInModal 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; text-align: center; display: flex; flex-direction: column; align-items: center;">
+        
+        <!-- Close button top-right -->
+        <button onclick="closeReleaseModal()" aria-label="Close" style="position: absolute; top: 12px; right: 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); color: #94a3b8; font-size: 1.2rem; cursor: pointer; border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; line-height: 1; transition: all 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.15)'; this.style.color='#f8fafc'" onmouseout="this.style.background='rgba(255,255,255,0.06)'; this.style.color='#94a3b8'">&times;</button>
+        
+        <!-- Version Badge -->
+        <div style="color: #38bdf8; font-size: 0.8rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 0.65rem; background: rgba(14, 165, 233, 0.12); border: 1px solid rgba(14, 165, 233, 0.3); padding: 4px 12px; border-radius: 20px; display: inline-flex; align-items: center; gap: 5px;">
+            <span>PHOENIX V3.7</span>
+        </div>
+
+        <!-- Headline -->
+        <h3 style="color: #f8fafc; font-size: 1.3rem; line-height: 1.35; margin: 0.2rem 0 0.55rem; font-weight: 700; letter-spacing: -0.3px;">
+            Faster. Smarter.<br>Reliable.
+        </h3>
+
+        <!-- Description -->
+        <p style="color: #94a3b8; font-size: 0.875rem; line-height: 1.5; margin: 0 0 1.35rem 0; max-width: 290px;">
+            Experience lightning-fast performance and completely optimized test discovery.
+        </p>
+
+        <!-- Centered Bottom CTA -->
+        <button onclick="closeReleaseModal()" style="background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%); border: none; color: #ffffff; padding: 0.65rem 2.2rem; border-radius: 8px; font-size: 0.92rem; font-weight: 600; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 15px rgba(14, 165, 233, 0.45); display: inline-flex; align-items: center; justify-content: center; gap: 6px; letter-spacing: 0.3px;" onmouseover="this.style.transform='translateY(-1px)'; this.style.boxShadow='0 6px 20px rgba(14, 165, 233, 0.6)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 15px rgba(14, 165, 233, 0.45)'">
+            Let's Go! 🚀
+        </button>
+    </div>
+</div>
+
+<style>
+@keyframes popInModal {
+    from { opacity: 0; transform: scale(0.94); }
+    to { opacity: 1; transform: scale(1); }
+}
+</style>
+
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <!-- Client-side Logic -->
 <script>
-    let performanceChartInstance = null;
+    const initialPerformanceData = {
+        labels: {{ chart_labels | tojson }},
+        data: {{ chart_data | tojson }},
+        dates: {{ chart_dates | tojson }}
+    };
 
-    function initPerformanceChart() {
+    let performanceChartInstance = null;
+    let isFetchingPerformance = false;
+    let perfRecordCount = {{ chart_data|length }};
+
+    function renderPerformanceChart(labels, data, dates) {
         const canvas = document.getElementById('performanceChart');
+        const wrapper = document.getElementById('perfChartWrapper');
+        const emptyState = document.getElementById('perfEmptyState');
         if (!canvas) return;
-        if (typeof Chart === 'undefined') {
-            setTimeout(initPerformanceChart, 200);
+
+        if (!data || data.length === 0) {
+            if (wrapper) wrapper.style.display = 'none';
+            if (emptyState) emptyState.style.display = 'block';
+            if (performanceChartInstance) {
+                performanceChartInstance.destroy();
+                performanceChartInstance = null;
+            }
             return;
         }
+
+        if (wrapper) wrapper.style.display = 'block';
+        if (emptyState) emptyState.style.display = 'none';
+
         if (performanceChartInstance) {
+            performanceChartInstance.data.labels = labels;
+            performanceChartInstance.data.datasets[0].data = data;
+            performanceChartInstance.options.plugins.tooltip.callbacks.label = function(context) {
+                let score = context.parsed.y;
+                let dateStr = dates[context.dataIndex] || '';
+                return ['Score: ' + score + '%', 'Date: ' + dateStr];
+            };
+            performanceChartInstance.update();
             performanceChartInstance.resize();
             return;
         }
-        const ctx = canvas.getContext('2d');
-        const labels = {{ chart_labels|tojson|safe }};
-        const data = {{ chart_data|tojson|safe }};
-        const dates = {{ chart_dates|tojson|safe }};
 
+        const ctx = canvas.getContext('2d');
         performanceChartInstance = new Chart(ctx, {
             type: 'line',
             data: {
@@ -262,20 +320,80 @@
         });
     }
 
+    function loadPerformanceChart() {
+        if (typeof Chart === 'undefined') {
+            setTimeout(loadPerformanceChart, 100);
+            return;
+        }
+        // Instant 0ms render from injected server data
+        if (!performanceChartInstance && initialPerformanceData.data && initialPerformanceData.data.length > 0) {
+            renderPerformanceChart(initialPerformanceData.labels, initialPerformanceData.data, initialPerformanceData.dates);
+            return;
+        }
+        if (performanceChartInstance) {
+            performanceChartInstance.resize();
+        }
+    }
+
     // Performance panel toggle
     function togglePerformance() {
         const panel = document.getElementById('perfPanel');
         const arrow = document.getElementById('perfArrow');
+        if (!panel) return;
         panel.classList.toggle('open');
-        arrow.classList.toggle('open');
+        if (arrow) arrow.classList.toggle('open');
         if (panel.classList.contains('open')) {
-            setTimeout(initPerformanceChart, 150);
+            loadPerformanceChart();
         }
     }
 
-    // Render Chart if data exists
+    // Release Modal Logic
+    const PHOENIX_RELEASE_VERSION = "V3.7";
+    const MAX_SHOWS = 2;
+    const releaseKey = `phoenix_release_${PHOENIX_RELEASE_VERSION}`;
+    let shownCount = parseInt(localStorage.getItem(releaseKey) || '0');
+
+    function closeReleaseModal() {
+        const overlay = document.getElementById('releaseOverlay');
+        if (overlay) overlay.style.display = 'none';
+    }
+
+    async function pollPerformance() {
+        const panel = document.getElementById('perfPanel');
+        if (!panel || !panel.classList.contains('open')) return;
+        if (document.hidden) return;
+        if (isFetchingPerformance) return;
+        
+        try {
+            isFetchingPerformance = true;
+            const res = await fetch('/api/performance/user');
+            const data = await res.json();
+            
+            if (data && data.count !== perfRecordCount) {
+                perfRecordCount = data.count;
+                renderPerformanceChart(data.labels, data.data, data.dates);
+            }
+        } catch(e) {
+            console.error("Polling error", e);
+        } finally {
+            isFetchingPerformance = false;
+        }
+    }
+    
+    let pollInterval = setInterval(pollPerformance, 30000);
+    
+    document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) {
+            pollPerformance();
+        }
+    });
+
     document.addEventListener('DOMContentLoaded', function() {
-        setTimeout(initPerformanceChart, 200);
+        if (shownCount < MAX_SHOWS) {
+            const overlay = document.getElementById('releaseOverlay');
+            if (overlay) overlay.style.display = 'flex';
+            localStorage.setItem(releaseKey, shownCount + 1);
+        }
     });
 </script>
 {% endblock %}

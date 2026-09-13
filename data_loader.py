@@ -451,6 +451,28 @@ def _parse_question_html(html_path, test_folder, section_folder):
                 'text': opt_text,
                 'is_correct': is_correct,  # stripped before sending to client
             })
+            
+    # Fallback: Extract options from an <ol> or <ul> in the question text if #playerOptions is missing/empty
+    if not options and qtext_el:
+        list_el = qtext_el.find(['ol', 'ul'])
+        if list_el:
+            list_items = list_el.find_all('li', recursive=False)
+            if list_items:
+                for idx, li in enumerate(list_items):
+                    opt_html = _clean_mathjax_svgs(li.decode_contents()) if li else ''
+                    opt_text = li.get_text(' ', strip=True) if li else ''
+                    opt_html = _fix_asset_paths(opt_html, test_folder, section_folder)
+                    options.append({
+                        'index': idx,
+                        'label': chr(ord('A') + idx),
+                        'html': opt_html,
+                        'text': opt_text,
+                        'is_correct': False, # We might not know yet, handle below
+                    })
+                # Remove the list from the question_html so it doesn't render twice
+                list_el.decompose()
+                question_html = _clean_mathjax_svgs(qtext_el.decode_contents())
+                question_html = _fix_asset_paths(question_html, test_folder, section_folder)
 
     # ── NAT detection ──
     nat_range = None
@@ -476,24 +498,35 @@ def _parse_question_html(html_path, test_folder, section_folder):
         # Try range
         match = re.search(r'Correct\s*Answer\s*(?:Range)?\s*:\s*([-+]?\d*\.?\d+)\s*(?:to|-)\s*([-+]?\d*\.?\d+)', text, re.IGNORECASE)
         if match:
-            nat_range = (float(match.group(1)), float(match.group(2)))
+            nat_range = {'min': float(match.group(1)), 'max': float(match.group(2))}
         else:
             match_exact = re.search(r'Correct\s*Answer\s*:\s*([-+]?\d*\.?\d+)', text, re.IGNORECASE)
             if match_exact:
                 val = float(match_exact.group(1))
-                nat_range = (val, val)
+                nat_range = {'min': val, 'max': val}
 
     # ── Determine question type ──
+    correct_label_text = _extract_correct_label_text(soup)
+    
     if nat_range is not None:
         qtype = 'nat'
     elif not options:
-        qtype = 'unknown'
+        # Check if we have a correct answer label that looks like a letter or letters
+        if correct_label_text:
+            if ',' in correct_label_text or len(correct_label_text.strip()) > 1:
+                qtype = 'msq'
+            else:
+                qtype = 'mcq'
+        else:
+            qtype = 'nat' # Default to NAT if there are no options
     else:
         # Check input type: radio=MCQ, checkbox=MSQ
         first_input = options_el.find('input') if options_el else None
         if first_input and first_input.get('type') == 'checkbox':
             qtype = 'msq'
         elif len(correct_option_indexes) > 1:
+            qtype = 'msq'
+        elif correct_label_text and ',' in correct_label_text:
             qtype = 'msq'
         else:
             qtype = 'mcq'
@@ -506,17 +539,21 @@ def _parse_question_html(html_path, test_folder, section_folder):
             answer['correct_label'] = chr(ord('A') + correct_option_indexes[0])
         else:
             # Try psb-correct-label as fallback
-            correct_label_text = _extract_correct_label_text(soup)
             if correct_label_text:
                 answer['correct_label'] = correct_label_text
                 # Convert letter to index
-                match = re.match(r'^([A-Z])$', correct_label_text.strip())
+                match = re.match(r'^([A-Z])$', correct_label_text.strip(), re.IGNORECASE)
                 if match:
-                    answer['correct_option'] = ord(match.group(1)) - ord('A')
+                    answer['correct_option'] = ord(match.group(1).upper()) - ord('A')
 
     elif qtype == 'msq':
-        answer['correct_options'] = correct_option_indexes
-        answer['correct_labels'] = [chr(ord('A') + i) for i in correct_option_indexes]
+        if correct_option_indexes:
+            answer['correct_options'] = correct_option_indexes
+            answer['correct_labels'] = [chr(ord('A') + i) for i in correct_option_indexes]
+        elif correct_label_text:
+            labels = [l.strip().upper() for l in correct_label_text.split(',')]
+            answer['correct_labels'] = labels
+            answer['correct_options'] = [ord(l) - ord('A') for l in labels if len(l) == 1 and 'A' <= l <= 'Z']
 
     elif qtype == 'nat':
         if nat_range:
@@ -557,51 +594,71 @@ def _extract_nat_range(container):
     Or exact match:
         Correct Answer: 15.5
     """
-    text = container.get_text(' ', strip=True)
+    text = container.get_text('\n', strip=True)
     
     # Try range first
     match = re.search(
         r'(?:Correct\s*)?Answer\s*(?:Range)?\s*:\s*'
-        r'([-+]?\d*\.?\d+)'
+        r'([-+]?\s*\d*\.?\d+)'
         r'\s*(?:to|-)\s*'
-        r'([-+]?\d*\.?\d+)',
+        r'([-+]?\s*\d*\.?\d+)',
         text,
         re.IGNORECASE
     )
     
     if match:
-        min_val = float(match.group(1))
-        max_val = float(match.group(2))
+        min_val = float(match.group(1).replace(' ', ''))
+        max_val = float(match.group(2).replace(' ', ''))
     else:
         # Try exact answer
         match_exact = re.search(
-            r'(?:Correct\s*)?Answer\s*:\s*([-+]?\d*\.?\d+)',
+            r'(?:Correct\s*)?Answer\s*:\s*([-+]?\s*\d*\.?\d+)',
             text,
             re.IGNORECASE
         )
         if match_exact:
-            val = float(match_exact.group(1))
+            val = float(match_exact.group(1).replace(' ', ''))
             min_val = val
             max_val = val
         else:
             # Maybe the text itself is just a number (e.g. '81.50') or a range ('1.5 to 2.5')
-            match_bare_range = re.match(r'^([-+]?\d*\.?\d+)\s*(?:to|-)\s*([-+]?\d*\.?\d+)$', text.strip(), re.IGNORECASE)
+            match_bare_range = re.match(r'^([-+]?\s*\d*\.?\d+)\s*(?:to|-)\s*([-+]?\s*\d*\.?\d+)$', text.strip(), re.IGNORECASE)
             if match_bare_range:
-                min_val = float(match_bare_range.group(1))
-                max_val = float(match_bare_range.group(2))
+                min_val = float(match_bare_range.group(1).replace(' ', ''))
+                max_val = float(match_bare_range.group(2).replace(' ', ''))
             else:
-                match_val_with_range = re.match(r'^([-+]?\d*\.?\d+)\s*\(\s*([-+]?\d*\.?\d+)\s*(?:to|-)\s*([-+]?\d*\.?\d+)\s*\)$', text.strip(), re.IGNORECASE)
+                match_val_with_range = re.match(r'^([-+]?\s*\d*\.?\d+)\s*[\(\[]\s*([-+]?\s*\d*\.?\d+)\s*(?:to|-)\s*([-+]?\s*\d*\.?\d+)\s*[\)\]]$', text.strip(), re.IGNORECASE)
                 if match_val_with_range:
-                    min_val = float(match_val_with_range.group(2))
-                    max_val = float(match_val_with_range.group(3))
+                    min_val = float(match_val_with_range.group(2).replace(' ', ''))
+                    max_val = float(match_val_with_range.group(3).replace(' ', ''))
                 else:
-                    match_bare = re.match(r'^([-+]?\d*\.?\d+)$', text.strip())
-                    if match_bare:
-                        val = float(match_bare.group(1))
+                    match_bare_enclosed = re.match(r'^\s*[\(\[]\s*([-+]?\s*\d*\.?\d+)\s*[\)\]]\s*(?:\n|$)', text.strip())
+                    if match_bare_enclosed:
+                        val = float(match_bare_enclosed.group(1).replace(' ', ''))
                         min_val = val
                         max_val = val
                     else:
-                        return None
+                        match_bare = re.match(r'^([-+]?\s*\d*\.?\d+)(?:\n|$)', text.strip())
+                        if match_bare:
+                            val = float(match_bare.group(1).replace(' ', ''))
+                            min_val = val
+                            max_val = val
+                        else:
+                            # Try "X is correct answer"
+                            match_is_correct = re.search(r'([-+]?\s*\d*\.?\d+)\s+is\s+(?:the\s+)?correct\s+answer', text, re.IGNORECASE)
+                            if match_is_correct:
+                                val = float(match_is_correct.group(1).replace(' ', ''))
+                                min_val = val
+                                max_val = val
+                            else:
+                                # Try "Answer is X" or "Ans is X" or "Ans = X"
+                                match_ans_is = re.search(r'(?:Ans(?:wer)?)\s*(?:is|=)\s*([-+]?\s*\d*\.?\d+)', text, re.IGNORECASE)
+                                if match_ans_is:
+                                    val = float(match_ans_is.group(1).replace(' ', ''))
+                                    min_val = val
+                                    max_val = val
+                                else:
+                                    return None
 
     # Clean up: 150.0 → 150
     if min_val == int(min_val):

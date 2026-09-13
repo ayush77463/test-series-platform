@@ -40,13 +40,19 @@ def convert_placeholders(query):
 class PostgresWrapper:
     def __init__(self, conn):
         self.conn = conn
+        self._is_broken = False
 
     def execute(self, query, params=()):
         import psycopg2.extras
-        cur = self.conn.cursor(cursor_factory=psycopg2.extras.DictCursor)
-        converted_query = convert_placeholders(query)
-        cur.execute(converted_query, params)
-        return cur
+        import psycopg2
+        try:
+            cur = self.conn.cursor(cursor_factory=psycopg2.extras.DictCursor)
+            converted_query = convert_placeholders(query)
+            cur.execute(converted_query, params)
+            return cur
+        except (psycopg2.OperationalError, psycopg2.InterfaceError):
+            self._is_broken = True
+            raise
         
     def cursor(self):
         import psycopg2.extras
@@ -59,47 +65,73 @@ class PostgresWrapper:
         self.conn.rollback()
 
     def close(self):
-        global _pg_pool
+        global _pg_pool, _conn_last_used
         if '_pg_pool' in globals() and _pg_pool:
-            is_broken = False
+            conn_id = id(self.conn)
+            if self._is_broken or getattr(self.conn, 'closed', 0) != 0:
+                _conn_last_used.pop(conn_id, None)
+                _pg_pool.putconn(self.conn, close=True)
+                return
+
             try:
-                self.conn.rollback()
+                import psycopg2.extensions
+                # Rollback uncommitted transactions to return connection to clean IDLE state
+                if getattr(self.conn, 'status', None) != psycopg2.extensions.TRANSACTION_STATUS_IDLE:
+                    self.conn.rollback()
             except Exception:
-                is_broken = True
-            
-            if is_broken or getattr(self.conn, 'closed', 0) != 0:
+                self._is_broken = True
+
+            if self._is_broken or getattr(self.conn, 'closed', 0) != 0:
+                _conn_last_used.pop(conn_id, None)
                 _pg_pool.putconn(self.conn, close=True)
             else:
+                import time
+                _conn_last_used[conn_id] = time.time()
                 _pg_pool.putconn(self.conn)
         else:
             self.conn.close()
 
 _pg_pool = None
+_conn_last_used = {}
 
 def get_db():
     if DATABASE_URL.startswith("postgresql://") or DATABASE_URL.startswith("postgres://"):
         import psycopg2.pool
         import psycopg2.extras
         import psycopg2
-        global _pg_pool
+        import time
+        global _pg_pool, _conn_last_used
         if _pg_pool is None:
             _pg_pool = psycopg2.pool.ThreadedConnectionPool(1, 20, DATABASE_URL)
             
         last_exception = None
+        now = time.time()
         for _ in range(3):
             conn = _pg_pool.getconn()
+            conn_id = id(conn)
             if getattr(conn, 'closed', 0) != 0:
+                _conn_last_used.pop(conn_id, None)
                 _pg_pool.putconn(conn, close=True)
                 last_exception = psycopg2.OperationalError("Connection natively closed")
                 continue
+
+            last_used = _conn_last_used.get(conn_id)
+            # If connection was verified and cleanly returned within 15 seconds, reuse immediately
+            if last_used is not None and (now - last_used) <= 15.0:
+                return PostgresWrapper(conn)
+
+            # Otherwise (idle > 15s or freshly created), perform active health check ping
             try:
                 cur = conn.cursor()
                 try:
                     cur.execute('SELECT 1')
                 finally:
                     cur.close()
+                conn.rollback()
+                _conn_last_used[conn_id] = time.time()
                 return PostgresWrapper(conn)
             except (psycopg2.OperationalError, psycopg2.InterfaceError) as e:
+                _conn_last_used.pop(conn_id, None)
                 _pg_pool.putconn(conn, close=True)
                 last_exception = e
                 
@@ -196,6 +228,10 @@ def init_db():
             PRIMARY KEY (user_id, provider, year)
         )
     ''')
+    
+    # Indexes based on EXPLAIN QUERY PLAN
+    conn.execute('CREATE INDEX IF NOT EXISTS idx_attempts_user_status_started ON attempts(user_id, status, started_at)')
+    conn.execute('CREATE INDEX IF NOT EXISTS idx_attempts_user_test_status ON attempts(user_id, test_id, status)')
     
     conn.commit()
     conn.close()

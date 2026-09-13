@@ -43,10 +43,10 @@ app = Flask(__name__)
 # Security: Provide fallback for local dev so existing sessions aren't invalidated, but require it in production.
 app.secret_key = os.environ.get('SECRET_KEY', 'gate-practice-platform-secret-key-2027')
 
-if os.environ.get('FLASK_ENV') == 'production':
+if os.environ.get('FLASK_ENV') == 'production' and os.environ.get('USE_HTTPS') == 'true':
     app.config['SESSION_COOKIE_SECURE'] = True
-    app.config['SESSION_COOKIE_HTTPONLY'] = True
-    app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
+app.config['SESSION_COOKIE_HTTPONLY'] = True
+app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
 
 csrf = CSRFProtect(app)
 
@@ -65,6 +65,30 @@ def clean_title_filter(s):
     s = re.sub(r'_[a-f0-9]{6}$', '', s)
     s = s.replace('_', ' ').strip()
     return s
+
+try:
+    from zoneinfo import ZoneInfo
+    IST_TZ = ZoneInfo('Asia/Kolkata')
+except Exception:
+    import datetime
+    IST_TZ = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
+
+def format_ist_timestamp(ts, fmt='%d %b %Y, %I:%M %p'):
+    """Deterministically formats integer Unix epoch timestamp in Indian Standard Time (IST, UTC+05:30)."""
+    if not ts:
+        return ''
+    try:
+        import datetime
+        ts_int = int(ts)
+        dt = datetime.datetime.fromtimestamp(ts_int, tz=IST_TZ)
+        return dt.strftime(fmt)
+    except Exception:
+        return ''
+
+@app.template_filter('format_ist')
+def format_ist_filter(ts):
+    return format_ist_timestamp(ts)
+
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 QUESTIONS_DIR = os.path.join(BASE_DIR, 'questions')
@@ -107,6 +131,99 @@ def load_local_data(test_id, key, default=None):
         with open(filepath, 'r', encoding='utf-8') as f:
             return json.load(f)
     return default
+
+def enforce_max_active_sessions(user_id, conn=None):
+    """
+    Guarantees that for user_id, COUNT(active_sessions) <= 2.
+    If count > 2, identifies the oldest active sessions (by started_at ASC, session_id ASC)
+    and deletes them from active_sessions, retaining strictly the newest 2.
+    Once deleted, any request using an invalidated session fails verification and redirects to login.
+    """
+    should_close = False
+    if conn is None:
+        conn = db.get_db()
+        should_close = True
+    try:
+        session_rows = conn.execute(
+            "SELECT session_id, started_at FROM active_sessions WHERE user_id = ? ORDER BY started_at ASC, session_id ASC",
+            (user_id,)
+        ).fetchall()
+        if len(session_rows) > 2:
+            to_remove_count = len(session_rows) - 2
+            for r in session_rows[:to_remove_count]:
+                conn.execute("DELETE FROM active_sessions WHERE session_id = ?", (r['session_id'],))
+            conn.commit()
+    except Exception as e:
+        import logging
+        logging.getLogger(__name__).error("Error enforcing max active sessions: %s", e)
+    finally:
+        if should_close:
+            conn.close()
+
+def reconcile_all_active_sessions():
+    """Startup reconciliation to ensure active_sessions <= 2 for all users in the database."""
+    try:
+        conn = db.get_db()
+        users_with_sessions = conn.execute("SELECT DISTINCT user_id FROM active_sessions").fetchall()
+        for u in users_with_sessions:
+            enforce_max_active_sessions(u['user_id'], conn)
+        conn.close()
+    except Exception:
+        pass
+
+reconcile_all_active_sessions()
+
+
+def get_attempt_state(attempt):
+    """
+    Parses answers_json and guarantees it adheres to the new V3.7 schema.
+    """
+    try:
+        state = json.loads(attempt['answers_json'] or '{}')
+    except Exception:
+        state = {}
+        
+    if 'state_version' not in state:
+        # Migrate old format or initialize new
+        state = {
+            'answers': state,
+            'question_states': {},
+            'bookmarks': {},
+            'current_question': 0,
+            'remaining_seconds': None,
+            'status': attempt['status'],
+            'last_saved_at': int(time.time()),
+            'state_version': 1,
+            'total_paused_seconds': 0,
+            'last_paused_at': None
+        }
+    return state
+
+def update_timer_state(attempt, duration):
+    """
+    Returns (state, active_elapsed_seconds).
+    Authoritative server timer: handles paused attempts and retroactively pauses stale attempts.
+    """
+    now = int(time.time())
+    state = get_attempt_state(attempt)
+    
+    # 1. If currently marked paused with last_paused_at, fold the paused duration into total_paused_seconds
+    if state.get('last_paused_at'):
+        paused_duration = max(0, now - state['last_paused_at'])
+        state['total_paused_seconds'] = state.get('total_paused_seconds', 0) + paused_duration
+        state['last_paused_at'] = None
+        state['status'] = 'active'
+        state['last_saved_at'] = now
+    elif attempt['status'] == 'active':
+        # 2. Server-side safety layer: if user closed browser without clean pause
+        stale_limit = 60 # 60 seconds without save/heartbeat
+        if state.get('last_saved_at') and (now - state['last_saved_at']) > stale_limit:
+            offline_duration = max(0, now - state['last_saved_at'])
+            state['total_paused_seconds'] = state.get('total_paused_seconds', 0) + offline_duration
+            state['last_saved_at'] = now
+            
+    active_elapsed = max(0, (now - attempt['started_at']) - state.get('total_paused_seconds', 0))
+    return state, active_elapsed
 
 
 # ──────────────────────────────────────────────────────────────
@@ -347,17 +464,7 @@ def login():
                     (session_id, actual_username, int(time.time()), int(time.time()), get_client_ip(request), request.user_agent.string)
                 )
                 
-                conn.execute(
-                    '''DELETE FROM active_sessions 
-                       WHERE user_id = ? 
-                         AND session_id NOT IN (
-                             SELECT session_id FROM active_sessions 
-                             WHERE user_id = ? 
-                             ORDER BY started_at DESC 
-                             LIMIT 2
-                         )''',
-                    (actual_username, actual_username)
-                )
+                enforce_max_active_sessions(actual_username, conn)
                 
                 conn.commit()
                 next_page = request.args.get('next')
@@ -446,52 +553,48 @@ def home():
     global_history = []
     
     conn = db.get_db()
+    enforce_max_ongoing_attempts(user['id'], conn)
     
-    # Bulk query to eliminate N+1 problem on homepage
-    all_rows = conn.execute('SELECT * FROM attempts WHERE user_id = ? AND status = ? ORDER BY submitted_at ASC', (user['id'], 'submitted')).fetchall()
+    # Bulk query with selective column projection (avoiding heavy result_json/answers_json)
+    all_rows = conn.execute(
+        'SELECT test_id, started_at, submitted_at, score, max_score, accuracy FROM attempts WHERE user_id = ? AND status = ? ORDER BY submitted_at ASC',
+        (user['id'], 'submitted')
+    ).fetchall()
     
     attempts_by_test = {}
     for r in all_rows:
         tid = r['test_id']
+        score_val = r['score'] if r['score'] is not None else 0
+        max_score_val = r['max_score'] if r['max_score'] is not None else 1
+        acc_val = r['accuracy'] if r['accuracy'] is not None else 0
+        timestamp_val = r['submitted_at'] if r['submitted_at'] else r['started_at']
+        time_taken = (r['submitted_at'] - r['started_at']) if (r['submitted_at'] and r['started_at']) else 0
+
+        hist_entry = {
+            'test_id': tid,
+            'title': clean_title_filter(tid),
+            'score': score_val,
+            'max_score': max_score_val,
+            'accuracy': acc_val,
+            'timestamp': timestamp_val,
+            'time_taken_seconds': time_taken
+        }
+        global_history.append(hist_entry)
         if tid not in attempts_by_test:
             attempts_by_test[tid] = []
-        attempts_by_test[tid].append(r)
-        
-        try:
-            res = json.loads(r['result_json']) if r['result_json'] else {}
-            res['timestamp'] = r['submitted_at']
-            res['test_id'] = tid
-            if not res.get('title'):
-                res['title'] = clean_title_filter(tid)
-            else:
-                res['title'] = clean_title_filter(res['title'])
-            res['score'] = r['score'] if r['score'] is not None else res.get('score', 0)
-            res['max_score'] = r['max_score'] if r['max_score'] is not None else res.get('max_score', 1)
-            res['time_taken_seconds'] = res.get('time_taken_seconds', 0)
-            global_history.append(res)
-        except Exception:
-            pass
+        attempts_by_test[tid].append(hist_entry)
 
     for t in tests:
         test_id = t['test_id']
         t['allowed'] = auth.can_access_test(user, test_id, t.get('provider'), t.get('year'))
             
-        # Use pre-fetched results from memory instead of hitting the DB
         rows = attempts_by_test.get(test_id, [])
-        history = []
-        for r in rows:
-            try:
-                res = json.loads(r['result_json']) if r['result_json'] else {}
-                history.append(res)
-            except Exception:
-                pass
-            
-        if history:
-            best_attempt = max(history, key=lambda x: x.get('score', 0))
+        if rows:
+            best_attempt = max(rows, key=lambda x: x.get('score', 0))
             t['best_score'] = best_attempt.get('score', 0)
             t['best_max'] = best_attempt.get('max_score', 0)
             t['best_accuracy'] = best_attempt.get('accuracy', 0)
-            t['attempts'] = len(history)
+            t['attempts'] = len(rows)
             
             total_score += best_attempt.get('score', 0)
             total_max_score += best_attempt.get('max_score', 0)
@@ -520,13 +623,12 @@ def home():
     total_minutes_spent = sum(h.get('time_taken_seconds', 0) for h in global_history) // 60
     
     global_history.sort(key=lambda x: x.get('timestamp', 0))
-    import datetime
     chart_labels = [h.get('title', 'Test') for h in global_history]
     chart_data = [round((h.get('score', 0) / (h.get('max_score', 1) or 1)) * 100, 1) for h in global_history]
-    chart_dates = [datetime.datetime.fromtimestamp(h.get('timestamp', 0)).strftime('%d %b %Y, %I:%M %p') for h in global_history]
+    chart_dates = [format_ist_timestamp(h.get('timestamp', 0)) for h in global_history]
 
     user = auth.get_current_user()
-    return render_template('index.html', categories=ordered_cats, total_tests="500+", total_attempted=total_tests_attempted, overall_accuracy=overall_accuracy, total_minutes_spent=total_minutes_spent, chart_labels=chart_labels, chart_data=chart_data, chart_dates=chart_dates, user=user)
+    return render_template('index.html', categories=ordered_cats, total_tests="500+", total_attempted=total_tests_attempted, overall_accuracy=overall_accuracy, total_minutes_spent=total_minutes_spent, chart_labels=chart_labels, chart_data=chart_data, chart_dates=chart_dates, user=user, needs_chartjs=True)
 
 @app.route('/more-tests')
 @auth.login_required
@@ -535,7 +637,67 @@ def more_tests():
     user = auth.get_current_user()
     tests = data_loader.discover_tests(QUESTIONS_DIR) + data_loader.discover_tests(EXPANDED_DIR)
     
-    # Optional: ensure unique tests if test_id overlaps
+    seen = set()
+    total_count = 0
+    for t in tests:
+        if t['test_id'] not in seen:
+            seen.add(t['test_id'])
+            total_count += 1
+        
+    return render_template('more_tests.html', user=user, total_tests=total_count)
+
+def _get_user_performance_data(user_id):
+    """Canonical performance history data provider for both Home and Master Control."""
+    conn = db.get_db()
+    all_rows = conn.execute(
+        'SELECT test_id, started_at, submitted_at, score, max_score FROM attempts WHERE user_id = ? AND status = ? ORDER BY submitted_at ASC',
+        (user_id, 'submitted')
+    ).fetchall()
+    conn.close()
+    
+    global_history = []
+    for r in all_rows:
+        tid = r['test_id']
+        timestamp = r['submitted_at'] if r['submitted_at'] else r['started_at']
+        score = r['score'] if r['score'] is not None else 0
+        max_score = r['max_score'] if r['max_score'] is not None else 1
+        global_history.append({
+            'title': clean_title_filter(tid),
+            'score': score,
+            'max_score': max_score,
+            'timestamp': timestamp
+        })
+            
+    global_history.sort(key=lambda x: x.get('timestamp', 0))
+    chart_labels = [h.get('title', 'Test') for h in global_history]
+    chart_data = [round((h.get('score', 0) / (h.get('max_score', 1) or 1)) * 100, 1) for h in global_history]
+    chart_dates = [format_ist_timestamp(h.get('timestamp', 0)) for h in global_history]
+    
+    return jsonify({
+        'labels': chart_labels,
+        'data': chart_data,
+        'dates': chart_dates,
+        'count': len(global_history)
+    })
+
+@app.route('/api/performance/user')
+@auth.login_required
+def api_performance_user():
+    user = auth.get_current_user()
+    return _get_user_performance_data(user['id'])
+
+@app.route('/api/performance/admin/<user_id>')
+@auth.login_required
+@auth.admin_required
+def api_performance_admin(user_id):
+    # Verify current user is an active admin (enforced by @auth.admin_required)
+    return _get_user_performance_data(user_id)
+
+@app.route('/api/tests/meta')
+@auth.login_required
+def api_tests_meta():
+    tests = data_loader.discover_tests(QUESTIONS_DIR) + data_loader.discover_tests(EXPANDED_DIR)
+    
     unique_tests = []
     seen = set()
     for t in tests:
@@ -543,28 +705,146 @@ def more_tests():
             seen.add(t['test_id'])
             unique_tests.append(t)
     tests = unique_tests
+    
+    return jsonify({
+        'branches': sorted(list(set(t.get('branch') for t in tests if t.get('branch')))),
+        'providers': sorted(list(set(t.get('provider') for t in tests if t.get('provider')))),
+        'years': sorted(list(set(str(t.get('year')) for t in tests if t.get('year'))), reverse=True),
+        'types': sorted(list(set(t.get('test_type') for t in tests if t.get('test_type'))))
+    })
 
+@app.route('/api/tests')
+@auth.login_required
+def api_tests():
+    user = auth.get_current_user()
+    
+    all_discovered = data_loader.discover_tests(QUESTIONS_DIR) + data_loader.discover_tests(EXPANDED_DIR)
+    unique_tests = []
+    seen = set()
+    for t in all_discovered:
+        if t['test_id'] not in seen:
+            seen.add(t['test_id'])
+            unique_tests.append(t.copy())
+    tests = unique_tests
+    
     conn = db.get_db()
-    attempted_rows = conn.execute('SELECT DISTINCT test_id FROM attempts WHERE user_id = ? AND status = ?', (user['id'], 'submitted')).fetchall()
+    enforce_max_ongoing_attempts(user['id'], conn)
+    attempts_rows = conn.execute(
+        'SELECT test_id, status, score, max_score FROM attempts WHERE user_id = ?',
+        (user['id'],)
+    ).fetchall()
     conn.close()
-    attempted_test_ids = {r['test_id'] for r in attempted_rows}
-
-    for t in tests:
-        test_id = t['test_id']
-        t['allowed'] = auth.can_access_test(user, test_id, t.get('provider'), t.get('year'))
-        t['attempted'] = test_id in attempted_test_ids
+    
+    status_map = {}
+    best_scores = {}
+    for row in attempts_rows:
+        tid, status = row['test_id'], row['status']
+        if tid not in status_map:
+            status_map[tid] = set()
+        status_map[tid].add(status)
+        if status == 'submitted' and row['score'] is not None and row['max_score']:
+            pct = round((row['score'] / row['max_score']) * 100, 1)
+            if tid not in best_scores or pct > best_scores[tid]:
+                best_scores[tid] = pct
         
+    for t in tests:
+        t['allowed'] = auth.can_access_test(user, t['test_id'], t.get('provider'), t.get('year'))
+        statuses = status_map.get(t['test_id'], set())
+        if 'active' in statuses or 'paused' in statuses:
+            t['status'] = 'ongoing'
+            t['attempted'] = True
+        elif 'submitted' in statuses:
+            t['status'] = 'completed'
+            t['attempted'] = True
+            t['best_score'] = best_scores.get(t['test_id'])
+        else:
+            t['status'] = 'unattempted'
+            t['attempted'] = False
+            
     import re
     def natural_sort_key(t):
         return [int(text) if text.isdigit() else text.lower() for text in re.split(r'(\d+)', t['title'])]
     
     tests.sort(key=natural_sort_key)
-        
-    import json
-    tests_json = json.dumps(tests)
+    
+    # 1. Branch
+    branches = sorted(list(set(t.get('branch') for t in tests if t.get('branch'))))
+    # 2. Provider
+    providers = sorted(list(set(t.get('provider') for t in tests if t.get('provider'))))
+    # 3. Year
+    years = sorted(list(set(str(t.get('year')) for t in tests if t.get('year'))), reverse=True)
+    # 4. Type
+    types = sorted(list(set(t.get('test_type') for t in tests if t.get('test_type'))))
 
-    # We use a customized more_tests template that matches the branding
-    return render_template('more_tests.html', tests_json=tests_json, total_tests=len(tests), user=user)
+    # Fast-path for single-fetch Test Library catalog
+    if request.args.get('catalog') == '1':
+        return jsonify({
+            'tests': tests,
+            'meta': {
+                'branches': branches,
+                'providers': providers,
+                'years': years,
+                'types': types,
+                'statuses': ['Ongoing', 'Completed', 'Not Attempted']
+            }
+        })
+    
+    # Filtering for paginated legacy calls
+    branch = request.args.get('branch', '')
+    provider = request.args.get('provider', '')
+    year = request.args.get('year', '')
+    test_type = request.args.get('type', '')
+    status = request.args.get('status', '')
+    search = request.args.get('search', '').lower()
+    
+    filtered_by_branch = [t for t in tests if t.get('branch') == branch] if branch else tests
+    filtered_by_prov = [t for t in filtered_by_branch if t.get('provider') == provider] if provider else filtered_by_branch
+    filtered_by_year = [t for t in filtered_by_prov if str(t.get('year')) == year] if year else filtered_by_prov
+    filtered_by_type = [t for t in filtered_by_year if t.get('test_type') == test_type] if test_type else filtered_by_year
+    filtered = filtered_by_type
+    
+    if status:
+        status_lower = status.lower()
+        if status_lower == 'ongoing':
+            filtered = [t for t in filtered if t.get('status') == 'ongoing']
+        elif status_lower == 'completed':
+            filtered = [t for t in filtered if t.get('status') == 'completed']
+        elif status_lower == 'not attempted' or status_lower == 'unattempted':
+            filtered = [t for t in filtered if t.get('status') == 'unattempted']
+            
+    if search:
+        filtered = [t for t in filtered if 
+                    search in (t.get('title') or '').lower() or
+                    search in (t.get('provider') or '').lower() or
+                    search in (t.get('test_type') or '').lower() or
+                    search in (t.get('branch') or '').lower() or
+                    search in str(t.get('year') or '')]
+                    
+    # Pagination
+    page = int(request.args.get('page', 1))
+    limit = int(request.args.get('limit', 24))
+    start_idx = (page - 1) * limit
+    end_idx = start_idx + limit
+    
+    paginated = filtered[start_idx:end_idx]
+    
+    return jsonify({
+        'tests': paginated,
+        'pagination': {
+            'page': page,
+            'limit': limit,
+            'total': len(filtered),
+            'has_more': end_idx < len(filtered)
+        },
+        'meta': {
+            'branches': branches,
+            'providers': providers,
+            'years': years,
+            'types': types,
+            'statuses': ['Ongoing', 'Completed', 'Not Attempted']
+        }
+    })
+
 
 @app.route('/questions/<path:filepath>')
 @auth.login_required
@@ -641,7 +921,9 @@ def saved_questions():
                            test_id='saved',
                            title='Saved Questions',
                            questions_json=json.dumps(saved_questions, ensure_ascii=False),
-                           bookmarks_json=json.dumps(bookmarks_dict))
+                           bookmarks_json=json.dumps(bookmarks_dict),
+                           needs_mathjax=True,
+                           needs_chartjs=True)
 
 
 @app.route('/test/<test_id>/instructions')
@@ -663,11 +945,50 @@ def instructions(test_id):
         t = q['type']
         type_counts[t] = type_counts.get(t, 0) + 1
 
+    conn = db.get_db()
+    enforce_max_ongoing_attempts(user['id'], conn)
+    ongoing_attempt = conn.execute(
+        "SELECT attempt_id FROM attempts WHERE user_id = ? AND test_id = ? AND status IN ('active', 'paused')",
+        (user['id'], test_id)
+    ).fetchone()
+    conn.close()
+
     return render_template('instructions.html',
                            test=test,
                            test_id=test_id,
                            total_marks=total_marks,
-                           type_counts=type_counts)
+                           type_counts=type_counts,
+                           is_ongoing=bool(ongoing_attempt),
+                           needs_mathjax=True,
+                           needs_chartjs=True)
+
+def enforce_max_ongoing_attempts(user_id, conn=None):
+    """
+    Guarantees that for user_id, COUNT(active + paused) <= 3.
+    If count > 3, identifies the oldest ongoing attempts (by started_at ASC, attempt_id ASC)
+    and transitions them to 'abandoned', retaining strictly the newest 3.
+    Never affects submitted or completed attempts.
+    """
+    should_close = False
+    if conn is None:
+        conn = db.get_db()
+        should_close = True
+    try:
+        ongoing_rows = conn.execute(
+            "SELECT attempt_id, started_at FROM attempts WHERE user_id = ? AND status IN ('active', 'paused') ORDER BY started_at ASC, attempt_id ASC",
+            (user_id,)
+        ).fetchall()
+        if len(ongoing_rows) > 3:
+            to_abandon_count = len(ongoing_rows) - 3
+            for r in ongoing_rows[:to_abandon_count]:
+                conn.execute("UPDATE attempts SET status = 'abandoned' WHERE attempt_id = ?", (r['attempt_id'],))
+            conn.commit()
+    except Exception as e:
+        import logging
+        logging.getLogger(__name__).error("Error enforcing max ongoing attempts: %s", e)
+    finally:
+        if should_close:
+            conn.close()
 
 @app.route('/test/<test_id>/start', methods=['POST'])
 @auth.login_required
@@ -683,33 +1004,171 @@ def start_test(test_id):
         
     conn = db.get_db()
     # Check if there's already an active attempt for this user on this test
-    active = conn.execute('SELECT attempt_id, started_at FROM attempts WHERE user_id = ? AND test_id = ? AND status = ?', (user['id'], test_id, 'active')).fetchone()
+    active = conn.execute(
+        "SELECT attempt_id, started_at FROM attempts WHERE user_id = ? AND test_id = ? AND status IN ('active', 'paused')",
+        (user['id'], test_id)
+    ).fetchone()
     
     duration = test.get('duration_minutes', 180) * 60
+    now = int(time.time())
     
     if active:
         # Check if the active attempt has expired
-        if int(time.time()) - active['started_at'] > duration:
+        if now - active['started_at'] > duration:
             # It's expired, abandon it and create a new attempt
-            conn.execute('UPDATE attempts SET status = ? WHERE attempt_id = ?', ('abandoned', active['attempt_id']))
+            conn.execute("UPDATE attempts SET status = 'abandoned' WHERE attempt_id = ?", (active['attempt_id'],))
             conn.commit()
             active = None # proceed to create new
         else:
             attempt_id = active['attempt_id']
             
     if not active:
+        # Enforce max 3 ongoing attempts rule across all tests:
+        # If adding 1 new attempt would exceed 3 (i.e. currently >= 3), prune oldest so at most 2 remain before inserting
+        ongoing_rows = conn.execute(
+            "SELECT attempt_id FROM attempts WHERE user_id = ? AND status IN ('active', 'paused') ORDER BY started_at ASC",
+            (user['id'],)
+        ).fetchall()
+        if len(ongoing_rows) >= 3:
+            to_prune = len(ongoing_rows) - 2
+            for r in ongoing_rows[:to_prune]:
+                conn.execute("UPDATE attempts SET status = 'abandoned' WHERE attempt_id = ?", (r['attempt_id'],))
+        
         attempt_id = str(uuid.uuid4())
+        initial_state = {
+            'answers': {},
+            'question_states': {},
+            'bookmarks': {},
+            'current_question': 0,
+            'remaining_seconds': duration,
+            'status': 'active',
+            'last_saved_at': now,
+            'state_version': 1,
+            'total_paused_seconds': 0,
+            'last_paused_at': None
+        }
         conn.execute(
             'INSERT INTO attempts (attempt_id, user_id, test_id, started_at, status, answers_json) VALUES (?, ?, ?, ?, ?, ?)',
-            (attempt_id, user['id'], test_id, int(time.time()), 'active', '{}')
+            (attempt_id, user['id'], test_id, now, 'active', json.dumps(initial_state))
         )
         conn.commit()
+        enforce_max_ongoing_attempts(user['id'], conn)
+    else:
+        enforce_max_ongoing_attempts(user['id'], conn)
     conn.close()
     
     session[f'active_attempt_{test_id}'] = attempt_id
-    session[f'test_{test_id}_duration'] = test.get('duration_minutes', 180) * 60
+    session[f'test_{test_id}_duration'] = duration
 
     return redirect(url_for('take_test', test_id=test_id))
+
+
+
+@app.route('/test/<test_id>/restart', methods=['POST'])
+@auth.login_required
+def restart_test(test_id):
+    """Restart a test — abandon current ongoing attempt and create a fresh one."""
+    user = auth.get_current_user()
+    if not auth.can_access_test(user, test_id):
+        return render_template('locked.html', test_id=test_id)
+        
+    test = load_test_from_any_source(test_id)
+    if test is None:
+        abort(404)
+        
+    conn = db.get_db()
+    # Abandon any active/paused attempts on this test
+    conn.execute(
+        "UPDATE attempts SET status = 'abandoned' WHERE user_id = ? AND test_id = ? AND status IN ('active', 'paused')",
+        (user['id'], test_id)
+    )
+    # Clear any saved bookmarks for this test to guarantee a completely fresh attempt
+    conn.execute(
+        "DELETE FROM bookmarks WHERE user_id = ? AND test_id = ?",
+        (user['id'], test_id)
+    )
+    
+    # Enforce max 3 ongoing attempts rule
+    ongoing_rows = conn.execute(
+        "SELECT attempt_id FROM attempts WHERE user_id = ? AND status IN ('active', 'paused') ORDER BY started_at ASC, attempt_id ASC",
+        (user['id'],)
+    ).fetchall()
+    if len(ongoing_rows) >= 3:
+        to_prune = len(ongoing_rows) - 2
+        for r in ongoing_rows[:to_prune]:
+            conn.execute("UPDATE attempts SET status = 'abandoned' WHERE attempt_id = ?", (r['attempt_id'],))
+            
+    attempt_id = str(uuid.uuid4())
+    now = int(time.time())
+    duration = test.get('duration_minutes', 180) * 60
+    initial_state = {
+        'answers': {},
+        'question_states': {},
+        'bookmarks': {},
+        'current_question': 0,
+        'remaining_seconds': duration,
+        'status': 'active',
+        'last_saved_at': now,
+        'state_version': 1,
+        'total_paused_seconds': 0,
+        'last_paused_at': None
+    }
+    conn.execute(
+        'INSERT INTO attempts (attempt_id, user_id, test_id, started_at, status, answers_json) VALUES (?, ?, ?, ?, ?, ?)',
+        (attempt_id, user['id'], test_id, now, 'active', json.dumps(initial_state))
+    )
+    conn.commit()
+    enforce_max_ongoing_attempts(user['id'], conn)
+    conn.close()
+    
+    session[f'active_attempt_{test_id}'] = attempt_id
+    session[f'test_{test_id}_duration'] = duration
+    
+    return redirect(url_for('take_test', test_id=test_id))
+
+
+@app.route('/test/<test_id>/state')
+@auth.login_required
+def get_test_state(test_id):
+    """Authoritative test state endpoint for client reconciliation and recovery."""
+    user = auth.get_current_user()
+    if not auth.can_access_test(user, test_id):
+        return jsonify({'status': 'error', 'message': 'Access denied'}), 403
+        
+    attempt_id = session.get(f'active_attempt_{test_id}')
+    conn = db.get_db()
+    enforce_max_ongoing_attempts(user['id'], conn)
+    if not attempt_id:
+        active_row = conn.execute(
+            "SELECT attempt_id FROM attempts WHERE user_id = ? AND test_id = ? AND status IN ('active', 'paused') ORDER BY started_at DESC, attempt_id DESC LIMIT 1",
+            (user['id'], test_id)
+        ).fetchone()
+        if active_row:
+            attempt_id = active_row['attempt_id']
+            session[f'active_attempt_{test_id}'] = attempt_id
+            
+    if not attempt_id:
+        conn.close()
+        return jsonify({'status': 'error', 'message': 'No active attempt'}), 404
+        
+    attempt = conn.execute("SELECT * FROM attempts WHERE attempt_id = ? AND status IN ('active', 'paused')", (attempt_id,)).fetchone()
+    conn.close()
+    if not attempt:
+        return jsonify({'status': 'error', 'message': 'Attempt not found'}), 404
+        
+    duration = session.get(f'test_{test_id}_duration', 180 * 60)
+    state, active_elapsed = update_timer_state(attempt, duration)
+    remaining = max(0, int(duration - active_elapsed))
+    
+    return jsonify({
+        'status': 'ok',
+        'answers': state.get('answers', {}),
+        'question_states': state.get('question_states', {}),
+        'bookmarks': state.get('bookmarks', {}),
+        'current_question': state.get('current_question', 0),
+        'remaining_seconds': remaining,
+        'state_version': state.get('state_version', 1)
+    })
 
 
 @app.route('/test/<test_id>')
@@ -725,11 +1184,21 @@ def take_test(test_id):
         abort(404)
 
     attempt_id = session.get(f'active_attempt_{test_id}')
-    if not attempt_id:
-        return redirect(url_for('instructions', test_id=test_id))
-
     conn = db.get_db()
-    attempt = conn.execute('SELECT * FROM attempts WHERE attempt_id = ? AND status = ?', (attempt_id, 'active')).fetchone()
+    enforce_max_ongoing_attempts(user['id'], conn)
+    if not attempt_id:
+        active_row = conn.execute(
+            "SELECT attempt_id FROM attempts WHERE user_id = ? AND test_id = ? AND status IN ('active', 'paused') ORDER BY started_at DESC, attempt_id DESC LIMIT 1",
+            (user['id'], test_id)
+        ).fetchone()
+        if active_row:
+            attempt_id = active_row['attempt_id']
+            session[f'active_attempt_{test_id}'] = attempt_id
+        else:
+            conn.close()
+            return redirect(url_for('instructions', test_id=test_id))
+
+    attempt = conn.execute("SELECT * FROM attempts WHERE attempt_id = ? AND status IN ('active', 'paused')", (attempt_id,)).fetchone()
     conn.close()
     
     if not attempt:
@@ -743,33 +1212,48 @@ def take_test(test_id):
 
     start_time = attempt['started_at']
     duration = session.get(f'test_{test_id}_duration', 180 * 60)
-    elapsed = time.time() - start_time
-    remaining = max(0, duration - elapsed)
+    state, active_elapsed = update_timer_state(attempt, duration)
+    remaining = max(0, duration - active_elapsed)
 
     if remaining <= 0:
         return redirect(url_for('submit_test', test_id=test_id))
 
+    # Update attempt with migrated state if needed
+    conn = db.get_db()
+    conn.execute('UPDATE attempts SET answers_json = ?, status = ? WHERE attempt_id = ?', (json.dumps(state), 'active', attempt_id))
+    conn.commit()
+    conn.close()
+
     # Get sanitized questions for the client
     client_questions = data_loader.get_questions_for_client(test)
     
-    answers = attempt['answers_json'] or '{}'
-
     # Get user bookmarks
     conn = db.get_db()
     user_bookmarks = conn.execute('SELECT question_index FROM bookmarks WHERE user_id = ? AND test_id = ?', (user['id'], test_id)).fetchall()
     conn.close()
+    
+    # Merge DB bookmarks with JSON state bookmarks
     bookmarks_dict = {row['question_index']: True for row in user_bookmarks}
+    if state.get('bookmarks'):
+        for k, v in state['bookmarks'].items():
+            if v: bookmarks_dict[int(k)] = True
 
     return render_template('test.html',
                            test=test,
                            test_id=test_id,
+                           attempt_id=attempt_id,
                            questions_json=json.dumps(client_questions, ensure_ascii=False),
-                           saved_answers_json=answers,
+                           saved_answers_json=json.dumps(state['answers']),
+                           saved_states_json=json.dumps(state.get('question_states', {})),
+                           current_question=state.get('current_question', 0),
+                           state_version=state.get('state_version', 1),
                            bookmarks_json=json.dumps(bookmarks_dict),
                            remaining_seconds=int(remaining),
                            start_time=start_time,
                            duration=duration,
-                           has_sections=len(test['sections']) > 1)
+                           has_sections=len(test['sections']) > 1,
+                           needs_mathjax=True,
+                           needs_chartjs=True)
 
 
 @app.route('/test/<test_id>/submit', methods=['POST', 'GET'])
@@ -789,7 +1273,7 @@ def submit_test(test_id):
         return redirect(url_for('home'))
 
     conn = db.get_db()
-    attempt = conn.execute('SELECT * FROM attempts WHERE attempt_id = ? AND status = ?', (attempt_id, 'active')).fetchone()
+    attempt = conn.execute("SELECT * FROM attempts WHERE attempt_id = ? AND status IN ('active', 'paused')", (attempt_id,)).fetchone()
     
     if not attempt:
         conn.close()
@@ -800,15 +1284,17 @@ def submit_test(test_id):
 
     start_time = attempt['started_at']
     duration = test.get('duration_minutes', 180) * 60
-    time_taken = min(int(time.time() - start_time), duration)
+    state, active_elapsed = update_timer_state(attempt, duration)
+    time_taken = min(int(active_elapsed), duration)
 
     if request.method == 'POST':
         try:
-            submitted_answers = request.get_json() or {}
+            payload = request.get_json() or {}
+            submitted_answers = payload.get('answers', payload) if 'answers' in payload else payload
         except Exception:
             submitted_answers = {}
     else:
-        submitted_answers = json.loads(attempt['answers_json'] or '{}')
+        submitted_answers = state.get('answers', {})
 
     result = calculate_result(test, submitted_answers, time_taken)
     
@@ -845,7 +1331,7 @@ def result(test_id):
         return redirect(url_for('home'))
 
     result_data = json.loads(attempt['result_json'])
-    return render_template('result.html', result=result_data, test_id=test_id)
+    return render_template('result.html', result=result_data, test_id=test_id, needs_mathjax=True, needs_chartjs=True)
 
 
 @app.route('/test/<test_id>/reattempt', methods=['POST'])
@@ -907,10 +1393,11 @@ def review(test_id):
                 if fresh_solution:
                     rq['solution_html'] = fresh_solution
 
-    return render_template('review.html', result=result_data, test_id=test_id, bookmarked_indices=bookmarked_indices, has_pdf=test.get('has_pdf', False) if test else False)
+    return render_template('review.html', result=result_data, test_id=test_id, bookmarked_indices=bookmarked_indices, has_pdf=test.get('has_pdf', False) if test else False, needs_mathjax=True)
 
 
 @app.route('/test/<test_id>/save-answers', methods=['POST'])
+@app.route('/test/<test_id>/save', methods=['POST'])
 @auth.login_required
 def save_answers(test_id):
     """Periodically save answers from the client (for crash recovery)."""
@@ -923,15 +1410,66 @@ def save_answers(test_id):
         if not attempt_id:
             return jsonify({'status': 'error', 'message': 'No active attempt'}), 400
             
-        answers = request.get_json() or {}
+        payload = request.get_json() or {}
+        
         conn = db.get_db()
-        conn.execute('UPDATE attempts SET answers_json = ? WHERE attempt_id = ? AND user_id = ? AND status = ?', (json.dumps(answers), attempt_id, user['id'], 'active'))
+        attempt = conn.execute('SELECT * FROM attempts WHERE attempt_id = ? AND status = ?', (attempt_id, 'active')).fetchone()
+        if not attempt:
+            conn.close()
+            return jsonify({'status': 'error', 'message': 'Attempt not active'}), 400
+            
+        current_state = get_attempt_state(attempt)
+        client_version = payload.get('state_version', 0)
+        
+        if client_version <= current_state.get('state_version', 0):
+            # Stale request, reject with 409 conflict to prevent overwriting newer state
+            conn.close()
+            return jsonify({
+                'status': 'conflict',
+                'conflict': True,
+                'message': 'Stale state version rejected',
+                'server_state_version': current_state.get('state_version', 0)
+            }), 409
+            
+        # Merge new state
+        current_state['answers'] = payload.get('answers', current_state.get('answers', {}))
+        current_state['question_states'] = payload.get('question_states', current_state.get('question_states', {}))
+        current_state['bookmarks'] = payload.get('bookmarks', current_state.get('bookmarks', {}))
+        current_state['current_question'] = payload.get('current_question', current_state.get('current_question', 0))
+        current_state['remaining_seconds'] = payload.get('remaining_seconds', current_state.get('remaining_seconds'))
+        current_state['state_version'] = client_version
+        current_state['last_saved_at'] = int(time.time())
+        
+        conn.execute('UPDATE attempts SET answers_json = ? WHERE attempt_id = ? AND user_id = ? AND status = ?', (json.dumps(current_state), attempt_id, user['id'], 'active'))
         conn.commit()
         conn.close()
         
         return jsonify({'status': 'ok'})
     except Exception as e:
         return jsonify({'status': 'error', 'message': str(e)}), 500
+
+@app.route('/test/<test_id>/pause', methods=['POST'])
+@auth.login_required
+def pause_test(test_id):
+    """Pause the test (e.g. tab closed or beforeunload)."""
+    try:
+        user = auth.get_current_user()
+        attempt_id = session.get(f'active_attempt_{test_id}')
+        if not attempt_id:
+            return jsonify({'status': 'ok'})
+            
+        conn = db.get_db()
+        attempt = conn.execute('SELECT * FROM attempts WHERE attempt_id = ? AND status = ?', (attempt_id, 'active')).fetchone()
+        if attempt:
+            state = get_attempt_state(attempt)
+            state['status'] = 'paused'
+            state['last_paused_at'] = int(time.time())
+            conn.execute('UPDATE attempts SET status = ?, answers_json = ? WHERE attempt_id = ?', ('paused', json.dumps(state), attempt_id))
+            conn.commit()
+        conn.close()
+        return jsonify({'status': 'ok'})
+    except Exception:
+        return jsonify({'status': 'error'}), 500
 
 
 @app.route('/test/<test_id>/bookmark/<int:q_index>', methods=['POST'])
@@ -968,17 +1506,17 @@ def time_remaining(test_id):
         return jsonify({'remaining': 0})
         
     conn = db.get_db()
-    attempt = conn.execute('SELECT started_at FROM attempts WHERE attempt_id = ? AND status = ?', (attempt_id, 'active')).fetchone()
+    attempt = conn.execute("SELECT * FROM attempts WHERE attempt_id = ? AND status IN ('active', 'paused')", (attempt_id,)).fetchone()
     conn.close()
     
     if not attempt:
         return jsonify({'remaining': 0})
         
-    start_time = attempt['started_at']
     duration = session.get(f'test_{test_id}_duration', 180 * 60)
-    elapsed = time.time() - start_time
-    remaining = max(0, int(duration - elapsed))
-    return jsonify({'remaining': remaining})
+    state, active_elapsed = update_timer_state(attempt, duration)
+    remaining = max(0, int(duration - active_elapsed))
+    
+    return jsonify({'remaining': remaining, 'status': state.get('status', 'active')})
 
 
 
@@ -1035,14 +1573,17 @@ def admin_redirect():
 def master_controls_dashboard():
     conn = db.get_db()
     
+    # Reconcile all users' active sessions to strictly guarantee <= 2
+    users_with_sessions = conn.execute("SELECT DISTINCT user_id FROM active_sessions").fetchall()
+    for u in users_with_sessions:
+        enforce_max_active_sessions(u['user_id'], conn)
     
     # Active sessions
     rows = conn.execute('SELECT * FROM active_sessions ORDER BY started_at DESC').fetchall()
     active_sessions = []
-    import datetime
     for r in rows:
         d = dict(r)
-        d['formatted_time'] = datetime.datetime.fromtimestamp(d['started_at']).strftime('%d %b %Y, %I:%M %p')
+        d['formatted_time'] = format_ist_timestamp(d.get('started_at'))
         active_sessions.append(d)
         
     audit_logs = conn.execute("SELECT * FROM audit_log ORDER BY timestamp DESC LIMIT 50").fetchall()
@@ -1267,7 +1808,7 @@ def attempt_history():
     
     # We need test titles. Let's load data loader test index briefly or just pass test_ids.
     # Actually, we can just load the test metadata.
-    tests = data_loader.discover_tests(QUESTIONS_DIR)
+    tests = data_loader.discover_tests(QUESTIONS_DIR) + data_loader.discover_tests(EXPANDED_DIR)
     test_dict = {t['test_id']: t['title'] for t in tests}
     
     history_data = []
@@ -1284,6 +1825,7 @@ def attempt_history():
         if r['max_score'] and r['max_score'] > 0:
             acc = (r['score'] / r['max_score']) * 100
             
+        date_str = format_ist_timestamp(r['started_at'])
         history_data.append({
             'attempt_id': r['attempt_id'],
             'test_id': tid,
@@ -1292,7 +1834,7 @@ def attempt_history():
             'score': r['score'],
             'max_score': r['max_score'],
             'accuracy': acc,
-            'date': r['started_at'],
+            'date': date_str,
             'completed': bool(r['submitted_at'])
         })
         
