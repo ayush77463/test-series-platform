@@ -50,6 +50,15 @@ app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
 
 csrf = CSRFProtect(app)
 
+# Phoenix V4 — User Interaction Intelligence Blueprint Registration
+try:
+    from user_intelligence import user_intelligence_bp, record_event, telemetry_event_ingest
+    app.register_blueprint(user_intelligence_bp)
+    csrf.exempt(telemetry_event_ingest)
+except Exception as e:
+    import logging
+    logging.getLogger(__name__).warning("Failed to register Phoenix V4 user_intelligence_bp: %s", e)
+
 @app.context_processor
 def inject_user():
     return dict(current_user=auth.get_current_user())
@@ -446,29 +455,47 @@ def login():
             # Query the user using case-insensitive match
             row = conn.execute('SELECT * FROM users WHERE LOWER(username) = ?', (username,)).fetchone()
             
-            if row and bool(row['is_active']) and check_password_hash(row['password_hash'], password):
-                # Use the exact DB username case for session
-                actual_username = row['username']
-                session['user_id'] = actual_username
-                session.permanent = True
-                
-                # create active session
-                session_id = str(uuid.uuid4())
-                session['session_id'] = session_id
-                
-                if db.DATABASE_URL.startswith("postgres"):
-                    conn.execute('SELECT 1 FROM users WHERE username = ? FOR UPDATE', (actual_username,))
+            if row:
+                if not bool(row['is_active']):
+                    conn.close()
+                    return render_template('login.html', error="Account is deactivated.")
                     
-                conn.execute(
-                    'INSERT INTO active_sessions (session_id, user_id, started_at, last_activity, ip_address, user_agent) VALUES (?, ?, ?, ?, ?, ?)',
-                    (session_id, actual_username, int(time.time()), int(time.time()), get_client_ip(request), request.user_agent.string)
-                )
-                
-                enforce_max_active_sessions(actual_username, conn)
-                
-                conn.commit()
-                next_page = request.args.get('next')
-                return redirect(next_page or url_for('home'))
+                if check_password_hash(row['password_hash'], password):
+                    # Use the exact DB username case for session
+                    actual_username = row['username']
+                    session['user_id'] = actual_username
+                    session.permanent = True
+                    
+                    # create active session
+                    session_id = str(uuid.uuid4())
+                    session['session_id'] = session_id
+                    
+                    if db.DATABASE_URL.startswith("postgres"):
+                        conn.execute('SELECT 1 FROM users WHERE username = ? FOR UPDATE', (actual_username,))
+                        
+                    conn.execute(
+                        'INSERT INTO active_sessions (session_id, user_id, started_at, last_activity, ip_address, user_agent) VALUES (?, ?, ?, ?, ?, ?)',
+                        (session_id, actual_username, int(time.time()), int(time.time()), get_client_ip(request), request.user_agent.string)
+                    )
+                    
+                    enforce_max_active_sessions(actual_username, conn)
+                    
+                    conn.commit()
+                    
+                    # Phoenix V4 Telemetry: Server-derived login event
+                    try:
+                        record_event(
+                            event_type='login_success',
+                            user_id=actual_username,
+                            session_id=session_id,
+                            page='/login',
+                            event_source='OBSERVED'
+                        )
+                    except Exception:
+                        pass
+
+                    next_page = request.args.get('next')
+                    return redirect(next_page or url_for('home'))
         except Exception as e:
             conn.rollback()
             raise e
@@ -528,11 +555,25 @@ def signup():
 @auth.login_required
 def logout():
     session_id = session.get('session_id')
+    user_id_val = session.get('user_id')
     if session_id:
         conn = db.get_db()
         conn.execute('DELETE FROM active_sessions WHERE session_id = ?', (session_id,))
         conn.commit()
         conn.close()
+
+    # Phoenix V4 Telemetry: Server-derived logout event
+    try:
+        record_event(
+            event_type='logout',
+            user_id=user_id_val,
+            session_id=session_id,
+            page='/logout',
+            event_source='OBSERVED'
+        )
+    except Exception:
+        pass
+
     session.clear()
     return redirect(url_for('login'))
 
@@ -555,9 +596,14 @@ def home():
     conn = db.get_db()
     enforce_max_ongoing_attempts(user['id'], conn)
     
-    # Bulk query with selective column projection (avoiding heavy result_json/answers_json)
+    # Bulk query with selective column projection
+    if db.DATABASE_URL.startswith("postgres"):
+        json_extract_expr = "CAST(result_json::json->>'time_taken_seconds' AS INTEGER)"
+    else:
+        json_extract_expr = "json_extract(result_json, '$.time_taken_seconds')"
+
     all_rows = conn.execute(
-        'SELECT test_id, started_at, submitted_at, score, max_score, accuracy FROM attempts WHERE user_id = ? AND status = ? ORDER BY submitted_at ASC',
+        f'SELECT test_id, started_at, submitted_at, score, max_score, accuracy, {json_extract_expr} as stored_time FROM attempts WHERE user_id = ? AND status = ? ORDER BY submitted_at ASC',
         (user['id'], 'submitted')
     ).fetchall()
     
@@ -568,7 +614,12 @@ def home():
         max_score_val = r['max_score'] if r['max_score'] is not None else 1
         acc_val = r['accuracy'] if r['accuracy'] is not None else 0
         timestamp_val = r['submitted_at'] if r['submitted_at'] else r['started_at']
-        time_taken = (r['submitted_at'] - r['started_at']) if (r['submitted_at'] and r['started_at']) else 0
+        
+        # Use server-authoritative timer state saved during submission
+        if r.get('stored_time') is not None:
+            time_taken = r['stored_time']
+        else:
+            time_taken = (r['submitted_at'] - r['started_at']) if (r['submitted_at'] and r['started_at']) else 0
 
         hist_entry = {
             'test_id': tid,
@@ -1060,6 +1111,19 @@ def start_test(test_id):
     session[f'active_attempt_{test_id}'] = attempt_id
     session[f'test_{test_id}_duration'] = duration
 
+    # Phoenix V4 Telemetry: Server-derived exam start event
+    try:
+        record_event(
+            event_type='exam_start',
+            user_id=user['id'],
+            session_id=session.get('session_id'),
+            page=f"/test/{test_id}",
+            metadata={'test_id': test_id, 'attempt_id': attempt_id},
+            event_source='OBSERVED'
+        )
+    except Exception:
+        pass
+
     return redirect(url_for('take_test', test_id=test_id))
 
 
@@ -1304,6 +1368,19 @@ def submit_test(test_id):
     )
     conn.commit()
     conn.close()
+
+    # Phoenix V4 Telemetry: Server-derived exam submit event (zero-leak: no question/answer data logged)
+    try:
+        record_event(
+            event_type='exam_submit',
+            user_id=user['id'],
+            session_id=session.get('session_id'),
+            page=f"/test/{test_id}",
+            metadata={'test_id': test_id, 'attempt_id': attempt_id, 'score': result.get('score'), 'accuracy': result.get('accuracy')},
+            event_source='OBSERVED'
+        )
+    except Exception:
+        pass
 
     if request.method == 'POST':
         return jsonify({'status': 'ok', 'redirect': url_for('result', test_id=test_id)})

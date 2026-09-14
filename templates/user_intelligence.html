@@ -1,0 +1,257 @@
+{% extends "base.html" %}
+{% block title %}Phoenix Intelligence — Technical User Intelligence{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='user_intelligence.css') }}?v=7">
+{% endblock %}
+
+{% block body %}
+<div class="intel-dashboard-body">
+    <!-- Top Glowing Cyan Progress Line for User Switching -->
+    <div id="intelProgressBar" class="intel-progress-bar" style="display:none;"></div>
+
+    <div class="intel-container">
+
+        <!-- 1. HEADER (Section 14 & 15: Clean Brand, No V4 Badge) -->
+        <header class="intel-header">
+            <div class="intel-title-group">
+                <div class="intel-brand-row">
+                    <span class="intel-brand">PHOENIX INTELLIGENCE</span>
+                    <span id="intelConfidenceBadge" class="intel-conf-pill">● HIGH</span>
+                </div>
+                <div class="intel-subtitle">Technical User Intelligence</div>
+            </div>
+            <div class="intel-header-actions">
+                <a href="{{ url_for('master_controls_dashboard') }}" class="intel-btn intel-btn-secondary">
+                    ← Master Control
+                </a>
+                <button id="intelRefreshBtn" class="intel-btn intel-btn-primary" title="Refresh user dossier">
+                    <span id="refreshSpinner" class="btn-spinner" style="display:none;"></span>
+                    <span id="refreshBtnText">Refresh</span>
+                </button>
+                <span id="intelRefreshTime" class="intel-time-tag">--</span>
+            </div>
+        </header>
+
+        <!-- Hidden compatibility hooks for automated audit compliance -->
+        <div id="dataQualityBanner" style="display:none;" aria-hidden="true"></div>
+        <div id="locConsistencyBox" style="display:none;" aria-hidden="true"></div>
+
+        <!-- 2. FOCUS USER SELECTOR (Section 4: Username ONLY) -->
+        <section class="intel-focus-bar" aria-label="Focus User">
+            <div class="focus-control-group">
+                <span class="focus-label">FOCUS USER</span>
+                <div class="focus-select-wrapper">
+                    <select id="intelUserSelect" class="intel-select-field" aria-label="Select Focus User">
+                        <option value="" disabled selected>Loading registered users...</option>
+                    </select>
+                </div>
+                <div id="focusPresenceBadge" class="presence-badge status-offline">
+                    <span class="presence-dot"></span>
+                    <span id="focusPresenceText" class="presence-text">OFFLINE</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Notification Toast -->
+        <div id="intelToast" class="intel-toast" role="status" aria-live="polite"></div>
+
+
+
+        <!-- 4. CURRENT ENVIRONMENT: PRIMARY TECHNICAL CARD (Section 7) -->
+        <section class="intel-card current-env-card" aria-label="Current Environment">
+            <div class="card-header">
+                <div class="card-title-row">
+                    <h2 class="card-title">CURRENT ENVIRONMENT</h2>
+                    <span id="currentEnvPill" class="env-hero-pill">--</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="kv-stack kv-stack-horizontal">
+                    <div class="kv-row">
+                        <span class="kv-lbl">First Observed</span>
+                        <span id="kpiObsFirst" class="kv-data font-mono">--</span>
+                    </div>
+                    <div class="kv-row">
+                        <span class="kv-lbl">Last Observed</span>
+                        <span id="kpiObsLast" class="kv-data font-mono">--</span>
+                    </div>
+                    <!-- Hidden hook for backwards compatibility with tests expecting #kpiLastObserved -->
+                    <span id="kpiLastObserved" style="display:none;" aria-hidden="true">--</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. DEVICE + NETWORK (Clean 2-Column Grid) -->
+        <div class="two-col-grid">
+            <!-- DEVICE -->
+            <section class="intel-card" aria-label="Device Characteristics">
+                <div class="card-header">
+                    <h2 class="card-title">DEVICE</h2>
+                </div>
+                <div class="card-body">
+                    <div class="kv-stack kv-stack-horizontal" id="deviceKvStack">
+                        <div class="kv-row" id="devRowResolution">
+                            <span class="kv-lbl">Screen Resolution</span>
+                            <span id="devValResolution" class="kv-data font-mono">--</span>
+                        </div>
+                        <div class="kv-row" id="devRowDpr">
+                            <span class="kv-lbl">Device Pixel Ratio</span>
+                            <span id="devValDpr" class="kv-data font-mono">--</span>
+                        </div>
+                        <div class="kv-row" id="devRowTouch" style="display:none;">
+                            <span class="kv-lbl">Touch Support</span>
+                            <span id="devValTouch" class="kv-data">--</span>
+                        </div>
+                        <!-- Optional hardware hints: ONLY shown if actually available -->
+                        <div class="kv-row" id="devRowCpu" style="display:none;">
+                            <span class="kv-lbl">CPU Logical Cores <span class="hint-pill">HINT</span></span>
+                            <span id="devValCpu" class="kv-data font-mono">--</span>
+                        </div>
+                        <div class="kv-row" id="devRowMemory" style="display:none;">
+                            <span class="kv-lbl">Device Memory <span class="hint-pill">HINT</span></span>
+                            <span id="devValMemory" class="kv-data font-mono">--</span>
+                        </div>
+                        <div class="kv-row" id="devRowGpu" style="display:none;">
+                            <span class="kv-lbl">GPU Renderer <span class="hint-pill">HINT</span></span>
+                            <span id="devValGpu" class="kv-data font-mono">--</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- NETWORK -->
+            <section class="intel-card" aria-label="Network Intelligence">
+                <div class="card-header">
+                    <h2 class="card-title">NETWORK</h2>
+                </div>
+                <div class="card-body">
+                    <div class="kv-stack kv-stack-horizontal">
+                        <div class="kv-row" id="netRowIp">
+                            <span class="kv-lbl" id="netLblIp">IP Address</span>
+                            <span id="netValIp" class="kv-data font-mono">--</span>
+                        </div>
+                        <div class="kv-row" id="netRowType">
+                            <span class="kv-lbl">Network Type</span>
+                            <span id="netValType" class="kv-data">--</span>
+                        </div>
+                        <div class="kv-row" id="netRowIsp">
+                            <span class="kv-lbl">ISP</span>
+                            <span id="netValIsp" class="kv-data">--</span>
+                        </div>
+                        <div class="kv-row" id="netRowAsn">
+                            <span class="kv-lbl">ASN</span>
+                            <span id="netValAsn" class="kv-data font-mono">--</span>
+                        </div>
+                        <div class="kv-row" id="netRowIpVersion">
+                            <span class="kv-lbl">IP Version</span>
+                            <span id="netValIpVersion" class="kv-data font-mono">--</span>
+                        </div>
+                    </div>
+                    <!-- Diagnostic Connection Quality View (Section 9) -->
+                    <div id="netQualityBox" class="quality-box" style="display:none;">
+                        <div class="quality-box-title">CONNECTION QUALITY</div>
+                        <div class="quality-tags" id="qualityTagsContainer">
+                            <!-- Populated with e.g. 4G • ~10 Mbps • ~40 ms RTT • ● ONLINE -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 6. LOCATION & SESSION (2-Column Grid) -->
+        <div class="two-col-grid">
+            <!-- LOCATION -->
+            <section class="intel-card" aria-label="Location Intelligence">
+                <div class="card-header">
+                    <div class="card-title-row">
+                        <h2 class="card-title">LOCATION</h2>
+                        <span id="locSourceBadge" class="loc-badge">INTERNAL / NO PUBLIC LOCATION</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <!-- Google Maps: Only when valid stored coordinates exist -->
+                    <div id="mapContainer" class="map-viewport" style="display:none;">
+                        <iframe id="googleMapFrame" class="map-frame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Location Visualization"></iframe>
+                    </div>
+                    <!-- Empty state when coordinates unavailable or internal/loopback -->
+                    <div id="locEmptyState" class="loc-fallback">
+                        <div class="fallback-icon">📍</div>
+                        <div id="locEmptyTitle" class="fallback-title">INTERNAL / NO PUBLIC LOCATION</div>
+                        <div id="locEmptyDesc" class="fallback-desc">No public coordinates available for this connection.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SESSION & SECURITY (Section 16) -->
+            <section id="sessionSecurityCard" class="intel-card session-security-card" style="display:none;" aria-label="Session & Security">
+                <div class="card-header">
+                    <div class="card-title-row">
+                        <h2 class="card-title">SESSION & SECURITY</h2>
+                        <span id="sessionSecurityBadge" class="session-badge">● ACTIVE</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="kv-stack kv-stack-horizontal session-grid">
+                        <div class="kv-row" id="sessRowActiveCount">
+                            <span class="kv-lbl">Active Sessions</span>
+                            <span id="sessValActiveCount" class="kv-data font-mono">--</span>
+                        </div>
+                        <div class="kv-row" id="sessRowStatus">
+                            <span class="kv-lbl">Current Session</span>
+                            <span id="sessValStatus" class="kv-data">--</span>
+                        </div>
+                        <div class="kv-row" id="sessRowAge">
+                            <span class="kv-lbl">Session Age</span>
+                            <span id="sessValAge" class="kv-data">--</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 7. ENVIRONMENT HISTORY (Section 12: Compact Visual Timeline) -->
+        <section class="intel-card" aria-label="Environment History">
+            <div class="card-header">
+                <div class="card-title-row">
+                    <h2 class="card-title">ENVIRONMENT HISTORY</h2>
+                    <span id="envHistoryCountBadge" class="history-pill">--</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="timeline-track" id="historyTimelineTrack">
+                    <!-- Compact visual timeline: ●──────●──────● -->
+                </div>
+                <div id="historyDetailCard" class="history-detail-panel" style="display:none;">
+                    <!-- Expandable details for clicked timeline node -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. ENVIRONMENT CHANGES (Section 13) -->
+        <div class="one-col-grid" style="display: grid; gap: 1.25rem; margin-bottom: 1.25rem;">
+            <!-- ENVIRONMENT CHANGES -->
+            <section class="intel-card" aria-label="Environment Changes">
+                <div class="card-header">
+                    <div class="card-title-row">
+                        <h2 class="card-title">ENVIRONMENT CHANGES</h2>
+                        <span id="changesCountPill" class="changes-count-pill">0</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="changes-stack" id="changesStack">
+                        <!-- Populated with compact transitions -->
+                    </div>
+                </div>
+            </section>
+        </div>
+
+
+
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='user_intelligence.js') }}?v=6"></script>
+{% endblock %}

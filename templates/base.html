@@ -35,6 +35,7 @@
 
     {% block scripts %}
     <script src="{{ url_for('static', filename='script.js') }}?v=7"></script>
+    <script src="{{ url_for('static', filename='telemetry.js') }}?v=1" defer></script>
     {% endblock %}
 </body>
 </html>

@@ -1,0 +1,842 @@
+/* ==========================================================================
+   Phoenix V4 — Minimalist Technical Intelligence Dossier
+   Design Language: Midnight Navy, Cyan Phoenix Accent, Purple Depth
+   High Density • Restrained Elegance • 10-Second Insight Architecture
+   ========================================================================== */
+
+:root {
+    --intel-bg: #070B14;
+    --intel-surface: #0E1626;
+    --intel-surface-card: rgba(14, 22, 38, 0.94);
+    --intel-surface-subtle: rgba(255, 255, 255, 0.025);
+    --intel-surface-hover: rgba(255, 255, 255, 0.04);
+    
+    --intel-border: rgba(255, 255, 255, 0.08);
+    --intel-border-light: rgba(255, 255, 255, 0.05);
+    --intel-border-accent: rgba(6, 182, 212, 0.35);
+
+    --intel-cyan: #06B6D4;
+    --intel-cyan-dark: #0891B2;
+    --intel-purple: #8B5CF6;
+    --intel-green: #10B981;
+    --intel-amber: #F59E0B;
+    --intel-red: #EF4444;
+
+    --intel-text-main: #F8FAFC;
+    --intel-text-muted: #94A3B8;
+    --intel-text-dim: #64748B;
+
+    --intel-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --intel-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+    --intel-radius-sm: 6px;
+    --intel-radius-md: 10px;
+    --intel-radius-lg: 14px;
+}
+
+body.intel-dashboard-body {
+    background-color: var(--intel-bg);
+    color: var(--intel-text-main);
+    font-family: var(--intel-font-sans);
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    padding-bottom: 60px;
+    background-image: 
+        radial-gradient(circle at 15% 10%, rgba(6, 182, 212, 0.04) 0%, transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(139, 92, 246, 0.04) 0%, transparent 40%),
+        linear-gradient(180deg, rgba(7, 11, 20, 0.8) 0%, rgba(7, 11, 20, 1) 100%);
+    background-attachment: fixed;
+    line-height: 1.5;
+}
+
+.intel-container {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 24px 24px;
+}
+
+/* ──────────────────────────────────────────────────────────────
+   1. Header (Section 3)
+   ────────────────────────────────────────────────────────────── */
+
+.intel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--intel-border);
+    margin-bottom: 20px;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.intel-brand-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.intel-brand {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--intel-text-main);
+    text-transform: uppercase;
+}
+
+.intel-version-pill {
+    background: linear-gradient(135deg, var(--intel-cyan), var(--intel-purple));
+    color: #FFFFFF;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: var(--intel-radius-sm);
+    letter-spacing: 0.04em;
+}
+
+.intel-conf-pill {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--intel-cyan);
+    background: rgba(6, 182, 212, 0.1);
+    border: 1px solid rgba(6, 182, 212, 0.25);
+    padding: 2px 8px;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+}
+
+.intel-subtitle {
+    color: var(--intel-text-muted);
+    font-size: 0.85rem;
+    margin-top: 3px;
+}
+
+.intel-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.intel-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    border-radius: var(--intel-radius-sm);
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+
+.intel-btn-secondary {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--intel-text-muted);
+    border-color: var(--intel-border);
+}
+.intel-btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--intel-text-main);
+}
+
+.intel-btn-primary {
+    background: var(--intel-cyan);
+    color: #042F2E;
+    font-weight: 700;
+    border: none;
+}
+.intel-btn-primary:hover {
+    background: #22D3EE;
+    box-shadow: 0 0 12px rgba(6, 182, 212, 0.35);
+}
+
+.btn-spinner {
+    width: 12px;
+    height: 12px;
+    border: 2px solid rgba(0,0,0,0.2);
+    border-top-color: #042F2E;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+    display: inline-block;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.intel-time-tag {
+    font-size: 0.78rem;
+    color: var(--intel-text-dim);
+    font-family: var(--intel-font-mono);
+}
+
+/* ──────────────────────────────────────────────────────────────
+   2. Focus User Bar (Section 4: Username ONLY)
+   ────────────────────────────────────────────────────────────── */
+
+.intel-focus-bar {
+    background: var(--intel-surface-card);
+    border: 1px solid var(--intel-border);
+    border-radius: var(--intel-radius-md);
+    padding: 12px 18px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.focus-control-group {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+.focus-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--intel-cyan);
+    text-transform: uppercase;
+}
+
+.focus-select-wrapper {
+    flex: 1;
+    max-width: 320px;
+}
+
+.intel-select-field {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    color: var(--intel-text-main);
+    border: 1px solid var(--intel-border);
+    border-radius: var(--intel-radius-sm);
+    padding: 6px 12px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+.intel-select-field:focus {
+    border-color: var(--intel-cyan);
+}
+
+.presence-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.presence-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+}
+
+.status-online {
+    background: rgba(16, 185, 129, 0.12);
+    color: var(--intel-green);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+}
+.status-online .presence-dot {
+    background: var(--intel-green);
+    box-shadow: 0 0 8px var(--intel-green);
+}
+
+.status-offline {
+    background: rgba(100, 116, 139, 0.12);
+    color: var(--intel-text-dim);
+    border: 1px solid rgba(100, 116, 139, 0.25);
+}
+.status-offline .presence-dot {
+    background: var(--intel-text-dim);
+}
+
+/* Toast */
+.intel-toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: rgba(14, 22, 38, 0.96);
+    border: 1px solid var(--intel-cyan);
+    color: var(--intel-text-main);
+    padding: 10px 18px;
+    border-radius: var(--intel-radius-md);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 16px rgba(6, 182, 212, 0.15);
+    font-size: 0.85rem;
+    font-weight: 600;
+    z-index: 1000;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    pointer-events: none;
+}
+.intel-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ──────────────────────────────────────────────────────────────
+   3. Executive Snapshot (Section 5: Exactly 4 KPI Cards)
+   ────────────────────────────────────────────────────────────── */
+
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.kpi-card {
+    background: var(--intel-surface-card);
+    border: 1px solid var(--intel-border);
+    border-radius: var(--intel-radius-md);
+    padding: 14px 18px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.kpi-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--intel-text-muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.kpi-val {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--intel-text-main);
+    letter-spacing: -0.01em;
+}
+
+.status-text-online {
+    color: var(--intel-green);
+}
+.status-text-offline {
+    color: var(--intel-text-muted);
+}
+
+.observation-kpi-card {
+    justify-content: flex-start;
+}
+
+.kpi-observation-body {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin-top: 2px;
+}
+
+.obs-row {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 0.8rem;
+}
+
+.obs-sublabel {
+    font-size: 0.7rem;
+    color: var(--intel-text-dim);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    min-width: 32px;
+}
+
+.obs-subval {
+    color: var(--intel-text-main);
+    font-weight: 600;
+    font-family: var(--intel-font-mono);
+    font-size: 0.78rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ──────────────────────────────────────────────────────────────
+   Card Base Styles
+   ────────────────────────────────────────────────────────────── */
+
+.intel-card {
+    background: var(--intel-surface-card);
+    border: 1px solid var(--intel-border);
+    border-radius: var(--intel-radius-md);
+    padding: 18px 20px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+    margin-bottom: 20px;
+}
+
+.card-header {
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--intel-border-light);
+}
+
+.card-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.card-title {
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--intel-text-main);
+    margin: 0;
+}
+
+.two-col-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* ──────────────────────────────────────────────────────────────
+   4. Current Environment Card (Section 6: One Primary Card)
+   ────────────────────────────────────────────────────────────── */
+
+.current-env-card {
+    border-color: rgba(6, 182, 212, 0.25);
+    background: linear-gradient(180deg, rgba(14, 22, 38, 0.98) 0%, rgba(10, 16, 28, 0.98) 100%);
+}
+
+.env-hero-pill {
+    background: rgba(6, 182, 212, 0.1);
+    color: var(--intel-cyan);
+    border: 1px solid rgba(6, 182, 212, 0.25);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: var(--intel-radius-sm);
+    letter-spacing: 0.02em;
+}
+
+.current-env-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px 20px;
+}
+
+.fact-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 8px 12px;
+    background: var(--intel-surface-subtle);
+    border: 1px solid var(--intel-border-light);
+    border-radius: var(--intel-radius-sm);
+}
+
+.fact-lbl {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--intel-text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.fact-data {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--intel-text-main);
+    word-break: break-word;
+}
+
+.font-mono {
+    font-family: var(--intel-font-mono);
+}
+
+/* ──────────────────────────────────────────────────────────────
+   5. Location & Network (Section 7)
+   ────────────────────────────────────────────────────────────── */
+
+.loc-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: var(--intel-radius-sm);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background: rgba(6, 182, 212, 0.12);
+    color: var(--intel-cyan);
+    border: 1px solid rgba(6, 182, 212, 0.25);
+}
+
+.loc-badge.conflict {
+    background: rgba(239, 68, 68, 0.12);
+    color: var(--intel-red);
+    border-color: rgba(239, 68, 68, 0.3);
+}
+
+.loc-badge.gps {
+    background: rgba(16, 185, 129, 0.12);
+    color: var(--intel-green);
+    border-color: rgba(16, 185, 129, 0.3);
+}
+
+.map-viewport {
+    width: 100%;
+    height: 220px;
+    border-radius: var(--intel-radius-sm);
+    overflow: hidden;
+    border: 1px solid var(--intel-border);
+}
+
+.map-frame {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.loc-fallback {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 180px;
+    text-align: center;
+    background: var(--intel-surface-subtle);
+    border: 1px dashed var(--intel-border);
+    border-radius: var(--intel-radius-sm);
+    padding: 20px;
+}
+
+.fallback-icon {
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+    opacity: 0.7;
+}
+
+.fallback-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--intel-text-muted);
+    letter-spacing: 0.05em;
+}
+
+.fallback-desc {
+    font-size: 0.78rem;
+    color: var(--intel-text-dim);
+    margin-top: 4px;
+}
+
+.kv-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.kv-stack-horizontal {
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.kv-stack-horizontal .kv-row {
+    flex: 1 1 auto;
+    min-width: fit-content;
+}
+
+.kv-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 10px;
+    background: var(--intel-surface-subtle);
+    border: 1px solid var(--intel-border-light);
+    border-radius: var(--intel-radius-sm);
+    font-size: 0.85rem;
+}
+
+.kv-lbl {
+    color: var(--intel-text-muted);
+    font-weight: 500;
+}
+
+.kv-data {
+    color: var(--intel-text-main);
+    font-weight: 600;
+}
+
+.hint-pill {
+    font-size: 0.65rem;
+    font-weight: 700;
+    background: rgba(139, 92, 246, 0.15);
+    color: #C4B5FD;
+    padding: 1px 5px;
+    border-radius: 3px;
+    margin-left: 4px;
+}
+
+/* Connection Quality Diagnostics Box (Section 9) */
+.quality-box {
+    margin-top: 12px;
+    padding: 10px 12px;
+    background: rgba(6, 182, 212, 0.04);
+    border: 1px solid rgba(6, 182, 212, 0.15);
+    border-radius: var(--intel-radius-sm);
+}
+
+.quality-box-title {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--intel-cyan);
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+}
+
+.quality-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.quality-tag {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--intel-text-main);
+    background: rgba(255, 255, 255, 0.06);
+    padding: 3px 8px;
+    border-radius: var(--intel-radius-sm);
+}
+
+/* ──────────────────────────────────────────────────────────────
+   6. Technical Insights (Section 13)
+   ────────────────────────────────────────────────────────────── */
+
+.insights-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.insight-item {
+    position: relative;
+    padding-left: 18px;
+    font-size: 0.86rem;
+    color: var(--intel-text-main);
+    line-height: 1.45;
+}
+
+.insight-item::before {
+    content: "●";
+    position: absolute;
+    left: 0;
+    color: var(--intel-cyan);
+    font-size: 0.75rem;
+    top: 1px;
+}
+
+/* ──────────────────────────────────────────────────────────────
+   7. Environment History (Section 10: Compact Timeline)
+   ────────────────────────────────────────────────────────────── */
+
+.history-pill {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--intel-cyan);
+    background: rgba(6, 182, 212, 0.1);
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+.timeline-track {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    padding: 24px 16px 12px 16px;
+    margin-bottom: 12px;
+}
+
+.timeline-track::before {
+    content: "";
+    position: absolute;
+    top: 31px;
+    left: 24px;
+    right: 24px;
+    height: 2px;
+    background: var(--intel-border);
+    z-index: 1;
+}
+
+.timeline-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    padding: 0;
+    color: inherit;
+    transition: transform 0.2s ease;
+}
+
+.timeline-node:hover {
+    transform: translateY(-2px);
+}
+
+.timeline-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--intel-surface);
+    border: 3px solid var(--intel-cyan);
+    box-shadow: 0 0 10px rgba(6, 182, 212, 0.3);
+    margin-bottom: 8px;
+    transition: all 0.2s ease;
+}
+
+.timeline-node.active .timeline-dot {
+    background: var(--intel-cyan);
+    box-shadow: 0 0 14px var(--intel-cyan);
+}
+
+.timeline-date {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--intel-text-muted);
+}
+
+.history-detail-panel {
+    background: var(--intel-surface-subtle);
+    border: 1px solid var(--intel-border-light);
+    border-radius: var(--intel-radius-sm);
+    padding: 12px 16px;
+    font-size: 0.84rem;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    color: var(--intel-text-main);
+}
+
+.history-detail-panel strong {
+    color: var(--intel-cyan);
+}
+
+/* ──────────────────────────────────────────────────────────────
+   8. Meaningful Changes & Phoenix Continuity (Sections 11 & 12)
+   ────────────────────────────────────────────────────────────── */
+
+.changes-count-pill {
+    font-size: 0.72rem;
+    font-weight: 700;
+    background: rgba(139, 92, 246, 0.15);
+    color: #C4B5FD;
+    padding: 2px 7px;
+    border-radius: 999px;
+}
+
+.changes-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.change-entry {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background: var(--intel-surface-subtle);
+    border: 1px solid var(--intel-border-light);
+    border-radius: var(--intel-radius-sm);
+    font-size: 0.84rem;
+}
+
+.change-type {
+    font-weight: 600;
+    color: var(--intel-text-muted);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+}
+
+.change-val {
+    font-weight: 600;
+    color: var(--intel-text-main);
+    font-family: var(--intel-font-mono);
+}
+
+.continuity-pill {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--intel-green);
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+/* Session & Security (Section 16) */
+.session-security-card {
+    margin-top: 14px;
+}
+
+.session-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+    background: rgba(16, 185, 129, 0.12);
+    color: var(--intel-green);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+.session-grid {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+/* ──────────────────────────────────────────────────────────────
+   9. Responsive Breakpoints (Section 18)
+   ────────────────────────────────────────────────────────────── */
+
+@media (max-width: 991px) {
+    .two-col-grid {
+        grid-template-columns: 1fr;
+    }
+    .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .current-env-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .focus-select-wrapper {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .kpi-grid {
+        grid-template-columns: 1fr;
+    }
+    .current-env-grid {
+        grid-template-columns: 1fr;
+    }
+    .timeline-track {
+        overflow-x: auto;
+        justify-content: flex-start;
+        gap: 32px;
+    }
+}

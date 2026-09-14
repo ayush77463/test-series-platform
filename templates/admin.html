@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Admin Dashboard — GATE Practice Platform{% endblock %}
+{% block title %}Master Control — GATE Practice Platform{% endblock %}
 
 {% block head %}
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -46,16 +46,27 @@
     .form-group { display: flex; gap: 1rem; margin-bottom: 1rem; align-items: center; }
     .form-group input { padding: 0.75rem 1rem; border: 1px solid var(--border-color); border-radius: 8px; background: rgba(0, 0, 0, 0.2); color: var(--text-primary); outline: none; transition: border-color 0.2s; flex: 1; max-width: 300px; }
     .form-group input:focus { border-color: var(--primary-color); }
+
 </style>
 {% endblock %}
 
 {% block body %}
 <div class="admin-container">
     <div class="admin-header">
-        <h2>Admin Dashboard</h2>
+        <h2>Master Control</h2>
         <div>
             <a href="{{ url_for('home') }}" class="btn-sm btn-secondary" style="text-decoration:none;">Back to Home</a>
         </div>
+    </div>
+
+    <!-- Phoenix Master Control Buttons -->
+    <div style="display: flex; gap: 0.85rem; align-items: center; margin-bottom: 2rem; flex-wrap: wrap;">
+        <a href="{{ url_for('user_intelligence.dashboard') }}" class="btn-sm" style="display: inline-flex; align-items: center; gap: 8px; background: rgba(6, 182, 212, 0.15); color: #06B6D4; border: 1px solid rgba(6, 182, 212, 0.4); text-decoration: none; font-weight: 700; padding: 0.55rem 1.15rem; font-size: 0.84rem; border-radius: 8px; letter-spacing: 0.04em; transition: all 0.2s ease;">
+            <span style="font-size: 0.95rem;">◉</span> PHOENIX INTELLIGENCE
+        </a>
+        <button disabled style="display: inline-flex; align-items: center; gap: 8px; background: rgba(139, 92, 246, 0.08); color: #A78BFA; border: 1px solid rgba(139, 92, 246, 0.2); font-weight: 600; padding: 0.55rem 1.15rem; font-size: 0.84rem; border-radius: 8px; letter-spacing: 0.04em; cursor: not-allowed; opacity: 0.65;">
+            <span style="font-size: 0.95rem;">✦</span> PHOENIX AI <span style="font-size: 0.7rem; opacity: 0.7; margin-left: 4px;">[ COMING SOON ]</span>
+        </button>
     </div>
 
     <!-- Active Sessions -->

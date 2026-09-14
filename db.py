@@ -233,6 +233,11 @@ def init_db():
     conn.execute('CREATE INDEX IF NOT EXISTS idx_attempts_user_status_started ON attempts(user_id, status, started_at)')
     conn.execute('CREATE INDEX IF NOT EXISTS idx_attempts_user_test_status ON attempts(user_id, test_id, status)')
     
+    # Missing V4 profile indices
+    conn.execute('CREATE INDEX IF NOT EXISTS idx_active_sessions_user ON active_sessions(user_id)')
+    conn.execute('CREATE INDEX IF NOT EXISTS idx_attempts_user_started ON attempts(user_id, started_at)')
+    conn.execute('CREATE INDEX IF NOT EXISTS idx_users_lower_username ON users(LOWER(username))')
+    
     conn.commit()
     conn.close()
 
